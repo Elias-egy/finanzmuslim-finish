@@ -215,7 +215,7 @@ export const startPartner: StartPartner[] = [
     fakten: [
       {
         titel: "Kapitalerträge inklusive",
-        text: "Laut Anbieter fragt das Programm nach der Anlage KAP für Kapitalerträge. Dividenden und Gewinne aus Verkäufen trägst du dort ein.",
+        text: "Das Programm fragt nach der Anlage KAP für Kapitalerträge. Dividenden und Gewinne aus Verkäufen trägst du dort ein.",
       },
       {
         titel: "Daten vom Finanzamt",
@@ -223,7 +223,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Auf jedem Gerät",
-        text: "Das Programm läuft laut Anbieter am PC, Mac, Tablet und Smartphone. Die Standardfassung erlaubt eine Abgabe je Lizenz, die Fassung plus bis zu fünf.",
+        text: "Das Programm läuft am PC, Mac, Tablet und Smartphone. Die Standardfassung erlaubt eine Abgabe je Lizenz, die Fassung plus bis zu fünf.",
       },
     ],
     checklisteTitel: ["2 Punkte für deine Erträge", "in der Steuererklärung"],
@@ -278,7 +278,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Auch für Selbstständige",
-        text: "Laut Anbieter erstellt wundertax Einkommensteuer, Einnahmenüberschussrechnung und Umsatzsteuer automatisch.",
+        text: "wundertax erstellt Einkommensteuer, Einnahmenüberschussrechnung und Umsatzsteuer automatisch.",
       },
     ],
     checklisteTitel: ["2 Punkte für deine Erträge", "in der Steuererklärung"],
@@ -1890,7 +1890,7 @@ export const startPartner: StartPartner[] = [
       allgemeineFaq,
       {
         q: "Gibt es auf dem Konto Zinsen?",
-        a: "Nein. Nach den Bedingungen der Partnerbank Swan ist das Konto unverzinslich. Das Cashback von Accountable ist laut Anbieter kein Zins.",
+        a: "Nein. Nach den Bedingungen der Partnerbank Swan ist das Konto unverzinslich. Das Cashback von Accountable ist kein Zins.",
       },
       {
         q: "Ist ein Geschäftskonto überhaupt halal?",
@@ -2419,7 +2419,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         q: "Richtet flatex einen Kredit ein?",
-        a: "Nein. Laut flatex wird bei der Kontoeröffnung kein Wertpapierkredit mehr eingerichtet, er kommt nur auf deinen Antrag. Hast du aus früherer Zeit noch einen flex-Kredit, teilst du flatex in Textform mit, dass du darauf verzichtest.",
+        a: "Nein. flatex richtet bei der Kontoeröffnung keinen Wertpapierkredit mehr ein, er kommt nur auf deinen Antrag. Hast du aus früherer Zeit noch einen flex-Kredit, teilst du flatex in Textform mit, dass du darauf verzichtest.",
       },
       boerseFaq,
     ],
@@ -2508,7 +2508,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Depot und Zakat",
-        text: "Du kannst dein Depot verbinden, kostenlos ein Konto. Der Zakat-Rechner zeigt dir, was auf deine Investments fällig ist.",
+        text: "Du kannst dein Depot verbinden, kostenlos ein Konto. Der Zakat Rechner zeigt dir, was auf deine Investments fällig ist.",
       },
     ],
     checklisteTitel: ["2 Dinge, die die App", "nicht für dich macht"],
@@ -3084,6 +3084,63 @@ export const startPartner: StartPartner[] = [
         q: "Ist ein Girokonto überhaupt halal?",
         a: "Ein Girokonto ohne Zinsen und ohne genutzten Kredit ist nach den gängigen Gelehrten-Standards erlaubt. Entscheidend sind die 2 Regeln aus der Checkliste.",
       },
+    ],
+  },
+  /* VG28: DEGIRO Schweiz, vorbereitet und aus (Partnervertrag noch nicht unterschrieben, Kurzname in zurueckgestellt.ts, Link leer in startLinks.ts).
+     Texte nur aus den belegten Angaben von degiro-depot-ch in src/data/land/schweiz.ts: kein Zins auf nicht investiertes Bargeld und Konto-Typ Basic ohne Margin
+     (Mail von flatexDEGIRO Affiliates vom 02.12.2026), 9 von 10 Halal-ETFs bestätigt, iShares USD Sukuk, Depotgebühr 0 CHF, Order an der SIX 6 CHF.
+     Gold steht nicht drin: der Royal Mint Gold-ETC ist für Schweizer DEGIRO-Konten nicht verfügbar. Pflichthinweise des DEGIRO-Vertrags stehen im Text der Seite. */
+  {
+    kurzname: "degiro-ch",
+    anbieter: "DEGIRO",
+    kurz: "DEGIRO",
+    domain: "degiro.ch",
+    markenfarbe: "#0088CC",
+    art: "depot",
+    pfad: "/dein-investmentstart/degiro-ch",
+    link: START_LINKS["degiro-ch"],
+    pflichthinweis: "Anzeige. Anlegen birgt Verlustrisiken. Dies ist keine Anlageberatung.",
+    titel: ["In 10 Minuten steht", "dein Depot."],
+    knopf: "Bei DEGIRO eröffnen →",
+    videoHinweis: true,
+    chips: ["0 CHF Depotgebühr", "Börsen in CH, EU und USA", "Kein Kredit ab Start", "Halal-ETFs und Sukuk"],
+    fakten: [
+      {
+        titel: "Kein Zins auf dein Bargeld",
+        text: "DEGIRO zahlt keine Zinsen auf nicht investiertes Bargeld im Geldkonto. Das hat DEGIRO am 02.12.2026 auch schriftlich bestätigt.",
+      },
+      {
+        titel: "Kein Kredit ab Start",
+        text: "Neue Kunden eröffnen das Konto vom Typ Basic, das keinen Margin-Handel erlaubt. Einen Wertpapierkredit gibt es erst, wenn du ihn selbst aktivierst.",
+      },
+      {
+        titel: "Halal-Anlagen für die Schweiz",
+        text: "Von den 10 Halal-ETFs in unserem Vergleich sind 9 bei DEGIRO Schweiz bestätigt. Dazu kannst du den iShares USD Sukuk UCITS ETF kaufen.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein DEGIRO-Depot", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Keinen Wertpapierkredit aktivieren.",
+        text: "Du kannst ihn später in deinem Konto freischalten. Lass ihn aus, dein Depot funktioniert ohne.",
+      },
+      derivate,
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Was kostet das Depot?",
+        a: "Die Depotgebühr liegt bei 0 CHF. Eine Order an der SIX Swiss Exchange kostet 5 CHF Provision plus 1 CHF Bearbeitung, zusammen 6 CHF.",
+      },
+      {
+        q: "Gilt das auch für Konten in der Schweiz?",
+        a: "Ja. Diese Seite zeigt nur Angaben, die DEGIRO für Schweizer Konten bestätigt hat, die Halal-ETFs stehen dort in der Liste von degiro.ch.",
+      },
+      {
+        q: "Warum zeigt das Video Scalable Capital?",
+        a: "Das Video zeigt die Einrichtung am Beispiel Scalable. Kontoeröffnung, Ausweis bestätigen, Geld einzahlen und erste Anlage wählen laufen bei DEGIRO genauso ab, nur die Menüs heißen anders.",
+      },
+      boerseFaq,
     ],
   },
   {

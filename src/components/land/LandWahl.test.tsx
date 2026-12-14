@@ -12,6 +12,17 @@ import { findStartPartner } from "@/data/investmentStart";
 import { ZURUECKGESTELLT } from "@/data/land/zurueckgestellt";
 import { landFreigegeben, landVergleich } from "@/data/land";
 import Vergleiche from "@/pages/Vergleiche";
+import { rangfolge } from "@/lib/rangfolge";
+import { festeOrdnung } from "@/lib/landRangfolge";
+import { DEPOT_FINANZ_MAX } from "@/data/finanzMax";
+import { finanzMaxFuerLand } from "@/data/land/landTexte";
+
+/** Die Nummer 1 der Österreich-Liste nach Formel (Regel 20, 07.12.2026), kein Name fest: dieselbe Rechnung wie die Seite. */
+const siegerAt = (pfad: string, kategorie: "depot" | "edelmetall") => {
+  const liste = landVergleich("at", pfad)!;
+  const rang = rangfolge(liste.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(DEPOT_FINANZ_MAX, "at"), anteilN: liste.anteilN });
+  return liste.anbieter.find((a) => a.id === festeOrdnung(liste.anbieter, kategorie, rang).siegerId)!;
+};
 
 beforeAll(() => {
   // jsdom kennt ResizeObserver und IntersectionObserver nicht; die Vergleichstabelle braucht ihn nur zum Messen der Wischstelle.
@@ -112,9 +123,9 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     zeige("/at/vergleich/depot", <VergleichDepot />);
     const beschreibung = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     // VG7 (25.11.2026): Scalable ist mit dem Zinsbeleg für Österreich wieder im Depot, also 6. VG8-01 (25.11.2026): dazu Trading 212, Bitpanda, N26, Erste Bank, Bank Direkt und Börse Live (offen ist nicht draußen), also 12.
-    // VG16 (30.11.2026): DADAT zurück, also 13.
+    // VG16 (30.11.2026): DADAT zurück, also 13; seit SEO117 ohne Trading 212, also 12.
     // VG22 (SEO99): Die Beschreibung beginnt mit dem Hauptwort „Depot Vergleich Österreich 2026 für Muslime“ und zählt die Broker der Länderliste.
-    expect(beschreibung).toContain("Depot Vergleich Österreich 2026 für Muslime: 13 Broker geprüft");
+    expect(beschreibung).toContain("Depot Vergleich Österreich 2026 für Muslime: 12 Broker geprüft");
     expect(beschreibung).not.toContain("38");
     expect(beschreibung).not.toContain("Kredit ab Start");
   });
@@ -127,7 +138,7 @@ describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
     expect(container.querySelector('[data-steuer-hinweis="at"]')).toBeNull();
     expect(vergleichsText(container)).not.toContain("Steuer einmal im Jahr selbst angeben");
     const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]');
-    expect(kasten?.textContent).toContain("Traders Place");
+    expect(kasten?.textContent).toContain(siegerAt("/vergleich/depot", "depot").name);
     expect(kasten?.textContent).not.toMatch(/Steuer/);
     // Die Zeile der Tabelle trägt für jedes der 13 Depots ein Zeichen „ja“ oder „nein“, passend zu `kapest` der Daten.
     const label = [...container.querySelectorAll("span")].find((e) => e.textContent === "Steuereinfach (KESt wird abgeführt)")!;
@@ -190,10 +201,11 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     // Kasten „Bestes Halal-Depot“ wie in Deutschland: Zähler statt Namen, Depotgebühr und Kosten pro Order.
     const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]')!.textContent!;
-    expect(kasten).toContain("Halal-ETFs und Fonds5 von 6");
-    expect(kasten).toContain("Sukuk1 von 1");
-    expect(kasten).toContain("Depotgebühr (Jahr)0 €");
-    expect(kasten).toContain("Kosten pro Orderab 0,95 €");
+    const sieger = siegerAt("/vergleich/depot", "depot");
+    expect(kasten).toContain(`Halal-ETFs und Fonds${sieger.werte.halalEtfsFonds}`);
+    expect(kasten).toContain(`Sukuk${sieger.werte.halalSukuk}`);
+    expect(kasten).toContain("Depotgebühr (Jahr)");
+    expect(kasten).toMatch(/Kosten pro Order(ab )?\d/);
     expect(container.textContent).toContain("8 von 8");
     for (const alt of ["Alle 4 Halal-ETFs", "3 Halal-ETFs", "2 Halal-ETFs", "nicht kaufbar"]) expect(container.textContent, alt).not.toContain(alt);
     expect(container.textContent).not.toMatch(/von 4(?!\d)|bestätigt|mind\./);
@@ -233,7 +245,8 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
         .filter((a) => !a.closest('nav[aria-label="Land wählen"]') && !a.closest("[data-land-zeile]"))
         .map((a) => a.getAttribute("href") ?? "");
       for (const l of links) {
-        expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check|vergleiche\/methodik)/);
+        // SEO117-11 (Elias 08.12.2026: „Methodik … klar angegeben bei jedem Vergleich“): der Link auf /vergleiche/methodik ist erlaubt.
+        expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check)/);
         expect(l, pfad).not.toMatch(/^\/vergleich\//);
       }
       expect(container.textContent, pfad).not.toContain("Dispo");

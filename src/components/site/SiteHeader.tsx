@@ -8,7 +8,7 @@ import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
 import { ereignis } from "@/lib/messung";
-import { geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
+import { GESCHAEFT_BLOG_PFAD, geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
 // ersten Antippen der Lupe geladen; Berühren oder Fokus holen sie schon vorher.
@@ -43,6 +43,10 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 /** VK1 (Elias 05.12.2026: „Das Freebie. Keine Ablenkung … Wir wollen den Fokus rein auf die Konten machen.“): auf dem Konto-Freebie keine Guide-Leiste und kein goldener Knopf oben. */
 const KONTO_FREEBIE_PFAD = /^(\/at)?\/vorlagen\/girokonto-bonus\/?$/;
+/** VW1 (Elias 06.12.2026: „Neuer Halal-Starter-Guide kann aus allen Freebies raus … oben keine Ablenkung geben. Nur natürlich der Header mit Finanzmuslim.“):
+ *  auf jeder Freebie-Seite (Vorlagen, Pläne, Listen, Opt-in und Danke, auch mit Länderkürzel) entfällt die Guide-Leiste, es bleibt der normale Kopf. */
+const FREEBIE_PFAD =
+  /^(\/[a-z]{2})?\/(vorlagen|gratis|danke|dein-plan|dein-portfolioplan|deine-boykottliste|dein-gold|dein-etf|dein-sukuk)(\/|$)/;
 
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
@@ -70,12 +74,28 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   "/blog/ist-leasing-haram": KOPF_DEPOT,
   // Versicherung (SEO57): Polster statt Police, das Geld für freiwillige Beiträge als Sparplan (REIHE-BEITRAEGE.md, Aufruf).
   "/blog/sind-versicherungen-haram": KOPF_DEPOT,
-  // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
+  // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal; B7 Paket 1: Adresse wieder ohne -halal).
   "/blog/auto-kaufen-ohne-zinsen": KOPF_DEPOT,
   // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
   "/blog/sind-aktien-haram": KOPF_DEPOT,
   // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
   "/blog/halal-kredit": KOPF_KONTO,
+  // Trade Republic halal (SEO82, B1 Paket 1 mit der Alternative zusammengelegt): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
+  // SEO84 (Elias SEO83-03: „ich würde immer das Match nehmen als Call to Action“): Kopfknopf zum Check mit der Depot-Art; „Depot-Vergleich“
+  // als Knopfwort fällt weg, damit die Seite dem Depot-Vergleich das Wort nicht nimmt. Der Link zur Money Page steht im Text.
+  "/blog/trade-republic-halal": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // SEO116: Trade Republic Alternative wieder eigene Seite, gleiche Money Page und gleicher Kopfknopf wie die Halal-Seite.
+  "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
+  "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // SEO103-8 (03.12.2026): die neuen Beiträge nach den Mustern führen in den Check ihrer Art, wie die Muster (Seiten-Prüfer SEO103-8, MUSS 1 S Broker).
+  "/blog/s-broker-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // SEO106 B4a: Bank-Seite und KT-Bank-Seite führen wie die Konto-Beiträge in den Check Bankkonto.
+  "/blog/islamische-bank-deutschland": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/kt-bank-erfahrungen": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
+  // VG23-09: Geschäftskonto-Beitrag öffnet die Geschäftskonto-Runde mit der Herkunft „blog“.
+  [GESCHAEFT_BLOG_PFAD]: { ziel: geschaeftCheckLink("blog"), text: KOPF_AUFRUF, ohneZum: true },
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
   "/blog/kreditkarte-halal": KOPF_KONTO,
@@ -159,7 +179,7 @@ export const SiteHeader = () => {
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
       {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
           ist es auch nicht.“): auf allen Vergleichsseiten (/vergleiche, /vergleich/…, auch mit Länderkürzel) entfällt sie. */}
-      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !KONTO_FREEBIE_PFAD.test(pathname) && (
+      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && (
         <Link
           to="/guide"
           className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
@@ -211,10 +231,14 @@ export const SiteHeader = () => {
           </Link>
 
           {/* SEO85 (Elias SEO84-03: „dieses Blog, Halal-Check, Rechner, Vergleiche, Dokumente erstmal weglassen und nur das
-              Finanzmuslim-Logo, Dark Mode und Match finden“): auf den Beiträgen kein Menü. */}
-          {!beitragsKopf && (
+              Finanzmuslim-Logo, Dark Mode und Match finden“): auf den Beiträgen kein Menü. SEO103-04 (Elias 05.12.2026: „bei den Product Use Case
+              Solutions diese Unterdinger, das kannst du bei uns auch dahin packen. In Laptop auf jeden Fall, Handy nicht“): auf den Beiträgen am Laptop
+              (ab 1100 px) wieder Blog, Halal-Check, Rechner, Vergleiche mit Unterpunkten, links neben dem Logo wie bei Base44; am Handy weiter ohne. */}
           <nav
-            className="hidden min-[900px]:flex items-center gap-6 lg:gap-8 mx-auto"
+            className={cn(
+              "items-center",
+              beitragsKopf ? "beitragskopf-nav ml-6 mr-auto hidden gap-7 min-[1100px]:flex" : "mx-auto hidden gap-6 min-[900px]:flex lg:gap-8",
+            )}
             aria-label="Hauptnavigation"
           >
             {navGroups.map((group) => (
@@ -234,16 +258,17 @@ export const SiteHeader = () => {
               </div>
             ))}
             {/* RN19: „alles Mögliche findest du bei Dokumente“ (Elias RN18-20). Ab 1040 px in der Leiste, unter 900 px im Menü,
-                dazwischen nur in der Fußleiste, weil die Leiste dort schon voll sein könnte (ungemessen). */}
-            <Link
-              to="/dokumente"
-              onMouseEnter={() => setOpenGroup(null)}
-              className="hidden min-h-[44px] items-center whitespace-nowrap text-[15px] font-medium text-white/90 transition-colors hover:text-white min-[1040px]:flex"
-            >
-              Dokumente
-            </Link>
+                dazwischen nur in der Fußleiste, weil die Leiste dort schon voll sein könnte (ungemessen). Auf den Beiträgen nicht (SEO103-04: nur die vier Menüs). */}
+            {!beitragsKopf && (
+              <Link
+                to="/dokumente"
+                onMouseEnter={() => setOpenGroup(null)}
+                className="hidden min-h-[44px] items-center whitespace-nowrap text-[15px] font-medium text-white/90 transition-colors hover:text-white min-[1040px]:flex"
+              >
+                Dokumente
+              </Link>
+            )}
           </nav>
-          )}
 
           {/* Handy: nur Logo, Lupe, Menuestriche. Der Guide-Knopf frisst dort
               die halbe Breite und steht ohnehin im Menue. */}
@@ -324,8 +349,50 @@ export const SiteHeader = () => {
           </div>
         </div>
 
+        {/* SEO103-04: Unterpunkte auf den Beiträgen wie Base44s „Product“ (gemessen 04.12.2026, 1470 breit): weiße Fläche über die ganze Breite unter
+            der Leiste, Spalten mit 2 px dunkler Linie oben, Titel groß und halbfett, Einträge mit Pfeil im Kreis rechts. */}
+        {openGroup && beitragsKopf && (
+          <div data-vorlage="kopf-unterpunkte" className="absolute inset-x-0 top-full hidden border-b border-[hsl(var(--blog-linie))] bg-card shadow-[0_24px_48px_-24px_rgba(0,0,0,0.18)] min-[1100px]:block">
+            <div className="mx-auto max-w-[1360px] px-6 pb-12 pt-10">
+              {(() => {
+                const gruppe = navGroups.find((g) => g.label === openGroup)!;
+                return (
+                  <div className={cn("grid gap-x-10 gap-y-8", gruppe.columns.length >= 3 ? "grid-cols-4" : "grid-cols-2")}>
+                    {gruppe.columns.map((col) => (
+                      <div key={col.title} className="border-t-2 border-foreground pt-4">
+                        <p className="font-grotesk text-[22px] font-semibold leading-[26px] tracking-[-0.01em] text-foreground">{col.title}</p>
+                        <ul className="mt-3">
+                          {col.items
+                            .filter((i) => i.to)
+                            .map((item) => (
+                              <li key={item.label} className="border-b border-[hsl(var(--blog-linie))] last:border-b-0">
+                                <Link
+                                  to={item.to!}
+                                  onClick={() => setOpenGroup(null)}
+                                  className="group/eintrag flex min-h-[44px] items-center justify-between gap-3 text-[16px] leading-[22px] text-foreground/75 transition-colors hover:text-foreground"
+                                >
+                                  {item.label}
+                                  <span
+                                    aria-hidden
+                                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current transition-transform group-hover/eintrag:translate-x-0.5"
+                                  >
+                                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
+          </div>
+        )}
+
         {/* Mega-Menü */}
-        {openGroup && (
+        {openGroup && !beitragsKopf && (
           <div className="hidden min-[900px]:block absolute inset-x-0 top-full bg-card border-b border-border shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
             <div className="container py-8">
               <div className="grid grid-cols-4 gap-8">

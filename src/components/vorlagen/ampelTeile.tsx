@@ -103,8 +103,9 @@ export const AMPEL_CTAS = [
   {
     titel: "Ein Konto ohne Zinsfalle",
     text: "Welches Girokonto ohne Guthabenzins und ohne aufgedrängten Dispo auskommt, und welche Karte ohne Kreditrahmen funktioniert.",
-    buttonLabel: "Zu den Vergleichen",
-    to: "/vergleiche",
+    // SEO106 (Linkplan): der Kasten spricht nur vom Girokonto, also direkt dorthin und mit dem Wort der Seite.
+    buttonLabel: "Girokonten ohne Zinsfalle im Vergleich",
+    to: "/vergleich/girokonto",
   },
   {
     titel: "Das Depot als Ersatz für die Rentenversicherung",

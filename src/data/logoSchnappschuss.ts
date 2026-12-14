@@ -118,15 +118,11 @@ export const LOGO_SCHNAPPSCHUSS: Record<LogoKategorie, { logos: LogoAnbieter[]; 
         "domain": "tradegate.direct"
       },
       {
-        "name": "Trading 212",
-        "domain": "trading212.com"
-      },
-      {
         "name": "Vivid",
         "domain": "vivid.money"
       }
     ],
-    "gesamt": 70
+    "gesamt": 69
   },
   "Girokonto": {
     "logos": [

@@ -103,12 +103,25 @@ export const Haken = ({ zeilen }: { zeilen: string[] }) => (
 );
 
 /** Der eine Knopf zum Anbieter über /out (Partnerlink nur dort), Werbehinweis als Sternchen. */
+const istNormal = (e: Ergebnis) => e.art === "depot" && e.partner === false;
+
+/**
+ * Variante A (Regel 20): Ein Depot ohne Partnerlink bekommt einen normalen Link zur Website des Anbieters („Zu {Name}“, ohne Stern, ohne /out/,
+ * `rel="nofollow noopener"`, neuer Tab); nur ein Partnerweg trägt Stern, „Werbung“ und den Werbehinweis.
+ */
 const Knopf = ({ e, text }: { e: Ergebnis; text?: string }) =>
   e.link ? (
-    <a href={e.link} className="hc-btn hc-erg-btn">
-      {text ?? e.knopf}*
-      <ArrowRight className="hc-pfeil" aria-hidden />
-    </a>
+    istNormal(e) ? (
+      <a href={e.link} target="_blank" rel="nofollow noopener" data-normaler-link className="hc-btn hc-erg-btn">
+        {`Zu ${e.anbieter.name}`}
+        <ArrowRight className="hc-pfeil" aria-hidden />
+      </a>
+    ) : (
+      <a href={e.link} className="hc-btn hc-erg-btn">
+        {text ?? e.knopf}*
+        <ArrowRight className="hc-pfeil" aria-hidden />
+      </a>
+    )
   ) : null;
 
 export const Leute = () => {
@@ -129,9 +142,9 @@ export const Leute = () => {
   );
 };
 
-const Fuss = ({ onNeu }: { onNeu: () => void }) => (
+const Fuss = ({ onNeu, werbung = true }: { onNeu: () => void; werbung?: boolean }) => (
   <>
-    <p className="hc-werbung">{WERBEHINWEIS}</p>
+    {werbung && <p className="hc-werbung">{WERBEHINWEIS}</p>}
     <button type="button" onClick={onNeu} className="hc-neu hc-neu--klein">
       Check neu starten
     </button>
@@ -160,10 +173,17 @@ const PasstAuchGut = ({ g }: { g: AuchGut }) => (
         {g.pflicht && <p className="hc-erg-pflicht">{g.pflicht}</p>}
         <div className="hc-auch-fuss">
           <b>{g.preis}</b>
-          <a href={g.link} className="hc-auch-btn">
-            Depot ansehen*
-            <ArrowRight className="hc-pfeil" aria-hidden />
-          </a>
+          {g.partner ? (
+            <a href={g.link} className="hc-auch-btn">
+              Depot ansehen*
+              <ArrowRight className="hc-pfeil" aria-hidden />
+            </a>
+          ) : (
+            <a href={g.link} target="_blank" rel="nofollow noopener" data-normaler-link className="hc-auch-btn">
+              {`Zu ${g.anbieter.name}`}
+              <ArrowRight className="hc-pfeil" aria-hidden />
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -288,7 +308,7 @@ const Eroeffnen = ({ e }: { e: Ergebnis }) =>
       {e.art === "konto" && <GiroKnopfHinweis anbieter={e.anbieter.kurz} className="hc-giro-hinweis" />}
       <div className="hc-wb-cta">
         <Knopf e={e} text={`Bei ${e.anbieter.name} eröffnen`} />
-        <span className="hc-wb-werbung">Werbung</span>
+        {!istNormal(e) && <span className="hc-wb-werbung">Werbung</span>}
       </div>
       {e.pflicht && !(e.art === "konto" && giroKnopfHinweis(e.anbieter.kurz)) && <p className="hc-erg-pflicht">{e.pflicht}</p>}
     </section>
@@ -380,7 +400,7 @@ const FassungA = ({ e, antworten, onNeu, bereit }: Props) => {
 
       <Ueberzug e={e} />
       <Eroeffnen e={e} />
-      <Fuss onNeu={onNeu} />
+      <Fuss onNeu={onNeu} werbung={!(istNormal(e) && (e.art !== "depot" || !e.auchGut || !e.auchGut.partner))} />
     </section>
   );
 };

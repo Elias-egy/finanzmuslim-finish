@@ -325,12 +325,12 @@ const listen: DokGruppe = {
 /** Name, Adresse und Satz je Rechner. Die Adressen prüft ein Test gegen die Rechner-Routen. */
 const rechnerKarten: DokKarte[] = (
   [
-    ["zakat", "Zakat-Rechner", "/zakat-rechner", "Zakat auf Bargeld, Aktien, ETFs, Sukuk, Gold und Krypto ausrechnen."],
-    ["bereinigung", "Dividenden reinigen", "/bereinigungsrechner", "Rechne aus, welchen Anteil deiner Erträge du weitergibst."],
+    ["zakat", "Zakat Rechner", "/zakat-rechner", "Zakat auf Bargeld, Aktien, ETFs, Sukuk, Gold und Krypto ausrechnen."],
+    // K-Korr4 (Prüfung 5, S9): ein Name je Seite, wie Menü, H1 und /rechner.
+    ["bereinigung", "Bereinigungsrechner", "/bereinigungsrechner", "Rechne aus, welchen Anteil deiner Erträge du weitergibst."],
     ["rendite", "Renditerechner", "/renditerechner", "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber."],
     ["auswandern", "Auswanderungsrechner", "/auswanderungsrechner", "Sieh, wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht."],
     ["budget", "Budgetrechner", "/budgetrechner", "Sieh, wohin dein Netto geht und was übrig bleibt."],
-    ["zinskosten", "Kreditkostenrechner", "/kreditkostenrechner", "Sieh, was ein Kredit über die Laufzeit an Zinsen kostet."],
     ["sparziel", "Sparzielrechner", "/sparzielrechner", "Rechne aus, wann du dein Sparziel erreichst."],
     ["inflation", "Inflationsrechner", "/inflationsrechner", "Sieh, wie viel Kaufkraft dein Geld verliert."],
   ] as const

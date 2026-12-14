@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { startPartner, startSeiteOffen } from "./investmentStart";
+import { findStartPartner, startPartner, startSeiteOffen } from "./investmentStart";
+import { START_LINKS } from "./startLinks";
+import { SCHWEIZ } from "./land/schweiz";
 import { partnerLinks } from "./partnerLinks";
 
 describe("Startseiten der Partner", () => {
@@ -24,5 +26,36 @@ describe("Startseiten Österreich (DACH1, Prüfung M-1 und M-2)", () => {
       const text = JSON.stringify([p.fakten, p.faqs, p.chips]);
       expect(text, p.kurzname).not.toMatch(/von 12|von 22|von 3\b|alle 3 Sukuk|alle 7|von 7/);
     }
+  });
+});
+
+describe("Startseite DEGIRO Schweiz (VG28, vorbereitet, noch ohne Link)", () => {
+  const p = startPartner.find((x) => x.kurzname === "degiro-ch")!;
+
+  it("ist angelegt, hat noch keinen Link und bleibt über zurueckgestellt.ts aus", () => {
+    expect(p.art).toBe("depot");
+    expect(p.pfad).toBe("/dein-investmentstart/degiro-ch");
+    expect(p.domain).toBe("degiro.ch");
+    expect(START_LINKS["degiro-ch"]).toBe("");
+    expect(startSeiteOffen(p)).toBe(false);
+    expect(findStartPartner("degiro-ch")).toBeUndefined();
+  });
+
+  it("trägt die Pflichthinweise des DEGIRO-Vertrags im Text der Seite", () => {
+    expect(p.pflichthinweis).toBe("Anzeige. Anlegen birgt Verlustrisiken. Dies ist keine Anlageberatung.");
+  });
+
+  it("sagt nur, was im Eintrag degiro-depot-ch belegt ist: kein Gold, keine Sparpläne, keine Steuerversprechen", () => {
+    const w = SCHWEIZ.depot.anbieter.find((a) => a.id === "degiro-depot-ch")!.werte as Record<string, string>;
+    expect(w.zinsfreiAbStart).toBe("gut");
+    expect(w.kreditAbStart).toBe("gut");
+    expect(w.halalEtfsFonds).toBe("9 von 10 bestätigt");
+    expect(w.depotgebuehr).toBe("0 CHF");
+    expect(w.orderkosten).toBe("6 CHF an der SIX");
+    const text = JSON.stringify([p.titel, p.chips, p.fakten, p.checklisteTitel, p.checkliste, p.faqs]);
+    expect(text).toMatch(/9 bei DEGIRO Schweiz bestätigt/);
+    expect(text).toMatch(/0 CHF/);
+    expect(text).toMatch(/6 CHF/);
+    expect(text).not.toMatch(/Gold|Royal Mint|Sparplan|Steuer|Abgeltung|Freistellung|laut Anbieter|Dispo/i);
   });
 });

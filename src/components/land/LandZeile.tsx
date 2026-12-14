@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Flagge } from "@/components/land/Flagge";
-import { LAENDER, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
+import { LAENDER, istRobotImBrowser, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
 import { ereignis } from "@/lib/messung";
 
 /**
@@ -27,7 +27,7 @@ export const LandZeile = ({ land, className = "" }: { land: Land; className?: st
         ·
       </span>{" "}
       <Link
-        to={`${landPfad(pathname, "de")}${landWechselAbfrage(search, "de")}`}
+        to={`${landPfad(pathname, "de")}${landWechselAbfrage(search, "de", istRobotImBrowser())}`}
         replace
         onClick={() => {
           merkeLand("de");

@@ -1,9 +1,10 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { blogFotos } from "./vite-plugin-blog-fotos";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), blogFotos()],
   test: {
     environment: "jsdom",
     // VG21: Die stille Ländererkennung liest die Zeitzone. Feste Zeitzone, damit kein Test davon abhängt, wo der Rechner steht.

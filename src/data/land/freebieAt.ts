@@ -41,7 +41,7 @@ const ordne = (pfad: string, kategorie: "girokonto" | "depot", finanzMax: typeof
   if (!liste || liste.entwurf || liste.anbieter.length === 0) return { geordnet: [], stand: null, anzahl: 0 };
   const anbieter = liste.anbieter;
   const rang = rangfolge(anbieter, kategorie, { finanzMax, anteilN: liste.anteilN });
-  const fest = festeOrdnung(anbieter, liste.reihenfolge ?? anbieter.map((a) => a.id), kategorie, rang);
+  const fest = festeOrdnung(anbieter, kategorie, rang);
   const geordnet = [...anbieter].sort((p, q) => (fest.platz.get(p.id) ?? 999) - (fest.platz.get(q.id) ?? 999));
   return { geordnet, stand: liste.stand, anzahl: anbieter.length };
 };

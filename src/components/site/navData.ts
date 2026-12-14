@@ -14,10 +14,10 @@ export const navGroups: NavGroup[] = [
           { label: "Newsletter", to: "/newsletter" },
           { label: "Zinsen im Islam", to: "/blog/zinsen-im-islam" },
           { label: "Was ist Gharar", to: "/blog/gharar" },
-          { label: "Glücksspiel (Maysir)", to: "/blog/maysir" },
-          { label: "Trading, Forex und CFDs", to: "/blog/trading-forex-cfd" },
+          { label: "Sportwetten haram?", to: "/blog/maysir" },
+          { label: "Ist Trading haram?", to: "/blog/ist-trading-haram" },
           { label: "Halal Starter Guide", to: "/guide" },
-          { label: "12 Fehler beim halal Investieren", to: "/blog/haeufige-fehler" },
+          { label: "Die häufigsten Fehler beim halal investieren", to: "/blog/haeufige-fehler" },
         ],
       },
       {
@@ -25,22 +25,25 @@ export const navGroups: NavGroup[] = [
         items: [
           { label: "Halal-Anlagen", to: "/halal-anlagen" },
           { label: "Beste Halal ETFs", to: "/blog/halal-etf" },
-          { label: "Sind Aktien halal?", to: "/blog/sind-aktien-haram" },
+          { label: "Trade Republic halal", to: "/blog/trade-republic-halal" },
+          // SEO106 B7: „Scalable Capital vs Trade Republic“ zurückgestellt (src/data/zurueckgestellt.ts).
+          { label: "Halal Aktien", to: "/blog/halal-aktien" },
+          { label: "Sind Aktien haram?", to: "/blog/sind-aktien-haram" },
           { label: "Sukuk", to: "/blog/sukuk" },
-          { label: "Halal Gold kaufen", to: "/blog/halal-gold-kaufen" },
-          { label: "Ist Bitcoin halal?", to: "/blog/ist-bitcoin-halal" },
+          { label: "Ist Gold haram? Halal Gold kaufen", to: "/blog/halal-gold-kaufen" },
+          { label: "Goldsparplan", to: "/blog/goldsparplan" },
+          { label: "Ist Krypto haram?", to: "/blog/ist-bitcoin-halal" },
         ],
       },
       {
         title: "Alltag",
         items: [
           { label: "Girokonto ohne Zinsen", to: "/blog/girokonto-ohne-zinsen" },
-          { label: "Ist die Kreditkarte haram?", to: "/blog/kreditkarte-halal" },
-          { label: "Dispo und Schulden", to: "/blog/dispo-und-schulden" },
-          { label: "Halal Kredit", to: "/blog/halal-kredit" },
+          { label: "Kreditkarte halal?", to: "/blog/kreditkarte-halal" },
+          { label: "Dispo kündigen", to: "/blog/dispo-und-schulden" },
           { label: "Ist Ratenzahlung haram?", to: "/blog/ratenzahlung-haram" },
           { label: "Haus kaufen ohne Zinsen", to: "/blog/haus-kaufen-ohne-zinsen" },
-          { label: "Auto kaufen ohne Zinsen", to: "/blog/auto-kaufen-ohne-zinsen" },
+          { label: "Auto kaufen ohne Zinsen halal?", to: "/blog/auto-kaufen-ohne-zinsen" },
           { label: "Ist Leasing haram?", to: "/blog/ist-leasing-haram" },
           { label: "Sind Versicherungen haram?", to: "/blog/sind-versicherungen-haram" },
         ],
@@ -48,11 +51,13 @@ export const navGroups: NavGroup[] = [
       {
         title: "Pflichten",
         items: [
-          { label: "Zakat berechnen", to: "/zakat-rechner" },
+          { label: "Zakat Rechner", to: "/zakat-rechner" },
+          { label: "Zakat", to: "/blog/zakat" },
+          { label: "Spenden im Islam", to: "/blog/spenden-im-islam" },
           { label: "Nisab", to: "/blog/nisab" },
-          { label: "Zakat auf Aktien und ETFs", to: "/blog/zakat-auf-aktien-etf-krypto" },
+          { label: "Zakat auf Aktien, ETFs und Krypto", to: "/blog/zakat-auf-aktien-etf-krypto" },
           { label: "Dividenden reinigen", to: "/blog/ertraege-reinigen" },
-          { label: "Erbe nach islamischem Recht", to: "/blog/erbe" },
+          { label: "Islamisches Erbrecht", to: "/blog/erbe" },
         ],
       },
     ],
@@ -69,9 +74,9 @@ export const navGroups: NavGroup[] = [
       {
         title: "Nachschlagen",
         items: [
-          { label: "Wann ist eine Aktie halal?", to: "/blog/sind-aktien-haram" },
+          { label: "Sind Aktien haram?", to: "/blog/sind-aktien-haram" },
           { label: "Dividenden reinigen", to: "/blog/ertraege-reinigen" },
-          { label: "12 Fehler beim halal Investieren", to: "/blog/haeufige-fehler" },
+          { label: "Die häufigsten Fehler beim halal investieren", to: "/blog/haeufige-fehler" },
           { label: "Zinsen im Islam", to: "/blog/zinsen-im-islam" },
         ],
       },
@@ -84,14 +89,13 @@ export const navGroups: NavGroup[] = [
         title: "Rechner",
         items: [
           { label: "Alle Rechner", to: "/rechner" },
-          { label: "Zakat-Rechner", to: "/zakat-rechner" },
+          { label: "Zakat Rechner", to: "/zakat-rechner" },
           { label: "Renditerechner", to: "/renditerechner" },
           { label: "Auswanderungsrechner", to: "/auswanderungsrechner" },
           { label: "Budgetrechner", to: "/budgetrechner" },
-          { label: "Kreditkostenrechner", to: "/kreditkostenrechner" },
           { label: "Sparzielrechner", to: "/sparzielrechner" },
           { label: "Inflationsrechner", to: "/inflationsrechner" },
-          { label: "Dividenden reinigen", to: "/bereinigungsrechner" },
+          { label: "Bereinigungsrechner", to: "/bereinigungsrechner" },
         ],
       },
     ],
@@ -100,12 +104,13 @@ export const navGroups: NavGroup[] = [
     label: "Vergleiche",
     columns: [
       {
+        /* SEO106 (Linkplan, Zeilen „Menü“): Linktexte mit dem Zielwort der Seite, dieselben wie in der Spalte Vergleiche im Fuß. */
         title: "Investieren",
         items: [
           { label: "Alle Vergleiche", to: "/vergleiche" },
-          { label: "Depot-Vergleich", to: "/vergleich/depot" },
-          { label: "ETF-Sparplan", to: "/vergleich/etf-sparplan" },
-          { label: "Edelmetalle", to: "/vergleich/edelmetalle" },
+          { label: "Halal Depot Vergleich", to: "/vergleich/depot" },
+          { label: "ETF Sparplan Vergleich", to: "/vergleich/etf-sparplan" },
+          { label: "Edelmetalle kaufen im Depot", to: "/vergleich/edelmetalle" },
           { label: "Halal-Anlagen finden", to: "/halal-anlagen" },
           { label: "Krypto-Vergleich", to: "/vergleich/krypto" },
         ],
@@ -114,8 +119,8 @@ export const navGroups: NavGroup[] = [
         /* VG1 (23.11.2026): acht Vergleiche im Menü; Halal-Aktien-Apps und Steuersoftware nur noch unter „Alle Vergleiche“. */
         title: "Konto",
         items: [
-          { label: "Geschäftskonto-Vergleich", to: "/vergleich/geschaeftskonto" },
-          { label: "Girokonto-Vergleich", to: "/vergleich/girokonto" },
+          { label: "Geschäftskonto Vergleich", to: "/vergleich/geschaeftskonto" },
+          { label: "Halal Girokonto Vergleich", to: "/vergleich/girokonto" },
         ],
       },
       {

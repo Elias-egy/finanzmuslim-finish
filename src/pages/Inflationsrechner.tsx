@@ -2,6 +2,8 @@ import InflationsRechner from "@/components/InflationsRechner";
 import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const inflationFaq = [
   {
@@ -30,7 +32,7 @@ const Inflationsrechner = () => (
   <>
     <Seo
       title="Inflationsrechner 2026 für deine Ersparnisse | finanzmuslim"
-      description="Sieh, wie viel Kaufkraft dein Geld auf dem Konto verliert. Betrag, Zeitraum und Inflationsrate einstellen, Ergebnis sofort als Zahl und Grafik, kostenlos."
+      description="Inflationsrechner: Sieh kostenlos, wie viel Kaufkraft dein Geld auf dem Konto über die Jahre verliert und was gegen den Wertverlust hilft. Ergebnis als Grafik."
       path="/inflationsrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Inflationsrechner", path: "/inflationsrechner" }]}
       jsonLd={[
@@ -48,8 +50,9 @@ const Inflationsrechner = () => (
       title="Inflationsrechner"
       intro={
         <p>
-          Sieh, was dein Geld auf dem Konto in ein paar Jahren noch wert ist. Die Summe bleibt
-          gleich, das ist ja das Tückische daran.
+          Der Inflationsrechner zeigt, was dein Geld auf dem Konto in ein paar Jahren noch wert ist. Die Summe
+          bleibt gleich, die Kaufkraft nicht: Bei 2 Prozent Inflation verliert Geld in zehn Jahren rund ein Fünftel
+          seines Werts.
         </p>
       }
       unterRechner={
@@ -102,7 +105,25 @@ const Inflationsrechner = () => (
               <Link to="/halal-anlagen" className="text-primary hover:underline">
                 Halal-Datenbank
               </Link>
-              , jeweils mit Kosten und der Stelle, die sie geprüft hat.
+              , jeweils mit Kosten und der Stelle, die sie geprüft hat.{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Gold-Vergleich, ohne Halal-Aussage. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Wo du …“. */}
+              Gold geht auch als Wertpapier im Depot:{" "}
+              <Link to="/vergleich/edelmetalle" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/edelmetalle"]}
+              </Link>
+              . Ein Depot für Aktien-ETFs findest du hier:{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/depot"]}
+              </Link>
+              . Mehr zu Gold steht in{" "}
+              <Link to="/blog/halal-gold-kaufen" className="text-primary hover:underline">
+                {beitragName("/blog/halal-gold-kaufen")}
+              </Link>
+              , mehr zu Sukuk in{" "}
+              <Link to="/blog/sukuk" className="text-primary hover:underline">
+                {beitragName("/blog/sukuk")}
+              </Link>
+              .
             </p>
           </div>
 
@@ -135,7 +156,7 @@ const Inflationsrechner = () => (
           desc: "wie dein Vermögen mit geprüften Anlagen wachsen kann.",
           to: "/renditerechner",
         },
-        { name: "Zakat-Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
         {
           name: "Depot-Vergleich",
           desc: "welcher Broker zu islamkonformem Investieren passt.",

@@ -8,14 +8,16 @@ import { landPfad, type Land } from "@/lib/land";
  * Vergleichen nehmen, ne? Weil hier sehe ich nicht gerade zu allen Vergleichen.“). Vorbild Finanzfluss: am Ende der Seite
  * „Weitere Girokonto-Vergleiche“ als Linkreihe. Die Reihe nennt die Vergleiche, die auf /vergleiche vorn stehen, ohne die
  * eigene Seite, dazu der Weg zu allen Vergleichen. Auf Länderseiten nur, was es im Land fertig gibt.
+ * SEO106 (Linkplan, Zeilen „Weitere Vergleiche, Seitenende“): die Linktexte tragen das Zielwort der Zielseite statt eines
+ * einzelnen Worts. Krypto bekommt einen neutralen Text ohne „halal“ (die Seite nennt Krypto selbst strittig).
  */
 export const VORNE: { to: string; name: string }[] = [
-  { to: "/vergleich/geschaeftskonto", name: "Geschäftskonto" },
-  { to: "/vergleich/depot", name: "Depot" },
-  { to: "/vergleich/etf-sparplan", name: "ETF-Sparplan" },
-  { to: "/vergleich/edelmetalle", name: "Edelmetalle" },
-  { to: "/vergleich/girokonto", name: "Girokonto" },
-  { to: "/vergleich/krypto", name: "Krypto" },
+  { to: "/vergleich/geschaeftskonto", name: "Geschäftskonto Vergleich" },
+  { to: "/vergleich/depot", name: "Halal Depot Vergleich" },
+  { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich" },
+  { to: "/vergleich/edelmetalle", name: "Edelmetalle kaufen im Depot" },
+  { to: "/vergleich/girokonto", name: "Halal Girokonto Vergleich" },
+  { to: "/vergleich/krypto", name: "Krypto-Börsen im Vergleich" },
 ];
 
 export const weitereFuer = (pfad: string, land: Land) =>

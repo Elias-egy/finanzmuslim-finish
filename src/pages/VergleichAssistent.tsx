@@ -10,6 +10,7 @@ import { BonusSchild } from "@/components/vergleich/VergleichsBausteine";
 import { HinweisKasten } from "@/components/vergleich/HinweisKasten";
 import { motive, type MotivName } from "@/components/motive";
 import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
+import { normalerLink } from "@/lib/anbieterZiel";
 import {
   aktiveFragen,
   auswahlAus,
@@ -22,6 +23,7 @@ import {
 } from "@/data/vergleichAssistent";
 import { dealFuer, hoechsterBonus } from "@/data/deals";
 import { angebotsHinweise } from "@/data/vergleichHelfer";
+import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import { hatZeichen } from "@/components/vergleich/vergleichTypen";
 import { vorhabenAusSuche, werteAus, type Auswahl, type Treffer } from "@/lib/vergleichAssistent";
 
@@ -300,6 +302,14 @@ const Weiter = ({ t, baustein, gross }: { t: Treffer; baustein: Baustein; gross?
       )}
       <BonusSchild anbieterId={t.anbieter.id} />
     </div>
+  ) : gross && normalerLink(t.anbieter) ? (
+    /* Regel 20 (07.12.2026): Die Empfehlung ohne Partnerlink führt normal auf die Seite des Anbieters, ohne Stern und ohne „Anzeige“. */
+    <div>
+      <a href={normalerLink(t.anbieter)!.href} target="_blank" rel="nofollow noopener" className={`${knopf} min-h-[56px] text-[17px]`}>
+        Zu {t.anbieter.name}
+      </a>
+      <BonusSchild anbieterId={t.anbieter.id} />
+    </div>
   ) : (
     <div>
       {gross ? (
@@ -395,19 +405,18 @@ const BausteinAbschnitt = ({ baustein, antworten, nummer, mehrere }: { baustein:
   const e = useMemo(() => werteAus(baustein.anbieter, baustein.kategorie, baustein.finanzMax, auswahl), [baustein, auswahl]);
   const [sichtbar, setSichtbar] = useState(3);
   const [erster, ...rest] = e.passt;
-  /* Hat die Empfehlung keine Einrichtungsseite, steht der beste Treffer mit einer
-     sichtbar darunter statt in der Klappe. Die Reihenfolge bleibt, wie sie ist. */
-  const mitEinrichtung = erster && !erster.anbieter.link ? rest.find((t) => t.anbieter.link) : undefined;
+  /* Variante A (Elias, 07.12.2026, Regel 20): Die Reihenfolge entsteht allein aus den Angaben und der Formel. Ein Partnerlink rückt
+     keinen Anbieter nach vorn; die frühere Karte „Passt auch, mit Anleitung zum Start“ (erster Treffer mit Partnerlink) ist entfallen. */
   /* Die Leiste über den Fragen nennt den höchsten Bonus. Steht er bei keinem der
      sichtbaren Treffer, bekommt das Angebot mit dem höchsten Bonus einen eigenen Platz. */
   const hatBonus = (t?: Treffer) => !!t && !!dealFuer(t.anbieter.id);
   const mitBonus =
-    erster && !hatBonus(erster) && !hatBonus(mitEinrichtung)
+    erster && !hatBonus(erster)
       ? rest
-          .filter((t) => t !== mitEinrichtung && hatBonus(t))
+          .filter((t) => hatBonus(t))
           .sort((x, y) => dealFuer(y.anbieter.id)!.betrag! - dealFuer(x.anbieter.id)!.betrag!)[0]
       : undefined;
-  const weitere = rest.filter((t) => t !== mitEinrichtung && t !== mitBonus);
+  const weitere = rest.filter((t) => t !== mitBonus);
 
   return (
     <section className="mt-10 first:mt-6">
@@ -427,15 +436,6 @@ const BausteinAbschnitt = ({ baustein, antworten, nummer, mehrere }: { baustein:
         <p className="mt-4 rounded-lg border border-border bg-card p-4 text-[15px] text-muted-foreground">
           Noch erfüllt kein Anbieter alle deine Angaben nachweislich. Nimm eine Angabe zurück oder sieh in den ganzen Vergleich.
         </p>
-      )}
-
-      {mitEinrichtung && (
-        <div className="mt-4">
-          <p className="text-[13px] font-semibold text-muted-foreground">Passt auch, mit Anleitung zum Start</p>
-          <ul className="mt-2">
-            <TrefferKarte t={mitEinrichtung} baustein={baustein} auswahl={auswahl} />
-          </ul>
-        </div>
       )}
 
       {mitBonus && (
@@ -555,7 +555,7 @@ const Ergebnis = ({ antworten, neu, aendern, feier }: { antworten: Antworten; ne
       </div>
 
       <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">
-        Die Reihenfolge entsteht aus deinen Angaben und aus dem, was wir beim Anbieter belegt haben. Eine Partnerschaft ändert keine Note. Bei gleich vielen Sternen steht zuerst, was du über unseren Link eröffnen kannst. Das ist ein Vergleich von
+        Die Reihenfolge entsteht aus deinen Angaben und aus dem, was wir beim Anbieter belegt haben. {UNABHAENGIG_SATZ} Das ist ein Vergleich von
         Anbietern und keine Anlageberatung.
         {mitStern &&
           " * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten."}

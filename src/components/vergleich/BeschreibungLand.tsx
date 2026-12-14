@@ -5,6 +5,7 @@ import { RH3, RHinweis, RListe, RTabelle, RText } from "./VergleichsRatgeber";
 import { landFreigegeben, landSchluessel, landVergleich, type LandSchluessel, type LandVergleich } from "@/data/land";
 import { anzahlOhneZinsen, type RohAnbieter } from "@/data/vergleichHelfer";
 import { landPfad, type Land } from "@/lib/land";
+import { reihenfolgeAntwort, UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 
 /**
@@ -84,7 +85,13 @@ const RIBA_SATZ = "Manche Banken zahlen Zinsen auf das Guthaben, und Zinsen sind
 
 /* ------------------------------------------------------------------ Helfer */
 
-type Frage = { frage: string; antwort: string };
+type Frage = { frage: string; antwort: string; weiter?: { to: string; text: string } };
+
+/* SEO117 (M4): „Wie entsteht die Reihenfolge?“ auf den Österreich-Seiten, Link auf die Methodik. Sitz und Handelsplatz wortnah zu `VergleichMethodik.tsx`. */
+const AT_RECHNUNG_SATZ =
+  "Für Österreich zählt beim Sitz eine depotführende Bank in Deutschland oder Österreich, und bei den Handelsplätzen reicht ein Handelsplatz im Inland, weil es dort nur die Wiener Börse gibt. Gezählt werden nur Anlagen, die in Österreich zugelassen sind.";
+const METHODIK_WEITER = { to: "/vergleiche/methodik", text: "So bewerten wir" };
+const reihenfolgeFrageAt = (antwort: string): Frage => ({ frage: "Wie entsteht die Reihenfolge?", antwort, weiter: METHODIK_WEITER });
 type Block = {
   abschnitte: BeschreibungsAbschnitt[];
   kriterienTitel: string;
@@ -319,6 +326,9 @@ const kleinsteRate = (anbieter: RohAnbieter[]) => {
 
 /* ------------------------------------------------------------------ Österreich: Depot */
 
+/** Die drei Broker, nach denen in Österreich am meisten gesucht wird (Semrush AT, 08.12.2026), in der Reihenfolge der Frage. */
+const BEKANNTE_AT = ["Trade Republic", "flatex", "Scalable Capital"] as const;
+
 const depotAt = (liste: LandVergleich, land: Land): Block => {
   const a = liste.anbieter;
   const n = a.length;
@@ -328,9 +338,16 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
   const gold = a.filter((x) => hat(x, "halalEdelmetalle")).length;
   const ohneGebuehr = a.filter((x) => nullEuro(x.werte.depotgebuehr)).length;
   const rate = kleinsteRate(a);
+  const mitRate = a.filter((x) => ersterEuro(x.werte.sparrate) !== null).length;
   const einfach = namenVon(steuereinfachVon(a));
   const sparplanGratis = namenVon(a.filter((x) => nullEuro(x.werte.etfSparplanKosten)));
   const alleDrei = namenVon(a.filter((x) => hat(x, "halalEtfsFonds") && hat(x, "halalSukuk") && hat(x, "halalEdelmetalle")));
+  /* SEO117 Runde 8: „trade republic österreich“ 6.600, „flatex österreich“ 1.000, „scalable capital österreich“ 720 (Semrush AT, sichtbarkeit-landkarte 1d).
+     Die Frage steht nur, wenn alle drei in der Liste stehen und ohne Zinsen nutzbar sind. Belege in oesterreich.ts (zinsfreiAbStart): flatex „Guthabenzins 0,00 % p.a.“
+     (Niederlassung Österreich), Scalable „Verrechnungskonten: 0,00 % p.a.“ (Zweigniederlassung Österreich), Trade Republic „Aktiviere die Zinsfunktion in der App“ und
+     „Ja, du kannst die Zinsen in der App deaktivieren“ (Branch Austria). Zins nur nach eigener Aktivierung ist kein Minuspunkt (Regelbuch vergleiche-und-rangfolge, 30.11.). */
+  const bekannte = a.filter((x) => (BEKANNTE_AT as readonly string[]).includes(x.name) && x.werte.zinsfreiAbStart === "gut");
+  const bekannteEinfach = namenVon(steuereinfachVon(bekannte));
 
   const abschnitte: BeschreibungsAbschnitt[] = [
     {
@@ -346,21 +363,24 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
             du etwas, landet das Geld wieder dort.
           </RText>
           <RHinweis titel="Depot und Broker meinen hier dasselbe">
-            Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum vergleichen wir sie
-            zusammen.
+            Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast alle Online-Broker bieten beides an, darum vergleichen wir
+            sie zusammen.
           </RHinweis>
           <RText>
             Ein ETF ist wie ein Korb mit vielen Aktien. Mit einem einzigen Kauf bist du an vielen Firmen beteiligt. Ein Halal-ETF ist so ein
             Korb, der zertifiziert ist.
           </RText>
           <RText>
-            In diesem Vergleich stehen {n} Depots, die du mit Wohnsitz in Österreich eröffnen kannst.{" "}
+            {/* SEO117 Runde 8: „broker vergleich österreich“ 590 (KD 28, Semrush AT, sichtbarkeit-landkarte 1d) im bestehenden Satz. */}
+            In diesem Broker-Vergleich stehen {n} Depots, die du mit Wohnsitz in Österreich eröffnen kannst.{" "}
             {oz === n ? `Alle ${n} kannst du ohne Zinsen nutzen.` : `${oz} davon kannst du ohne Zinsen nutzen.`}
           </RText>
           <RText>
             Am einfachsten legst du mit einem Sparplan an. Dann kauft dein Depot jeden Monat automatisch für einen festen Betrag, zum
             Beispiel 100 €.
             {rate ? ` Bei ${reihe(rate.namen)} startest du schon ab ${euro(rate.betrag)} im Monat.` : ""}
+            {/* SEO117 Runde 9 (Semrush AT: „sparpläne angeboten“): nur wenn jede Zeile eine Sparrate nennt. */}
+            {mitRate === n ? ` Sparpläne werden bei allen ${n} Brokern hier angeboten.` : ""}
           </RText>
           <RText>
             Welche Depots den Sparplan kostenlos ausführen, steht im{" "}
@@ -564,6 +584,14 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
           },
         ]
       : []),
+    ...(bekannte.length === BEKANNTE_AT.length
+      ? [
+          {
+            frage: "Gibt es Trade Republic, flatex und Scalable Capital in Österreich?",
+            antwort: `Ja, alle drei haben eine Niederlassung in Österreich, und du eröffnest das Depot mit Wohnsitz in Österreich. Ohne Zinsen nutzen kannst du alle drei: Bei flatex und Scalable Capital liegt dein Guthaben ohne Zinsen, bei Trade Republic gibt es Zinsen nur, wenn du die Zinsfunktion in der App selbst einschaltest. Lass sie aus.${bekannteEinfach.length ? ` Steuereinfach ${bekannteEinfach.length === 1 ? "ist" : "sind"} davon ${bekannteEinfach.length === bekannte.length ? "alle drei" : reihe(bekannteEinfach)}.` : ""}`,
+          },
+        ]
+      : []),
     {
       frage: "Gibt es beim Broker ein islamisches Konto?",
       antwort:
@@ -574,6 +602,7 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Ohne Meldung zählt der Übertrag zu einer anderen Bank wie ein Verkauf. Kommst du von einer Bank in Österreich, gibt sie die Daten weiter, wenn du sie beauftragst. Ziehst du von einem ausländischen Depot um, meldest du den Übertrag selbst innerhalb eines Monats beim Finanzamt.",
     },
+    reihenfolgeFrageAt(reihenfolgeAntwort("Depot", { at: true, zusatz: AT_RECHNUNG_SATZ })),
   ];
 
   return {
@@ -684,7 +713,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
               },
             ]}
           />
-          {gratis.length > 0 && <RText>Ohne jede Bedingung kostet die Kontoführung bei {reihe(gratis)} 0 €.</RText>}
+          {/* SEO117 Runde 8: „gratis konto österreich“ 720 (Semrush AT) als natürliches Wort im bestehenden Satz, keine eigene Überschrift. */}
+          {gratis.length > 0 && <RText>Ein Gratis-Konto ohne jede Bedingung bekommst du bei {reihe(gratis)}: Die Kontoführung kostet dort 0 €.</RText>}
           {mitBedingung.length > 0 && (
             <RText>
               Bei {reihe(mitBedingung)} gilt 0 € nur unter einer Bedingung, etwa einem Geldeingang im Monat. Was genau gilt, steht in der
@@ -707,7 +737,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
           />
           {ohneFiliale > 0 && (
             <RText>
-              {ohneFiliale === n ? `Alle ${n}` : `${ohneFiliale} der ${n}`} Konten haben keine Filiale. Du erledigst alles in der App.
+              {ohneFiliale === n ? `Alle ${n}` : `${ohneFiliale} der ${n}`} Konten haben keine Filiale. Du erledigst alles in der App oder im
+              Online-Banking.
             </RText>
           )}
         </>
@@ -779,7 +810,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
             ]}
           />
           <RText>
-            Für die Eröffnung brauchst du einen gültigen Ausweis und eine Adresse in Österreich. Halte dein Smartphone bereit, die
+            {/* SEO117 Runde 8: „konto eröffnen“ 880 (Semrush AT) im bestehenden Satz. */}
+            Ein Konto eröffnen kannst du mit einem gültigen Ausweis und einer Adresse in Österreich. Halte dein Smartphone bereit, die
             Bestätigung läuft meist über die Kamera.
           </RText>
         </>
@@ -792,8 +824,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
       inhalt: (
         <>
           <RText>
-            Eröffnest du dein neues Konto bei einer Bank mit Sitz in Österreich, muss sie dir einen Kontowechsel-Service anbieten. Du gibst
-            ihr dafür schriftlich den Auftrag.
+            Willst du dein Girokonto wechseln, eröffnest du zuerst das neue. Hat die neue Bank ihren Sitz in Österreich, muss sie dir einen
+            Kontowechsel-Service anbieten. Du gibst ihr dafür schriftlich den Auftrag.
           </RText>
           <RText>
             Die neue Bank holt dann deine Daueraufträge und Lastschriften von der alten Bank. Für diese Angaben darf die alte Bank nichts
@@ -854,6 +886,7 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
       frage: "Kann ich in Österreich ein Konto einer deutschen Bank nutzen?",
       antwort: `Ja. Alle Konten in diesem Vergleich kannst du mit Wohnsitz in Österreich eröffnen. Für Banken aus einem anderen EU-Land gilt die Einlagensicherung ihres Heimatlandes, im Euroraum bis ${EINLAGEN}.`,
     },
+    reihenfolgeFrageAt(reihenfolgeAntwort("Konto", { at: true })),
   ];
 
   return {
@@ -914,6 +947,8 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
   const wallet = a.filter((x) => x.werte.eigeneWallet === "gut").length;
   const abStart = a.filter((x) => x.werte.zinsfreiAbStart === "gut").length;
   const abschalten = namenVon(a.filter((x) => x.werte.zinsfreiAbStart === "teils"));
+  /* SEO117 Runde 9 (Semrush On Page SEO Checker /at/vergleich/krypto: „eu verordnung“): Zahl aus der Zeile „Regulierung“ der Daten (MiCA-Lizenz je Land). */
+  const mica = a.filter((x) => String(x.werte.regulierung ?? "").startsWith("MiCA-Lizenz")).length;
   const minimum = a
     .map((x) => ({ x, v: ersterEuro(x.werte.mindestbetrag) }))
     .filter((y): y is { x: RohAnbieter; v: number } => y.v !== null);
@@ -932,6 +967,12 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
           {/* Regelbuch woerter-und-ton, Gilt (28.10.): „schwankt am stärksten, deswegen freiwillig und mit Vorsicht.“ */}
           <RText>Krypto schwankt am stärksten. Deswegen freiwillig und mit Vorsicht.</RText>
           <RText>Hier stehen {n} Börsen, die du mit Wohnsitz in Österreich nutzen kannst.</RText>
+          {mica > 0 && (
+            <RText>
+              {mica === n ? (n === 2 ? "Beide" : `Alle ${n}`) : `${mica} der ${n}`} haben eine Zulassung nach MiCA, der EU-Verordnung für Krypto-Anbieter. Damit stehen sie unter der
+              Aufsicht einer Behörde in der EU.
+            </RText>
+          )}
           <RText>
             Halal-ETFs und Gold kaufst du im Depot. Die Depots für Österreich stehen im{" "}
             <LandVergleichLink land={land} pfad="/vergleich/depot">
@@ -1128,6 +1169,7 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
           },
         ]
       : []),
+    reihenfolgeFrageAt(`Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter. Es zählt die Note, die du siehst; bei gleicher angezeigter Note entscheidet die genaue Note. Platz 1 bekommt nur eine Börse ohne Zinsen ab Start und ohne zinsgebundenes Bezahlmodell. ${UNABHAENGIG_SATZ}`),
   ];
 
   return {
@@ -1154,7 +1196,8 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       inhalt: (
         <>
           {/* Aus der Einleitung von VergleichEdelmetalle.tsx, ohne „Silber“: In Österreich zählt nur Gold (oesterreich.ts, LandWahl.test.tsx). */}
-          <RText>Gold kaufst du im Depot als Wertpapier, das physisch hinterlegt ist: Hinter jedem Anteil liegen Barren im Tresor.</RText>
+          {/* SEO117 Runde 6: „gold kaufen österreich“ 320 (Semrush Growth Actions, Update content 23) als natürlicher Satzanfang. */}
+          <RText>Gold kaufen in Österreich geht auch im Depot, als Wertpapier, das physisch hinterlegt ist: Hinter jedem Anteil liegen Barren im Tresor.</RText>
           <RText>
             So ein Papier heißt Gold-ETC. Du kaufst und verkaufst es wie eine Aktie, an jedem Börsentag. Einen Tresor oder einen Händler
             brauchst du nicht.
@@ -1289,6 +1332,14 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Dazu geben wir keine Empfehlung ab, das wäre Anlageberatung. Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen. Und auf den Bestand fällt jedes Jahr Zakat an.",
     },
+    /* SEO117 Runde 6: „als deutscher gold in österreich kaufen“ 90 (KD 22, Growth Actions Update content 23). Antwort im ersten Satz (Prüfung 6a), nur was wir geprüft haben:
+       diese Liste gilt für Wohnsitz in Österreich, die deutsche Liste steht unter /vergleich/edelmetalle. */
+    {
+      frage: "Kann ich als Deutscher Gold in Österreich kaufen?",
+      antwort:
+        "Als Deutscher findest du deine Depots für Gold im deutschen Edelmetall-Vergleich, mit derselben Nummer 1: dem Gold-ETC der Royal Mint. Die Depots auf dieser Seite haben wir für einen Wohnsitz in Österreich geprüft.",
+    },
+    reihenfolgeFrageAt(`Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${AT_RECHNUNG_SATZ} ${UNABHAENGIG_SATZ}`),
   ];
 
   return {
@@ -1358,8 +1409,8 @@ const sparplanAt = (liste: LandVergleich, land: Land): Block => {
             Nicht jeder Halal-ETF darf in Österreich verkauft werden. Wir zählen nur ETFs, bei denen der Herausgeber Österreich als
             zugelassenes Land nennt.
           </RText>
-          {/* Wortgleich aus den Fragen von VergleichAbgeleitet.tsx („Kann ich jeden Halal-ETF als Sparplan besparen?“). */}
-          <RText>Ob ein bestimmter ETF auch als Sparplan geht, zeigt dir der Anbieter beim Anlegen des Sparplans.</RText>
+          {/* Antwort auf die Frage aus VergleichAbgeleitet.tsx („Kann ich jeden Halal-ETF als Sparplan besparen?“); SEO117 Runde 6: „etf sparplanfähig“ 70 (Semrush Growth Actions, Update content 5). */}
+          <RText>Ob ein ETF sparplanfähig ist, zeigt dir der Anbieter beim Anlegen des Sparplans.</RText>
           <RH3>Kein Kredit</RH3>
           <RText>Lehne Zinsen und Kredit ab, wo der Broker sie anbietet.</RText>
         </>
@@ -1442,7 +1493,8 @@ const sparplanAt = (liste: LandVergleich, land: Land): Block => {
         "Nicht überall. Gezählt werden nur Halal-ETFs, bei denen der Herausgeber Österreich als zugelassenes Land nennt. Ob ein bestimmter ETF auch als Sparplan geht, zeigt dir der Anbieter beim Anlegen des Sparplans.",
     },
     {
-      frage: "Was kostet ein ETF-Sparplan?",
+      /* SEO117 Runde 8: „etf sparplan österreich“ 170 (KD 19, Semrush AT) in der bestehenden Frage. */
+      frage: "Was kostet ein ETF-Sparplan in Österreich?",
       antwort:
         "In dieser Liste nichts für die Ausführung, ganz oder bei den großen Fondsgesellschaften. Dazu kommen die laufenden Kosten des ETFs selbst.",
     },
@@ -1466,6 +1518,7 @@ const sparplanAt = (liste: LandVergleich, land: Land): Block => {
       frage: "Liegt mein Geld bis zur Ausführung ohne Zinsen?",
       antwort: `Von den ${n} Depots in diesem Vergleich kannst du ${oz} ohne Zinsen nutzen. ${RIBA_SATZ}`,
     },
+    reihenfolgeFrageAt(reihenfolgeAntwort("Sparplan", { at: true, zusatz: AT_RECHNUNG_SATZ })),
   ];
 
   return {

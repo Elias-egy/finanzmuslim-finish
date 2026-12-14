@@ -1,6 +1,7 @@
 import { KONTO_APP_BILDER } from "@/data/kontoAppBilder";
 import { APP_BILD_QUELLE } from "@/data/depotAppBilder";
 import { Link } from "react-router-dom";
+import { beitragName } from "@/data/wissenBeitraege";
 import { ArrowRight } from "lucide-react";
 import {
   Accordion,
@@ -9,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
+import { GESCHAEFT_KI_FRAGE, geschaeftKiAntwort } from "@/data/kiFragen";
 import {
   RH2,
   RH3,
@@ -20,6 +22,7 @@ import {
   VorNachteile,
   type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { zahlwort } from "@/data/anzahlen";
+import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
 import {
   bestFuer,
   fuerWen,
@@ -32,6 +35,7 @@ import {
   geschaeftsFuerKapital,
   geschaeftsOhneEinzahlen,
   geschaeftsKostenlos,
+  geschaeftsKarteOhneKredit,
   geschaeftsKt,
   geschaeftsName,
   geschaeftsOffen,
@@ -39,6 +43,8 @@ import {
   geschaeftsSieger,
   geschaeftsTop,
   geschaeftsWasPasst,
+  geschaeftsJeSuche,
+  geschaeftsGmbhKostenlos,
   kontoText,
   nachteil,
   siegerMerkmale,
@@ -65,8 +71,13 @@ const merkmal = (a: { werte: Record<string, unknown> }, k: string) =>
    Geschäftskonto kündigen oder wechseln. */
 /* VG23 (03.12.2026), Elias: „Die soll erstmal nur das Inhaltsverzeichnis anpassen“, einheitlich mit dem Blog (`Base44Inhalt`): keine Nummern,
    die vollen H2-Texte (bis 46 Zeichen, sonst eine Kurzform), dazu die drei vorderen Konten im Test als eingerückte H3. */
+/* B4b: Antwort unter der Frage, aus demselben ersten Platz wie die Liste. */
+const KI_ANTWORT = geschaeftKiAntwort();
+
 const EINTRAEGE: RatgeberEintrag[] = [
-  { id: "beste-geschaeftskonten", titel: "Bestes Geschäftskonto für Muslime im Überblick" },
+  /* B4b (Plan v3 K11, ki-fragen-kaufnah.tsv Nr. 20): die Frage wörtlich statt „Bestes Geschäftskonto für Muslime im Überblick“. */
+  { id: "beste-geschaeftskonten", titel: GESCHAEFT_KI_FRAGE },
+  zinsCheckEintrag("Geschäftskonten"),
   { id: "was-ist-ein-geschaeftskonto", titel: "Was ist ein Geschäftskonto?" },
   { id: "fuer-wen-geschaeftskonto", titel: "Für wen ist ein Geschäftskonto für Muslime?" },
   { id: "konten-im-test", titel: "Konten im Test" },
@@ -86,10 +97,12 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "unsere-vergleiche", titel: "Unsere Vergleiche" },
 ];
 
+// SEO106 (Linkplan, Zeilen „Unsere Vergleiche“): Zielwort statt Jahreszahl, dazu der ETF-Sparplan.
 const VERGLEICHE = [
-  { to: "/vergleich/girokonto", name: "Girokonto-Vergleich 2026" },
-  { to: "/vergleich/depot", name: "Depot-Vergleich 2026" },
-  { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen: Depots im Vergleich" },
+  { to: "/vergleich/girokonto", name: "Halal Girokonto Vergleich" },
+  { to: "/vergleich/depot", name: "Halal Depot Vergleich" },
+  { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich" },
+  { to: "/vergleich/edelmetalle", name: "Edelmetalle kaufen: Depots im Vergleich" },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
 ];
@@ -104,14 +117,15 @@ export const GeschaeftsRatgeber = ({
   faq: Array<{ frage: string; antwort: string }>;
 }) => {
   const sieger = geschaeftsSieger;
-  /* Kasten „Nummer 1“ und Auszeichnung nur mit Partnerlink (Elias, 08.11.2026), die Liste und das Fazit nicht. */
-  const siegerKasten = sieger?.link ? sieger : null;
+  /* Kasten „Nummer 1“ und Auszeichnung für Platz 1 der Formel, mit Partnerlink oder mit normalem Link (Regel 20, 07.12.2026; vorher nur mit Partnerlink). */
+  const siegerKasten = sieger ?? null;
   const kt = geschaeftsKt;
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={siegerKasten} auszeichnung={auszeichnung}>
       <RH2 id="beste-geschaeftskonten" gross>
-        Bestes Geschäftskonto für Muslime im Überblick
+        {GESCHAEFT_KI_FRAGE}
       </RH2>
+      {KI_ANTWORT && <RText>{KI_ANTWORT}</RText>}
       <RText>
         Du hast dich selbstständig gemacht oder eine GmbH gegründet. Die Bank will dir ein Geschäftskonto mit Tagesgeld und
         Dispo geben. Du fragst dich: Geht das auch ohne Zinsen?
@@ -125,8 +139,8 @@ export const GeschaeftsRatgeber = ({
       <RText>
         Für diesen Vergleich haben wir {geschaeftsAnzahl} Geschäftskonten von {geschaeftsAnbieter} Anbietern angesehen. Bei
         jedem zählen vier Dinge: Zinsen auf dem Guthaben, Dispo ab Start, eine Karte ohne Kredit und die Kosten. Bei{" "}
-        {geschaeftsOhneZinsen} der {geschaeftsAnzahl} Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen
-        Guthabenzins zahlt.
+        {geschaeftsOhneZinsen} der {geschaeftsAnzahl} Konten zahlt das Hauptkonto keinen
+        Guthabenzins.
         {geschaeftsOffen > 0 && ` Bei ${geschaeftsOffen} steht der Zins auf „Offen“, und wir fragen nach.`}
       </RText>
       {/* VG22 (SEO99, vg22/seo-vergleiche.md 1.3): Tabelle „Geschäftskonto halal: die drei Merkmale“ im ersten Abschnitt. Nur Werte aus den Daten
@@ -150,6 +164,9 @@ export const GeschaeftsRatgeber = ({
         Bei vielen Geschäftskonten kommt der Zins nur über ein Tagesgeld, ein Zinskonto oder einen Geldmarktfonds daneben. Die
         eröffnest du nicht. Bei den fünf Konten vorn entsteht ein solches Konto nur, wenn du es selbst eröffnest.
       </RHinweis>
+
+      {/* SEO117 Runde 2 (messung-runde2.md 5.3): der Zins-Check als Antwort-Block, Zahlen aus src/data/zinsCheck.ts. */}
+      <ZinsCheckBlock name="Geschäftskonten" />
 
       {/* H9: wie Finanzfluss „Was ist ein Girokonto?“ / „Was ist ein Depot?“ als erste H2 nach dem Überblick. Zahlen aus den Daten. */}
       <RH2 id="was-ist-ein-geschaeftskonto">Was ist ein Geschäftskonto?</RH2>
@@ -185,9 +202,10 @@ export const GeschaeftsRatgeber = ({
         Ob du eins brauchst, hängt an deiner Rechtsform, ob als Konto für Selbstständige, als Kleinunternehmer, mit Kleingewerbe, mit
         Nebengewerbe oder als Gründer. So sieht es für die häufigsten aus.
       </RText>
-      <RH3 id="freiberufler-einzelunternehmer">Freiberufler und Einzelunternehmer</RH3>
+      {/* SEO117 R5: „geschäftskonto selbstständige“ (140, Growth Actions) und „selbstständige und freiberufler“ (On Page SEO Checker, Semantik). */}
+      <RH3 id="freiberufler-einzelunternehmer">Geschäftskonto Selbstständige und Freiberufler</RH3>
       <RText>
-        Für dich ist ein eigenes Geschäftskonto keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
+        Ein Geschäftskonto für Selbstständige ist keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
         Konto geschäftlich zu nutzen. Lies dort nach, bevor du loslegst.
       </RText>
       <RText>
@@ -195,31 +213,51 @@ export const GeschaeftsRatgeber = ({
         wird einfacher.
       </RText>
       <RText>
-        Viele starten mit einem kostenlosen Geschäftskonto und wechseln später, wenn das Geschäft wächst.
+        Viele starten mit einem kostenlosen Geschäftskonto und wechseln später, wenn das Geschäft wächst. Ein kostenloses Konto für
+        Selbstständige ohne Zinsen findest du unten in der Tabelle zum kostenlosen Geschäftskonto.
       </RText>
       <RText>
         In unserem Vergleich nehmen {geschaeftsFuerFreiberufler} Konten Freiberufler und {geschaeftsFuerGewerbe} Konten ein
         Gewerbe.
+      </RText>
+      {/* SEO117 R5: „günstiges geschäftskonto für kleinunternehmer“ (70) und „kostenloses geschäftskonto kleinunternehmer“ (480, Zeile in der Tabelle unten).
+          Quelle Kleinunternehmer: https://www.gesetze-im-internet.de/ustg_1980/__19.html (§ 19 UStG „Besteuerung der Kleinunternehmer“), gelesen 08.12.2026. */}
+      <RH3 id="kleinunternehmer">Günstiges Geschäftskonto für Kleinunternehmer</RH3>
+      <RText>
+        Kleinunternehmer ist keine Rechtsform, sondern eine Regel im Umsatzsteuergesetz für kleine Umsätze (§ 19 UStG). Du bist
+        also Freiberufler oder hast ein Gewerbe, und es gelten dieselben Konten wie oben.
+      </RText>
+      <RText>
+        Bei wenig Umsatz reicht meist ein Konto mit 0 € Kontoführung. Welches vorn liegt, steht in der Tabelle zum kostenlosen
+        Geschäftskonto.
       </RText>
       <RH3 id="gbr">GbR</RH3>
       <RText>
         Gründest du mit einem Partner eine GbR, ist ein gemeinsames Konto der GbR sinnvoll. So zahlt keiner von euch Firmengeld
         über sein privates Konto. Eine GbR nehmen {geschaeftsFuerGbr} der {geschaeftsAnzahl} Konten.
       </RText>
-      <RH3 id="gmbh-ug">GmbH und UG</RH3>
+      {/* SEO117 Runde 2, P10: „geschäftskonto gmbh“ 720, „geschäftskonto ug“ 590, „geschäftskonto gründer“ 170 (Karte vergleich-geschaeftskonto). */}
+      <RH3 id="gmbh-ug">Geschäftskonto für GmbH und UG</RH3>
       <RText>
-        Für eine GmbH oder UG brauchst du ein Konto auf den Namen der Gesellschaft. Darauf zahlst du das Stammkapital ein,
+        Als Gründer einer GmbH oder UG brauchst du ein Geschäftskonto auf den Namen der Gesellschaft. Darauf zahlst du das Stammkapital ein,
         noch bevor die Firma im Handelsregister steht.
       </RText>
       <RText>
         Erst danach darf die Gesellschaft zur Eintragung angemeldet werden. Als UG oder GmbH eröffnen kannst du bei{" "}
         {geschaeftsFuerKapital} der {geschaeftsAnzahl} Konten.
       </RText>
+      {/* SEO117 R5: „kostenloses gmbh konto“ (90). Zahl und Name aus den Daten (`geschaeftsGmbhKostenlos`). */}
+      {geschaeftsGmbhKostenlos.length > 0 && (
+        <RText>
+          Für ein kostenloses GmbH Konto ohne Zinsen hast du {geschaeftsGmbhKostenlos.length} Geschäftskonten zur Wahl. Vorn liegt{" "}
+          {geschaeftsName(geschaeftsGmbhKostenlos[0])}.
+        </RText>
+      )}
 
       <RH2 id="konten-im-test">Konten im Test: Welches Geschäftskonto passt zu Muslimen?</RH2>
       <RText>
         Hier stehen die {zahlwort(geschaeftsTop.length)} Anbieter, die in unserem Vergleich vorn liegen, jeder mit seinem besten Konto. Bei
-        allen gibt es laut Anbieter keine Zinsen auf dem Guthaben und keinen Dispo ab Start.
+        allen gibt es keine Zinsen auf dem Guthaben und keinen Dispo ab Start.
       </RText>
       {geschaeftsTop.map((a) => {
         const marke = siegerKasten && a.id === siegerKasten.id ? auszeichnung : null;
@@ -286,6 +324,16 @@ export const GeschaeftsRatgeber = ({
         Eine Kreditkarte ist ein Kredit, den du später zurückzahlst. Mit einer Debitkarte zahlst du nur von deinem Guthaben.
         Alle {zahlwort(geschaeftsTop.length)} Konten vorn haben eine Debitkarte.
       </RText>
+      {/* SEO118 Runde 10, A5b: „geschäftskonto mit kreditkarte“ 320 (Karte vergleich-geschaeftskonto, Platz Text), Zahl aus der Zeile „Karte ohne Kredit“,
+          Link auf den Beitrag mit seinem Namen aus dem Register (Linktext = Titel der Zielseite). */}
+      <RText>
+        Ein Geschäftskonto mit Kreditkarte brauchst du nicht: Bei {geschaeftsKarteOhneKredit} von {geschaeftsAnzahl} Konten in unserem Vergleich
+        kommt die Karte ohne Kredit. Was bei Karten islamisch gilt, steht im Beitrag{" "}
+        <Link to="/blog/kreditkarte-halal" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/kreditkarte-halal")}
+        </Link>
+        .
+      </RText>
 
       {/* SEO90 K4: „kostenloses geschäftskonto“ (2.400 Suchen) als eigener Abschnitt, gleicher Aufbau wie „Kostenloses Girokonto im Vergleich“.
           Der zweite Satz steht wortgleich in der Antwort auf „Was kostet ein Geschäftskonto?“. Zwischen den beiden Tabellen steht Text. */}
@@ -293,14 +341,35 @@ export const GeschaeftsRatgeber = ({
         <>
           <RH2 id="kostenloses-geschaeftskonto">Kostenloses Geschäftskonto im Vergleich</RH2>
           <RText>
-            Bei {geschaeftsKostenlos.length} Konten ohne Zinsen kostet die Kontoführung 0 € im Monat. Dazu kommen je nach Konto Kosten für
-            Buchungen, Bargeld und weitere Karten.
+            Ein Geschäftskonto kostenlos führen, also ohne monatliche Kontoführungsgebühr, kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen.
+            Zusätzliche Gebühren kommen je nach Konto für Buchungen, Bargeld und weitere Karten dazu.
           </RText>
+          {/* SEO117 R5 (Growth Actions): „kostenloses geschäftskonto vergleich“ (210) in der Unterschrift, „geschäftskonto ohne gebühren“ (260),
+              „geschäftskonto kostenfrei“ (110), „kostenloses business konto“ (260) im Text. */}
           <RTabelle
-            unterschrift="Geschäftskonten ohne Zinsen und ohne Kontoführung"
+            unterschrift="Kostenloses Geschäftskonto Vergleich: Konten ohne Zinsen und ohne Kontoführungsgebühr"
             kopf={["Konto", "Buchungen", "Debitkarte", "Unterkonten", "Für"]}
             zeilen={geschaeftsKostenlos.map((a) => [geschaeftsName(a), wert(a, "buchungen"), wert(a, "debitkarte"), wert(a, "unterkonten"), fuerWen(a)])}
           />
+          <RText>
+            Suchst du ein Geschäftskonto ohne Gebühren, schau neben der Kontoführung auf Buchungen und Bargeld. Ein Geschäftskonto
+            kostenfrei zu führen klappt, wenn du wenig Bargeld einzahlst und keine Karten für Mitarbeiter brauchst.
+          </RText>
+          <RText>
+            Ob die Bank es kostenloses Business Konto oder Firmenkonto nennt, ist egal. Für dich zählen 0 € im Monat und kein Zins auf
+            dem Guthaben.
+          </RText>
+          {geschaeftsJeSuche.length > 0 && (
+            <>
+              <RH3 id="konto-je-suche">Welches Konto liegt für dich vorn?</RH3>
+              <RText>Je Zeile steht das erste Geschäftskonto ohne Zinsen aus unserer Rangfolge, das zu deiner Suche passt.</RText>
+              <RTabelle
+                unterschrift="Das Geschäftskonto vorn je Suche, nur Konten ohne Zinsen"
+                kopf={["Du suchst", "Vorn im Vergleich", "Kontoführung"]}
+                zeilen={geschaeftsJeSuche.map(({ suche, a }) => [suche, geschaeftsName(a), wert(a, "kontofuehrung")])}
+              />
+            </>
+          )}
         </>
       )}
 
@@ -357,11 +426,18 @@ export const GeschaeftsRatgeber = ({
           <RText>
             Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit
             islamkonformem Geschäftsmodell“. In unserem Vergleich ist ihr Geschäftskonto als Islamic-Konto markiert. Es läuft
-            laut Antrag unverzinslich, und im Antrag steht auch: „Ein Dispositionskredit wird nicht eingeräumt.“
+            unverzinslich, und im Antrag steht: „Ein Dispositionskredit wird nicht eingeräumt.“
           </RText>
           <RText>
             Die Kontoführung kostet {String(kt.werte.kontofuehrung ?? "")}, beleglose Buchungen sind frei. Die Debitkarte:{" "}
             {String(kt.werte.debitkarte ?? "")}. Eröffnen kannst du das Konto nur in einer Filiale.
+          </RText>
+          {/* SEO108 (Elias SEO108-01: KT Bank Erfahrungen geht erst mit seinem eigenen Test live): Weg zur Bank-Seite statt zur KT-Bank-Seite, Linktext ihr Titel. */}
+          <RText>
+            Was die Bank über sich sagt und was ihr privates Girokonto kostet:{" "}
+            <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/islamische-bank-deutschland")}
+            </Link>
           </RText>
           <AppBilder bilder={KONTO_APP_BILDER["kt-bank"]} quelle={`Bilder: App der KT Bank im ${APP_BILD_QUELLE}, gilt für alle Konten der Bank`} />
         </>
@@ -391,21 +467,32 @@ export const GeschaeftsRatgeber = ({
       <RH2 id="geschaeftskonto-eroeffnen">So eröffnest du dein Geschäftskonto</RH2>
       {/* H9: Der frühere Absatz zu Pflicht und Rechtsform steht jetzt ausführlich unter „Brauchst du ein Geschäftskonto?“. */}
       <RText>
-        Für die Eröffnung brauchst du deinen Ausweis und Unterlagen zu deiner Firma. Welche, hängt von der Rechtsform und der
+        Willst du ein Geschäftskonto eröffnen, brauchst du deinen Ausweis und Unterlagen zu deiner Firma. Welche, hängt von der Rechtsform und der
         Bank ab.
       </RText>
       <RText>
         Als Freiberufler reicht oft deine Steuernummer, mit Gewerbe die Gewerbeanmeldung. Eine GmbH oder UG zeigt den
         Gesellschaftsvertrag und später den Auszug aus dem Handelsregister. Nicht jedes Konto nimmt jede Rechtsform.
       </RText>
+      {/* SEO117 R5: „geschäftskonto eröffnen kostenlos“ (590). Der Filter „Kontoführung kostenlos“ steht im Vergleich oben (FILTER in VergleichGeschaeftskonto). */}
+      <RText>
+        Du willst ein Geschäftskonto eröffnen, kostenlos geführt? Dann wähle oben den Filter „Kontoführung kostenlos“.
+      </RText>
       <RListe
         punkte={[
           { titel: "Schritt 1", text: "Filtere im Vergleich oben nach deiner Rechtsform. Die Zeile „Für wen“ zeigt, wer das Konto eröffnen darf." },
           { titel: "Schritt 2", text: "Wähle das Konto und tippe auf den Knopf zum Anbieter." },
-          { titel: "Schritt 3", text: "Eröffne es online beim Anbieter. Das KT Bank Geschäftskonto eröffnest du nur persönlich in einer Filiale." },
+          { titel: "Schritt 3", text: "Eröffne dein Geschäftskonto online beim Anbieter. Das KT Bank Geschäftskonto eröffnest du nur persönlich in einer Filiale." },
           { titel: "Schritt 4", text: "Ein Tagesgeld, Zinskonto oder einen Geldmarktfonds, der mitkommt, eröffnest du nicht." },
         ]}
       />
+      {/* SEO117 Runde 2, P10: „geschäftskonto ohne schufa“ 1.000 (Karte vergleich-geschaeftskonto). Quelle, gelesen 08.12.2026:
+          https://www.gesetze-im-internet.de/zkg/__31.html (§ 31 Abs. 1 ZKG: „Berechtigter ist jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union“). */}
+      <RH3 id="geschaeftskonto-ohne-schufa">Gibt es ein Geschäftskonto ohne Schufa?</RH3>
+      <RText>
+        Ein Recht darauf gibt es nicht. Das Basiskonto, das dir jede Bank auch mit Schufa-Eintrag eröffnen muss, steht nach § 31
+        Zahlungskontengesetz nur Verbrauchern zu, nicht deiner Firma. Ob eine Bank beim Geschäftskonto die Schufa fragt, entscheidet sie selbst.
+      </RText>
 
       {/* H9: Auftrag „Geschäftskonto kündigen oder wechseln“. Quellen, gelesen 01.12.2026: https://www.gesetze-im-internet.de/zkg/__20.html
           (§ 20 ZKG, Kontenwechselhilfe nur für Verbraucher), https://www.gesetze-im-internet.de/bgb/__675e.html (§ 675e Abs. 4 BGB: bei
@@ -450,7 +537,13 @@ export const GeschaeftsRatgeber = ({
         Ein Geschäftskonto-Vergleich schaut meist nur auf die Kosten. Für Muslime kommen drei Fragen dazu, und Halal und Kosten
         zählen bei uns je zur Hälfte:
       </RText>
-      <RListe punkte={kriterien} />
+      <RListe
+        punkte={[
+          ...kriterien,
+          /* VL1 (06.12.2026): Halal-Extra, Regel 19 der Rangfolge. */
+          { titel: "Halal-Extra", text: "0,5 Punkte für ein Halal-Angebot, das es höchstens bei zwei Banken gibt. Heute die KT Bank mit Islamic Banking." },
+        ]}
+      />
       <p className="mt-3 text-[18px] leading-[28px]">
         <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
           So entsteht die Bewertung

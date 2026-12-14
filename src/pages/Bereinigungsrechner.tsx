@@ -2,6 +2,8 @@ import BereinigungsRechner from "@/components/BereinigungsRechner";
 import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const reinigungFaq = [
   {
@@ -33,8 +35,8 @@ const reinigungFaq = [
 const Bereinigungsrechner = () => (
   <>
     <Seo
-      title="Aktien reinigen: Bereinigungsrechner für Dividenden"
-      description="Rechne aus, welchen Anteil deiner Erträge du weitergibst. Betrag und Satz eintragen oder Betrag je Anteil mal Anteile, Ergebnis sofort als ganzer Satz."
+      title="Bereinigungsrechner: Dividenden und Aktien reinigen"
+      description="Bereinigungsrechner: Rechne aus, welchen unreinen Anteil deiner Dividenden du weitergibst. Mit dem Satz deines Fonds oder dem Betrag je Anteil, Ergebnis sofort."
       path="/bereinigungsrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Bereinigungsrechner", path: "/bereinigungsrechner" }]}
       jsonLd={[
@@ -49,11 +51,11 @@ const Bereinigungsrechner = () => (
     />
     <RechnerSeite
       name="Bereinigungsrechner"
-      title="Dividenden reinigen"
+      title="Bereinigungsrechner"
       intro={
         <p>
-          Auch eine geprüfte Aktie lässt einen kleinen unreinen Rest übrig. Trag zwei Zahlen ein und
-          sieh, welchen Betrag du weitergibst.
+          Der Bereinigungsrechner zeigt, welchen unreinen Anteil deiner Dividenden du weitergibst. Auch eine
+          geprüfte Aktie lässt einen kleinen Rest übrig. Trag zwei Zahlen ein: Ausschüttung und Satz.
         </p>
       }
       unterRechner={
@@ -97,9 +99,7 @@ const Bereinigungsrechner = () => (
             </p>
             <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
               Welcher Fonds welchen Satz nennt und welcher seit 2026 selbst im Fonds reinigt, steht in{" "}
-              <Link to="/blog/ertraege-reinigen" className="text-primary hover:underline">
-                Aktienbereinigung
-              </Link>
+              <Link to="/blog/ertraege-reinigen" className="text-primary hover:underline">{beitragName("/blog/ertraege-reinigen")}</Link>
               .
             </p>
           </div>
@@ -150,12 +150,22 @@ const Bereinigungsrechner = () => (
           <div>
             <h2 className="text-2xl font-bold text-foreground">Wann du es machst</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Einmal im Jahr reicht. Der praktischste Termin ist der Tag, an dem du ohnehin deine{" "}
+              Einmal im Jahr reicht. Der praktischste Termin ist der Tag, an dem du ohnehin deine Zakat mit dem{" "}
               <Link to="/zakat-rechner" className="text-primary hover:underline">
-                Zakat
+                Zakat Rechner
               </Link>{" "}
               ausrechnest. Dann liegen die Zahlen schon auf dem Tisch, und du vergisst es nicht. Gebraucht wird
               in beiden Fällen dasselbe: der Depotauszug und die Jahressteuerbescheinigung deines Brokers.
+            </p>
+            {/* SEO106 (Linkplan): Zubringer für den Depot-Vergleich. K-Korr4 (Prüfung 5, M1): Elias' freigegebener Wortlaut (SEO28, 02.11.)
+                statt „Ob dein Depot Zinsen aufs Guthaben zahlt, siehst du im …“, dem gestrichenen Aufruf in neuer Form.
+                K-Korr4 Runde 5 (Prüfung 6, H3): als eigener Absatz statt im Satzfluss über den Termin. */}
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du hier:{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/depot"]}
+              </Link>
+              .
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Wer in den vergangenen Jahren nie bereinigt hat, holt es grob nach. Nimm die Ausschüttungen aus
@@ -178,7 +188,7 @@ const Bereinigungsrechner = () => (
         </>
       }
       weitereRechner={[
-        { name: "Zakat-Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
         {
           name: "Renditerechner",
           desc: "wie dein Vermögen mit geprüften Anlagen wachsen kann.",

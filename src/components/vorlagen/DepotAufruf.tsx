@@ -174,12 +174,25 @@ const DepotAufruf = ({
               </ul>
             </div>
             <div className="md:col-start-2 md:row-start-2">
-              <Link
-                to={link(kartenZiel(d, top), d.nr1 ? "nr1" : "top3")}
-                className="mt-4 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary text-[17px] font-bold text-primary-foreground hover:bg-primary/90"
-              >
-                Zum Angebot*
-              </Link>
+              {d.partner ? (
+                <Link
+                  to={link(kartenZiel(d, top), d.nr1 ? "nr1" : "top3")}
+                  className="mt-4 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary text-[17px] font-bold text-primary-foreground hover:bg-primary/90"
+                >
+                  Zum Angebot*
+                </Link>
+              ) : /^https?:\/\//.test(d.link) ? (
+                /* Variante A: ein Depot ohne Partnerlink bekommt den normalen Link zu seiner Website, ohne Stern, ohne /out/. */
+                <a
+                  href={d.link}
+                  target="_blank"
+                  rel="nofollow noopener"
+                  data-normaler-link
+                  className="mt-4 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary text-[17px] font-bold text-primary-foreground hover:bg-primary/90"
+                >
+                  Zu {d.name}
+                </a>
+              ) : null}
               {(istFlatexDepot(d.id) || istFlatexLink(d.link)) && (
                 <p className="mt-2 text-center text-[17px] leading-snug text-foreground" data-flatex-risiko>
                   {FLATEX_RISIKO}

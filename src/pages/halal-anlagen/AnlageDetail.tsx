@@ -17,9 +17,12 @@ import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/Autor
 import eliasAutor from "@/assets/elias-autor.webp";
 import { AnlageLogo } from "@/components/AnlageZeile";
 import { anlageBySlug } from "@/data/halalAnlagen";
+import { suchname } from "@/data/anlageSuchname";
 import {
   ERTRAG_ERKLAERUNG,
-  antwortSatz,
+  kurzAntwort,
+  kaufKurz,
+  anlageZusatz,
   faqFuer,
   fragtHalal,
   hatEigenenBeitrag,
@@ -39,6 +42,9 @@ import { zusammensetzungFuer } from "@/data/zusammensetzung";
 import { regionFuer } from "@/data/anlageRegion";
 import { NACHWEIS } from "@/data/anlagenNachweis";
 import { kursFuerAnlage, kursQuelle, kursStand } from "@/lib/kurse";
+import { beitragName } from "@/data/wissenBeitraege";
+import StartAnker from "@/components/StartAnker";
+import { faqTeile } from "@/lib/faqText";
 
 const erklaerung: Record<string, string> = ERTRAG_ERKLAERUNG;
 
@@ -104,6 +110,8 @@ const AnlageDetail = () => {
   const kennung = kennungFuer(anlage.isin);
   const kaufDaten = kaufbar ? kaufTabelleFuer(anlage, kaufbar) : undefined;
   const bestFuer = amBestenFuer(anlage);
+  const zusatz = anlageZusatz(anlage);
+  const kaufSatz = kaufKurz(anlage);
   const hatZusammensetzung =
     !!zus && ((zus.positionen?.length ?? 0) > 0 || (zus.laender?.length ?? 0) > 0 || (zus.branchen?.length ?? 0) > 0);
 
@@ -158,7 +166,7 @@ const AnlageDetail = () => {
             className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground"
           >
             <Link to="/" className="hover:text-primary">
-              Start
+              <StartAnker />
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
             <Link to="/halal-anlagen" className="hover:text-primary">
@@ -199,14 +207,48 @@ const AnlageDetail = () => {
           {frageH2(anlage) && (
             <h2 className="mt-6 text-[20px] font-bold leading-[1.2] text-foreground md:text-[24px]">{frageH2(anlage)}</h2>
           )}
-          {/* Kurze, belegte Antwort gleich unter der Frage (RN19): nur der Nachweis aus den Daten, kein eigenes Urteil. */}
-          <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`}>
-            {antwortSatz(anlage)}
+          {/* Kurze, belegte Antwort gleich unter der Frage (RN19): was die Anlage ist und der Nachweis aus den Daten, kein eigenes Urteil
+              (SEO117 Runde 8: erster Satz mit Art, Anbieter, Kosten und Nachweis, kurzAntwort in anlageSeo.ts). */}
+          <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`} data-testid="anlage-antwort">
+            {kurzAntwort(anlage)}
           </p>
+          {/* SEO117 Runde 6: Wörter, mit denen Leser suchen, als Satz aus den Daten (anlageZusatz in anlageSeo.ts). */}
+          {zusatz && (
+            <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-zusatz">
+              {zusatz.satz}
+              {zusatz.geschwister.map((g, i) => (
+                <span key={g.slug}>
+                  {i === 0 ? " " : i === zusatz.geschwister.length - 1 ? " und " : ", "}
+                  {g.slug === anlage.slug ? (
+                    suchname(g)
+                  ) : (
+                    <Link to={`/halal-anlagen/${g.slug}`} className="font-semibold text-primary hover:underline">
+                      {suchname(g)}
+                    </Link>
+                  )}
+                </span>
+              ))}
+              {zusatz.geschwister.length > 0 ? "." : ""}
+            </p>
+          )}
+          {/* SEO117 Runde 8: wo kaufbar (Zahl aus anlagenKaufbar.ts), Sparplan mit Beleg, Platz 1 des passenden Vergleichs (kaufKurz). */}
+          {kaufSatz && (
+            <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-kauf-kurz">
+              {faqTeile(kaufSatz).map((t, i) =>
+                t.to ? (
+                  <Link key={i} to={t.to} className="font-semibold text-primary hover:underline">
+                    {t.text}
+                  </Link>
+                ) : (
+                  <span key={i}>{t.text}</span>
+                ),
+              )}
+            </p>
+          )}
           {hatEigenenBeitrag(anlage) && (
             <p className="mt-2 text-[15px]">
               <Link to="/blog/ist-bitcoin-halal" className="font-semibold text-primary hover:underline">
-                Die ganze Diskussion: Ist Bitcoin halal? ›
+                Die ganze Diskussion: {beitragName("/blog/ist-bitcoin-halal")} ›
               </Link>
             </p>
           )}
@@ -235,7 +277,7 @@ const AnlageDetail = () => {
               Ohne Kaufdaten (Krypto, noch nicht geprüft) bleibt der bisherige Knopf. */}
           <div className="mt-5 max-w-xl">
             {kaufbar && kaufbar.kaufbar.length > 0 ? (
-              <VerfuegbarBei kaufbar={kaufbar} />
+              <VerfuegbarBei kaufbar={kaufbar} name={suchname(anlage)} />
             ) : (
               <MonetarisierungsPlatz platz="anlage_kopf" anlageName={anlage.name} isin={anlage.isin} />
             )}
@@ -245,7 +287,7 @@ const AnlageDetail = () => {
           {etfListe.some((e) => e.isin === anlage.isin) && (
             <p className="mt-4 text-[15px]">
               <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-                Im Vergleich mit {etfListe.length - 1} anderen: Beste Halal ETFs 2026 ›
+                Im Vergleich mit {etfListe.length - 1} anderen: {beitragName("/blog/halal-etf")} ›
               </Link>
             </p>
           )}
@@ -415,7 +457,7 @@ const AnlageDetail = () => {
                     Passendes Depot finden
                   </Aufruf>
                   <Link to="/vergleich/depot" className="text-[15px] font-semibold text-primary hover:underline">
-                    Alle Depots vergleichen
+                    Halal Depot Vergleich
                   </Link>
                 </div>
               </div>
@@ -522,7 +564,7 @@ const AnlageDetail = () => {
               <p>
                 Die Zakat auf {anlage.name} rechnest du im{" "}
                 <Link to="/zakat-rechner" className="font-semibold text-primary hover:underline">
-                  Zakat-Rechner
+                  Zakat Rechner
                 </Link>{" "}
                 aus.
               </p>

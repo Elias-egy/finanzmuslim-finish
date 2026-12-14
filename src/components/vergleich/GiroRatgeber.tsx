@@ -13,6 +13,7 @@ import {
   RH2,
   RH3,
   RHinweis,
+  RKurzGesagt,
   RListe,
   RTabelle,
   RText,
@@ -20,19 +21,31 @@ import {
   VorNachteile,
   type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
+import { KiFragen, kiEintraege } from "./KiFragen";
+import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
+import { FaqAntwort } from "./FaqAntwort";
+import { giroKiFragen } from "@/data/kiFragen";
+import { giroEinlagenZeilen, giroOhneEinlagensicherung, giroTeilweiseGesichert } from "@/data/giroEinlagensicherung";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
   altersGrenze,
+  auslandKurz,
   auslandSatz,
+  einzahlenKurz,
+  girocardKurz,
+  giroNoteText,
   auslandZeilen,
   giroAbgeraten,
   giroOffen,
   giroAuslandListe,
+  giroBankFragen,
+  giroSchufaFragen,
   giroAnzahl,
   giroAlterSpanne,
   giroApplePay,
   giroEingangSpanne,
   giroFotoIdent,
+  giroOnlineIdent,
   giroMitFiliale,
   giroOhneEinzahlen,
   giroPostIdent,
@@ -58,18 +71,31 @@ import {
   sonstPreis,
   vorteile,
 } from "@/data/giroRatgeber";
+import { beitragName } from "@/data/wissenBeitraege";
+import { giroKurzGesagt, giroPasstZuReihe, giroWasPasst } from "@/data/zitierbar";
+import { normalerLink } from "@/lib/anbieterZiel";
+import { KT_ID } from "@/pages/blog/bankDaten";
+import { zeilenGegen } from "@/pages/blog/bankZeilen";
+import { depotReihe } from "@/data/depotRatgeber";
+
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, Punkt 8.2): „Islamisches Girokonto: KT Bank oder normales Konto ohne Zinsen?“ mit der Tabelle der Bank-Seite,
+ * gekürzt auf fünf Zeilen. Werte aus zeilenGegen (bankZeilen.ts, alle aus girokontoVergleich.ts mit Quelle je Feld); die Nr. 1 ist die erste Zeile der Reihenfolge.
+ * „islamisch“ nur für die KT Bank (Elias SEO100-06), als ihre Selbstbeschreibung.
+ */
+const KT_ZEILEN_MERKMALE = ["Kontoführung", "Zinsen aufs Guthaben", "Dispo", "Apple Pay und Google Pay", "Bargeld einzahlen"];
 
 /** „A, B und C“ */
 const reihe = (namen: string[]) =>
   namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
 
-/** Ein Halal-Merkmal aus den Daten als Wort für die Tabelle: „gut“ ist Ja, „unbekannt“ ist Offen (der Anbieter schreibt nichts Ausdrückliches). */
-const merkmal = (a: RohAnbieter, k: string) =>
-  a.werte[k] === "gut" ? "Ja" : a.werte[k] === "unbekannt" ? "Offen" : a.werte[k] === "teils" ? "Teils" : "Nein";
+/** Die drei Halal-Merkmale des Girokonto-Vergleichs (GIRO_ZEILEN, gruppe „halal“). */
+const HALAL_KEYS = ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit"] as const;
+
 
 /**
  * Kontoname als Partnerlink mit Stern, wo es einen Link gibt und die Zinsen nicht „schlecht“ stehen (SEO86 MUSS 7, Muster wie `Nimm` auf
- * /blog/trade-republic-alternative). Sonst der Name als Text.
+ * /blog/trade-republic-halal). Sonst der Name als Text.
  */
 const Nimm = ({ a, text }: { a: RohAnbieter; text?: string }) => {
   const name = text ?? a.name;
@@ -97,11 +123,18 @@ const Nimm = ({ a, text }: { a: RohAnbieter; text?: string }) => {
    /blog/girokonto-ohne-zinsen (Landkarte D24), hier nur der Link; seit VG22 (SEO99) heißt die Überschrift „Guthaben ohne Zinsen“. */
 /* VG23 (03.12.2026), Elias: „Die soll erstmal nur das Inhaltsverzeichnis anpassen“, einheitlich mit dem Blog (`Base44Inhalt`): keine Nummern,
    die vollen H2-Texte (bis 46 Zeichen, sonst eine Kurzform), dazu wenige wichtige H3 eingerückt: die drei Konten im Test und das Basiskonto. */
+/* B4b: Fragen aus ki-fragen-kaufnah.tsv, Antworten aus den Daten des Vergleichs. */
+const KI_FRAGEN = giroKiFragen();
+
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-girokonten", titel: "Bestes Girokonto für Muslime im Überblick" },
+  ...kiEintraege(KI_FRAGEN),
+  zinsCheckEintrag("Girokonten"),
   { id: "was-ist-ein-girokonto", titel: "Was ist ein Girokonto?" },
   { id: "konten-im-test", titel: "Konten im Test" },
+  { id: "fragen-zu-banken", titel: "Was ist mit meiner Bank?" },
   ...giroTop3.map((a) => ({ id: `konto-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
+  { id: "islamisches-girokonto", titel: "Islamisches Girokonto: KT Bank oder normales Girokonto?" },
   { id: "girokonto-kosten", titel: "Kostenloses Girokonto im Vergleich" },
   { id: "ohne-mindesteingang", titel: "Kostenloses Girokonto ohne Mindesteingang" },
   { id: "zinsen-und-dispo", titel: "Zinsen und Dispo beim Girokonto" },
@@ -124,12 +157,14 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "unsere-vergleiche", titel: "Unsere Vergleiche" },
 ];
 
+// SEO106 (Linkplan, Zeilen „Unsere Vergleiche“): der ETF-Sparplan fehlte in der Liste.
 const VERGLEICHE = [
   { to: "/vergleich/depot", name: ANKER_VERGLEICH["/vergleich/depot"] },
+  { to: "/vergleich/etf-sparplan", name: ANKER_VERGLEICH["/vergleich/etf-sparplan"] },
   { to: "/vergleich/edelmetalle", name: ANKER_VERGLEICH["/vergleich/edelmetalle"] },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
-  { to: "/vergleich/screening-apps", name: "Halal-Aktien prüfen: die Apps im Vergleich" },
+  { to: "/vergleich/screening-apps", name: "Halal Aktien prüfen 2026: die Apps im Vergleich" },
 ];
 
 export const GiroRatgeber = ({
@@ -157,21 +192,35 @@ export const GiroRatgeber = ({
         Kosten.
       </RText>
       <RText>{giroOhneZinsenSatz()}</RText>
+      {/* SEO115 U1: „Kurz gesagt“ wie beim Geschäftskonto, je Punkt eine Zahl aus den Daten (src/data/zitierbar.ts). */}
+      <RKurzGesagt punkte={giroKurzGesagt()} />
       {/* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): Tabelle „Halal Girokonto: die drei Merkmale“ im ersten Abschnitt. Konten: `giroVorn` (höchstens fünf), Werte nur
           aus den Daten (zinsfreiAbStart, keinDispoAbStart, karteOhneKredit, Kontoführung), gleiche Spalten wie beim Geschäftskonto. */}
       <RH3 id="halal-girokonto">Halal Girokonto: die drei Merkmale</RH3>
+      {/* SEO118 Runde 13 (Elias SEO118-03, 09.12.2026: „dass die Tabelle direkt auch das Endergebnis klar macht … warum ist Trade Republic 4. Platz? …
+          Bargeld einzahlen … Ausland“): Die drei Halal-Merkmale stehen als Zähler in einer Spalte, dazu die Note und die Kosten im Alltag, die in der Note
+          zählen (Girocard, Bargeld einzahlen, Ausland, Kontoführung ohne Bedingung; GIRO_FINANZ_MAX). Nur Anzeige aus den Daten, Note und Reihenfolge unverändert. */}
       <RText>
         Die {["", "ein", "zwei", "drei", "vier", "fünf"][giroVorn.length] ?? giroVorn.length} Konten vorn im Vergleich, mit den drei Merkmalen, auf die wir bei jedem Konto achten.
+        {giroVorn.every((a) => HALAL_KEYS.every((k) => a.werte[k] === "gut"))
+          ? " Alle erfüllen die drei Merkmale. Wo sie sich unterscheiden, zeigen die Spalten zu den Kosten im Alltag."
+          : ""}
       </RText>
       <RTabelle
-        unterschrift="Die drei Halal-Merkmale und die Kontoführung der Girokonten vorn im Vergleich"
-        kopf={["Konto", "Ohne Guthabenzins", "Kein Dispo ab Start", "Karte ohne Kredit", "Kontoführung im Monat"]}
+        unterschrift="Note, Halal-Merkmale und Kosten im Alltag der Girokonten vorn im Vergleich: Kontoführung, Girocard, Bargeld einzahlen und Gebühren im Ausland"
+        kopf={["Konto", "Note", "Halal-Merkmale", "Kontoführung im Monat", "Girocard", "Bargeld einzahlen", "Im Ausland"]}
         zeilen={giroVorn.map((a) => [
           <Nimm key={a.id} a={a} text={`${a.name} ${a.produkt}`.trim()} />,
-          merkmal(a, "zinsfreiAbStart"),
-          merkmal(a, "keinDispoAbStart"),
-          merkmal(a, "karteOhneKredit"),
+          giroNoteText(a),
+          // „unbekannt“ bleibt sichtbar als „offen“ (Offen ist nicht draußen, VG2-04), nie still als fehlendes Merkmal gezählt.
+          `${HALAL_KEYS.filter((k) => a.werte[k] === "gut").length} von 3` +
+            (HALAL_KEYS.some((k) => a.werte[k] === "unbekannt")
+              ? `, ${HALAL_KEYS.filter((k) => a.werte[k] === "unbekannt").length} offen`
+              : ""),
           kontofuehrung(a) || "–",
+          girocardKurz(a),
+          einzahlenKurz(a),
+          auslandKurz(a),
         ])}
       />
       <RHinweis titel="Ein Tagesgeld kommt oft dazu: ignoriere es">
@@ -180,10 +229,17 @@ export const GiroRatgeber = ({
       {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So stellst du dein Girokonto ohne Zinsen um“ hin (Dispo auf null, Tagesgeld leer lassen),
           ohne Anbieter oder mit der aktuellen Nummer 1 (SEO83-03). Zweiter Platz: unter „So eröffnest du dein Girokonto“. */}
 
+      {/* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 4, 43, 44), nach dem Überblick. */}
+      <KiFragen fragen={KI_FRAGEN} />
+      {/* SEO117 Runde 2 (messung-runde2.md 5.3): der Zins-Check als Antwort-Block, Zahlen aus src/data/zinsCheck.ts. */}
+      <ZinsCheckBlock name="Girokonten" />
+
       <RH2 id="was-ist-ein-girokonto">Was ist ein Girokonto?</RH2>
       <RText>
         Ein Girokonto ist das Konto für deinen Alltag. Dein Gehalt kommt dort an, Miete und Lastschriften gehen von dort ab.
       </RText>
+      {/* SEO117 R1 (Elias SEO117-15: Girokonto bleibt Hauptwort, Varianten als Secondary): „bankkonto“ 4.400, „konto“ (Landkarte 1a, Abschnitt 6 Punkt 1). */}
+      <RText>Viele sagen auch Bankkonto oder einfach Konto dazu. Gemeint ist dasselbe.</RText>
       <RText>Mit der Karte zahlst du im Laden und hebst Bargeld ab.</RText>
       <RText>
         Das Wort kommt vom italienischen giro, also Kreislauf. Gemeint ist das Geld, das hereinkommt und wieder hinausgeht.
@@ -227,17 +283,87 @@ export const GiroRatgeber = ({
         );
       })}
 
+      {/* SEO116 (Lücke 1 aus Vault data/seo/seo116/dm-themen.md): je Bank eine Frage, wie Leute sie in DMs und bei der KI stellen; erster Satz die Antwort, alles aus den Daten (giroBankFragen). */}
+      <RH2 id="fragen-zu-banken">Was ist mit meiner Bank?</RH2>
+      <RText>Diese Banken nennen mir Leute am häufigsten, wenn sie fragen, ob ihr Girokonto ohne Zinsen geht.</RText>
+      {giroBankFragen().map((f) => (
+        <section key={f.id} aria-labelledby={f.id} data-bank-frage={f.id}>
+          <RH3 id={f.id}>{f.frage}</RH3>
+          {f.antwort.map((satz) => (
+            <RText key={satz}>{satz}</RText>
+          ))}
+        </section>
+      ))}
+      {sieger && (
+        <RText>
+          Vorn in unserem Vergleich liegt <Nimm a={sieger} />
+          {giroMerkmale(sieger).length ? `: ${reihe(giroMerkmale(sieger))}` : ""}
+          {String(sieger.werte.kontofuehrung ?? "").trim().match(/^0\s?€$/) ? ", die Kontoführung kostet 0 € ohne Bedingung" : ""}.
+        </RText>
+      )}
+
+      {(() => {
+        const nr1 = giroVorn[0];
+        if (!nr1 || nr1.id === KT_ID || nr1.werte.zinsfreiAbStart !== "gut") return null;
+        const zeilen = zeilenGegen(KT_ID, nr1.id).filter((z) => KT_ZEILEN_MERKMALE.includes(z.merkmal));
+        return (
+          <>
+            <RH2 id="islamisches-girokonto">Islamisches Girokonto: KT Bank oder normales Girokonto ohne Zinsen?</RH2>
+            <RText>
+              {/* SEO117 Runde 6: „islamisches konto eröffnen“ (Checker, Semantik); nur eine islamische Bank (Regelbuch seo-und-blog, Nie 03.12.). */}
+              Ein islamisches Girokonto führt in Deutschland nur die KT Bank, sie beschreibt sich selbst als Bank mit islamkonformem Geschäftsmodell. Willst du ein islamisches Konto
+              eröffnen, geht das beim Girokonto also nur dort. Ein normales Girokonto ohne Guthabenzinsen hat zum Beispiel {nr1.name}, vorn in unserem Vergleich.
+            </RText>
+            <RText>Was im Alltag anders ist, zeigt die Tabelle.</RText>
+            <RTabelle
+              unterschrift={`Islamisches Girokonto der KT Bank gegen das Girokonto von ${nr1.name}: Kontoführung, Zinsen, Dispo, Apple Pay und Bargeld einzahlen`}
+              kopf={["Merkmal", "KT Bank", nr1.name]}
+              zeilen={zeilen.map((z) => [z.merkmal, z.werte[0], z.werte[1]])}
+            />
+            {/*
+              SEO117 Runde 3 (wettbewerb-runde3.md, halal konto Punkt 1): „halal konto“ als H3 mit Tabelle der Kontoarten. Jede Zeile aus belegten Sätzen der Seiten: Girokonto wie die FAQ
+              „Was ist ein halal Girokonto?“ (giroRatgeber.ts), Tagesgeld wie der Hinweis „Ein Tagesgeld kommt oft dazu: ignoriere es“ und das Top-Zinskonto der Nr. 1 (Bank-Seite,
+              Preisverzeichnis Norisbank), Depot wie DEPOT_HALAL_SATZ (depotRatgeber.ts), Trading-Konto wie /blog/ist-trading-haram („Darin fällt die Swap-Gebühr weg … Der Hebel bleibt“).
+            */}
+            <RH3 id="halal-konto">Welche Kontoart ist ein Halal Konto: Girokonto, Tagesgeld, Depot oder Trading-Konto?</RH3>
+            <RText>
+              Ein Halal Konto ist eins, auf dem dein Geld ohne Zinsen liegt und dir kein Kredit eingeräumt wird. Das geht beim Girokonto und beim Depot, ein Tagesgeld lässt du leer.
+            </RText>
+            <RTabelle
+              unterschrift="Welche Kontoart ist ein Halal Konto: Girokonto, Tagesgeld, Depot und Trading-Konto, worauf es ankommt und ein Beispiel aus unseren Vergleichen"
+              kopf={["Konto", "Worauf es ankommt", "Beispiel"]}
+              zeilen={[
+                ["Girokonto", "Guthaben ohne Zinsen, kein Dispo ab Start, Karte ohne Kredit", `${nr1.name}, vorn im Girokonto-Vergleich`],
+                ["Tagesgeld", "zahlt Zinsen, darum leer lassen", nr1.id === "norisbank-top-girokonto" ? "das Top-Zinskonto der Norisbank" : "das Tagesgeld zum Girokonto"],
+                ["Depot", "Guthaben ohne Zinsen, kein Kredit des Brokers", depotReihe[0] ? `${depotReihe[0].name}, vorn im Depot-Vergleich` : "siehe Depot-Vergleich"],
+                ["Trading-Konto", "ein islamisches Konto streicht nur die Swap-Gebühr, der Hebel bleibt", "CFD- und Forex-Broker"],
+              ]}
+            />
+            <RText>
+              Was eine Bank islamisch macht und ob du als Muslim zur KT Bank musst:{" "}
+              <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+                {beitragName("/blog/islamische-bank-deutschland")}
+              </Link>
+              .
+            </RText>
+          </>
+        );
+      })()}
+
       <RH2 id="girokonto-kosten">Kostenloses Girokonto im Vergleich</RH2>
       <RText>
         Kostenlos heißt bei den meisten Banken: 0 € Kontoführung, wenn jeden Monat genug Geld eingeht oder du jung bist.
       </RText>
+      {/* SEO117 R1: „girokonto ohne gebühren“ 1.900 (Landkarte 1a). */}
+      <RText>Suchst du ein Girokonto ohne Gebühren, schau deshalb zuerst auf die Bedingung hinter den 0 €.</RText>
       {/* H9: Kostenarten als Liste wie im Depot-Block („Welche Kosten können entstehen?“ bei Finanzfluss). */}
       <RText>Beim Girokonto können diese Kosten anfallen:</RText>
       <RListe
         punkte={[
           {
             titel: "Kontoführung",
-            text: `Der feste Preis im Monat. Bei ${giroOhneMindesteingangAnzahl} Konten ohne Zinsen ist er immer 0 €, bei vielen anderen nur mit Bedingung.`,
+            // SEO117 Runde 6: „monatliche gebühr“ (Semrush On Page SEO Checker, vergleich-girokonto, Semantik).
+            text: `Die monatliche Gebühr fürs Konto. Bei ${giroOhneMindesteingangAnzahl} Konten ohne Zinsen ist sie immer 0 €, bei vielen anderen nur mit Bedingung.`,
           },
           { titel: "Karten", text: "Girocard und Debitkarte kosten bei manchen Banken extra, oft ein bis zwei Euro im Monat." },
           { titel: "Bargeld", text: "Abheben an fremden Automaten und Einzahlen kosten bei vielen Konten eine Gebühr." },
@@ -247,13 +373,14 @@ export const GiroRatgeber = ({
       <RText>So viel zahlst du bei den {giroVorn.length} Konten vorn im Vergleich.</RText>
       <RTabelle
         unterschrift="Kosten der Girokonten vorn im Vergleich"
-        kopf={["Konto", "Kontoführung", "Girocard", "Debitkarte", "Bargeld abheben"]}
-        zeilen={giroVorn.map((a) => [
+        kopf={["Konto", "Kontoführung", "Girocard", "Debitkarte", "Bargeld abheben", "Passt zu"]}
+        zeilen={giroVorn.map((a, i) => [
           <Nimm key={a.id} a={a} />,
           kontofuehrung(a) || "–",
           String(a.werte.girocard ?? "–"),
           String(a.werte.debitkarte ?? "–"),
           String(a.werte.abhebungen ?? "–"),
+          giroPasstZuReihe(giroVorn)[i],
         ])}
       />
 
@@ -277,7 +404,7 @@ export const GiroRatgeber = ({
           )}
           <RText>
             Bei {giroOhneMindesteingangAnzahl} Konten ohne Zinsen kostet die Kontoführung 0 €, egal wie viel Geld eingeht.
-            Das passt, wenn dein Gehalt auf ein anderes Konto kommt.
+            So ein kostenloses Konto passt, wenn dein Gehalt auf ein anderes Konto kommt, etwa als Zweitkonto.
           </RText>
           <RText>
             Auch wenn du wenig oder unregelmäßig Geld bekommst, etwa im Minijob, bist du mit einem solchen Konto auf der
@@ -319,10 +446,17 @@ export const GiroRatgeber = ({
         darum in unserer Tabelle nach, was beim Konto gilt.
       </RText>
       <RText>
+        Eine Bank mit islamischem Geschäftsmodell gibt es in Deutschland einmal. Was sie im Alltag kann, steht unter{" "}
+        <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+          islamische Bank: was die KT Bank im Alltag kann
+        </Link>
+        .
+      </RText>
+      <RText>
         Kommt ein Tagesgeld mit dem Konto, zahle dort nichts ein. Wie du dein Konto in zehn Minuten umstellst, steht im
         Beitrag{" "}
         <Link to="/blog/girokonto-ohne-zinsen" className="font-semibold text-primary hover:underline">
-          Girokonto ohne Zinsen
+          {beitragName("/blog/girokonto-ohne-zinsen")}
         </Link>
         .
       </RText>
@@ -340,14 +474,14 @@ export const GiroRatgeber = ({
       <RText>
         Was du tun kannst, wenn schon ein Dispo im Minus steht, liest du in{" "}
         <Link to="/blog/dispo-und-schulden" className="font-semibold text-primary hover:underline">
-          Dispo und Schulden
+          {beitragName("/blog/dispo-und-schulden")}
         </Link>
         .
       </RText>
       <RText>
         Auch bei der Karte geht es um Kredit. Welche Karte islamisch passt, steht im Beitrag{" "}
         <Link to="/blog/kreditkarte-halal" className="font-semibold text-primary hover:underline">
-          Kreditkarte oder Debitkarte
+          {beitragName("/blog/kreditkarte-halal")}
         </Link>
         .
       </RText>
@@ -370,7 +504,8 @@ export const GiroRatgeber = ({
       </RText>
       <RH3 id="bargeld">Bargeld abheben und einzahlen</RH3>
       <RText>
-        Abheben ist meist kein Problem. Bei {giroUnbegrenztAbheben} der {giroAnzahl} Konten hebst du unbegrenzt kostenlos ab,
+        {/* SEO117 Runde 6: „kostenlos geld abheben“ (Checker, Semantik), Zahl aus den Daten wie vorher. */}
+        Abheben ist meist kein Problem. Bei {giroUnbegrenztAbheben} der {giroAnzahl} Konten kannst du unbegrenzt kostenlos Geld abheben,
         bei vielen anderen einige Male im Monat.
       </RText>
       <RText>
@@ -402,6 +537,14 @@ export const GiroRatgeber = ({
       </RText>
       <RText>
         Für die Umrah nimm am besten zwei Karten mit. Geht eine am Automaten nicht, hast du noch die andere.
+      </RText>
+      {/* SEO106 (Linkplan): Zubringer für den Auswanderungsrechner, Zielwort „auswandern türkei“. */}
+      <RText>
+        Willst du ganz wegziehen, rechne vorher durch, wie weit dein Netto reicht:{" "}
+        <Link to="/auswanderungsrechner" className="font-semibold text-primary hover:underline">
+          Auswandern in die Türkei
+        </Link>
+        .
       </RText>
       <RText>
         Kleine Prozente summieren sich. Nimmt dein Konto 1,5 % für Zahlungen in Fremdwährung, zahlst du bei 1.000 € Ausgaben auf
@@ -481,10 +624,13 @@ export const GiroRatgeber = ({
       <RText>
         Viele Banken fragen bei der Eröffnung die Schufa ab. Steht dort ein negativer Eintrag, lehnen sie den Antrag oft ab.
       </RText>
+      {/* SEO117 R4 (funnel-landkarte Rang 5): „konto trotz schufa“ 590 und „bankkonto ohne schufa“ 480 wortgleich (Elias SEO117-15: andere Begriffe als Secondary,
+          SEO117-20: „keine schlechte Idee mit ohne Schufa“); „girokonto ohne schufa“ steht in der FAQ, „guthabenkonto“ als H3 unten. */}
+      <RText>Dann suchst du ein Konto trotz Schufa, also ein Bankkonto ohne Schufa-Abfrage. Ein Girokonto bekommst du trotzdem.</RText>
+      {/* SEO117 R1: „girokonto ohne schufa“ 1.600, KD 38 (Landkarte P4): steht als Frage in giroFragen (giroRatgeber.ts). */}
       <RH3 id="basiskonto">Dein Recht auf ein Basiskonto</RH3>
       <RText>
-        Ein Girokonto bekommst du trotzdem. Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto
-        eröffnen.
+        Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto eröffnen.
       </RText>
       <RText>
         Ablehnen darf sie nur aus wenigen Gründen, die im Zahlungskontengesetz stehen. Ein schlechter Schufa-Eintrag gehört
@@ -513,6 +659,15 @@ export const GiroRatgeber = ({
       <RText>
         Läuft dein Basiskonto eine Weile ohne Probleme, frag die Bank, ob sie es in ein normales Girokonto umwandelt.
       </RText>
+      {/* SEO116 (Auftrag Punkt 5): die zwei Fragen der Leute wörtlich als H3, erster Satz die Antwort (giroSchufaFragen, Quellen dort). */}
+      {giroSchufaFragen().map((f) => (
+        <section key={f.id} aria-labelledby={f.id}>
+          <RH3 id={f.id}>{f.frage}</RH3>
+          {f.antwort.map((satz) => (
+            <RText key={satz}>{satz}</RText>
+          ))}
+        </section>
+      ))}
 
       {/* H9: wie Finanzfluss „Girokonto für Ausländer“. Quelle Basiskonto für alle mit rechtmäßigem Aufenthalt in der EU, auch Asylsuchende:
           https://www.gesetze-im-internet.de/zkg/__31.html (§ 31 Abs. 1 ZKG), gelesen 01.12.2026. Ident-Zahlen aus der Zeile „Ident-Verfahren“. */}
@@ -551,6 +706,14 @@ export const GiroRatgeber = ({
       <RText>
         Beantworte dir vor der Eröffnung diese Fragen. Dann findest du in der Tabelle oben schnell dein Konto.
       </RText>
+      {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Konto ohne Zinsen und ohne Dispo, das laut Daten dazu passt. */}
+      {giroWasPasst().length > 0 && (
+        <RTabelle
+          unterschrift="Das Girokonto ohne Zinsen, das je Lage vorn liegt"
+          kopf={["Wenn du …", "Nimm", "Kontoführung"]}
+          zeilen={giroWasPasst().map(({ wenn, a, fuehrung }) => [wenn, <Nimm key={wenn} a={a} />, fuehrung])}
+        />
+      )}
       <RListe
         punkte={[
           {
@@ -588,6 +751,14 @@ export const GiroRatgeber = ({
       </RText>
 
       <RH2 id="girokonto-eroeffnen">So eröffnest du dein Girokonto</RH2>
+      {/* SEO117 Runde 3 (halal konto Punkt 2): „Halal Konto eröffnen“, Schritte wie die KI-Frage „Wie kann ich als Muslim ein Konto eröffnen?“ (giroKiFragen); eine Dauer steht in den Daten nicht. */}
+      <RText>
+        Ein Halal Konto eröffnest du wie jedes Girokonto online. Danach lässt du das Tagesgeld leer und beantragst keinen Dispo.
+      </RText>
+      {/* SEO117 R1: „bankkonto online eröffnen“ 1.300, „bankkonto eröffnen“ 2.900 (Landkarte 1a); Zahl wie im Abschnitt „Girokonto für Ausländer“. */}
+      <RText>
+        Ein Bankkonto online eröffnen geht bei {giroOnlineIdent === giroAnzahl ? `allen ${giroAnzahl}` : `${giroOnlineIdent} der ${giroAnzahl}`} Konten, zum Beispiel per Video in der App. Bei {giroFotoIdent} der {giroAnzahl} reicht sogar ein Foto von Ausweis und Gesicht.
+      </RText>
       <RText>
         Du brauchst deinen Ausweis oder Reisepass, eine Adresse in Deutschland und ein Handy mit Kamera. Die Steuer-ID fragt
         die Bank im Antrag ab.
@@ -609,6 +780,8 @@ export const GiroRatgeber = ({
         Bei {giroMitWechsel} der {giroAnzahl} Konten gibt es einen Kontowechsel-Service. Er meldet Arbeitgeber, Lastschriften
         und Daueraufträge für dich um.
       </RText>
+      {/* SEO117 R1: „bank wechseln“ 2.400, KD 31 (Landkarte 1a). */}
+      <RText>Mit diesem Service musst du beim Bank wechseln nicht jede Lastschrift selbst umstellen.</RText>
       {/* Quelle: https://www.gesetze-im-internet.de/zkg/__20.html (§ 20 ZKG, Kontenwechselhilfe, nicht bei Banken außerhalb Deutschlands),
           gelesen 01.12.2026. */}
       <RText>
@@ -643,19 +816,47 @@ export const GiroRatgeber = ({
         Kam mit dem Konto ein Tagesgeld, kündigst du es gleich mit.
       </RText>
       <RText>
-        Suchst du eine Alternative zur Sparkasse oder zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 €
-        Kontoführung.
+        Suchst du eine{" "}
+        <Link to="#haeufige-fragen" className="font-semibold text-primary hover:underline">
+          Sparkasse Alternative
+        </Link>{" "}
+        oder eine Alternative zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 € Kontoführung.
       </RText>
 
       <RH2 id="girokonto-sicher">Wie sicher ist dein Girokonto?</RH2>
-      <RText>Dein Guthaben auf dem Girokonto ist wie bei jeder Bank in der EU bis 100.000 € gesetzlich abgesichert.</RText>
-      <RText>Geht die Bank pleite, bekommst du dein Geld bis zu dieser Summe zurück.</RText>
+      {/* SEO117 Runde 6 (ChatGPT-Messung Runde 5: Einleitung nicht pauschal): Grenze je Kunde und Bank, alle Konten bei derselben Bank zusammen (§ 7 Abs. 3 EinSiG),
+          E-Geld-Anbieter ohne oder nur mit teilweiser Sicherung stehen darunter aus den Daten. */}
+      <RText>Bei einer Bank in der EU ist dein Guthaben auf dem Girokonto bis 100.000 € gesetzlich abgesichert.</RText>
+      <RText>
+        Geht die Bank pleite, bekommst du dein Geld bis zu dieser Summe zurück. Die Grenze gilt je Bank für alle deine Konten dort zusammen, auch wenn du sie
+        über verschiedene Apps eröffnet hast.
+      </RText>
       {/* Quelle: https://www.gesetze-im-internet.de/einsig/__8.html (§ 8 Abs. 1 EinSiG, 100 000 Euro) und Richtlinie 2014/49/EU Art. 6
           (gleiche Deckungssumme in jedem EU-Land), https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0049, gelesen 01.12.2026. */}
       <RText>
         Sitzt die Bank in einem anderen EU-Land, greift die Einlagensicherung dieses Landes. Auch dort sind es bis zu 100.000 €
         je Kunde und Bank.
       </RText>
+      {/* SEO117 Runde 5 (ChatGPT-Prüfung Runde 3, „Einlagensicherung je Anbieter“): je Bank der belegte Wert aus src/data/giroEinlagensicherung.ts,
+          Beleg und Abrufdatum in den Daten. Ohne Beleg bleibt die Zelle leer („–“). */}
+      {giroOhneEinlagensicherung.length > 0 && (
+        <RText>
+          {giroOhneEinlagensicherung.length === 1 ? "Eine Ausnahme ist" : "Ausnahmen sind"} {reihe(giroOhneEinlagensicherung)}. Dort gibt es keine
+          Einlagensicherung, dein Geld wird getrennt vom Geld des Anbieters verwahrt.
+        </RText>
+      )}
+      {/* SEO117 Runde 6: Vivid ist ein E-Geld-Institut, gesichert ist nur der Teil bei der Partnerbank Natixis (Beleg in giroEinlagensicherung.ts). */}
+      {giroTeilweiseGesichert.length > 0 && (
+        <RText>
+          Bei {reihe(giroTeilweiseGesichert)} ist nur der Teil deines Guthabens gesetzlich gesichert, der bei der Partnerbank liegt. Den Rest verwahrt{" "}
+          {giroTeilweiseGesichert.length === 1 ? "der Anbieter" : "jeder Anbieter"} getrennt vom eigenen Geld.
+        </RText>
+      )}
+      <RTabelle
+        unterschrift="Einlagensicherung je Bank im Girokonto-Vergleich"
+        kopf={["Bank", "Einlagensicherung"]}
+        zeilen={giroEinlagenZeilen.map(({ bank, beleg }) => [bank, beleg?.wert ?? "–"])}
+      />
       <RText>
         Die größere Gefahr im Alltag ist Betrug. Gib deine PIN und deine TAN nie am Telefon oder per Mail weiter. Deine Bank
         fragt danach nie.
@@ -695,6 +896,11 @@ export const GiroRatgeber = ({
             titel: "Kosten",
             text: "Kontoführung, Girocard und Debitkarte, Bargeld abheben und einzahlen, Gebühren im Ausland, Apple Pay und Google Pay, Überweisung, Support, Kontowechsel, App und Ident-Verfahren.",
           },
+          /* VL1 (06.12.2026): Halal-Extra, Regel 19 der Rangfolge. */
+          {
+            titel: "Halal-Extra",
+            text: "0,5 Punkte für ein Halal-Angebot, das es höchstens bei zwei Banken gibt. Heute die KT Bank mit Islamic Banking.",
+          },
         ]}
       />
       {giroOffen > 0 && (
@@ -721,9 +927,9 @@ export const GiroRatgeber = ({
             Für die meisten reicht ein Konto mit 0 € Kontoführung, einer kostenlosen Karte und ohne Dispo ab Start. Welches
             das für dich ist, hängt vor allem an deinem Geldeingang und deinem Alter.
           </RText>
-          {sieger.link && sieger.werte.zinsfreiAbStart !== "schlecht" && (
+          {(sieger.link || normalerLink(sieger)) && sieger.werte.zinsfreiAbStart !== "schlecht" && (
             <div className="mt-6 max-w-sm">
-              <AngebotsKnopf link={sieger.link} />
+              <AngebotsKnopf link={sieger.link} normal={normalerLink(sieger)} />
             </div>
           )}
         </>
@@ -737,7 +943,7 @@ export const GiroRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground"><FaqAntwort text={item.antwort} /></AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

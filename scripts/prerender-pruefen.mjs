@@ -15,6 +15,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync, readFileSync } from "node:fs";
 import { dateModifiedAusHtml } from "./sitemap-lastmod.mjs";
+import { htmlGroessen, groessenMelden } from "./html-groesse.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(WURZEL, "dist");
@@ -66,6 +67,10 @@ const pruefeSeite = (pfad, html) => {
   const h1 = eins(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i);
   const h1Text = h1 ? h1.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : null;
   if (!h1Text) maengel.push("keine H1");
+
+  // SEO118 R10 C1: HTML erlaubt ein sichtbares <main> je Seite (Test src/components/site/einMain.test.tsx prüft dasselbe an der gerenderten App).
+  const anzahlMain = (html.match(/<main[\s>]/gi) ?? []).length;
+  if (anzahlMain !== 1) maengel.push(`${anzahlMain} <main> statt genau eines`);
 
   const text = sichtbarerText(html);
   if (text.length < 600) maengel.push(`zu wenig sichtbarer Text (${text.length} Zeichen)`);
@@ -213,7 +218,10 @@ const main = async () => {
     console.log(`  Text enthält Fehlerhinweis: ${/gibt es nicht|404/i.test(text) ? "ja" : "NEIN"}`);
   }
 
-  const alleOk = !fehlend.length && !kaputt.length && !doppelteDateien.length && !doppelteTitel.length && !doppelteCanonicals.length;
+  // Wächter gegen Googles 2-MB-Grenze je HTML-Seite: Warnung ab 1,5 MB, Fehler ab 1,8 MB (scripts/html-groesse.mjs).
+  const groessenOk = groessenMelden(htmlGroessen(DIST));
+
+  const alleOk = !fehlend.length && !kaputt.length && !doppelteDateien.length && !doppelteTitel.length && !doppelteCanonicals.length && groessenOk;
   console.log(`\n${alleOk ? "ALLES SAUBER" : "NACHARBEIT NÖTIG"}`);
   if (!alleOk) process.exit(1);
 };

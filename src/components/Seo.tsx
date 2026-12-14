@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { faqText } from "@/lib/faqText";
+import { DIENSTE, DIENST_SATZ, LAND_NAMEN, dienstLand, dienstZuPfad } from "@/data/dienstleistung";
 
 /**
  * Zentrale SEO-Komponente. Jede oeffentliche Route setzt damit einen EIGENEN
@@ -29,6 +31,57 @@ export const PERSON_ID = `${SITE}/ueber-mich#elias`;
 export const ORGANISATION_ID = `${SITE}/#organization`;
 /** LinkedIn-Profil von Elias, an einer Stelle (Autorenkasten der Vergleiche, Schema, Organisation). */
 export const LINKEDIN_ELIAS = "https://www.linkedin.com/in/elias-el-gendy";
+
+/**
+ * SEO118 Runde 10, C2 (Growth Actions A5 und A13 „Add the author's name and credentials“, Elias SEO115-08 „Ja, es darf stehen, dass ich bestanden habe“,
+ * SEO115-12 „sag, was ich habe“): die abgeschlossenen Sachkundeprüfungen stehen als `hasCredential` an der Person, nicht nur auf /ueber-mich, sondern auch
+ * bei der Person im Schema der Vergleiche und beim Gründer der Organisation (gleiche @id, Google führt die Knoten zusammen). Wortlaut und Datum wie auf
+ * /ueber-mich (Elias 03.11.2026: „Finanzanlagenfachmann … 25.3.26 in Hamburg und 34D … 10.10.2025 Frankfurt an der Oder“); /ueber-mich liest diese Konstante.
+ * Nur abgeschlossene Prüfungen, keine Verneinung, kein „Berater“ oder „Vermittler“. Die sichtbare Autorzeile bleibt unverändert (Elias VG19-01).
+ */
+const IHK_OSTBRANDENBURG = { "@type": "Organization", name: "IHK Ostbrandenburg", url: "https://www.ihk.de/ostbrandenburg" } as const;
+const HANDELSKAMMER_HAMBURG = { "@type": "Organization", name: "Handelskammer Hamburg", url: "https://www.handelskammer-hamburg.de" } as const;
+export const PERSON_PRUEFUNGEN = [
+  {
+    "@type": "EducationalOccupationalCredential",
+    name: "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
+    alternateName: "Geprüfter Fachmann für Versicherungsvermittlung IHK",
+    description: "Sachkundeprüfung nach § 34d Abs. 5 GewO vor der IHK Ostbrandenburg abgeschlossen.",
+    credentialCategory: "certificate",
+    recognizedBy: IHK_OSTBRANDENBURG,
+    dateCreated: "2025-10",
+  },
+  {
+    "@type": "EducationalOccupationalCredential",
+    name: "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
+    alternateName: "Geprüfter Finanzanlagenfachmann IHK",
+    description: "Sachkundeprüfung nach § 34f Abs. 2 Nr. 4 GewO vor der Handelskammer Hamburg abgeschlossen.",
+    credentialCategory: "certificate",
+    recognizedBy: HANDELSKAMMER_HAMBURG,
+    dateCreated: "2026-03",
+  },
+] as const;
+
+/**
+ * SEO115 M14 (Vault data/seo/seo115/80-20-upgrades.md): ein gemeinsamer Organization-Block für alle Seiten. Vorher trugen Beiträge, Vergleiche und die
+ * Startseite drei verschiedene Fassungen (mit und ohne sameAs und founder, „Gruender“ ohne ü neben „Gründer von finanzmuslim“). Jetzt stehen überall
+ * dieselbe @id, dieselben Profile und derselbe Gründer; die Startseite ergänzt Logo, Beschreibung und Fachgebiete (`organizationJsonLd`).
+ */
+export const GRUENDER_TITEL = "Gründer von finanzmuslim";
+export const ORGANISATION_SAMEAS = [
+  "https://www.instagram.com/finanz.muslim/",
+  "https://www.tiktok.com/@finanz.muslim",
+  "https://www.youtube.com/@finanz.muslim",
+  "https://www.linkedin.com/company/finanzmuslim",
+];
+export const ORGANISATION_KURZ = {
+  "@type": "Organization",
+  "@id": ORGANISATION_ID,
+  name: "finanzmuslim",
+  url: SITE,
+  sameAs: ORGANISATION_SAMEAS,
+  founder: { "@type": "Person", "@id": PERSON_ID, name: "Elias El-Gendy", url: `${SITE}/ueber-mich`, jobTitle: GRUENDER_TITEL, sameAs: [LINKEDIN_ELIAS] },
+} as const;
 
 /** Erzeugt oder aktualisiert ein <meta>-Tag im <head>. */
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
@@ -77,7 +130,7 @@ const webPage = (titel: string, beschreibung: string, url: string) => ({
   url,
   inLanguage: "de-DE",
   isPartOf: { "@type": "WebSite", name: "finanzmuslim", url: SITE },
-  publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
+  publisher: ORGANISATION_KURZ,
 });
 
 const breadcrumb = (stufen: { name: string; path: string }[]) => ({
@@ -229,8 +282,12 @@ export const vergleichJsonLd = (opts: {
   veroeffentlicht?: string;
   /** Elias als `author` (Person) im WebPage-Knoten, auch ohne datePublished (Vergleiche seit SEO94, sichtbarer Autorkasten). */
   autor?: boolean;
-  /** Anbieter in der Reihenfolge, wie die Tabelle sie beim Öffnen zeigt (SCHEMA.md Vergleich), wird ItemList. */
-  anbieter?: string[];
+  /**
+   * Anbieter in der Reihenfolge, wie die Tabelle sie beim Öffnen zeigt (SCHEMA.md Vergleich), wird ItemList.
+   * `url` ist die Adresse des Eintrags auf dieser Seite (Googles Karussell verlangt sie je ListItem, Semrush meldet sonst
+   * „ungültige strukturierte Daten“); fehlt sie, steht die Adresse der Vergleichsseite selbst, nie ein erfundener Anker.
+   */
+  anbieter?: { name: string; url?: string }[];
 }) => [
   {
     ...webPage(opts.titel, opts.beschreibung, `${SITE}${opts.path}`),
@@ -245,6 +302,7 @@ export const vergleichJsonLd = (opts: {
             name: "Elias El-Gendy",
             url: `${SITE}/ueber-mich`,
             sameAs: [LINKEDIN_ELIAS],
+            hasCredential: PERSON_PRUEFUNGEN,
           },
         }
       : {}),
@@ -257,7 +315,12 @@ export const vergleichJsonLd = (opts: {
           name: opts.titel,
           numberOfItems: opts.anbieter.length,
           itemListOrder: "https://schema.org/ItemListOrderAscending",
-          itemListElement: opts.anbieter.map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+          itemListElement: opts.anbieter.map(({ name, url }, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            url: url ?? `${SITE}${opts.path}`,
+          })),
         },
       ]
     : []),
@@ -267,10 +330,34 @@ export const vergleichJsonLd = (opts: {
     mainEntity: opts.faq.map((f) => ({
       "@type": "Question",
       name: f.frage,
-      acceptedAnswer: { "@type": "Answer", text: f.antwort },
+      acceptedAnswer: { "@type": "Answer", text: faqText(f.antwort) },
     })),
   },
+  ...dienstKnoten(opts.path, opts.beschreibung),
 ];
+
+/**
+ * SEO116 S1 und S4: je Vergleich ein Service-Knoten (Art der Leistung, Anbieter ist die Organisation, bedientes Land aus der Adresse:
+ * `/at/…` Österreich, sonst Deutschland). Keine Bewertung, kein aggregateRating, keine Kundenstimmen: Der Knoten beschreibt nur, was die Seite tut.
+ */
+export const dienstKnoten = (path: string, beschreibung: string) => {
+  const dienst = dienstZuPfad(path);
+  if (!dienst) return [];
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${SITE}${path}#dienst`,
+      name: dienst.name,
+      serviceType: dienst.serviceType,
+      description: beschreibung,
+      url: `${SITE}${path}`,
+      provider: { "@type": "Organization", "@id": ORGANISATION_ID, name: "finanzmuslim", url: SITE },
+      areaServed: { "@type": "Country", name: LAND_NAMEN[dienstLand(path)] },
+      audience: { "@type": "Audience", audienceType: "Muslime" },
+    },
+  ];
+};
 
 export const beitragJsonLd = (opts: {
   titel: string;
@@ -291,11 +378,12 @@ export const beitragJsonLd = (opts: {
     // RN20 (Prüfbericht RN19 Punkt 8, VORLAGEN.md §1.3): image ist Pflicht im BlogPosting. Die Vorschaukarte hat jede Seite,
     // gleiche Benennung wie scripts/og-bilder.mjs (Pfad ohne führenden Schrägstrich, „/“ als „--“).
     image: opts.image ?? `${SITE}/og/${opts.path.slice(1).replace(/\//g, "--")}.jpg`,
-    inLanguage: "de-DE",
+    // SEO109 (Elias 06.12., Österreich und andere Länder): Beiträge gelten für alle deutschsprachigen Länder, darum Sprache ohne Land.
+    inLanguage: "de",
     url: `${SITE}${opts.path}`,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}${opts.path}` },
     author: { "@type": "Person", "@id": PERSON_ID, name: "Elias El-Gendy", url: `${SITE}/ueber-mich` },
-    publisher: { "@type": "Organization", "@id": ORGANISATION_ID, name: "finanzmuslim", url: SITE },
+    publisher: ORGANISATION_KURZ,
     isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
     datePublished: isoDatum(opts.datePublished),
     ...(opts.dateModified ? { dateModified: isoDatum(opts.dateModified) } : {}),
@@ -328,23 +416,34 @@ export const organizationJsonLd = {
   name: "finanzmuslim",
   url: SITE,
   logo: `${SITE}/apple-touch-icon.png`,
-  description:
-    "Bildung fuer islamkonformes (halal) Investieren: Guides, Rechner und Kriterien-Checks fuer Muslime in Deutschland.",
+  // SEO116 S1: die Dienstleistung als erster Satz (Semrush: Dienstleister-Seiten werden am häufigsten zitiert), vorher „Bildung für islamkonformes Investieren“.
+  description: DIENST_SATZ,
+  areaServed: [
+    { "@type": "Country", name: LAND_NAMEN.de },
+    { "@type": "Country", name: LAND_NAMEN.at },
+  ],
+  // Die Vergleiche als Leistungen der Organisation; je Vergleichsseite steht dasselbe als Service-Knoten (`vergleichJsonLd`).
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Vergleiche von finanzmuslim",
+    itemListElement: DIENSTE.map((d) => ({
+      "@type": "Service",
+      name: d.name,
+      serviceType: d.serviceType,
+      url: `${SITE}${d.pfad}`,
+    })),
+  },
   founder: {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Elias El-Gendy",
     url: `${SITE}/ueber-mich`,
-    jobTitle: "Gruender",
+    jobTitle: GRUENDER_TITEL,
     knowsAbout: ["Halal Investieren", "Islamic Finance", "ETF", "Sukuk", "Riba"],
     sameAs: [LINKEDIN_ELIAS],
+    hasCredential: PERSON_PRUEFUNGEN,
   },
-  sameAs: [
-    "https://www.instagram.com/finanz.muslim/",
-    "https://www.tiktok.com/@finanz.muslim",
-    "https://www.youtube.com/@finanz.muslim",
-    "https://www.linkedin.com/company/finanzmuslim",
-  ],
+  sameAs: ORGANISATION_SAMEAS,
 };
 
 /**
@@ -429,8 +528,8 @@ export const startseiteJsonLd = [
     "@type": "WebSite",
     name: "finanzmuslim",
     url: SITE,
-    inLanguage: "de-DE",
-    publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
+    inLanguage: "de",
+    publisher: ORGANISATION_KURZ,
   },
   organizationJsonLd,
 ];
@@ -446,19 +545,20 @@ export const faqJsonLd = (items: { q: string; a: string }[]) => ({
   })),
 });
 
-/** Rechner werden als WebApplication ausgezeichnet (Rich-Result-faehig). */
+/**
+ * Rechnerseiten werden als WebPage ausgezeichnet, nicht als WebApplication.
+ *
+ * SEO106: Semrush meldete bei allen 8 Rechnern „ungültige strukturierte Daten“. Grund: Googles Auszeichnung
+ * „Software App“ (SoftwareApplication und ihr Untertyp WebApplication) verlangt neben `name` und `offers.price`
+ * zwingend `aggregateRating` oder `review` („You must include one of the following properties“,
+ * developers.google.com/search/docs/appearance/structured-data/software-app, gelesen 05.12.2026). Bewertungen
+ * haben wir nicht, und erfundene Sterne kommen nie in einen Datenblock. Eine WebPage hat bei Google keine
+ * Pflichtfelder für ein Rich Result; sie trägt nur, was wahr ist: Name, Beschreibung, Adresse, Sprache, Herausgeber,
+ * kostenlos.
+ */
 export const calculatorJsonLd = (opts: { name: string; description: string; path: string }) => ({
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: opts.name,
-  description: opts.description,
-  url: `${SITE}${opts.path}`,
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "Web",
-  inLanguage: "de-DE",
+  ...webPage(opts.name, opts.description, `${SITE}${opts.path}`),
   isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-  publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
 });
 
 export default Seo;

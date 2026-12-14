@@ -31,7 +31,7 @@ export const PREIS_STAND = nisab.stand;
  * MC7d17). Inhalt wie `src/pages/wissen/HalalGoldKaufen.tsx`, Hinweis „Steuer, damit es vollständig ist“.
  */
 export const GOLD_STEUER =
-  "Bei den meisten Gold-ETCs zahlst du auf den Gewinn Abgeltungsteuer. Steuerfrei nach einem Jahr ist der Gewinn nur bei physischem Gold oder wenn du dir das Gold ausliefern lassen kannst. Das ist keine Steuerberatung.";
+  "Bei den meisten Gold-ETCs zahlst du auf den Gewinn Abgeltungsteuer. Steuerfrei nach einem Jahr ist der Gewinn nur bei physischem Gold oder wenn das Papier dir einen Anspruch auf Lieferung gibt und voll mit Gold gedeckt ist. Das ist keine Steuerberatung.";
 
 export const grammText = (g: number) =>
   g < 10 ? g.toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : String(Math.round(g));
@@ -112,7 +112,6 @@ export const GOLD_GESAMT_CHECK = [
 /** Bekannte Depots für den Aufruf, alle empfehlbar und mit allen 4 Gold-ETCs (der Test prüft beides). */
 export const GOLD_DEPOT_LOGOS = [
   { id: "scalable-capital-free-broker", name: "Scalable Capital", domain: "scalable.capital" },
-  { id: "trading-212-depot", name: "Trading 212", domain: "trading212.com" },
   { id: "traders-place-depot", name: "Traders Place", domain: "tradersplace.de" },
   { id: "comdirect-depot", name: "comdirect", domain: "comdirect.de" },
   { id: "consorsbank-depot", name: "Consorsbank", domain: "consorsbank.de" },

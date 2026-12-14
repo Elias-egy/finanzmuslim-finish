@@ -3,8 +3,10 @@ import { ArrowRight, ChevronDown, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
-import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
-import { UPDATE_TAG } from "@/data/vergleichUpdate";
+import { absaetze } from "@/lib/absaetze";
+import { AUTOR_KASTEN, AutorName, datumLang, isoDatum } from "@/components/vergleich/AutorZeile";
+import { AT_AKTUALISIERT, UPDATE_TAG } from "@/data/vergleichUpdate";
+import { beitragPfad, wissenBeitraege } from "@/data/wissenBeitraege";
 import {
   Accordion,
   AccordionContent,
@@ -31,11 +33,12 @@ import {
   meisteHalalVon,
   type RohAnbieter,
 } from "@/data/vergleichHelfer";
-import { LINK_VORRANG, rangfolge, type RangKategorie, type RangListe } from "@/lib/rangfolge";
+import { rangfolge, type RangKategorie, type RangListe } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { ANSICHT_A3, ansichtA3, platzZeilen, type AnsichtEintrag } from "@/lib/platzAnsicht";
 import { KreditWarnung } from "@/components/KreditWarnung";
 import { LandWahl } from "@/components/land/LandWahl";
+import { findPartnerLink } from "@/data/partnerLinks";
 import { LandZeile } from "@/components/land/LandZeile";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
@@ -46,10 +49,46 @@ import { LAENDER, landPfad } from "@/lib/land";
 import { festeOrdnung } from "@/lib/landRangfolge";
 import { nachHaus } from "@/lib/hausGruppen";
 import { useLand } from "@/lib/useLand";
+import { FaqAntwort } from "./FaqAntwort";
 
 /* PH1 (15.11.2026), Elias: „Vergleich kann dieses ein paar Fragen sehen, was zu dir passt, kann raus. Dann haben wir es
    ein bisschen kompakter … das gleiche dann wahrscheinlich auch bei Depot.“ Girokonto und Depot ohne Kasten. */
+/**
+ * Adresse des Eintrags für die ItemList im JSON-LD (Seitenprüfung 2 / SEO106: ListItem ohne `url`). Hat der Anbieter einen
+ * Partnerlink (`/out/<kurzname>`), ist es seine Startseite auf finanzmuslim.com (`/dein-investmentstart/…`), ohne den Umweg
+ * über die Weiterleitung. Zeigt der Partnerlink nach außen oder gibt es keinen, bleibt `undefined`: `vergleichJsonLd` setzt dann
+ * die Adresse der Vergleichsseite.
+ */
+export const anbieterAdresse = (link?: string): string | undefined => {
+  const kurzname = link?.match(/^\/out\/([^/?#]+)/)?.[1];
+  const ziel = kurzname ? findPartnerLink(kurzname)?.ziel : undefined;
+  return ziel?.startsWith("/") ? `https://finanzmuslim.com${ziel}` : undefined;
+};
+
+/**
+ * Karten für „Mehr dazu im Blog“ mit dem Titel der Zielseite als Linktext (SEO107, 05-system.md Regel 26 und 27; Regelbuch seo-und-blog: „Titel und Link nie
+ * mit abweichendem Namen“). Name und Satz kommen aus dem Beitragsregister (`wissenBeitraege`), nicht aus einer Abschrift: Zieht die Hauptsitzung einen Titel
+ * im Register nach, zieht die Karte mit. Eine Adresse ohne Registereintrag fällt auf, weil der Test `vergleichBlogLinks.test.tsx` sie zählt.
+ * Die Links stehen hier und nicht im Kopf: Elias 02.12.2026 (VG22-04) „keine blauen Links darin, kein Hinweis auf Blogbeiträge“ im Absatz unter dem Untertitel.
+ */
+export const registerKarten = (...pfade: string[]): Array<{ to: string; name: string; text: string }> =>
+  pfade.flatMap((to) => {
+    const b = wissenBeitraege.find((x) => beitragPfad(x) === to);
+    return b ? [{ to, name: b.name, text: b.desc }] : [];
+  });
+
 const MIT_ASSISTENT = ["/vergleich/krypto"];
+
+/** Jeder Vergleich verlinkt auf seine Punkte-Tabelle in der Methodik (Release 2, 08.12.2026): Adresse der Methodik-Seite mit dem Anker der Tabelle. */
+const METHODIK_TABELLE: Record<string, string> = {
+  "/vergleich/depot": "#tabelle-depot",
+  "/vergleich/etf-sparplan": "#tabelle-etf-sparplan",
+  "/vergleich/edelmetalle": "#tabelle-edelmetalle",
+  "/vergleich/girokonto": "#tabelle-girokonto",
+  "/vergleich/geschaeftskonto": "#tabelle-geschaeftskonto",
+  "/vergleich/krypto": "#tabelle-krypto",
+};
+const methodikLink = (pfad: string): string => `/vergleiche/methodik${METHODIK_TABELLE[pfad] ?? ""}`;
 
 /**
  * Die gemeinsame Vorlage aller Vergleichsseiten.
@@ -103,7 +142,18 @@ export type VergleichsSeiteProps = {
   /** Optional: Überschrift (H1) für das Schema, wenn sie vom Seitentitel abweicht (headline im WebPage-Knoten). */
   schemaHeadline?: string;
   seoText: string;
-  einleitung: ReactNode;
+  /**
+   * Die Einleitung (Methode: „Ich habe … nach … Kriterien verglichen“). Als Funktion bekommt sie den letzten Satz „Vorn liegt …“ (`vorn`) und setzt
+   * ihn ans Ende ihres Absatzes; ohne Satz (kein erster Platz) bekommt sie `null`. Länderseiten (`/at/`, `/ch/`) bauen die Funktion nie auf.
+   */
+  einleitung: ReactNode | ((vornSatz: string | null) => ReactNode);
+  /**
+   * SEO107 (06.12.2026, Elias: „Warum klatschst du den da oben rein, obwohl man direkt unten sieht?“): Die Antwort für die KI und für Leser steht nicht
+   * mehr als eigene Zeile unter der H1, sondern als letzter Satz der Einleitung („Vorn liegt …“, erst Methode, dann Ergebnis wie bei Finanzfluss).
+   * Bekommt den ersten Platz der Liste (Nummer 1 des Kastens, sonst Platz 1 der Rangfolge, ohne Filter) und baut den Satz aus seinen Werten, damit er nie
+   * von der Liste abweicht. Nur in der deutschen Fassung: Österreich und Schweiz haben eine eigene Liste und nie die deutsche Nummer 1. Kein Link darin.
+   */
+  vorn?: (erster: RohAnbieter) => string;
   einheit: string;
   zeilen: VergleichsZeile[];
   anbieter: RohAnbieter[];
@@ -111,6 +161,11 @@ export type VergleichsSeiteProps = {
   filter: Array<{ key: string; label: string; erlaubt?: string[] }>;
   stand: string;
   standHinweis?: string;
+  /**
+   * SEO116: Tag der letzten inhaltlichen Änderung dieser Seite („TT.MM.JJJJ“). Gilt nur, wenn er nach dem Tag des Monats-Updates (`UPDATE_TAG`) liegt; so ändert sich das
+   * Datum nur auf der Seite, deren Inhalt sich ändert, nicht auf allen Vergleichen.
+   */
+  aktualisiert?: string;
   /**
    * Mit Kategorie und Höchstpunkten steht oben die Nummer 1. Sie entsteht aus
    * derselben Ordnung wie im geführten Vergleich: nur Belegtes zählt, ein Partnerlink
@@ -203,6 +258,7 @@ export const VergleichsSeite = ({
   filter: filterDe,
   stand: standDe,
   standHinweis: standHinweisDe,
+  aktualisiert: aktualisiertDe,
   kategorie,
   finanzMax: finanzMaxDe,
   rangListe,
@@ -226,6 +282,7 @@ export const VergleichsSeite = ({
   schluss,
   ansichtAlle: ansichtAlleDe,
   einleitung: einleitungDe,
+  vorn,
 }: VergleichsSeiteProps) => {
   const sortiertUnten = Boolean(giro && sortiertNachDe);
   const stil = Boolean(giro || depotRoh);
@@ -265,7 +322,10 @@ export const VergleichsSeite = ({
   /* Seitenstand ist der Tag des Monats-Updates (SEO94, frischer Prüfer h8 M1: oben „12/2026“, unten „Stand: 23.11.2026“ widersprach sich;
      Elias 01.12.2026 „warum November?“). Der ältere Datenstand der Anbieter bleibt ehrlich als eigener Satz sichtbar. */
   const tagZahl = (t: string) => t.split(".").reverse().join("");
-  const seitenStand = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const standOhneEigenes = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const aktualisiertLand = land === "de" ? aktualisiertDe : land === "at" ? AT_AKTUALISIERT[pfad] : undefined;
+  const seitenStand =
+    aktualisiertLand && /^\d{2}\.\d{2}\.\d{4}$/.test(aktualisiertLand) && tagZahl(aktualisiertLand) > tagZahl(standOhneEigenes) ? aktualisiertLand : standOhneEigenes;
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   /* Langer Quellenhinweis (Österreich Depot, rund 1.000 Zeichen): erster Satzteil sichtbar, der Rest aufklappbar. */
@@ -281,22 +341,10 @@ export const VergleichsSeite = ({
   const zusatz = land === "de" ? zusatzDe : undefined;
   const kriterien = (!beispiel && eigeneListe?.kriterien) || kriterienDe;
   const faq = land === "de" ? faqDe : beispiel ? [] : beschreibungLandFragen(land, pfad);
-  const einleitung =
-    land === "de" ? (
-      einleitungDe
-    ) : eigeneListe?.einleitung && !beispiel ? (
-      <>
-        {eigeneListe.einleitung.map((satz) => (
-          <p key={satz}>{satz.replace("{anzahl}", String(anbieter.length))}</p>
-        ))}
-      </>
-    ) : (
-      <p>{LAND_SPRACHE[land].einleitung}</p>
-    );
   const landSeite = land !== "de" ? LAND_SPRACHE[land] : null;
   /* Feste Rangfolge eines Landes: der Satz über der Liste sagt, wonach sie geordnet ist, nicht der deutsche Notensatz. */
   const sortiertNach =
-    landSeite && eigeneListe?.reihenfolge && !beispiel ? (
+    landSeite && eigeneListe && !beispiel ? (
       <>
         {landSeite.rangHinweis}
       </>
@@ -305,15 +353,24 @@ export const VergleichsSeite = ({
     );
   /* VG22 (SEO99): Österreich Depot und Girokonto tragen einen eigenen Titel (`seoTitel` der Länderliste); alle anderen Länderseiten behalten „<Titel> (<Land>)“. */
   const eigenerSeoTitel = landSeite && !beispiel ? eigeneListe?.seoTitel : undefined;
-  const seoTitelAnzeige = eigenerSeoTitel ?? (landSeite ? `${seoTitel} (${landSeite.seoZusatz})` : seoTitel);
+  /* SEO106: Kommt „(<Land>)“ dazu, fällt der Markenzusatz „| finanzmuslim“ weg, damit der Title unter 60 Zeichen bleibt (vorher 67 bis 69). */
+  /* SEO106 K-Titel (titel.tsv): Wird der Title mit „(<Land>)“ 60 Zeichen oder länger, fällt der Zusatz nach dem Doppelpunkt weg
+     („Edelmetalle kaufen 2026 (Österreich)“, „ETF Sparplan Vergleich 2026 (Österreich)“); Kopf und Land bleiben. */
+  const landTitel = (t: string, zusatz: string) => {
+    const voll = `${t} (${zusatz})`;
+    return voll.length < 60 || !t.includes(":") ? voll : `${t.slice(0, t.indexOf(":"))} (${zusatz})`;
+  };
+  const seoTitelAnzeige =
+    eigenerSeoTitel ?? (landSeite ? landTitel(seoTitel.replace(/ \| finanzmuslim$/, ""), landSeite.seoZusatz) : seoTitel);
   const seoPfad = landPfad(pfad, land);
   /* DACH1 Prüfung S-3: Die Beschreibung zählt die Länderliste, nie die deutsche Liste. Eigener Text mit „{anzahl}“ aus der
-     Länderliste, sonst der deutsche Text mit der Zahl des Landes und dem Land am Ende. */
+     Länderliste, sonst der deutsche Text mit der Zahl des Landes und dem Land am Ende. SEO106: Ersetzt wird die erste Zahl, die keine
+     Jahreszahl ist; vorher traf es „2026“ („Krypto Börsen Vergleich 2 für Muslime“, „ETF Sparplan Vergleich 7 für Muslime“). */
   const seoBeschreibung = !landSeite
     ? seoText
     : eigeneListe?.seoText && !beispiel
       ? eigeneListe.seoText.replace("{anzahl}", String(anbieter.length))
-      : `${seoText.replace(/\d+/, String(anbieter.length))} Für ${landSeite.seoZusatz}.`;
+      : `${seoText.replace(/\b(?!20\d\d\b)\d+\b/, String(anbieter.length))} Für ${landSeite.seoZusatz}.`;
   /* hreflang nur, wenn es mindestens zwei fertige Fassungen gibt; jede Seite nennt sich selbst, x-default ist Deutschland. */
   const fassungen = hatLandVersion(pfad) ? freigegebeneLaender(pfad) : [];
   const alternates =
@@ -342,13 +399,10 @@ export const VergleichsSeite = ({
   /* Ist jeder Anbieter ohne rotes Zins-Merkmal gerankt, steht die Liste in der Reihenfolge der
      Rangfolge und jede Spalte trägt ihren Platz. Sonst bleibt es alphabetisch. */
   const rang =
-    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe }) : null;
-  /* DACH1: Länderlisten mit fester Rangfolge (`reihenfolge` in src/data/land/). Platz und Nummer 1 kommen aus
-     `festeOrdnung`, die Note nur, wenn sie in dieser Reihenfolge absteigt. */
-  const fest =
-    !beispiel && eigeneListe?.reihenfolge && kategorie
-      ? festeOrdnung(anbieter, eigeneListe.reihenfolge, kategorie, rang)
-      : null;
+    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe, ...(eigeneListe && !beispiel && land === "at" ? { land: "at" as const } : {}) }) : null;
+  /* Länderlisten (Österreich, Schweiz): Platz und Nummer 1 kommen aus `festeOrdnung`, das seit 07.12.2026 die Reihenfolge der Formel nimmt
+     (Regel 20, kein Wert von Hand, kein Partnerlink), die Note nur, wenn sie in dieser Reihenfolge absteigt. `reihenfolge` in src/data/land/ wird nicht mehr gelesen. */
+  const fest = !beispiel && eigeneListe && kategorie ? festeOrdnung(anbieter, kategorie, rang) : null;
   const sieger = fest
     ? ohneNummerEins
       ? null
@@ -400,6 +454,22 @@ export const VergleichsSeite = ({
     return { ...a, werte };
   };
   const siegerAnzeige = sieger ? zeige(sieger) : null;
+  /* SEO107: Der Satz „Vorn liegt …“ nur für Deutschland (`land === "de"`); die Länder bauen ihn nie, sonst stünde dort die deutsche Nummer 1. */
+  /* B4b: der erste Platz der ungefilterten Liste, wie er oben in der Liste steht (Nummer 1 zuerst, sonst Platz 1). */
+  const ersterPlatz = sieger ?? (platz ? (anbieter.find((a) => platz.get(a.id) === 1) ?? null) : null);
+  const vornSatz = land === "de" && !beispiel && vorn && ersterPlatz ? vorn(ersterPlatz) : null;
+  const einleitung =
+    land === "de" ? (
+      typeof einleitungDe === "function" ? einleitungDe(vornSatz) : einleitungDe
+    ) : eigeneListe?.einleitung && !beispiel ? (
+      <>
+        {eigeneListe.einleitung.map((satz) => (
+          <p key={satz}>{satz.replace("{anzahl}", String(anbieter.length))}</p>
+        ))}
+      </>
+    ) : (
+      <p>{LAND_SPRACHE[land].einleitung}</p>
+    );
   /* Ein Platz je Haus: Häuser in der Reihenfolge ihres besten Tarifs, die Plätze zählen die Häuser. */
   const gruppen = einPlatzJeHaus ? nachHaus(sortiert) : null;
   const hauptListe = gruppen ? gruppen.map((g) => g.haupt) : sortiert;
@@ -475,7 +545,7 @@ export const VergleichsSeite = ({
           faq,
           stand: seitenStand,
           autor: true,
-          anbieter: spalten.map((sp) => sp.anbieter),
+          anbieter: spalten.map((sp) => ({ name: sp.anbieter, url: anbieterAdresse(sp.link) })),
         })}
         brotkrumen={[
           { name: "Vergleiche", path: landPfad("/vergleiche", land) },
@@ -483,7 +553,7 @@ export const VergleichsSeite = ({
         ]}
       />
 
-      <div className={`container flex flex-col py-6 md:py-10 ${RASTER} ${kopfOhneKasten ? "" : kopfFF ? RASTER_KOPF_FF : sieger ? RASTER_KASTEN_BREIT : ""}`}>
+      <article className={`container flex flex-col py-6 md:py-10 ${RASTER} ${kopfOhneKasten ? "" : kopfFF ? RASTER_KOPF_FF : sieger ? RASTER_KASTEN_BREIT : ""}`}>
         <div className={sieger ? KOPF_LINKS : BREIT}>
           {hatLandVersion(pfad) ? (
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -522,7 +592,7 @@ export const VergleichsSeite = ({
               <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
               <p className="text-[15px] leading-snug">
                 <AutorName />
-                <span className="text-muted-foreground">Aktualisiert am: {datumLang(seitenStand)}</span>
+                <span className="text-muted-foreground">Aktualisiert am: <time dateTime={isoDatum(seitenStand)}>{datumLang(seitenStand)}</time></span>
               </p>
             </div>
           </header>
@@ -597,7 +667,7 @@ export const VergleichsSeite = ({
                 <img src={eliasAutor} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
                 <p className="text-[16px] leading-snug">
                   <AutorName />
-                  <span className="text-muted-foreground">Aktualisiert am: {datumLang(seitenStand)}</span>
+                  <span className="text-muted-foreground">Aktualisiert am: <time dateTime={isoDatum(seitenStand)}>{datumLang(seitenStand)}</time></span>
                 </p>
               </div>
             </>
@@ -618,7 +688,6 @@ export const VergleichsSeite = ({
               anbieter={siegerAnzeige ?? sieger}
               zeilen={zeilen}
               einheit={einheit}
-              linkVorrang={kategorie ? LINK_VORRANG.has(kategorie) : false}
               spalte={baueSpalten([siegerAnzeige ?? sieger], zeilen, kategorie)[0]}
               auszeichnung={nummerEinsText}
               note={noteVon?.get(sieger.id) ?? null}
@@ -674,7 +743,7 @@ export const VergleichsSeite = ({
           {land === "de" && (
           <p className="mt-5 text-[15px]">
             <Link
-              to="/vergleiche/methodik"
+              to={methodikLink(pfad)}
               className="font-semibold text-primary hover:underline"
             >
               So entsteht die Bewertung
@@ -735,7 +804,12 @@ export const VergleichsSeite = ({
                 <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
               </span>
             </summary>
-            <p className="mt-1.5 leading-relaxed">{quellenKurz.rest}</p>
+            {/* SEO117 R2 (Semrush „Absätze zu lang“, /at/vergleich/girokonto: 219 Wörter in einem Absatz): der Rest steht in Absätzen zu je rund 45 Wörtern, geteilt an Satzenden. */}
+            {absaetze(quellenKurz.rest).map((a, i) => (
+              <p key={i} className={`${i === 0 ? "mt-1.5" : "mt-2"} leading-relaxed`}>
+                {a}
+              </p>
+            ))}
           </details>
         ) : (
           <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
@@ -751,7 +825,7 @@ export const VergleichsSeite = ({
           {land === "de" && (
             <>
               {" "}
-              <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+              <Link to={methodikLink(pfad)} className="font-semibold text-primary hover:underline">
                 So bewerten wir
               </Link>
             </>
@@ -762,10 +836,10 @@ export const VergleichsSeite = ({
             daneben ein Partnerknopf steht (Girokonto, Geschäftskonto, auch Länderseiten), der Warnhinweis in Textgröße. */}
         {(kategorie === "girokonto" || kategorie === "geschaeftskonto") && <KreditWarnung className={`${BREIT} mt-3`} />}
 
-        {zusatz && <div className={`${AM_ENDE} ${BREIT}`}>{zusatz}</div>}
+        {zusatz && <section className={`${AM_ENDE} ${BREIT}`}>{zusatz}</section>}
 
         {ratgeber ? (
-          <div className={`${AM_ENDE} ${BREIT}`}>{ratgeber}</div>
+          <section className={`${AM_ENDE} ${BREIT}`}>{ratgeber}</section>
         ) : faq.length === 0 ? null : (
         <section className={`${AM_ENDE} ${BREIT} mt-14 max-w-3xl`}>
           <h2 className="text-2xl font-bold text-foreground">Häufige Fragen</h2>
@@ -776,7 +850,7 @@ export const VergleichsSeite = ({
                   {item.frage}
                 </AccordionTrigger>
                 <AccordionContent forceMount className="text-[15px] leading-relaxed text-muted-foreground">
-                  {item.antwort}
+                  <FaqAntwort text={item.antwort} />
                 </AccordionContent>
               </AccordionItem>
             ))}
@@ -809,7 +883,7 @@ export const VergleichsSeite = ({
         >
           {schluss}
         </p>
-      </div>
+      </article>
     </main>
   );
 };

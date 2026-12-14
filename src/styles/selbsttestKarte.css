@@ -1,0 +1,18 @@
+/*
+ * Selbsttest-Karte im Beitrag (Aufruf „match“, SEO104): die Schrift des Selbsttests wie vor dem Update c60f4be
+ * (Elias SEO103-04: „dieses Dicke, das war davor nicht“): Inter, Frage 400, Antworten 500. Der Test selbst lädt Inter über
+ * halalFinanzCheck.css, das nur auf /check hängt; die Karte im Beitrag braucht dieselbe Schrift unter eigenem Namen,
+ * damit nichts anderes im Beitrag die Schrift wechselt.
+ */
+@font-face {
+  font-family: "Inter Karte";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+.selbsttest-karte {
+  font-family: "Inter Karte", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

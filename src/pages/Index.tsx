@@ -9,7 +9,6 @@ import {
   Coins,
   Globe,
   LineChart,
-  Percent,
   PiggyBank,
   Repeat,
   Sparkles,
@@ -29,6 +28,7 @@ import OsWelt, { OS_GRUND } from "@/components/OsWelt";
 import guideVorschau from "@/assets/halal-starter-guide-vorschau.webp";
 import { MIT_OS } from "@/config/phase";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
+import { DIENST_META } from "@/data/dienstleistung";
 
 import eliasCutout from "@/assets/elias-freigestellt.webp";
 import rechnerRender from "@/assets/rechner-v2.webp";
@@ -50,23 +50,24 @@ import rechnerRender from "@/assets/rechner-v2.webp";
    Edelmetalle, dann kommt Geschäft, dann kommt ETF-Sparplan und dann kommt Krypto. Das sind die 6.“): sechs Vergleiche in seiner
    Reihenfolge, am Laptop zwei Reihen zu drei. Am Handy die ersten vier in derselben Reihenfolge, ETF-Sparplan und Krypto unter
    „Alle Vergleiche“ (VS5-06: am Handy vier). Ersetzt die Reihenfolge aus VG2. */
+/* SEO106 (Linkplan, Zeilen „Startseite, Kacheln Vergleiche“): die Kacheln tragen das Zielwort der Zielseite statt eines Worts. */
 const categories = [
-  { label: "Depot", icon: LineChart, to: "/vergleich/depot", handy: "max-md:order-1" },
-  { label: "Girokonto", icon: Wallet, to: "/vergleich/girokonto", handy: "max-md:order-2" },
-  { label: "Edelmetalle", icon: Coins, to: "/vergleich/edelmetalle", handy: "max-md:order-3" },
-  { label: "Geschäftskonto", icon: Briefcase, to: "/vergleich/geschaeftskonto", handy: "max-md:order-4" },
-  { label: "ETF-Sparplan", icon: Repeat, to: "/vergleich/etf-sparplan", handy: "max-md:hidden" },
-  { label: "Krypto", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },
+  { label: "Halal Depot", icon: LineChart, to: "/vergleich/depot", handy: "max-md:order-1" },
+  { label: "Halal Girokonto", icon: Wallet, to: "/vergleich/girokonto", handy: "max-md:order-2" },
+  { label: "Edelmetalle kaufen", icon: Coins, to: "/vergleich/edelmetalle", handy: "max-md:order-3" },
+  { label: "Geschäftskonto Vergleich", icon: Briefcase, to: "/vergleich/geschaeftskonto", handy: "max-md:order-4" },
+  { label: "ETF Sparplan Vergleich", icon: Repeat, to: "/vergleich/etf-sparplan", handy: "max-md:hidden" },
+  { label: "Krypto-Börsen", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },
 ];
 
-/** Acht Rechner, jeder mit eigener Seite. Kein Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Sakat Rechner neu … dieses Neu kann weg“). */
+/** Sieben Rechner, jeder mit eigener Seite. Kein Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Sakat Rechner neu … dieses Neu kann weg“). */
 const calculators = [
-  { title: "Zakat-Rechner", to: "/zakat-rechner", icon: Calculator },
+  { title: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator },
   { title: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
   { title: "Auswanderungs\u00ADrechner", to: "/auswanderungsrechner", icon: Globe },
-  { title: "Dividenden reinigen", to: "/bereinigungsrechner", icon: Sparkles },
+  // K-Korr4 (Prüfung 5, S9): ein Name je Seite, wie Menü, H1 und /rechner; „Dividenden reinigen“ ist der Beitrag /blog/ertraege-reinigen.
+  { title: "Bereinigungsrechner", to: "/bereinigungsrechner", icon: Sparkles },
   { title: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank },
-  { title: "Kreditkosten\u00ADrechner", to: "/kreditkostenrechner", icon: Percent },
   { title: "Sparzielrechner", to: "/sparzielrechner", icon: Target },
   { title: "Inflationsrechner", to: "/inflationsrechner", icon: TrendingDown },
 ];
@@ -79,18 +80,21 @@ const calculators = [
  * VG24-02 (Elias 03.12.2026: „Da dieses Neue kannst du machen bei denen die am beliebtesten sein könnten. KT Bank und vielleicht
  * sowas wie Trade Republic alternativ meinetwegen. Und das sind die vorderen.“): der KT-Bank-Beitrag (Bestes Bankkonto für
  * Muslime) und Trade Republic Alternative ganz vorn und nur sie mit „Neu“, alle anderen ohne.
- * TEIL-RELEASE 03.12.2026 (Elias VG24-09: „alles außer SEO droppen“): die neuen Beiträge (KT Bank, TR Alternative, Scalable vs
- * Trade Republic) sind aus dem Release, also hier raus und ohne „Neu“; sie kommen mit dem SEO-Release zurück.
  */
 const BESTE_BEITRAEGE = [
+  // SEO106 B4a: die Bank-Seite ersetzt den nie live gegangenen Beitrag „Bestes Bankkonto für Muslime“ an derselben Stelle.
+  "islamische-bank-deutschland",
+  "trade-republic-halal",
   "halal-etfs",
+  // SEO106 B7: „scalable-capital-vs-trade-republic“ zurückgestellt (src/data/zurueckgestellt.ts).
   "girokonto-ohne-zinsen",
   "halal-gold-kaufen",
   "sind-aktien-halal",
   "ist-bitcoin-halal",
-  "halal-kredit-ohne-zinsen",
+  // SEO106 (Linkplan): Startseite und Guide zielen auf „halal investieren“, die Startseite verlinkt den Guide mit dem Wort (ENDSYSTEM R7.4).
+  "halal-investieren",
 ];
-const NEU = new Set<string>();
+const NEU = new Set(["islamische-bank-deutschland", "trade-republic-halal"]);
 const wissenKarten: WissenKarte[] = [
   ...BESTE_BEITRAEGE.flatMap((slug) => {
     const b = beitragBySlug(slug);
@@ -177,10 +181,13 @@ const Index = () => {
     return () => window.clearTimeout(t);
   }, []);
   return (
-  <>
+  <main>
     <Seo
-      title="Halal investieren in Deutschland | finanzmuslim"
-      description="Halal investieren in Deutschland: geprüfte Anlagen, Rechner und Vergleiche. Finde heraus, welches Depot ohne Zinsgeschäft arbeitet."
+      /* SEO108 (Bericht data/seo/seo108/bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ trägt nur noch /blog/halal-investieren.
+         Die Startseite holt ihre Klicks über die Marke („finanzmuslim“ 360 Einblendungen, Platz 1; November 41 von 87 Klicks), darum Marke vorn. */
+      /* SEO116 S1 (Elias 08.12.2026: „ganz klar definieren, was wir anbieten“): Title und Meta sagen, dass finanzmuslim ein Vergleichsportal ist; Semrush: Dienstleister-Seiten werden am häufigsten zitiert. */
+      title="finanzmuslim: Finanzvergleich für Muslime (Depot, Girokonto)"
+      description={DIENST_META}
       path="/"
       jsonLd={startseiteJsonLd}
     />
@@ -224,7 +231,6 @@ const Index = () => {
                     Selbsttest starten
                     <ArrowRight className="h-5 w-5" aria-hidden />
                   </Aufruf>
-                  <p className="text-[15px] font-medium text-muted-foreground max-sm:w-full max-sm:text-center">Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.</p>
                 </div>
               )}
             </div>
@@ -323,7 +329,7 @@ const Index = () => {
             to="/vergleiche"
             className="max-md:order-5 flex min-h-[48px] items-center justify-center gap-1 text-[16px] font-bold text-primary md:hidden"
           >
-            Alle Vergleiche
+            Alle Vergleiche im Überblick
             <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </div>
@@ -513,7 +519,7 @@ const Index = () => {
         </div>
       </section>
     </div>
-  </>
+  </main>
   );
 };
 

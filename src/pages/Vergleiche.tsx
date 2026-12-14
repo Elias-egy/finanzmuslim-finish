@@ -15,9 +15,11 @@ import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
 import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
+import { vergleicheMeta } from "@/data/dienstleistung";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 import { ANZAHL_APPS, ANZAHL_HALAL_ANLAGEN, ANZAHL_STEUERPROGRAMME, zahlwort } from "@/data/anzahlen";
+import StartAnker from "@/components/StartAnker";
 
 type Vergleich = { name: string; desc: string; icon: LucideIcon; to?: string };
 type Gruppe = { titel: string; eintraege: Vergleich[] };
@@ -26,12 +28,13 @@ type Gruppe = { titel: string; eintraege: Vergleich[] };
    im Vault): acht Vergleiche oben, sortiert nach Nähe zur Eröffnung. Halal-Aktien-Apps und Steuersoftware brachten keinen
    Abschluss und stehen klein unter „Weitere Vergleiche“ („Dann kommt das halt später erst“). */
 /* VG2 (Elias 23.11.2026: „Geschäftskonto könnte aber noch ganz oben sein.“): Geschäftskonto ganz oben. */
+/* SEO106 (Linkplan, Zeilen „Übersicht“): Kachelnamen mit dem Zielwort der Zielseite. Der Name ist auch der Schlüssel in DESC_LAND. */
 const gruppen: Gruppe[] = [
   {
     titel: "Für Selbstständige",
     eintraege: [
       {
-        name: "Geschäftskonto-Vergleich",
+        name: "Geschäftskonto Vergleich",
         desc: "Finde das Geschäftskonto ohne Zins, ohne Dispo und mit Karte ohne Kredit.",
         icon: Briefcase,
         to: "/vergleich/geschaeftskonto",
@@ -42,19 +45,19 @@ const gruppen: Gruppe[] = [
     titel: "Investieren",
     eintraege: [
       {
-        name: "Depot-Vergleich",
+        name: "Halal Depot Vergleich",
         desc: "Finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
         icon: LineChart,
         to: "/vergleich/depot",
       },
       {
-        name: "ETF-Sparplan",
+        name: "ETF Sparplan Vergleich",
         desc: "Jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
         icon: Repeat,
         to: "/vergleich/etf-sparplan",
       },
       {
-        name: "Edelmetalle",
+        name: "Edelmetalle kaufen im Depot",
         desc: "Finde das Depot, in dem du Gold und Silber zinsfrei kaufst.",
         icon: Coins,
         to: "/vergleich/edelmetalle",
@@ -77,7 +80,7 @@ const gruppen: Gruppe[] = [
     titel: "Konto",
     eintraege: [
       {
-        name: "Girokonto-Vergleich",
+        name: "Halal Girokonto Vergleich",
         desc: "Finde das Konto ohne Zins, ohne Dispo und mit Karte ohne Kredit.",
         icon: Banknote,
         to: "/vergleich/girokonto",
@@ -114,10 +117,14 @@ const bewertung = [
  * DACH1 Prüfung 2 (S-8, S-9): In Österreich zählt im Edelmetall-Vergleich nur Gold, und „Dispo“ heißt dort Überziehung.
  * Kacheltexte, die im Land anders lauten, nach Name der Kachel.
  */
+/* SEO117 Runde 8: Nebenwörter der österreichischen Suche im Kacheltext (Semrush AT, sichtbarkeit-landkarte 1d): „broker vergleich österreich“ 590,
+   „etf sparplan österreich“ 170, „gold kaufen österreich“ 2.900, „girokonto österreich“ 140. Kachelname bleibt (Linkplan SEO106). */
 const DESC_LAND: Partial<Record<Land, Record<string, string>>> = {
   at: {
-    Edelmetalle: "Finde das Depot, in dem du Gold zinsfrei kaufst.",
-    "Girokonto-Vergleich": "Finde das Konto ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
+    "Halal Depot Vergleich": "Broker-Vergleich für Österreich: finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
+    "ETF Sparplan Vergleich": "ETF-Sparplan in Österreich: jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
+    "Edelmetalle kaufen im Depot": "Finde das Depot, in dem du in Österreich Gold zinsfrei kaufst.",
+    "Halal Girokonto Vergleich": "Finde das Girokonto in Österreich ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
   },
 };
 
@@ -173,14 +180,23 @@ const Vergleiche = () => {
   return (
   <main className="bg-background">
     <Seo
-      title={land === "de" ? "Halal Depot, Konto und Börse im Vergleich | finanzmuslim" : `Halal Depot, Konto und Börse im Vergleich (${LAENDER[land].name}) | finanzmuslim`}
-      description={
-        land === "de"
-          ? "Vergleiche Depots, Girokonten, Krypto-Börsen, Edelmetalle und Screening-Apps nach Halal-Merkmalen: ohne Zinsen nutzbar, geprüfte Anlagen und Kosten."
-          : `Vergleiche Depots, Girokonten, Krypto-Börsen und Edelmetalle für ${LAENDER[land].mitArtikel} nach Halal-Merkmalen: ohne Zinsen nutzbar, geprüfte Anlagen und Kosten.`
-      }
+      /* SEO115 M9 und Soll 8 (80-20-upgrades.md): kein „Halal Depot“ vorn, das Wort gehört /vergleich/depot; Länder unter 60 Zeichen. */
+      title={land === "de" ? "Alle Vergleiche: Depot, Girokonto, Gold | finanzmuslim" : `Alle Vergleiche für ${LAENDER[land].mitArtikel} | finanzmuslim`}
+      /* SEO116 S1 und S4: Die Beschreibung sagt, was wir anbieten (Semrush: Dienstleister-Seiten werden am häufigsten zitiert). */
+      description={vergleicheMeta(land)}
       path={landPfad("/vergleiche", land)}
       noindex={leer}
+      /* SEO116 S4: hreflang de-DE und de-AT, wo es die Gegenstücke gibt (Deutschland und Österreich); jede Seite nennt sich selbst, x-default ist Deutschland.
+         Die Schweiz hat keinen fertigen Vergleich und steht nicht darin. */
+      alternates={
+        land !== "ch" && landHatFreigegebenes("at")
+          ? [
+              { hreflang: LAENDER.de.hreflang, path: landPfad("/vergleiche", "de") },
+              { hreflang: LAENDER.at.hreflang, path: landPfad("/vergleiche", "at") },
+              { hreflang: "x-default", path: landPfad("/vergleiche", "de") },
+            ]
+          : undefined
+      }
       locale={LAENDER[land].hreflang.replace("-", "_")}
       brotkrumen={[{ name: "Vergleiche", path: landPfad("/vergleiche", land) }]}
     />
@@ -188,7 +204,7 @@ const Vergleiche = () => {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hidden hover:text-primary sm:inline">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden />
         <span className="text-foreground">Vergleiche</span>
@@ -202,6 +218,14 @@ const Vergleiche = () => {
           Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen. Was zählt, ist nicht
           nur der Preis, sondern ob das Produkt zu deinem Glauben passt.
         </p>
+        {/* SEO117 Runde 9 (Semrush On Page SEO Checker /at/vergleiche: „konto österreich eröffnen“, „konto eröffnen“, „online eröffnen“): Aussage wie in den
+            Vergleichen für Österreich („die du mit Wohnsitz in Österreich eröffnen kannst“, „mit einem gültigen Ausweis und einer Adresse in Österreich“). */}
+        {land === "at" && (
+          <p className="mt-3 text-[17px] text-muted-foreground">
+            Ein Konto in Österreich eröffnen: Jedes Girokonto und Depot hier kannst du mit Wohnsitz in Österreich eröffnen. Du brauchst einen gültigen
+            Ausweis, die Bestätigung läuft meist online über die Kamera deines Smartphones.
+          </p>
+        )}
         {land === "de" && (
         <Link
           to="/check?quelle=quiz"

@@ -16,12 +16,19 @@ import "@/styles/checkErgebnis.css";
  */
 type Props = { e: LandErgebnis; onNeu: () => void; bereit: boolean };
 
-const Knopf = ({ link, text }: { link: string; text: string }) => (
-  <a href={link} className="hc-btn hc-erg-btn">
-    {text}*
-    <ArrowRight className="hc-pfeil" aria-hidden />
-  </a>
-);
+/** Mit Partnerlink der Knopf mit Stern; ohne (Regel 20) ein normaler Link „Zu {Name}“ zur Website, ohne Stern, ohne /out/, `rel="nofollow noopener"`. */
+const Knopf = ({ link, text, partner, name }: { link: string; text: string; partner: boolean; name: string }) =>
+  partner ? (
+    <a href={link} className="hc-btn hc-erg-btn">
+      {text}*
+      <ArrowRight className="hc-pfeil" aria-hidden />
+    </a>
+  ) : (
+    <a href={link} target="_blank" rel="nofollow noopener" data-normaler-link className="hc-btn hc-erg-btn">
+      {`Zu ${name}`}
+      <ArrowRight className="hc-pfeil" aria-hidden />
+    </a>
+  );
 
 const CheckErgebnisLand = ({ e, onNeu, bereit }: Props) => {
   const a = e.anbieter;
@@ -51,7 +58,7 @@ const CheckErgebnisLand = ({ e, onNeu, bereit }: Props) => {
           </div>
           <Haken zeilen={e.vorteile} />
           <div className="hc-erg-knopfzeile">
-            <Knopf link={e.link} text={e.knopf} />
+            <Knopf link={e.link} text={e.knopf} partner={e.partner} name={a.name} />
           </div>
         </div>
       </article>
@@ -75,10 +82,17 @@ const CheckErgebnisLand = ({ e, onNeu, bereit }: Props) => {
                   ))}
                 </ul>
                 <div className="hc-auch-fuss">
-                  <a href={e.auchGut.link} className="hc-auch-btn">
-                    {e.auchGut.knopf}*
-                    <ArrowRight className="hc-pfeil" aria-hidden />
-                  </a>
+                  {e.auchGut.partner ? (
+                    <a href={e.auchGut.link} className="hc-auch-btn">
+                      {e.auchGut.knopf}*
+                      <ArrowRight className="hc-pfeil" aria-hidden />
+                    </a>
+                  ) : (
+                    <a href={e.auchGut.link} target="_blank" rel="nofollow noopener" data-normaler-link className="hc-auch-btn">
+                      {`Zu ${e.auchGut.anbieter.name}`}
+                      <ArrowRight className="hc-pfeil" aria-hidden />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -103,12 +117,12 @@ const CheckErgebnisLand = ({ e, onNeu, bereit }: Props) => {
         </span>
         <h2 className="hc-erg-h3">Jetzt bei {a.name} eröffnen</h2>
         <div className="hc-wb-cta">
-          <Knopf link={e.link} text={`Bei ${a.name} eröffnen`} />
-          <span className="hc-wb-werbung">Werbung</span>
+          <Knopf link={e.link} text={`Bei ${a.name} eröffnen`} partner={e.partner} name={a.name} />
+          {e.partner && <span className="hc-wb-werbung">Werbung</span>}
         </div>
       </section>
 
-      <p className="hc-werbung">{WERBEHINWEIS}</p>
+      {(e.partner || e.auchGut?.partner) && <p className="hc-werbung">{WERBEHINWEIS}</p>}
       <button type="button" onClick={onNeu} className="hc-neu hc-neu--klein">
         Check neu starten
       </button>

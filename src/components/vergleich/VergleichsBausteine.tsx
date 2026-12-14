@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Info, Minus, Star, TriangleAlert, X } from "lucide-react";
+import { Check, Copy, Info, Minus, TriangleAlert, X } from "lucide-react";
 import { dealFuer, schildText } from "@/data/deals";
 import { FLATEX_VERZICHT, WECHSEL_UNTERLAGEN } from "@/data/wechselUnterlagen";
 import { flatexWertHinweis, istFlatexLink, FLATEX_RISIKO } from "@/data/flatexHinweise";
 import { ereignis } from "@/lib/messung";
 import { sterne } from "@/lib/anzeigeNote";
 import { Link } from "react-router-dom";
+import type { NormalerLink } from "@/lib/anbieterZiel";
 import {
   KEINE_ANGABE,
   einzelheiten,
@@ -41,14 +42,17 @@ export const Sterne = ({ note }: { note: number | null }) => {
     {[0, 1, 2, 3, 4].map((i) => {
       const anteil = Math.min(1, Math.max(0, voll - i));
       return (
-        <span key={i} className="relative inline-block h-4 w-4">
-          <Star className="absolute inset-0 h-4 w-4 text-muted-foreground/35" />
+        <span key={i} className="fm-stern-platz">
+          {/* SEO106 K3: Stern als CSS-Maske (.fm-stern in index.css) statt <svg>, gleiche Form und Farbe, im Markup nur ein leeres span.
+              K3b: Lage, Größe und Farbe als Bauteil-Klassen (.fm-stern-platz: relative inline-block h-4 w-4; .fm-stern-leer: absolute
+              inset-0 h-4 w-4 text-muted-foreground/35; .fm-stern-gelb: block h-4 w-4 text-warning). */}
+          <span className="fm-stern fm-stern-leer" />
           {anteil > 0 && (
             <span
               className="absolute inset-0 overflow-hidden"
               style={{ width: `${anteil * 100}%` }}
             >
-              <Star className="h-4 w-4 fill-warning text-warning" />
+              <span className="fm-stern fm-stern-voll fm-stern-gelb" />
             </span>
           )}
         </span>
@@ -217,8 +221,14 @@ export const AngebotsKnopf = ({
   abgeraten = false,
   klein = false,
   inTabelle = false,
+  normal = null,
 }: {
   link?: string;
+  /**
+   * Anbieter ohne Partnerlink auf Platz 1 oder 2 (Regel 20, 07.12.2026): normaler Link auf seine Seite, „Zu {Name}“, ohne Stern, ohne „Werbung“.
+   * Gilt nur, wenn `link` fehlt.
+   */
+  normal?: NormalerLink | null;
   breit?: boolean;
   /** Tabelle am Laptop: der Knopf ist überall gleich groß, der Risikohinweis von flatex steht in Zellgröße (13 px) klein darunter. */
   inTabelle?: boolean;
@@ -231,10 +241,23 @@ export const AngebotsKnopf = ({
      Zustaenden gleich hoch ist und der Text mittig steht. Kein z-index:
      der Knopf bleibt in seiner Zelle und laeuft beim Scrollen unter der
      klebenden Kopfzeile durch, statt sie zu uebermalen. */
-  const basis =
-    `flex ${klein ? "min-h-[44px] text-[15px]" : "min-h-[52px] text-[14px]"} w-full shrink-0 items-center justify-center rounded-lg px-3 text-center font-bold leading-tight`;
+  /* SEO106 K3b: .fm-knopf (index.css) trägt den festen Teil: flex w-full shrink-0 items-center justify-center text-center.
+     Größe, Abstand und Schrift bleiben Utilities, weil die Varianten darunter sie überschreiben; rounded-lg bleibt für die Druckfassung. */
+  const basis = `fm-knopf ${klein ? "min-h-[44px] text-[15px]" : "min-h-[52px] text-[14px]"} rounded-lg px-3 font-bold leading-tight`;
   /* Ohne Partnerlink wie bei Finanzfluss: derselbe Knopf, blass und nicht klickbar,
      mit dem Hinweis, dass man das Angebot beim Anbieter selbst abschließt. */
+  if (!link && !abgeraten && normal) {
+    return (
+      <a
+        href={normal.href}
+        target="_blank"
+        rel="nofollow noopener"
+        className={`${basis} bg-primary text-primary-foreground transition-colors hover:bg-primary-hover`}
+      >
+        Zu {normal.name}
+      </a>
+    );
+  }
   if (!link && !abgeraten) {
     return (
       <button

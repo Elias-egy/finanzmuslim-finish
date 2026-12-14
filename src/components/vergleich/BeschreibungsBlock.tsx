@@ -36,7 +36,7 @@ export const BeschreibungsBlock = ({
   abschnitte: BeschreibungsAbschnitt[];
   kriterienTitel: string;
   kriterien: Array<{ titel: string; text: ReactNode }>;
-  faq: Array<{ frage: string; antwort: string }>;
+  faq: Array<{ frage: string; antwort: string; weiter?: { to: string; text: string } }>;
   nummerEins?: RohAnbieter | null;
   auszeichnung?: string;
   /** Link „So entsteht die Bewertung“. Länderseiten setzen `false`: die Methodik zählt deutsch (DACH1 Prüfung 2, S-7). */
@@ -80,6 +80,14 @@ export const BeschreibungsBlock = ({
                 </AccordionTrigger>
                 <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">
                   {item.antwort}
+                  {item.weiter && (
+                    <>
+                      {" "}
+                      <Link to={item.weiter.to} className="font-semibold text-primary hover:underline">
+                        {item.weiter.text}
+                      </Link>
+                    </>
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}

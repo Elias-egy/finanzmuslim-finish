@@ -12,6 +12,7 @@ import {
   RH2,
   RH3,
   RHinweis,
+  RKurzGesagt,
   RListe,
   RTabelle,
   RText,
@@ -50,6 +51,16 @@ import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { FussnoteZeile } from "./VergleichsBausteine";
+import { KiFragen, kiEintraege } from "./KiFragen";
+import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
+import { FaqAntwort } from "./FaqAntwort";
+import { depotKiFragen } from "@/data/kiFragen";
+import { beitragName } from "@/data/wissenBeitraege";
+import { depotKurzGesagt, depotPasstZuReihe, depotWasPasst } from "@/data/zitierbar";
+import { normalerLink } from "@/lib/anbieterZiel";
+
+/* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 3, 15, 48), nach „Was ist ein Depot?“. */
+const KI_FRAGEN = depotKiFragen();
 
 /** flatex (financeAds, 30.11.2026): unter „ohne Depotgebühr“ und „ETF-Sparplan 0 €“ die Pflichtzeile, bei allen anderen nur der Wert. */
 const mitFussnote = (anbieterId: string, key: string, wert: string) => {
@@ -72,13 +83,18 @@ const mitFussnote = (anbieterId: string, key: string, wert: string) => {
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-depots", titel: "Die besten Halal-Depots 2026" },
   { id: "was-ist-ein-depot", titel: "Was ist ein Depot?" },
+  ...kiEintraege(KI_FRAGEN),
+  zinsCheckEintrag("Depots"),
   { id: "worauf-achten", titel: "Worauf achtest du als Muslim beim Depot?" },
   { id: "broker-vergleich", titel: "Welcher Broker passt?" },
   ...depotVorn.slice(0, 3).map((a) => ({ id: `broker-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
+  { id: "halal-broker", titel: "Halal Broker: Depot oder CFD-Konto?" },
   { id: "passendes-depot", titel: "Welches Depot passt zu dir?" },
   { id: "halal-anlagen-kaufen", titel: "Halal-ETFs, Sukuk und Gold kaufen" },
   { id: "depot-kosten", titel: "Depot-Kosten im Vergleich" },
   { id: "depot-sicher", titel: "Wie sicher ist dein Depot?" },
+  // SEO117 R4 Prüfung A: H2 bleibt „So eröffnest du dein Depot“. „depot eröffnen“ (2.400) wird Hauptwort der geplanten Seite /blog/depot-eroeffnen
+  // (Vault data/seo/seo117/writer/depot-eroeffnen-fassung.md: „Hauptwort zieht auf die neue Seite um“); hier nur einmal im Satz, kein Wort auf zwei Seiten (Regelbuch Nie).
   { id: "depot-eroeffnen", titel: "So eröffnest du dein Depot" },
   { id: "depot-wechseln", titel: "Depot wechseln oder kündigen" },
   { id: "filialbank-direktbank-neobroker", titel: "Filialbank, Direktbank oder Neobroker?" },
@@ -94,12 +110,15 @@ const EINTRAEGE: RatgeberEintrag[] = [
 const reihe = (namen: string[]) =>
   namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
 
+// SEO106 (Linkplan, Zeilen „Unsere Vergleiche“): Geschäftskonto und ETF-Sparplan fehlten in der Liste.
 const VERGLEICHE = [
   { to: "/vergleich/girokonto", name: ANKER_VERGLEICH["/vergleich/girokonto"] },
+  { to: "/vergleich/etf-sparplan", name: ANKER_VERGLEICH["/vergleich/etf-sparplan"] },
   { to: "/vergleich/edelmetalle", name: ANKER_VERGLEICH["/vergleich/edelmetalle"] },
+  { to: "/vergleich/geschaeftskonto", name: ANKER_VERGLEICH["/vergleich/geschaeftskonto"] },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
-  { to: "/vergleich/screening-apps", name: "Halal-Aktien prüfen: die Apps im Vergleich" },
+  { to: "/vergleich/screening-apps", name: "Halal Aktien prüfen 2026: die Apps im Vergleich" },
 ];
 
 export const DepotRatgeber = ({
@@ -130,6 +149,8 @@ export const DepotRatgeber = ({
         Kannst du ein Depot ohne Zinsen führen, und wie viele Halal-Anlagen kaufst du dort? Dazu kommen die Kosten.
       </RText>
       <RText>{depotOhneZinsenSatz()}</RText>
+      {/* SEO115 U1: „Kurz gesagt“ wie beim Geschäftskonto, je Punkt eine Zahl aus den Daten (src/data/zitierbar.ts). */}
+      <RKurzGesagt punkte={depotKurzGesagt()} />
       {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So eröffnest du dein Halal-Depot“ hin, als H3 mit VideoObject im Schema,
           ohne Marke oder mit der aktuellen Nummer 1 (SEO83-03: kein Video zu einem Anbieter, der nicht vorn liegt). Zweiter Platz: unter „So eröffnest du dein Depot“. */}
 
@@ -141,11 +162,11 @@ export const DepotRatgeber = ({
         du kaufst. Dorthin kommt es zurück, wenn du verkaufst.
       </RText>
       <RText>
-        Auf dieses Verrechnungskonto schaust du als Muslim genau. Worauf noch, steht im nächsten Abschnitt.
+        Auf dieses Verrechnungskonto schaust du als Muslim genau, denn dort zahlen viele Broker Zinsen. Worauf noch, steht im nächsten Abschnitt.
       </RText>
       <RHinweis titel="Depot und Broker meinen hier dasselbe">
         Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum
-        vergleichen wir sie zusammen.
+        vergleichen wir sie zusammen. Wer den besten Broker sucht, sucht also auch das beste Depot.
       </RHinweis>
       <RText>
         Ein Depot kostet dich bei den meisten Anbietern nichts. Bei {depotGebuehrFrei} der {depotAnzahl} Depots in unserem
@@ -167,6 +188,11 @@ export const DepotRatgeber = ({
       {/* SEO96, Elias VG19-04: „Unten den Blog, das macht dann die SEO Session.“ und zu Österreich „Jetzt nur noch das mit Halal und so, ne? …
           Also wir dürfen es nicht nachmachen von Finanzfluss, aber relativ ähnliches Prinzip.“ Finanzfluss hat keinen Halal-Teil; hier steht unser
           eigener, jeder Halal-Satz mit Beleg in src/data/halalDepotSaetze.ts. Zahlen nur aus den Daten der Tabelle. */}
+      {/* B4b: Fragen, wie Leute sie einer KI stellen, nach „Was ist ein Depot?“ (die zweite H2 bleibt wie bei Finanzfluss, Test beschreibungsBlock). */}
+      <KiFragen fragen={KI_FRAGEN} />
+      {/* SEO117 Runde 2 (messung-runde2.md 5.3): der Zins-Check als Antwort-Block, Zahlen aus src/data/zinsCheck.ts. */}
+      <ZinsCheckBlock name="Depots" />
+
       <RH2 id="worauf-achten">Worauf achtest du als Muslim beim Depot?</RH2>
       <RText>
         Ein Depot ist nicht von sich aus halal. Bevor es um Kosten geht, prüfst du vier Dinge: wo dein Geld liegt, was du
@@ -184,10 +210,11 @@ export const DepotRatgeber = ({
       <RText>{KAUF_GESCHAEFT}</RText>
       <RText>{KAUF_FINANZEN}</RText>
       <RText>
-        Am einfachsten ist ein Halal-ETF. Dort hat ein Scharia-Gremium die Firmen schon geprüft, du kaufst mit einem Klick viele
-        auf einmal. Wie du eine einzelne Aktie selbst prüfst, steht im Beitrag{" "}
+        {/* SEO117 Runde 6: „scharia konforme“ (Semrush On Page SEO Checker, vergleich-depot, Semantik) als „Scharia-konforme Firmen“; „scharia-konforme etfs“ bleibt Nebenwort von /blog/halal-etf. */}
+        Am einfachsten ist ein Halal-ETF. Er enthält nur Scharia-konforme Firmen, die ein Gremium schon geprüft hat, und du kaufst mit einem
+        Klick viele auf einmal. Wie du eine einzelne Aktie selbst prüfst, steht im Beitrag{" "}
         <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
-          Sind Aktien haram?
+          {beitragName("/blog/sind-aktien-haram")}
         </Link>
         .
       </RText>
@@ -232,26 +259,77 @@ export const DepotRatgeber = ({
         );
       })}
 
-      {/* SEO82/SEO85: Das Wort „trade republic alternative“ und der Kern gehören der Kaufseite /blog/trade-republic-alternative (Kein Doppel). Hier nur der Depotübertrag und ein Link. */}
+      {/* SEO117 S1: Das Wort „trade republic alternative“ gehört der eigenen Seite /blog/trade-republic-alternative (Abgrenzung zur Halal-Seite, SEO116). Hier nur der Depotübertrag und ein Link darauf. */}
       <RH3 id="schon-trade-republic">Hast du schon Trade Republic?</RH3>
       <RHinweis titel="Der Depotübertrag ist kostenlos">
         Wechselst du innerhalb Deutschlands, ziehen deine Anlagen kostenlos ins neue Depot um. Du musst dafür nichts
         verkaufen.
       </RHinweis>
-      {/* Teil-Release 03.12.2026: die Beiträge /blog/trade-republic-alternative und /blog/scalable-capital-vs-trade-republic sind noch nicht live,
-          darum hier kein Link, sondern der Verweis auf den Vergleich selbst. */}
       <RText>
-        Welche Depots du stattdessen eröffnest, siehst du oben im Vergleich, mit Halal-ETFs, Kosten und Zinsen je Anbieter.
+        Was bei Trade Republic fehlt und welche Depots du stattdessen eröffnest, steht auf der Seite{" "}
+        <Link to="/blog/trade-republic-alternative" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/trade-republic-alternative")}
+        </Link>
+        .
       </RText>
+
+      {/*
+        SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal broker Punkte 1 bis 4): „halal broker“ als H2. Satz 1 nach der FAQ „Was ist ein Halal-Broker?“ (depotRatgeber.ts),
+        Satz 2 nach der FAQ „Gibt es beim Broker ein islamisches Konto?“ und /blog/ist-trading-haram, Abschnitt „Was ist ein islamisches Trading-Konto?“ („Darin fällt die Swap-Gebühr weg.
+        Sonst ändert sich nichts.“, „Der Hebel bleibt“); Hebelgrenze 30:1 nach ESMA (Quelle dort). Zinsen der Nr. 1 aus den Daten (zinsfreiAbStart). Neue religiöse Sätze: keine.
+      */}
+      {(() => {
+        const nr1 = depotVorn.find((a) => a.id === depotSiegerId) ?? depotVorn[0];
+        if (!nr1) return null;
+        const ohneZins = nr1.werte.zinsfreiAbStart === "gut";
+        return (
+          <>
+            <RH2 id="halal-broker">Halal Broker: Depot-Broker oder CFD-Broker mit islamischem Konto?</RH2>
+            <RText>
+              Mit Halal Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Halal ETFs oder Gold kaufst. Ein islamisches Konto bei einem CFD-Broker streicht nur die
+              Swap-Gebühr, die über Nacht anfällt. Der Hebel bleibt, du handelst dort also weiter mit Geld vom Broker.
+            </RText>
+            <RH3 id="was-ist-ein-islamischer-broker">Was ist ein islamischer Broker?</RH3>
+            <RText>
+              So nennen manche Forex- und CFD-Broker ihr Konto ohne Swap-Gebühr. Für ein Depot mit Halal ETFs brauchst du es nicht, dort zählt, ob dein Guthaben ohne Zinsen liegt.
+            </RText>
+            <RTabelle
+              unterschrift={`Depot-Broker wie ${nr1.name} und CFD-Broker mit islamischem Konto im Vergleich: Besitz, Hebel, Swap-Gebühr und Zinsen aufs Guthaben`}
+              kopf={["Merkmal", `Depot-Broker (${nr1.name})`, "CFD-Broker mit islamischem Konto"]}
+              zeilen={[
+                ["Das Wertpapier gehört dir", "ja", "nein"],
+                ["Hebel", "nein, ohne Kredit des Brokers", "ja, bei Währungen bis 30:1"],
+                ["Swap-Gebühr über Nacht", "keine", "fällt weg"],
+                ...(ohneZins ? [["Zinsen aufs Guthaben", "keine", "je nach Broker"]] : []),
+              ]}
+            />
+            <RText>
+              Was Gelehrte zu CFDs und zum Hebel sagen:{" "}
+              <Link to="/blog/ist-trading-haram#islamisches-konto" className="font-semibold text-primary hover:underline">
+                {beitragName("/blog/ist-trading-haram")}
+              </Link>
+              .
+            </RText>
+          </>
+        );
+      })()}
 
       {/* H9: wie Finanzfluss „Wie findest du das passende Depot?“. Die zwei Lesertypen nach Elias (Regelbuch vergleiche-und-rangfolge, Gilt, 07.11.:
           „Und es gibt halt entweder will einer einen simplen Broker haben.“). Zahlen aus den Daten, kein Platz, kein „das beste für dich“. */}
       {/* SEO96: Überschrift in eigenen Worten (vorher wortgleich Finanzfluss, Elias VG19-04 „nicht nachmachen“). */}
       <RH2 id="passendes-depot">Welches Depot passt zu dir?</RH2>
       <RText>
-        Das passende Depot hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
+        Welches das beste Depot für dich ist, hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
         Typen.
       </RText>
+      {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Depot ohne Zinsen und ohne Kredit-Hinweis, das dazu passt. */}
+      {depotWasPasst().length > 0 && (
+        <RTabelle
+          unterschrift="Das Depot ohne Zinsen und ohne Kredit ab Start, das je Lage vorn liegt"
+          kopf={["Wenn du …", "Nimm", "Order"]}
+          zeilen={depotWasPasst().map(({ wenn, a, order }) => [wenn, a.name, order])}
+        />
+      )}
       <RH3 id="einfach-starten">Du willst einfach starten</RH3>
       <RText>
         Du legst jeden Monat einen kleinen Betrag in einen oder zwei Halal-ETFs. Dann zählen ein kostenloser Sparplan und eine
@@ -330,7 +408,7 @@ export const DepotRatgeber = ({
                 Alle {sukuk.von} Sukuk-ETFs und Fonds gibt es bei {sukuk.alle.length} Depots, mindestens einen bei {sukuk.eins}.
                 Was hinter Sukuk steckt, liest du im Beitrag{" "}
                 <Link to="/blog/sukuk" className="font-semibold text-primary hover:underline">
-                  Sukuk
+                  {beitragName("/blog/sukuk")}
                 </Link>
                 .
               </>
@@ -354,7 +432,7 @@ export const DepotRatgeber = ({
       <RText>
         Die genaue Zahl je Depot steht oben in der Tabelle. Kosten und Rendite jedes Halal-ETFs findest du im Beitrag{" "}
         <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-          Beste Halal ETFs 2026
+          {beitragName("/blog/halal-etf")}
         </Link>
         .
       </RText>
@@ -374,7 +452,7 @@ export const DepotRatgeber = ({
           },
           {
             titel: "Sparplan",
-            text: `Was eine Ausführung im Sparplan kostet. Bei ${depotSparplanFrei} Depots ist sie kostenlos.`,
+            text: `Was eine einzelne Sparplan-Rate kostet. Bei ${depotSparplanFrei} Depots ist sie kostenlos.`,
           },
           {
             titel: "Fremdkosten",
@@ -395,12 +473,13 @@ export const DepotRatgeber = ({
       <RText>So viel zahlst du bei den {depotVorn.length} Depots vorn im Vergleich.</RText>
       <RTabelle
         unterschrift="Kosten der Depots vorn im Vergleich"
-        kopf={["Depot", "Depotgebühr", "Order", "ETF-Sparplan"]}
-        zeilen={depotVorn.map((a) => [
+        kopf={["Depot", "Depotgebühr", "Order", "ETF-Sparplan", "Passt zu"]}
+        zeilen={depotVorn.map((a, i) => [
           a.name,
           mitFussnote(a.id, "depotgebuehr", String(a.werte.depotgebuehr ?? "–")),
           kostenKurz(a.id, "orderkosten") ?? String(a.werte.orderkosten ?? "–"),
           mitFussnote(a.id, "etfSparplanKosten", String(a.werte.etfSparplanKosten ?? "–")),
+          depotPasstZuReihe(depotVorn)[i],
         ])}
       />
 
@@ -419,7 +498,7 @@ export const DepotRatgeber = ({
           Kapitalverwaltungsgesellschaft), gelesen 01.12.2026. */}
       <RText>
         Bei einem ETF gibt es eine zweite Trennung. Das Geld im Fonds ist Sondervermögen und liegt getrennt vom Vermögen der
-        Fondsgesellschaft.
+        Fondsgesellschaft. Geht die Fondsgesellschaft pleite, gehört dein Anteil also nicht zu ihrem Vermögen.
       </RText>
       {/* Quelle: https://www.gesetze-im-internet.de/eaeg/__4.html (§ 4 Abs. 2 EAEG: „90 Prozent … und den Gegenwert von 20 000 Euro“),
           gelesen 01.12.2026. */}
@@ -438,7 +517,7 @@ export const DepotRatgeber = ({
       {/* PH1 (15.11.2026): wie Finanzfluss „Wie eröffnest du ein Depot?“ und „Wie kündigst und wechselst du deinen Broker?“. */}
       <RH2 id="depot-eroeffnen">So eröffnest du dein Depot</RH2>
       <RText>
-        Du brauchst deinen Ausweis, deine Steuer-ID und ein Girokonto, von dem das Geld kommt. Hast du noch kein Konto ohne
+        Willst du ein Depot eröffnen, brauchst du deinen Ausweis, deine Steuer-ID und ein Girokonto, von dem das Geld kommt. Hast du noch kein Konto ohne
         Zinsen, findest du eins bei den{" "}
         <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
           {ANKER_VERGLEICH["/vergleich/girokonto"]}
@@ -456,6 +535,14 @@ export const DepotRatgeber = ({
           { titel: "Schritt 4", text: "Überweise Geld auf dein Verrechnungskonto und richte deinen Sparplan ein." },
         ]}
       />
+      {/* SEO117 R5: „depot eröffnen“ (2.400) gehört /blog/depot-eroeffnen; hier ein Link mit dem Namen der Seite (beitragName), kein Hauptwort in H2/H3. */}
+      <RText>
+        Alles Schritt für Schritt, mit dem, was du je Depot auslässt:{" "}
+        <Link to="/blog/depot-eroeffnen" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/depot-eroeffnen")}
+        </Link>
+        .
+      </RText>
 
       <RH2 id="depot-wechseln">Depot wechseln oder kündigen</RH2>
       <RText>
@@ -490,7 +577,7 @@ export const DepotRatgeber = ({
         verkaufst sie.
       </RText>
       <RText>
-        Beende vorher deine Sparpläne, damit keine Ausführung mehr ansteht. Dann kündigst du schriftlich oder im
+        Beende vorher deine Sparpläne, damit keine Rate mehr abgebucht wird. Dann kündigst du schriftlich oder im
         Online-Banking.
       </RText>
       <RText>
@@ -514,7 +601,7 @@ export const DepotRatgeber = ({
       </RText>
       <RH3 id="neobroker">Neobroker</RH3>
       <RText>
-        Ein Neobroker läuft vor allem über die App. Eine Order kostet dort oft 0 € oder 1 €. Dafür gibt es kaum Beratung und
+        Ein Neobroker läuft vor allem über die App, darum heißt er oft einfach Trading-App. Eine Order kostet dort oft 0 € oder 1 €. Dafür gibt es kaum Beratung und
         manchmal weniger Handelsplätze.
       </RText>
       <RText>
@@ -542,7 +629,8 @@ export const DepotRatgeber = ({
 
       <RH2 id="so-vergleichen-wir">So vergleichen wir die Depots</RH2>
       <RText>
-        Ein ETF-Depot-Vergleich oder Aktien-Depot-Vergleich schaut meist nur auf die Kosten. Für Muslime kommen zwei Fragen
+        {/* SEO117 Runde 2, P12: „depotvergleich“ 1.100 (Karte vergleich-depot, R1 „kein Satz, der nicht gestopft wirkt“). */}
+        Ein normaler Depotvergleich, ob ETF-Depot-Vergleich oder Aktien-Depot-Vergleich, schaut meist nur auf die Kosten. Für Muslime kommen zwei Fragen
         dazu, und alle drei zählen bei uns:
       </RText>
       <RListe
@@ -550,7 +638,7 @@ export const DepotRatgeber = ({
           ...kriterien,
           {
             titel: "Kosten",
-            text: "Depotgebühr, Order und Sparplan, dazu Sparrate, Handelsplätze, Steuer, Service und App. Halal und Kosten zählen je zur Hälfte.",
+            text: "Depotgebühr, Order- und Sparplankosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und Sitz der depotführenden Bank, die letzten drei nur mit Beleg vom Anbieter. Halal und Kosten zählen je zur Hälfte.",
           },
         ]}
       />
@@ -571,7 +659,7 @@ export const DepotRatgeber = ({
         So viele der{" "}
         {sparplanVon} Halal ETFs aus unserem Beitrag{" "}
         <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-          Beste Halal ETFs 2026
+          {beitragName("/blog/halal-etf")}
         </Link>{" "}
         kannst du dort besparen:
       </RText>
@@ -588,9 +676,9 @@ export const DepotRatgeber = ({
             In unserem Depot-Vergleich liegt {sieger.name} vorn. Schau vor dem Abschluss oben beim Broker, was du für null
             Zinsen tun musst.
           </RText>
-          {sieger.link && (
+          {(sieger.link || normalerLink(sieger)) && (
             <div className="mt-6 max-w-sm">
-              <AngebotsKnopf link={sieger.link} />
+              <AngebotsKnopf link={sieger.link} normal={normalerLink(sieger)} />
             </div>
           )}
         </>
@@ -604,7 +692,7 @@ export const DepotRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground"><FaqAntwort text={item.antwort} /></AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

@@ -25,6 +25,9 @@ import { suchname } from "@/data/anlageSuchname";
 import { regionFuer } from "@/data/anlageRegion";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { inGruppen, type Gruppe } from "@/lib/anlageGruppen";
+import { beitragName } from "@/data/wissenBeitraege";
+import { etfListe } from "@/data/halalEtfListe";
+import StartAnker from "@/components/StartAnker";
 
 const BauartHilfe = () => (
   <Popover>
@@ -41,9 +44,9 @@ const BauartHilfe = () => (
         Halal-Test bestanden haben. Da entscheidet niemand mit, deshalb ist er günstig.
       </p>
       <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
-        Bei einem aktiven Fonds sucht ein Team von Menschen die Firmen selbst aus. Die können auf Nachrichten
-        reagieren und Sachen aussortieren, die ihnen nicht gefallen. Diese Menschen werden aber bezahlt, und
-        dieses Gehalt zahlst du über die laufenden Kosten mit.
+        Bei einem aktiven Fonds sucht ein Team von Menschen die Firmen selbst aus. Das Team kann auf Nachrichten
+        reagieren und Firmen aussortieren. Es wird aber bezahlt, und sein Gehalt zahlst du über die laufenden
+        Kosten mit.
       </p>
       <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
         Deshalb kosten aktive Fonds hier bis zu 2,16 % im Jahr, passive ab 0,12 %. Ob sich das lohnt,
@@ -244,7 +247,7 @@ const HalalAnlagen = () => {
         <div className="container py-5 md:py-12">
           <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
             <Link to="/" className="hover:text-primary">
-              Start
+              <StartAnker />
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
             <Link to="/vergleiche" className="hover:text-primary">
@@ -258,14 +261,31 @@ const HalalAnlagen = () => {
             Halal Anlagen Datenbank
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:mt-3 md:text-[17px]">
-            {halalAnlagen.length} Anlagen mit ISIN, Kosten und dem Nachweis, den wir dazu gefunden haben: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
+            {halalAnlagen.length} Anlagen mit ISIN (der Kennnummer, mit der du sie im Depot findest), Kosten und dem Nachweis, den wir dazu gefunden haben: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
           </p>
           {/* Wer nach "halal Aktien" sucht, meint oft Einzelaktien und landet
               hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
           <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
             Du suchst einzelne Aktien?{" "}
+            <Link to="/blog/halal-aktien" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-aktien")}
+            </Link>
+            . Die ganze Liste:{" "}
             <Link to="/vorlagen/top-100-halal-aktien/voll-8mq4" className="font-semibold text-primary hover:underline">
               100 bekannte Aktien, einzeln geprüft
+            </Link>
+            .
+          </p>
+          {/* SEO118 R11 B1 (Guide D29, D30): Google zeigt für „halal etf“, „islamische etfs“ und „halal investment“ diese Datenbank statt des
+              Beitrags, der das Wort trägt. Die Datenbank schickt darum oben auf die Hauptseiten (Linktext = Name der Zielseite, Regel 27). */}
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
+            Welche Halal ETFs am besten abschneiden, steht in{" "}
+            <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-etf")}
+            </Link>
+            . Du fängst gerade an?{" "}
+            <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-investieren")}
             </Link>
             .
           </p>
@@ -456,7 +476,8 @@ const HalalAnlagen = () => {
             Welche Anlagen kann ich als Muslim kaufen?
           </h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Hier stehen {halalAnlagen.length} Anlagen, zu denen wir einen Nachweis gefunden haben. Nach Art sortiert:
+            Hier stehen {halalAnlagen.length} Anlagen, zu denen wir einen Nachweis gefunden haben. Jedes Halal Investment hat eine eigene Seite mit Kurs und
+            Kosten. Nach Art sortiert:
           </p>
           <ul className="mt-3 grid max-w-3xl gap-2 sm:grid-cols-2" data-testid="anlagen-je-gruppe">
             {inGruppen(halalAnlagen).map(({ gruppe, anlagen }) => (
@@ -475,9 +496,8 @@ const HalalAnlagen = () => {
         <section className="mt-8 rounded-lg border border-border bg-card p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground">Woher die Renditen kommen</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Kursdaten von Yahoo Finance, Stand {kursStand}. Alle Renditen sind in Euro umgerechnet, damit sie
-            untereinander vergleichbar sind. Sonst würde bei Anlagen, die in Dollar oder Pfund notieren, der
-            Wechselkurs das Ergebnis verzerren. Die Werte werden jede Nacht automatisch aktualisiert. Vergangene
+            Kursdaten von Yahoo Finance, Stand {kursStand}. Alle Renditen sind in Euro umgerechnet. So kannst du sie
+            vergleichen, auch wenn eine Anlage in Dollar oder Pfund gehandelt wird. Die Werte kommen jede Nacht neu. Vergangene
             Renditen sagen nichts über die Zukunft.
           </p>
         </section>
@@ -486,8 +506,23 @@ const HalalAnlagen = () => {
         <section className="card-surface mt-10 p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground md:text-2xl">Wo kannst du das kaufen?</h2>
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            Nicht jeder Broker führt diese Anlagen. Welcher Islamic-ETFs, Sukuk und physisch hinterlegtes Gold
-            im Angebot hat und was er kostet, steht im Depot-Vergleich.
+            Nicht jeder Broker führt diese Anlagen. Welcher Broker Islamic ETFs, Sukuk und Gold mit echten Barren dahinter
+            hat und was er kostet, steht im Depot-Vergleich.
+          </p>
+          {/* SEO106 (Linkplan): die Datenbank verlinkte nur den Depot-Vergleich; ETF-Sparplan und Gold bekommen hier je einen Textlink.
+              K-Korr4 Runde 5 (Prüfung 6, M1): Elias' freigegebener Wortlaut (SEO28) statt „Sparpläne auf Halal-ETFs findest du unter …“.
+              Runde 6 (Prüfung 7, S1): Elias' Satz spricht vom Depot und zeigt deshalb wie der Knopf darunter auf den Depot-Vergleich;
+              der Gold-Satz „Gold im Depot zeigt der Vergleich …“ war die Kurzform der gestrichenen Bauart. */}
+          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
+            Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
+            <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+              Halal Depot Vergleich
+            </Link>
+            . Für Gold gibt es einen eigenen Vergleich:{" "}
+            <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
+              Edelmetalle kaufen im Depot
+            </Link>
+            .
           </p>
           <Aufruf to="/vergleich/depot" className="block sm:inline-block mt-5">
             Depot-Vergleich
@@ -498,13 +533,13 @@ const HalalAnlagen = () => {
         <section className="mt-10 rounded-lg border border-border bg-card p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground">Krypto in dieser Liste</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Vier Münzen stehen unter denselben Zeilen wie alles andere, sie haben nur keine ISIN und
-            keine laufenden Kosten. Zu jeder liegt eine Sharia-Analyse vor, drei davon vom Shariyah
-            Review Bureau in Bahrain, verlinkt auf der jeweiligen Seite.
+            Vier Münzen stehen in derselben Liste wie alles andere. Sie haben nur keine ISIN und keine
+            laufenden Kosten. Zu jeder liegt eine Sharia-Analyse vor, drei davon vom Shariyah Review Bureau
+            in Bahrain. Den Link findest du auf der Seite der Münze.
           </p>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Krypto schwankt deutlich stärker als alles andere in dieser Übersicht. Es gilt als kleine
-            Beimischung, nicht als Grundlage eines Depots.
+            Krypto schwankt deutlich stärker als alles andere in dieser Übersicht. Es gilt als kleiner
+            Zusatz im Depot, nicht als seine Grundlage.
           </p>
         </section>
 
@@ -515,10 +550,10 @@ const HalalAnlagen = () => {
           </h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
-              { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
-              { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
-              { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
-              { to: "/blog/halal-gold-kaufen", name: "Halal Gold kaufen", text: "Fünf Wege von Barren bis Gold-ETC." },
+              { to: "/blog/halal-etf", name: beitragName("/blog/halal-etf"), text: `${etfListe.length} Halal ETFs mit Kosten und Rendite.` },
+              { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
+              { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
+              { to: "/blog/halal-gold-kaufen", name: beitragName("/blog/halal-gold-kaufen"), text: "Fünf Wege von Barren bis Gold-ETC." },
             ].map((b) => (
               <li key={b.to}>
                 <Link to={b.to} className="block h-full rounded-lg border border-border p-4 transition-colors hover:border-primary">

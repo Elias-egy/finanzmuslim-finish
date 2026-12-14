@@ -4,6 +4,7 @@ import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { Base44Inhalt, type InhaltEintrag } from "@/components/blog/base44Inhalt";
 import { AngebotsKnopf, BonusSchild } from "./VergleichsBausteine";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 /**
  * Der Blogteil unter einer Vergleichstabelle wie bei Finanzfluss im hellen Modus (Vault hermes/funnel-pruefung/
@@ -130,7 +131,7 @@ export const VergleichsRatgeber = ({
               {nummerEins.name} {nummerEins.produkt}
             </p>
             <div className="p-3">
-              <AngebotsKnopf link={nummerEins.link} klein />
+              <AngebotsKnopf link={nummerEins.link} klein normal={normalerLink(nummerEins)} />
               <BonusSchild anbieterId={nummerEins.id} />
             </div>
           </div>
@@ -164,6 +165,17 @@ export const RH3 = ({ id, children }: { id?: string; children: ReactNode }) => (
 
 export const RText = ({ children }: { children: ReactNode }) => (
   <p className="mt-4 text-[18px] leading-[28px] text-foreground [h2+&]:mt-3 [h3+&]:mt-2">{children}</p>
+);
+
+/**
+ * „Kurz gesagt“ wie auf den Beitragsseiten (SEO115 Upgrade 1, Vorbild `GeschaeftsRatgeber`): kleine Überschrift, darunter die Liste mit fettem Anfang,
+ * je Punkt eine Zahl aus den Daten der Seite.
+ */
+export const RKurzGesagt = ({ punkte }: { punkte: { titel: string; text: ReactNode }[] }) => (
+  <>
+    <RH3 id="kurz-gesagt">Kurz gesagt</RH3>
+    <RListe punkte={punkte} />
+  </>
 );
 
 /** Liste mit blauem Pfeil und fettem Anfang wie Finanzfluss bei „Welche Kosten können entstehen?“. */
@@ -212,6 +224,8 @@ export const RTabelle = ({ kopf, zeilen, unterschrift }: { kopf: string[]; zeile
   <figure className="mt-6">
     <div className="overflow-x-auto">
       <table className="w-full min-w-[600px] border-collapse text-left">
+        {/* SEO115 M12: echte <caption> für Suchmaschinen und KI wie bei den Blog-Tabellen (bausteine2.tsx), unsichtbar; die sichtbare Unterschrift darunter bleibt. */}
+        {unterschrift && <caption className="sr-only">{unterschrift}</caption>}
         <thead>
           <tr>
             {kopf.map((k) => (
@@ -249,7 +263,7 @@ export const RTabelle = ({ kopf, zeilen, unterschrift }: { kopf: string[]; zeile
       </table>
     </div>
     {unterschrift && (
-      <figcaption className="mt-3 text-center text-[12px] leading-[18px] text-muted-foreground">{unterschrift}</figcaption>
+      <figcaption aria-hidden="true" className="mt-3 text-center text-[12px] leading-[18px] text-muted-foreground">{unterschrift}</figcaption>
     )}
   </figure>
 );

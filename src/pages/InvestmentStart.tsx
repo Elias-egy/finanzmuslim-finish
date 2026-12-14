@@ -272,7 +272,7 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
   const showSticky = !leer && !heroCtaVisible && !finalCtaVisible;
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       {/* Conversion-Seite: nicht indexieren, nicht in Sitemap oder Navigation. */}
       <Seo
         title={`${istSteuer ? "Deine" : "Dein"} ${seitenWort} bei ${partner.anbieter} | finanzmuslim`}
@@ -766,7 +766,7 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

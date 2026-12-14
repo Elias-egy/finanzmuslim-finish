@@ -3,7 +3,7 @@
  * Überschrift darf nicht alle 22 gleich hinstellen, und keine Zeile behauptet ein Fehlen, das sich nicht
  * zeigen lässt). Drei Stufen nach dem jüngsten gelesenen Dokument, nie ein eigenes Urteil:
  * „aktuell“ = Zertifikat oder Prüfbericht für genau dieses Produkt aus 2025 oder 2026; „prospekt“ = Fatwa,
- * Gremium oder Berater laut Prospekt, oder der Index ist geprüft; „aelter“ = jüngster gefundener Nachweis
+ * Gremium oder Berater im Prospekt, oder der Index ist geprüft; „aelter“ = jüngster gefundener Nachweis
  * gilt für 2023 oder früher (Halal-Prüfer r3: „letzter“ behauptet ein Fehlen). Beleg je Zeile in `halalAnlagen.ts` (zertifikatHinweis, zertifikatLink) und in
  * `pruefung/halal-anlagen-liste-r2.md` im Vault; der Test prüft, dass jede Karte eine Zeile hat.
  * RN19 (Halal-Prüfer, 19.11.2026): Was der Nachweis nicht trägt, steht jetzt auch in Antwortsatz, Meta und FAQ-Schema
@@ -41,7 +41,7 @@ const MSCI_INDEX: NachweisZeile = {
 
 const ISHARES_PANEL: NachweisZeile = {
   stufe: "prospekt",
-  text: "Fatwa laut Prospekt, iShares-Panel",
+  text: "Prospekt nennt eine Fatwa des iShares-Panels",
   grenze: "ein ausgestelltes Zertifikat haben wir nicht gefunden",
 };
 
@@ -67,13 +67,13 @@ export const NACHWEIS: Record<string, NachweisZeile> = {
     stufe: "prospekt",
     text: "Prospekt nennt Amanie als Shariah-Board",
     grenze: "ein eigenes Zertifikat haben wir nicht gefunden",
-    rolle: "Shariah-Board laut Prospekt",
+    rolle: "Shariah-Board im Prospekt",
     faqFrage: "Wer ist das Shariah-Board von {name}?",
-    faqAntwort: "Laut Verkaufsprospekt Amanie Advisors (Shariah Supervisory Board). Ein eigenes Zertifikat haben wir nicht gefunden.",
+    faqAntwort: "Der Verkaufsprospekt nennt Amanie Advisors (Shariah Supervisory Board). Ein eigenes Zertifikat haben wir nicht gefunden.",
   },
   "ishares-usd-sukuk-ucits-etf": {
     stufe: "prospekt",
-    text: "Fatwa laut Prospekt, iShares-Sukuk-Panel mit Amanie-Mitgliedern",
+    text: "Prospekt nennt eine Fatwa des iShares-Sukuk-Panels mit Amanie-Mitgliedern",
     grenze: "ein Zertifikat haben wir nicht gefunden",
   },
   "xtrackers-ii-salam-usd-global-aggregate-sukuk": {
@@ -81,9 +81,9 @@ export const NACHWEIS: Record<string, NachweisZeile> = {
     text: "Prospekt nennt ASB Capital als Shari'a-Berater",
     grenze: "weder Zertifikat noch Fatwa gefunden",
     ohnePruefstelle: true,
-    rolle: "Shari'a-Berater laut Prospekt",
+    rolle: "Shari'a-Berater im Prospekt",
     faqFrage: "Wer berät zur Shari'a bei {name}?",
-    faqAntwort: "Laut Verkaufsprospekt ASB Capital als Shari'a-Berater. Ein Zertifikat oder eine Fatwa haben wir nicht gefunden.",
+    faqAntwort: "Der Verkaufsprospekt nennt ASB Capital als Shari'a-Berater. Ein Zertifikat oder eine Fatwa haben wir nicht gefunden.",
   },
   "bnp-paribas-islamic-fund-hilal-income-classic-c": {
     stufe: "aelter",

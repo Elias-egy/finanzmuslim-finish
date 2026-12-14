@@ -3,6 +3,7 @@ import { messungAktiv, oeffneBanner } from "@/lib/messung";
 import { Wordmark } from "@/components/Wordmark";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import type { NavEntry } from "@/components/site/navData";
+import { ANKER_BEITRAG } from "@/data/ankertexte";
 
 
 const Soon = ({ label }: { label: string }) => (
@@ -26,11 +27,25 @@ const Item = ({ item }: { item: NavEntry }) =>
 
 const blog: NavEntry[] = [
   { label: "Alle Beiträge", to: "/blog" },
-  { label: "Beste Halal ETFs 2026", to: "/blog/halal-etf" },
+  { label: ANKER_BEITRAG["/blog/halal-etf"], to: "/blog/halal-etf" },
   { label: "Zinsen im Islam", to: "/blog/zinsen-im-islam" },
   { label: "Halal Starter Guide", to: "/guide" },
   { label: "Halal-Anlagen", to: "/halal-anlagen" },
-  { label: "Zakat berechnen", to: "/zakat-rechner" },
+  { label: "Zakat Rechner", to: "/zakat-rechner" },
+];
+
+/**
+ * Spalte Vergleiche (SEO106, Linkplan data/seo/quellen/semrush-2026-12/beitragsplan/linkplan.tsv Zeilen „Fuß“): der Fuß steht auf
+ * fast jeder Seite, die Vergleiche bekommen so dieselben eingehenden Links wie die Seiten im Fuß. Linktext mit dem Zielwort der
+ * Seite (Title seit SEO106). Krypto steht bewusst nicht hier (Regelbuch seo-und-blog, Nie: „Keine Werbung für Krypto“).
+ */
+export const vergleiche: NavEntry[] = [
+  { label: "Halal Depot Vergleich", to: "/vergleich/depot" },
+  { label: "Halal Girokonto Vergleich", to: "/vergleich/girokonto" },
+  { label: "Geschäftskonto Vergleich", to: "/vergleich/geschaeftskonto" },
+  { label: "ETF Sparplan Vergleich", to: "/vergleich/etf-sparplan" },
+  { label: "Edelmetalle kaufen im Depot", to: "/vergleich/edelmetalle" },
+  { label: "Alle Vergleiche", to: "/vergleiche" },
 ];
 
 const werkzeuge: NavEntry[] = [
@@ -51,13 +66,14 @@ const ueber: NavEntry[] = [
 ];
 
 /** Eine Linkspalte. Auf dem Handy stehen die Eintraege zweispaltig,
- *  einspaltig wird die Fusszeile endlos lang. */
-const Column = ({ title, items }: { title: string; items: NavEntry[] }) => (
+ *  einspaltig wird die Fusszeile endlos lang. Lange Linktexte (Spalte Vergleiche) stehen am schmalen Handy einspaltig,
+ *  damit kein Eintrag umbricht und gequetscht wirkt; ab sm wieder zweispaltig. */
+const Column = ({ title, items, lang = false }: { title: string; items: NavEntry[]; lang?: boolean }) => (
   <div>
     <p className="mb-1 text-[18px] font-bold text-foreground lg:mb-2 lg:text-[12px] lg:font-semibold lg:uppercase lg:tracking-wide lg:text-muted-foreground">
       {title}
     </p>
-    <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-1">
+    <ul className={`grid gap-x-4 lg:grid-cols-1 ${lang ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
       {items.filter((i) => i.to).map((i) => (
         <li key={i.label}>
           <Item item={i} />
@@ -97,7 +113,7 @@ export const SiteFooter = () => (
         </div>
       </div>
 
-      <div className="mt-8 grid gap-7 lg:mt-12 lg:grid-cols-4 lg:gap-10">
+      <div className="mt-8 grid gap-7 lg:mt-12 lg:grid-cols-5 lg:gap-8">
         <div>
           <Wordmark className="text-xl" />
           <p className="mt-2 text-[14px] text-muted-foreground">
@@ -105,6 +121,7 @@ export const SiteFooter = () => (
           </p>
         </div>
         <Column title="Blog" items={blog} />
+        <Column title="Vergleiche" items={vergleiche} lang />
         <Column title="Werkzeuge" items={werkzeuge} />
         <Column title="Über" items={ueber} />
       </div>
@@ -112,6 +129,12 @@ export const SiteFooter = () => (
       <div className="mt-10 border-t border-border pt-6 space-y-2 lg:mt-12">
         <p className="text-[13px] text-muted-foreground">
           © 2026 finanzmuslim
+          {/* SEO109 (Elias 06.12.: „Österreich … auch da bei ChatGPT angezeigt“; Bericht SEO108 Z. 17: Google kennt die /at-Seiten nicht,
+              keine deutsche Seite verlinkte sie). Ein Textlink auf jeder Seite, damit Google und Bing die Österreich-Vergleiche finden. */}
+          {" · "}
+          <Link to="/at/vergleiche" className="underline underline-offset-2 hover:text-foreground">
+            Vergleiche für Österreich
+          </Link>
           {messungAktiv() && (
             <>
               {" · "}
@@ -124,6 +147,9 @@ export const SiteFooter = () => (
         <p className="text-[13px] text-muted-foreground">
           Mit * markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt,
           erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
+        </p>
+        <p className="text-[13px] text-muted-foreground">
+          Keine Anlageberatung.
         </p>
       </div>
     </div>

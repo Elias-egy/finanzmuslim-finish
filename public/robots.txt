@@ -1,21 +1,26 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /downloads/v/
+Disallow: /out/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /downloads/v/
+Disallow: /out/
 
 User-agent: Twitterbot
 Allow: /
 Disallow: /downloads/v/
+Disallow: /out/
 
 User-agent: facebookexternalhit
 Allow: /
 Disallow: /downloads/v/
+Disallow: /out/
 
 User-agent: *
 Allow: /
 Disallow: /downloads/v/
+Disallow: /out/
 
 Sitemap: https://finanzmuslim.com/sitemap.xml

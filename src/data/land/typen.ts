@@ -40,6 +40,9 @@ export type LandVergleich = {
   quellenHinweis: string | null;
   anbieter: RohAnbieter[];
   /**
+   * Nicht mehr gelesen seit 07.12.2026 (Elias SEO115-07, Regel 20 in `src/lib/rangfolge.ts`): Die Länderlisten ordnet allein `rangfolge()` nach der Formel, ohne
+   * Link-Pflicht für Platz 1 und 2 (`festeOrdnung` in `src/lib/landRangfolge.ts`). Das Feld bleibt als Datenstand vom 02.12.2026 liegen.
+   *
    * Feste Rangfolge (Anbieter-IDs, Platz 1 zuerst), wie sie der deutsche Code bis 15.11.2026 mit `LESER_REIHENFOLGE`
    * setzte (Commit 55cb5c8, Regel 7 alt). Quelle der Reihenfolge: die Rangfolge-Entscheidung des Landes (DACH1). Regel 6
    * gilt weiter: Hat Platz 1 keinen eigenen Link oder keine Note ohne Einschränkung, rückt der erste mit beidem nach vorn.

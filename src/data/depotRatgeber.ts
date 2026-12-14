@@ -41,7 +41,7 @@ export const depotAnzahl = depotAnzeige.length;
 export const depotOhneZinsen = anzahlOhneZinsen(depotAnzeige);
 export const tradeRepublic = depotAnzeige.find((a) => a.id === "trade-republic-depot");
 
-/** „39 der 70 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber. */
+/** „38 der 69 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber. */
 export const depotOhneZinsenSatz = (): string =>
   `${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen.` +
   (depotAbgeraten.length > 0
@@ -152,7 +152,7 @@ export const tradeRepublicText = () => {
 };
 
 /** Der Sieger-Satz für den Anfang des Ratgebers: Name und Grund aus den Daten, nie von Hand. Ohne Sieger kein Satz. */
-export const depotSiegerSatz = (): string | null => {
+export const depotSiegerGruende = (): { name: string; gruende: string[] } | null => {
   const a = depotVorn.find((x) => x.id === depotSiegerId);
   if (!a) return null;
   const etf = anzahl(a, "halalEtfsFonds");
@@ -164,7 +164,13 @@ export const depotSiegerSatz = (): string | null => {
     order,
     etf ? `dort kaufst du ${etf.text}` : "",
   ].filter(Boolean);
-  return `In unserem Vergleich liegt ${a.name} vorn${gruende.length ? `: ${gruende.join(", ")}` : ""}.`;
+  return { name: a.name, gruende };
+};
+
+export const depotSiegerSatz = (): string | null => {
+  const g = depotSiegerGruende();
+  if (!g) return null;
+  return `In unserem Vergleich liegt ${g.name} vorn${g.gruende.length ? `: ${g.gruende.join(", ")}` : ""}.`;
 };
 
 /** Niedrigster Betrag in Euro aus „1€ bis 5.000€“ oder „ab 0,95€“, sonst null. */
@@ -214,9 +220,10 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
   }
   f.push({
     frage: "Was ist ein Halal-Broker?",
-    antwort: `Ein Broker ist nicht von sich aus halal. Es zählt unter anderem, ob du das Depot ohne Zinsen nutzen kannst, ob du dort Halal-Anlagen kaufst und ob du einen Kredit des Brokers nutzt. Von den ${depotAnzahl} Depots in unserem Vergleich kannst du ${depotOhneZinsen} ohne Zinsen nutzen.`,
+    /* SEO117 Runde 2, P3 (Antwort im ersten Satz; ChatGPT zitiert uns bei „halal broker“ als erste Quelle): erst, was mit dem Wort gemeint ist, dann der alte Wortlaut. */
+    antwort: `Mit Halal-Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Halal-Anlagen kaufen kannst. Ein Broker ist nicht von sich aus halal, es zählt auch, ob du einen Kredit des Brokers nutzt. Von den ${depotAnzahl} Depots in unserem Vergleich kannst du ${depotOhneZinsen} ohne Zinsen nutzen.`,
   });
-  // „Ist Trade Republic halal?“ steht seit SEO82 auf /blog/trade-republic-alternative, „Ist Scalable Capital halal?“ seit VG22 (SEO99) auf dem Versus-Beitrag
+  // „Ist Trade Republic halal?“ steht seit SEO82 auf der Trade-Republic-Seite (seit B1 Paket 1 /blog/trade-republic-halal), „Ist Scalable Capital halal?“ seit VG22 (SEO99) auf dem Versus-Beitrag
   // /blog/scalable-capital-vs-trade-republic (Kein Doppel, Karte vergleich-depot.seo.json). Hier steht dafür „Ist S Broker halal?“ (Platz 1 im Release, Abschnitt
   // „broker-s-broker-direkt-depot“ im Broker-Teil). Antwort nur aus den Daten: Zins laut Preisübersicht (Quelle der Zeile „Ohne Zinsen nutzbar“), Halal-ETFs x von y.
   for (const [id, name] of [["s-broker-direkt-depot", "S Broker"]] as const) {
@@ -225,17 +232,44 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
     const q = a.quellen?.zinsfreiAbStart;
     const preis =
       a.werte.zinsfreiAbStart === "gut" && q && /preisuebersicht/.test(q.url) && /0,00 ?%/.test(q.hinweis)
-        ? `Laut Preisübersicht von ${name} liegt der Zins auf dem Euro-Guthaben bei 0,00 %.`
+        ? `${name} kannst du ohne Zinsen nutzen: Der Zins auf dem Euro-Guthaben liegt bei 0,00 %.`
         : "";
     // Der erste Satz des Zinshinweises sagt dasselbe wie die Preisübersicht, es bleibt der Rest (das KontoPlus).
     const zinsRest = zinsHinweis("depot", a);
+    /* SEO118 Runde 10: Antwort im ersten Satz (wie die drei Fragen unten) und ohne „Laut Preisübersicht von …“ (Elias SEO113-01: kein „laut
+       Anbieter“, auch nicht versteckt; der Beleg steht in quellen.zinsfreiAbStart). */
     f.push({
       frage: `Ist ${name} halal?`,
       antwort: [
-        DEPOT_HALAL_SATZ,
-        halalSatz(a, `Bei ${name}`),
         preis,
         preis && zinsRest ? zinsRest.split(". ").slice(1).join(". ") : zinsRest,
+        DEPOT_HALAL_SATZ,
+        halalSatz(a, `Bei ${name}`),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    });
+  }
+  /* SEO118 Runde 10, A1: Marke plus halal für die Depots auf Platz 3 bis 5 (Elias SEO117-14: „dominieren für muslime/halal überall egal welche
+     schreibweise“, Vault raw/2026-12-08-elias-seo117-14-*; memory seo-kaufnaehe-vor-suchzahl: Marke plus halal ist kaufbereit; Karte
+     vergleich-depot.seo.json Nebenwort „scalable capital halal“, FAQ). „smartbroker halal“ und „traders place halal“ stehen auf keiner Karte,
+     „Ist Scalable Capital halal?“ stand nur auf dem zurückgestellten Versus-Beitrag (nie live, App.tsx SEO106 B7): kein Doppel.
+     Antwort im ersten Satz nur aus den Feldern des Datensatzes: „ohne Zinsen nutzbar“ (zinsfreiAbStart „gut“ mit Quelle der Zeile), was du nicht
+     eröffnest (zinsHinweis), Halal-Anlagen n von y, Platz k von N. Kein eigenes Halal-Urteil: der zweite Satz ist DEPOT_HALAL_SATZ (Hourani, oben).
+     flatex nie (financeAds-Auflagen, flatexHinweise.test: keine Frage „Ist flatex halal?“); ohne „gut“ keine Frage. Kein PRIME+-Satz zu Scalable
+     (Prüfung Runde 6a: Elias SEO42 „Nur Scalable Prime und sowas. Das macht alles gar keinen Sinn“). */
+  for (const id of ["smartbroker-plus-depot", "scalable-capital-free-broker", "traders-place-depot"]) {
+    const platz = depotReihe.findIndex((x) => x.id === id);
+    const a = depotReihe[platz];
+    if (!a || istFlatexDepot(a.id) || a.werte.zinsfreiAbStart !== "gut" || !a.quellen?.zinsfreiAbStart) continue;
+    f.push({
+      frage: `Ist ${a.name} halal?`,
+      antwort: [
+        `${a.name} kannst du ohne Zinsen nutzen. ${zinsHinweis("depot", a) ?? ""}`.trim(),
+        DEPOT_HALAL_SATZ,
+        halalSatz(a, `Bei ${a.name}`),
+        kreditSache(a) ?? "",
+        `In unserem Depot-Vergleich steht ${a.name} auf Platz ${platz + 1} von ${depotReihe.length}.`,
       ]
         .filter(Boolean)
         .join(" "),

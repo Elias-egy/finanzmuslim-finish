@@ -92,7 +92,6 @@ export const BEKANNTE_ETF = [
 export const ETF_DEPOT_LOGOS = [
   { id: "flatex-depot", name: "flatex", domain: "flatex.de" },
   { id: "consorsbank-depot", name: "Consorsbank", domain: "consorsbank.de" },
-  { id: "trading-212-depot", name: "Trading 212", domain: "trading212.com" },
   { id: "traders-place-depot", name: "Traders Place", domain: "tradersplace.de" },
   { id: "scalable-capital-free-broker", name: "Scalable Capital", domain: "scalable.capital" },
   { id: "comdirect-depot", name: "comdirect", domain: "comdirect.de" },

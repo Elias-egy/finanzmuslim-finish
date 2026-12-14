@@ -3,6 +3,8 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { alleQuellen } from "@/data/auswandern";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /auswanderungsrechner
@@ -22,7 +24,8 @@ const faq = [
   },
   {
     q: "Was ist die Wegzugsbesteuerung?",
-    a: "Wer mindestens 1 Prozent an einer Kapitalgesellschaft hält und Deutschland verlässt, wird so besteuert, als hätte er die Anteile verkauft, ohne dass Geld fließt. Seit der Neuregelung gilt das auch für Fonds- und ETF-Anteile ab 500.000 Euro Anschaffungskosten. Die Steuer kann in sieben zinslosen Jahresraten gezahlt werden und entfällt bei Rückkehr innerhalb von sieben Jahren.",
+    // SEO106 (Umbau-Karte auswanderungsrechner): Wortlaut nach § 6 Abs. 1 Satz 1 Nr. 1 AStG („Beendigung der unbeschränkten Steuerpflicht infolge der Aufgabe des Wohnsitzes oder des gewöhnlichen Aufenthalts“), Quelle astg6 in data/auswandern.ts.
+    a: "Wer eine wesentliche Beteiligung hält, also mindestens 1 Prozent an einer Kapitalgesellschaft, und beim Wegzug ins Ausland Deutschland verlässt, wird so besteuert, als hätte er die Anteile verkauft, ohne dass Geld fließt. Steuerlich heißt das fiktiver Veräußerungsgewinn. Wegzug heißt: Du gibst Wohnsitz und gewöhnlichen Aufenthalt in Deutschland auf und bist hier nicht mehr unbeschränkt steuerpflichtig. Seit der Neuregelung gilt das auch für Fonds- und ETF-Anteile ab 500.000 Euro Anschaffungskosten. Die Steuer kann in sieben zinslosen Jahresraten gezahlt werden und entfällt bei Rückkehr innerhalb von sieben Jahren.",
   },
   {
     q: "Was bedeutet die zehnjährige Nachwirkung?",
@@ -45,8 +48,8 @@ const faq = [
 const Auswanderungsrechner = () => (
   <>
     <Seo
-      title="Auswanderungsrechner: Türkei, Dubai, Saudi-Arabien"
-      description="Sieh, wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht. Mit Wegzugssteuer, Abkommen und den Fakten je Land, jede Zahl mit Quelle."
+      title="Auswanderungsrechner: auswandern in die Türkei oder Dubai"
+      description="Auswanderungsrechner: Sieh, wie weit dein Netto beim Auswandern in die Türkei oder nach Dubai reicht und wann die Wegzugssteuer greift. Jede Zahl mit Quelle."
       path="/auswanderungsrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Auswanderungsrechner", path: "/auswanderungsrechner" }]}
       jsonLd={[
@@ -64,22 +67,26 @@ const Auswanderungsrechner = () => (
       title="Auswanderungsrechner"
       intro={
         <p>
-          Sieh, wie weit dein Geld in der Türkei, in Dubai oder in Saudi-Arabien reicht, und was
-          Deutschland beim Wegzug noch von dir will.
+          Der Auswanderungsrechner zeigt, wie weit dein Netto beim Auswandern in die Türkei, nach Dubai oder
+          Saudi-Arabien reicht: In der Türkei fühlen sich 3.000 Euro an wie rund 5.950 Euro in Deutschland. Dazu
+          die Steuer, die Deutschland beim Wegzug noch will.
         </p>
       }
       unterRechner={
         <>
           <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-            <h2 className="text-[19px] font-bold text-foreground">So wird gerechnet</h2>
+            <h2 className="text-[19px] font-bold text-foreground">Wie viel ist mein Netto beim Auswandern in die Türkei wert?</h2>
+            <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+              Die Türkei liegt bei rund 50 Prozent des deutschen Preisniveaus, also fühlen sich 3.000 Euro dort
+              an wie rund 5.950 Euro hier. So kommt die Zahl zustande.
+            </p>
             <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-[26px] text-foreground md:text-[18px]">
               Netto ÷ (Preisniveau Zielland ÷ Preisniveau Deutschland)
             </p>
             <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
               Das Preisniveau eines Landes ist sein Kaufkraftparitäts-Faktor für den privaten Konsum
-              geteilt durch den Wechselkurs, beides Weltbank, Datenjahr 2024. Für die Türkei ergibt das
-              rund 50 Prozent von Deutschland: 3.000 Euro dort fühlen sich an wie rund 5.950 Euro hier.
-              Es ist ein Landesdurchschnitt, keine Stadtzahl.
+              geteilt durch den Wechselkurs, beides Weltbank, Datenjahr 2024. Es ist ein Landesdurchschnitt,
+              keine Stadtzahl.
             </p>
           </div>
           {/* Quellen zugeklappt: wichtig als Beleg, aber niemand liest die Liste zuerst. */}
@@ -128,23 +135,30 @@ const Auswanderungsrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Der Teil, den fast niemand kennt</h2>
+            <h2 className="text-2xl font-bold text-foreground">Was will Deutschland beim Wegzug noch von mir?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Über Preise und Visa reden alle. Über das, was Deutschland beim Wegzug noch will, redet
-              kaum jemand, und das ist der teurere Teil. Die Wegzugsbesteuerung galt lange als Thema
-              für Firmeninhaber. Seit sie auch Fonds- und ETF-Anteile ab 500.000 Euro
-              Anschaffungskosten erfasst, trifft sie Leute, die einfach lange und viel gespart haben.
-              Dazu die zehnjährige Nachwirkung für deutsche Staatsangehörige in Niedrigsteuerländern
-              und die Tatsache, dass die großen Neobroker das Depot nicht mitziehen lassen. Wer das
-              vorher weiß, plant anders.
+              Vor allem die Wegzugsbesteuerung: Deutschland besteuert Anteile beim Wegzug, als hättest du
+              sie verkauft. Sie galt lange als Thema für Firmeninhaber. Seit sie auch Fonds- und
+              ETF-Anteile ab 500.000 Euro Anschaffungskosten erfasst, trifft sie Leute, die einfach lange
+              und viel gespart haben.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Dazu kommen die zehnjährige Nachwirkung für deutsche Staatsangehörige in Niedrigsteuerländern
+              und die Tatsache, dass die großen Neobroker das Depot nicht mitziehen lassen. Über Preise und
+              Visa reden alle, über diesen Teil kaum jemand, und er ist der teurere. Wer das vorher weiß,
+              plant anders. Wohin das Depot dann zieht, findest du hier:{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/depot"]}
+              </Link>
+              .
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Warum drei Länder</h2>
+            <h2 className="text-2xl font-bold text-foreground">Welche Länder rechnet der Auswanderungsrechner?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Die Türkei, die VAE und Saudi-Arabien sind die drei Ziele, nach denen unsere Leser am
-              häufigsten fragen. Sie könnten verschiedener kaum sein: Die Türkei hat ein Abkommen mit
+              Der Rechner zeigt die Türkei, die VAE und Saudi-Arabien, die drei Ziele, nach denen
+              unsere Leser am häufigsten fragen. Sie könnten verschiedener kaum sein: Die Türkei hat ein Abkommen mit
               Deutschland, einen progressiven Steuertarif und eine Währung, die Erspartes frisst. Die
               VAE haben keine Steuer auf Gehälter, aber auch kein Abkommen mehr und einen Aufenthalt,
               der am Arbeitgeber hängt. Saudi-Arabien hat eigene Aufenthaltstitel für Investoren und
@@ -164,7 +178,17 @@ const Auswanderungsrechner = () => (
               </Link>
               , und wie die Zakat auf ein Depot gerechnet wird, in{" "}
               <Link to="/blog/zakat-auf-aktien-etf-krypto" className="text-primary hover:underline">
-                Zakat auf Aktien, ETFs und Krypto
+                {beitragName("/blog/zakat-auf-aktien-etf-krypto")}
+              </Link>
+              . Wie du neu anlegst, steht in{" "}
+              <Link to="/blog/halal-investieren" className="text-primary hover:underline">
+                {beitragName("/blog/halal-investieren")}
+              </Link>
+              .{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Depot- und den Girokonto-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Die besten …“). */}
+              Konten zeigt der{" "}
+              <Link to="/vergleich/girokonto" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/girokonto"]}
               </Link>
               .
             </p>
@@ -185,7 +209,7 @@ const Auswanderungsrechner = () => (
       }
       weitereRechner={[
         { name: "Inflationsrechner", desc: "was dein Geld auf dem Konto in ein paar Jahren noch wert ist.", to: "/inflationsrechner" },
-        { name: "Zakat-Rechner", desc: "wie viel Zakat auf dein Vermögen fällt, egal wo du wohnst.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "wie viel Zakat auf dein Vermögen fällt, egal wo du wohnst.", to: "/zakat-rechner" },
         { name: "Renditerechner", desc: "wie dein Vermögen mit geprüften Anlagen wachsen kann.", to: "/renditerechner" },
       ]}
     >

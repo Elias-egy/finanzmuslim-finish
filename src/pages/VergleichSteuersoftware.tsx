@@ -28,12 +28,25 @@ const PARTNER_NAMEN = (() => {
   return n.length > 1 ? `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]}` : n.join("");
 })();
 const NUR_WINDOWS = steuerAnzeige.filter((a) => a.werte.plattform === "nur Windows").length;
+/* SEO117 Runde 2, P14: „steuererklärung app“ 2.900, „steuer app“ 3.600 (Karte vergleich-steuersoftware). Zahl und Namen aus der Zeile „Läuft auf“. */
+const MIT_APP = steuerAnzeige.filter((a) => /iOS|App/.test(String(a.werte.plattform ?? "")));
+const APP_KOSTENLOS = MIT_APP.filter((a) => a.preisEinzel === 0 && /iOS/.test(String(a.werte.plattform ?? ""))).map((a) => a.name);
+
+/**
+ * SEO106: Title und H1 beginnen wortgleich mit der Adresse /vergleich/steuersoftware (Regelbuch seo-und-blog, Nie: „Titel und Link nie mit
+ * abweichendem Namen „Großer Fehler.““, SEO69, 07.11.). Der Zwischenstand „Vergleich Steuerprogramme 2026“ brach diese Regel und las sich nicht
+ * als deutscher Ausdruck (Prüfung SEO106 Fund 3). Das gemessene Wort „steuerprogramme“ (Semrush „vergleich steuerprogramme“, 140 Suchen) steht in
+ * der Meta und einmal im sichtbaren Text (Schluss). Der Doppelpunkt im Title ist erlaubt (Elias SEO99-17, 02.12.).
+ */
+const SEO_TITEL = "Steuersoftware Vergleich 2026: die besten Steuerprogramme";
+const H1 = "Steuersoftware Vergleich 2026";
+/* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+const SEO_TEXT = `Steuersoftware Vergleich 2026: ${zahlwort(ANZAHL, true)} Steuerprogramme von ELSTER bis WISO, ${zahlwort(KOSTENLOS)} davon kostenlos. Finde das passende für deine Kapitalerträge und sieh den Preis.`;
 
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
     <p className="text-[14px] leading-snug text-muted-foreground lg:hidden">
-      Sortiert nach Leistung und Preis, je zur Hälfte. Die beiden kostenlosen stehen oben und
-      zahlen uns nichts.
+      Sortiert nach Leistung und Preis, je zur Hälfte.
     </p>
     <p className="hidden text-[16px] font-bold text-foreground lg:block">
       Sortiert nach Leistung und Preis
@@ -41,8 +54,7 @@ const Reihenfolge = () => (
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
       Leistung und Preis zählen je zur Hälfte. Zur Leistung gehören die Daten vom Finanzamt,
       Vermietung, Selbstständige und worauf das Programm läuft. Oben stehen die beiden
-      kostenlosen Programme. Von denen bekommen wir nichts, und sie sind für viele trotzdem die
-      richtige Wahl.
+      kostenlosen Programme.
     </p>
   </section>
 );
@@ -88,6 +100,10 @@ const KostenlosText = () => (
       Schritt ab. Bezahlt wird das über das übrige Geschäft des Hauses. Wer dafür kein Konto bei
       einem Vergleichsportal anlegen will, hat mit ELSTER den Weg ohne Firma dazwischen.
     </RText>
+    {/* SEO117 Runde 2, P14: Semrush-Checker „günstige steuererklärung“, „einfache steuerfälle“; Aussage wie in der Frage „Welche Steuersoftware ist die beste?“. */}
+    <RText>
+      Für eine günstige Steuererklärung bei einfachen Steuerfällen, etwa wenn du nur Lohn hast, reichen diese beiden.
+    </RText>
     <RText>
       Wo deine Erträge überhaupt herkommen, klärt der{" "}
       <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
@@ -96,6 +112,14 @@ const KostenlosText = () => (
       , und was du wegen unerlaubter Erträge abgeben musst, rechnet der{" "}
       <Link to="/bereinigungsrechner" className="font-semibold text-primary hover:underline">
         Bereinigungsrechner
+      </Link>
+      .
+    </RText>
+    {/* SEO106 (Linkplan): die Seite spricht Selbstständige an, der Geschäftskonto-Vergleich bekommt hier einen Zubringer. */}
+    <RText>
+      Bist du selbstständig, findest du Konten für dein Gewerbe unter{" "}
+      <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+        Geschäftskonten für Selbstständige im Vergleich
       </Link>
       .
     </RText>
@@ -143,6 +167,10 @@ const FAQ = [
       "Gewinne aus Krypto zählen nicht als Kapitalerträge, sondern als private Veräusserungsgeschäfte. Wer länger als ein Jahr hält, zahlt darauf keine Steuer. Wer früher verkauft, gibt den Gewinn an, sobald er über der Freigrenze liegt. Prüfe vor dem Kauf, ob dein Programm diesen Fall annimmt.",
   },
   {
+    frage: "Kann ich die Steuererklärung per App machen?",
+    antwort: `Ja. ${zahlwort(MIT_APP.length, true)} der ${zahlwort(ANZAHL)} Programme gibt es auch als Steuer-App fürs Handy${APP_KOSTENLOS.length ? `, darunter kostenlos ${APP_KOSTENLOS.join(" und ")}` : ""}. ${zahlwort(NUR_WINDOWS, true)} laufen nur unter Windows.`,
+  },
+  {
     frage: "Was heisst erst bei Abgabe zahlen?",
     antwort:
       `Du füllst die Erklärung vollständig aus und siehst, wie viel du zurückbekommst. Erst wenn du sie ans Finanzamt schickst, wird die Gebühr fällig. ${zahlwort(ERST_BEI_ABGABE, true)} der ${zahlwort(ANZAHL)} Programme machen das so, die reinen Windows-Programme nicht: Die kaufst du vorher.`,
@@ -158,10 +186,10 @@ const VergleichSteuersoftware = () => (
   <VergleichsSeite
     pfad="/vergleich/steuersoftware"
     brotkrumen="Steuersoftware"
-    titel="Steuersoftware im Vergleich"
+    titel={H1}
     untertitel={`${zahlwort(ANZAHL, true)} Programme für die Steuererklärung: was sie kosten, wann du zahlst und welche Einkünfte sie annehmen`}
-    seoTitel="Steuersoftware Vergleich 2026: Preise und Leistungen"
-    seoText={`${zahlwort(ANZAHL, true)} Steuerprogramme im Vergleich: ELSTER, CHECK24, WISO, Taxfix und mehr. Preis, Zahlung erst bei Abgabe, Kapitalerträge und Vermietung.`}
+    seoTitel={SEO_TITEL}
+    seoText={SEO_TEXT}
     einheit="Programme"
     einleitung={
       <>
@@ -172,7 +200,7 @@ const VergleichSteuersoftware = () => (
         </p>
         <p>
           Für dich zählt vor allem eine Zeile. Wenn du anlegst, brauchst du ein Programm, das
-          Kapitalerträge kann. Alle {zahlwort(ANZAHL)} nehmen sie laut Anbieter an.
+          Kapitalerträge kann. Alle {zahlwort(ANZAHL)} nehmen sie an.
         </p>
       </>
     }
@@ -205,7 +233,7 @@ const VergleichSteuersoftware = () => (
         faq={FAQ}
       />
     }
-    schluss="Diese Seite ist keine Steuerberatung. Wir vergleichen, was die Hersteller über ihre Programme angeben, und prüfen das auf ihren Seiten nach. Welche Anlagen du abgeben musst und wie du sie ausfüllst, klärt im Zweifel ein Steuerberater oder ein Lohnsteuerhilfeverein. Preise und Leistungen können sich ändern."
+    schluss="Diese Seite ist keine Steuerberatung. Wir vergleichen, was die Hersteller über ihre Steuerprogramme angeben, und prüfen das auf ihren Seiten nach. Welche Anlagen du abgeben musst und wie du sie ausfüllst, klärt im Zweifel ein Steuerberater oder ein Lohnsteuerhilfeverein. Preise und Leistungen können sich ändern."
   />
 );
 

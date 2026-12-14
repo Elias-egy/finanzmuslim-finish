@@ -14,6 +14,7 @@ import { BF_VOLL_PFAD } from "./boykottfreiPfad";
 import { GOLD_PFAD } from "./goldPlan";
 import { ETF_PFAD } from "./etfPlan";
 import { SUKUK_PFAD } from "./sukukPlan";
+import { ERFAHRUNG_NICHT_LIVE, RATGEBER_NICHT_LIVE } from "./zurueckgestellt";
 import { ausgaben, ausgabePfad } from "./newsletterAusgaben";
 import { depotNummerEinsZiel } from "@/lib/depotNummerEins";
 import { LAND_VERGLEICHE, landFreigegeben, landHatFreigegebenes } from "@/data/land";
@@ -93,12 +94,32 @@ export const festeRouten: Route[] = [
   rechner("/inflationsrechner", "Inflationsrechner.tsx"),
   rechner("/bereinigungsrechner", "Bereinigungsrechner.tsx"),
   rechner("/auswanderungsrechner", "Auswanderungsrechner.tsx"),
-  rechner("/kreditkostenrechner", "Kreditkostenrechner.tsx"),
   rechner("/budgetrechner", "Budgetrechner.tsx"),
   rechner("/sparzielrechner", "Sparzielrechner.tsx"),
 
   { pfad: "/blog", quelle: ["src/pages/Blog.tsx", "src/data/wissenBeitraege.ts"], changefreq: "weekly", prioritaet: "0.8" },
   { pfad: "/blog/halal-etf", quelle: ["src/pages/blog/HalalEtf.tsx", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO118 Runde 14 (09.12.2026): die zwei Versus-Seiten freigegeben (Elias SEO118-07), vorher SEO106 B7 zurückgestellt.
+  { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/s-broker-vs-trade-republic", quelle: ["src/pages/blog/SBrokerVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO106 B4a: Bank-Seite (Plan v3 B2) und KT-Bank-Seite (B5); /blog/bestes-bankkonto-fuer-muslime und die vier Alternativen-Seiten waren nie live und sind ohne Rest weg.
+  { pfad: "/blog/islamische-bank-deutschland", quelle: ["src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO118 Runde 14 (09.12.2026): die zwei Erfahrungsseiten freigegeben (Elias SEO118-07, Liste runde14a.md), vorher SEO108 noindex.
+  { pfad: "/blog/kt-bank-erfahrungen", quelle: ["src/pages/blog/KtBankHalal.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/norisbank-erfahrungen", quelle: ["src/pages/blog/NorisbankErfahrungen.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
+  { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/trade-republic-halal", quelle: ["src/pages/blog/TradeRepublicHalal.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO116 (08.12.2026): /blog/trade-republic-alternative wieder eigene Seite (Hauptwort „trade republic alternative“, 1.600 Suchen), vorher Weiterleitung (B1 Paket 1).
+  { pfad: "/blog/trade-republic-alternative", quelle: ["src/pages/blog/TradeRepublicAlternative.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO117 R5 (08.12.2026): neue Seiten „depot eröffnen“ (2.400) und „kinderdepot“ (3.600), Elias SEO117-21.
+  { pfad: "/blog/depot-eroeffnen", quelle: ["src/pages/blog/DepotEroeffnen.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/kinderdepot", quelle: ["src/pages/blog/Kinderdepot.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht.
+  { pfad: "/blog/halal-aktien", quelle: ["src/pages/blog/HalalAktien.tsx", "src/data/top100Aktien.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/goldsparplan", quelle: ["src/pages/blog/Goldsparplan.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/zakat", quelle: ["src/pages/blog/Zakat.tsx", "src/data/nisab.json"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/spenden-im-islam", quelle: ["src/pages/blog/SpendenImIslam.tsx"], changefreq: "monthly", prioritaet: "0.7" },
   wissenBeitrag("zinsen-im-islam", "ZinsenImIslam.tsx"),
   wissenBeitrag("sind-aktien-haram", "SindAktienHalal.tsx"),
   wissenBeitrag("halal-gold-kaufen", "HalalGoldKaufen.tsx"),
@@ -110,6 +131,7 @@ export const festeRouten: Route[] = [
   wissenBeitrag("maysir", "Maysir.tsx"),
   wissenBeitrag("haeufige-fehler", "HaeufigeFehler.tsx"),
   wissenBeitrag("erbe", "Erbe.tsx"),
+  // SEO118 Runde 14 (09.12.2026): /blog/halal-kredit freigegeben (Elias SEO118-07), vorher seit 06.12.2026 noindex (RATGEBER_NICHT_LIVE).
   wissenBeitrag("halal-kredit", "HalalKreditOhneZinsen.tsx"),
   wissenBeitrag("haus-kaufen-ohne-zinsen", "HausKaufenOhneZinsen.tsx"),
   wissenBeitrag("girokonto-ohne-zinsen", "GirokontoOhneZinsen.tsx"),
@@ -119,7 +141,8 @@ export const festeRouten: Route[] = [
   wissenBeitrag("auto-kaufen-ohne-zinsen", "AutoKaufenOhneZinsen.tsx"),
   wissenBeitrag("kreditkarte-halal", "KreditkarteHalal.tsx"),
   wissenBeitrag("dispo-und-schulden", "DispoUndSchulden.tsx"),
-  wissenBeitrag("trading-forex-cfd", "TradingForexCfd.tsx"),
+  // SEO118 R10 (09.12.2026): Adresse wortgleich mit dem Hauptwort „ist trading haram“ (Skill seo-beitrag Schritt 4, J7, D49), die alte /blog/trading-forex-cfd leitet hierher.
+  wissenBeitrag("ist-trading-haram", "TradingForexCfd.tsx"),
   wissenBeitrag("zakat-auf-aktien-etf-krypto", "ZakatAufAktienEtfKrypto.tsx"),
 
   // VG24-05 (Elias 03.12.2026: „Diese Vorlagen, Slash Vorlagen. Das kann alles weg“): Aktien-Check und Top 100 sind raus aus der
@@ -248,6 +271,10 @@ export const nichtIndexiert: string[] = [
   // Halal Starter Guide (SEO92, Elias 30.11.2026 auf „Soll die Guide-Seite bei Google gefunden werden?“: „Nein, ich würde mal sagen
   // nicht.“): Anmeldeseite wie jedes Freebie bei Google aus, Leser kommen über Instagram, Mails und Startseite.
   "/guide",
+  // SEO108: Erfahrungsseiten erst mit Elias' eigenem Test (KT Bank, Norisbank), Traders Place nie (src/data/zurueckgestellt.ts ERFAHRUNG_NICHT_LIVE): Route bleibt, noindex, keine Sitemap.
+  ...ERFAHRUNG_NICHT_LIVE,
+  // 06.12.2026: Halal-Kredit-Guide nicht im ersten Release (RATGEBER_NICHT_LIVE): Route bleibt, noindex, keine Sitemap.
+  ...RATGEBER_NICHT_LIVE,
   ...FREEBIES_AUS,
   ...ausgaben.map(ausgabePfad),
   // Halal-Finanz-Check (RN5, RN7): Ziel fast jedes Knopfs der Seite. Ohne eigene Datei antwortete der Hoster mit 404,
@@ -262,6 +289,8 @@ export const nichtIndexiert: string[] = [
   "/norisbank",
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
+  // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf, noindex und nicht in der Sitemap.
+  "/blog/trade-republic-depotuebertrag",
 ];
 
 /**
@@ -286,16 +315,32 @@ export const wissenUmzug: [string, string][] = [
   ...[
     "zinsen-im-islam", "halal-gold-kaufen", "sukuk", "ist-bitcoin-halal", "nisab", "ertraege-reinigen", "gharar",
     "maysir", "haeufige-fehler", "erbe", "haus-kaufen-ohne-zinsen", "girokonto-ohne-zinsen",
-    "ist-leasing-haram", "ratenzahlung-haram", "auto-kaufen-ohne-zinsen", "kreditkarte-halal",
-    "dispo-und-schulden", "trading-forex-cfd", "zakat-auf-aktien-etf-krypto",
+    "ist-leasing-haram", "ratenzahlung-haram", "kreditkarte-halal",
+    "dispo-und-schulden", "zakat-auf-aktien-etf-krypto",
   ].map((s): [string, string] => [`/wissen/${s}`, `/blog/${s}`]),
   // Adresse wortgleich mit dem Hauptbegriff „sind aktien haram“ (ADRESSEN.md, D49)
   ["/wissen/sind-aktien-halal", "/blog/sind-aktien-haram"],
   // Titel und Adresse tragen die meistgesuchte Schreibweise „sind versicherungen haram“ (Elias SEO69, 07.11.2026)
   ["/wissen/ist-versicherung-haram", "/blog/sind-versicherungen-haram"],
   // Titel und Adresse nach „halal kredit“ (250 Suchen vor „halal kredit ohne zinsen“ 40, Elias SEO69, SEITENKARTE Z. 45)
+  // SEO115 M8 leitete die alte Adresse auf /blog/haus-kaufen-ohne-zinsen, solange /blog/halal-kredit noindex war. SEO118 Runde 14 (09.12.2026): Die Seite ist frei,
+  // die Signale („halal kredit“, „kredit ohne zinsen halal“) gehen wieder an /blog/halal-kredit.
   ["/wissen/halal-kredit-ohne-zinsen", "/blog/halal-kredit"],
+  // B7 Paket 1 (Top-Level-Plan v2): der Umzug nach -halal (SEO86) ist zurückgenommen, die live Adresse bleibt wie auf main.
+  ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"],
+  // SEO118 R10: Titel und Adresse nach dem Hauptwort „ist trading haram“ (140 Suchen), die alte /wissen-Adresse direkt aufs Endziel, keine Doppel-Weiterleitung.
+  ["/wissen/trading-forex-cfd", "/blog/ist-trading-haram"],
 ];
+
+/** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6; SEO116 Hebel 2). */
+const ENTFERNTE_ZIELE: Record<string, string> = {
+  "/vorlagen/halal-anlagen": "/blog/halal-aktien",
+  "/vorlagen/aktien-check": "/blog/halal-aktien",
+  "/vorlagen/auto-abo-check": "/blog/auto-kaufen-ohne-zinsen",
+  // SEO116 Hebel 2 (maximum-urteil.md): beide sprangen auf die Startseite mit noindex, Perplexity zitierte sie noch bei „halal aktien liste“ und „gold kaufen“.
+  "/vorlagen/top-100-halal-aktien": "/blog/halal-aktien",
+  "/vorlagen/gold-check": "/blog/goldsparplan",
+};
 
 export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/zakatrechner", nach: "/zakat-rechner" },
@@ -307,6 +352,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/halal-anlagen/invesco-physical-gold-ii", nach: "/halal-anlagen/invesco-physical-gold-etc", seo: true },
   { von: "/wissen/was-ist-riba", nach: "/blog/zinsen-im-islam" },
   { von: "/reinigungsrechner", nach: "/bereinigungsrechner" },
+  // SEO117 R4 (08.12.2026, Elias: nichts bauen, was Haram voraussetzt): der Kreditkostenrechner ist weg, ohne noindex (seo: true) an den Halal-Gegenpart.
+  { von: "/kreditkostenrechner", nach: "/sparzielrechner", seo: true },
   // RN6 (15.11.2026, Elias: „Check ersetzt Quiz“): das alte Quiz führt in den Halal-Finanz-Check.
   { von: "/vergleich/start", nach: "/check?quelle=quiz" },
   // VG8-02 (25.11.2026, Elias VG8-01: „Ja, beide sollen raus, Studenten.“): Studenten- und Umrah-Konto-Vergleich sind weg,
@@ -321,6 +368,9 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // Alte Blog-Adresse der Versicherung (SEO69, Titel und Adresse nach „sind versicherungen haram“), ohne noindex wie oben.
   { von: "/blog/ist-versicherung-haram", nach: "/blog/sind-versicherungen-haram", seo: true },
   { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/halal-kredit", seo: true },
+  // SEO118 R10 (09.12.2026): alte Blog-Adresse des Trading-Beitrags, ohne noindex wie oben (Adresse nach dem Hauptwort „ist trading haram“, J7).
+  { von: "/blog/trading-forex-cfd", nach: "/blog/ist-trading-haram", seo: true },
+  // SEO116 (08.12.2026): die Weiterleitung /blog/trade-republic-alternative auf /blog/trade-republic-halal (B1 Paket 1) ist weg, die Adresse ist wieder eine eigene Seite (festeRouten).
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
   // bleiben liegen (ein statischer Hoster kann ein PDF nicht umleiten) und enthalten jetzt denselben Guide.
@@ -344,7 +394,12 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/vorlagen", nach: "/" },
   // VG24-05 (Elias 03.12.2026: „Vorlagen gibt es, sollten wir gar nicht mehr haben“): nur die Freebies aus den Instagram-Abläufen
   // bleiben. Die übrigen Adressen leiten auf die Startseite, alte Mails landen so nicht im 404.
-  ...ENTFERNTE_FREEBIE_ADRESSEN.map((von) => ({ von, nach: "/" })),
+  // SEO115 M5 und M6 (80-20-upgrades.md): drei dieser Adressen trugen Suchwörter (GSC: „aktien halal“, „islamische aktien“, „halal auto
+  // finanzieren“) und leiteten mit noindex auf die Startseite. Sie führen jetzt auf den passenden indexierten Beitrag, ohne noindex
+  // (seo: true), damit Google die Signale weitergibt. /vorlagen und alle übrigen bleiben bei der Startseite.
+  ...ENTFERNTE_FREEBIE_ADRESSEN.map((von) =>
+    von in ENTFERNTE_ZIELE ? { von, nach: ENTFERNTE_ZIELE[von], seo: true } : { von, nach: "/" },
+  ),
 ];
 
 export const bewusstDraussen: { pfad: string; grund: string }[] = [
@@ -356,6 +411,8 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/dein-investmentstart/:partner", grund: "Startseite je Partner, setzt noindex" },
   ...FREEBIES_AUS.map((pfad) => ({ pfad, grund: "Freebie bei Google aus, setzt noindex, follow (SEO92)" })),
   { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
+  ...ERFAHRUNG_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Erfahrungsseite geht nicht live (Elias SEO108-01: erst mit eigenem Test; Traders Place nie), setzt noindex" })),
+  ...RATGEBER_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Guide geht mit dem ersten Release nicht live (Elias, Rückmeldung 06.12.2026), setzt noindex" })),
   { pfad: "/halal-guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/gratis/guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/anfaengerguide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
@@ -378,7 +435,8 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/wissen/*", grund: "Weiterleitungen auf /blog/… (SEO43), ohne noindex" },
   { pfad: "/wissen/was-ist-riba", grund: "Weiterleitung auf /blog/zinsen-im-islam" },
   { pfad: "/blog/ist-versicherung-haram", grund: "Weiterleitung auf /blog/sind-versicherungen-haram (SEO69), ohne noindex" },
-  { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/halal-kredit (SEO69), ohne noindex" },
+  { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/halal-kredit (SEO69, SEO118 Runde 14), ohne noindex" },
+  { pfad: "/blog/trading-forex-cfd", grund: "Weiterleitung auf /blog/ist-trading-haram (SEO118), ohne noindex" },
   { pfad: "/wissen/halal-etfs", grund: "Weiterleitung auf /blog/halal-etf (SEO24), ohne noindex" },
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },
@@ -387,8 +445,10 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
+  { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
+  { pfad: "/kreditkostenrechner", grund: "Weiterleitung auf /sparzielrechner (SEO117 R4), ohne noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/girokonto/umrah-und-urlaub", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/start", grund: "Weiterleitung auf /check?quelle=quiz (RN6), gehört nicht in den Index" },

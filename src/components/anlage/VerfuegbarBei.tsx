@@ -6,8 +6,9 @@ import type { AnlageKaufbar } from "@/data/anlagenKaufbar";
  * "Verfügbar bei" im Kopf der Anlageseite (Elias, 21.09.2026): statt dreimal "Broker anzeigen"
  * eine Logo-Reihe der Anbieter, bei denen die Anlage belegt kaufbar ist. Partner stehen vorn.
  * Der Klick springt zum Abschnitt "Wo du sie kaufen kannst", dort stehen Belege und Links.
+ * SEO106 (Linkplan): der Linktext nennt die Anlage („Wo du … kaufst“) statt des nichtssagenden „Alle ansehen“.
  */
-const VerfuegbarBei = ({ kaufbar }: { kaufbar: AnlageKaufbar }) => {
+const VerfuegbarBei = ({ kaufbar, name }: { kaufbar: AnlageKaufbar; name: string }) => {
   const alle = [
     ...kaufbar.kaufbar.filter((k) => DEPOT_PARTNER[k.anbieter]),
     ...kaufbar.kaufbar.filter((k) => !DEPOT_PARTNER[k.anbieter]),
@@ -29,7 +30,7 @@ const VerfuegbarBei = ({ kaufbar }: { kaufbar: AnlageKaufbar }) => {
         ))}
       </span>
       {rest > 0 && <span className="text-[13px] font-bold text-foreground">+ {rest}</span>}
-      <span className="text-[14px] font-semibold text-primary group-hover:underline">Alle ansehen</span>
+      <span className="text-[14px] font-semibold text-primary group-hover:underline">Wo du {name} kaufst</span>
     </a>
   );
 };

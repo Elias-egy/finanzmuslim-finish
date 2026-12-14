@@ -36,3 +36,9 @@ export const datumLang = (d: string) => {
   const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(d.trim());
   return m ? `${Number(m[1])}. ${MONATE[Number(m[2]) - 1]} ${m[3]}` : d;
 };
+
+/** „29.10.2026“ wird „2026-10-29“ für das Attribut `dateTime` von <time> (SEO117 Runde 2, Punkt 5). Ohne passendes Muster bleibt der Text, wie er ist. */
+export const isoDatum = (d: string) => {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(d.trim());
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : d;
+};

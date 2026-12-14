@@ -1,31 +1,44 @@
 import { Link } from "react-router-dom";
-import { Calculator, ChevronRight, Globe, Percent, PiggyBank, Sparkles, Target, TrendingDown, TrendingUp } from "lucide-react";
+import { Calculator, ChevronRight, Globe, PiggyBank, Sparkles, Target, TrendingDown, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 import rechnerRender from "@/assets/rechner-v2.webp";
+import StartAnker from "@/components/StartAnker";
 
-type Rechner = { name: string; icon: LucideIcon; to?: string };
+/** `was`: ein Satz, was der Rechner beantwortet, aus den Beschreibungen der Rechner-Seiten (SEO106, Umbau-Karte rechner). */
+type Rechner = { name: string; icon: LucideIcon; to?: string; was?: string };
 
-/** Acht Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
+/** Sieben Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
 export const rechnerListe: Rechner[] = [
-  { name: "Zakat-Rechner", icon: Calculator, to: "/zakat-rechner" },
-  { name: "Dividenden reinigen", icon: Sparkles, to: "/bereinigungsrechner" },
-  { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner" },
-  { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner" },
-  { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner" },
-  { name: "Kreditkostenrechner", icon: Percent, to: "/kreditkostenrechner" },
-  { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner" },
-  { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner" },
+  { name: "Zakat Rechner", icon: Calculator, to: "/zakat-rechner", was: "Wie viel Zakat auf dein Vermögen fällt." },
+  { name: "Bereinigungsrechner", icon: Sparkles, to: "/bereinigungsrechner", was: "Welchen Anteil deiner Erträge du weitergibst." },
+  { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner", was: "Wie dein Vermögen mit geprüften Anlagen wachsen kann." },
+  { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner", was: "Wie weit dein Netto im Ausland reicht." },
+  { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner", was: "Wie viel im Monat wirklich frei ist." },
+  { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner", was: "Wann du dein Ziel ohne Kredit erreichst." },
+  { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner", was: "Was dein Geld auf dem Konto in ein paar Jahren noch wert ist." },
 ];
 
-const Kachel = ({ name, icon: Icon, to }: Rechner) => {
+const ZAHLWORT = ["Null", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn", "Elf", "Zwölf"];
+const anzahl = rechnerListe.filter((r) => r.to).length;
+/* SEO106 (Umbau-Karte rechner): Title beginnt mit der Adresse „Rechner“, Meta ohne Reihe, die Zahl kommt aus der Liste.
+   SEO107 (R1, L41): „Zakat“ steht nicht mehr in Title und Meta. „zakat berechnen“ landete hier statt auf /zakat-rechner (Bauliste L41, Befund
+   Kannibalisierung); die Übersicht verlinkt den Zakat Rechner in der ersten Kachel. */
+const ZAHL = ZAHLWORT[anzahl] ?? String(anzahl);
+const TITLE_TAG = `Rechner für deine Finanzen 2026: ${ZAHL.toLowerCase()} kostenlose Werkzeuge`;
+const META = `Rechner für deine Finanzen: ${ZAHL} kostenlose Rechner für Sparziel, Budget, Rendite und Auswandern, gebaut für Muslime und ohne Anmeldung sofort nutzbar.`;
+
+const Kachel = ({ name, icon: Icon, to, was }: Rechner) => {
   const inhalt = (
     <>
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
         <Icon className={`h-5 w-5 ${to ? "text-primary" : "text-muted-foreground"}`} aria-hidden />
       </span>
-      <span className="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-bold text-foreground">
-        {name}
+      <span className="flex min-w-0 flex-col">
+        <span className="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-bold text-foreground">{name}</span>
+        {was && <span className="text-[14px] leading-snug text-muted-foreground">{was}</span>}
       </span>
     </>
   );
@@ -55,15 +68,15 @@ const Kachel = ({ name, icon: Icon, to }: Rechner) => {
 const Rechner = () => (
   <main className="bg-background">
     <Seo
-      title="Islamische Finanzrechner: Zakat, Rendite, Zinskosten"
-      description="Kostenlose Rechner für Zakat, Rendite, Inflation, Kredit und Sparziel, gebaut für islamkonforme Finanzplanung. Ohne Anmeldung nutzbar, Ergebnis sofort."
+      title={TITLE_TAG}
+      description={META}
       path="/rechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }]}
     />
     <div className="container py-4 md:py-5">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hover:text-primary">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span className="text-foreground">Rechner</span>
@@ -75,7 +88,8 @@ const Rechner = () => (
             Rechner für deine Finanzen
           </h1>
           <p className="mt-1 text-[15px] text-muted-foreground">
-            Werkzeuge, die dir konkrete Antworten geben. Kostenlos und ohne Anmeldung.
+            {ZAHL} kostenlose Rechner für deine Finanzen: vom Sparziel bis zur Rendite, vom Budget bis zur Zakat. Du trägst
+            deine Zahlen ein und siehst das Ergebnis sofort, ohne Anmeldung.
           </p>
         </header>
         <img
@@ -93,6 +107,26 @@ const Rechner = () => (
           <Kachel key={r.name} {...r} />
         ))}
       </div>
+      {/* SEO106 (Linkplan): die Zakat-Seiten verlinken sich untereinander, Zielwort „nisab 2026“. */}
+      <p className="mt-6 text-[16px] leading-relaxed text-foreground">
+        Die Grenze für die Zakat steht in{" "}
+        <Link to="/blog/nisab" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/nisab")}
+        </Link>
+        . Wer Zakat zahlt und an wen sie geht, steht in{" "}
+        <Link to="/blog/zakat" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/zakat")}
+        </Link>
+        . Wo du dein Geld anlegst, zeigt{" "}
+        <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+          {ANKER_VERGLEICH["/vergleich/depot"]}
+        </Link>
+        , wie du startest, steht in{" "}
+        <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/halal-investieren")}
+        </Link>
+        .
+      </p>
     </div>
   </main>
 );

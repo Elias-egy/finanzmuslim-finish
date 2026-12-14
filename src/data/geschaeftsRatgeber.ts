@@ -116,17 +116,58 @@ export const kontoText = (a: RohAnbieter): string[] =>
     a.werte.keinDispoAbStart === "gut" ? "Ein Dispo wird dir nach der Eröffnung nicht eingeräumt." : "",
   ].filter(Boolean);
 
-/** Zeilen der Tabelle „Was passt zu wem“: je Bedarf das Konto mit dem besten Platz, das laut Daten dazu passt. Fehlt ein Konto, fällt die Zeile weg. */
+/**
+ * Zeilen der Tabelle „Was passt zu wem“: je Bedarf das Konto mit dem besten Platz der Rangfolge, das laut Daten dazu passt (ohne Zinsen, kein Dispo ab Start, Karte ohne
+ * Kredit, Rechtsform aus den Daten, Kosten aus `kontofuehrung`, Bargeld aus `einzahlen`). Seit 07.12.2026 (Regel 20 in `rangfolge.ts`) steht hier kein Kontoname mehr
+ * von Hand: Die Konten kommen aus `geschaeftsReihe`, die allein der Formel folgt. Fehlt ein Konto, fällt die Zeile weg.
+ */
+const gruenFuerAlle = (a: RohAnbieter) => a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut" && a.werte.karteOhneKredit === "gut";
+const freiGewerbe = (a: RohAnbieter) => a.werte.freiberufler === true && a.werte.gewerbe === true;
+const gesellschaft = (a: RohAnbieter) => a.werte.kapitalgesellschaft === true && String(a.werte.fuerWen ?? "").split(/,\s*/).includes("GbR");
+const bargeldMoeglich = (a: RohAnbieter) => !["", "Nicht möglich", "Nicht angegeben"].includes(w(a, "einzahlen"));
+const monatlich = (a: RohAnbieter) => Number(w(a, "kontofuehrung").replace(/\./g, "").replace(",", ".").match(/[\d.]+/)?.[0] ?? Infinity);
+const mitUnterkonten = (a: RohAnbieter) => Boolean(w(a, "unterkonten")) && w(a, "unterkonten") !== "Keine";
+
+/** Das erste Konto der Rangfolge, das passt. Mit `guenstigstes` das mit der niedrigsten Kontoführung im Monat, bei gleichem Preis der bessere Platz. */
+export const geschaeftsErsterFuer = (passt: (a: RohAnbieter) => boolean, guenstigstes = false): RohAnbieter | undefined => {
+  const treffer = geschaeftsReihe.filter((a) => gruenFuerAlle(a) && passt(a));
+  return guenstigstes ? treffer.map((a, i) => ({ a, i })).sort((p, q) => monatlich(p.a) - monatlich(q.a) || p.i - q.i)[0]?.a : treffer[0];
+};
+
+/** Das beste Konto der Rangfolge, bei dem Bargeld einzahlen nichts kostet (Zeile „Bargeld einzahlen willst, ohne dafür zu zahlen“ im Beitrag). */
+export const geschaeftsBargeldFrei = (): RohAnbieter | undefined => geschaeftsErsterFuer((a) => w(a, "einzahlen") === "0 €");
+
 export const geschaeftsWasPasst: { wenn: string; a: RohAnbieter }[] = (
   [
-    { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
-    { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
-    { wenn: "eine GbR, UG oder GmbH führst", a: geschaeftsKonto("vivid-business-free-start") },
-    // VG24-05: wie der Selbsttest bei „Bargeld ja“: das günstigste Konto, das Bargeld annimmt (Accountable und Vivid nehmen keins).
-    { wenn: "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst", a: geschaeftsKonto("n26-business-standard") },
-    { wenn: "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst", a: geschaeftsKonto("bunq-core-business") },
+    { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && mitUnterkonten(a)) },
+    { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && w(a, "kontofuehrung") === "0 €") },
+    { wenn: "eine GbR, UG oder GmbH führst", a: geschaeftsErsterFuer(gesellschaft) },
+    // VG24-05: wie der Selbsttest bei „Bargeld ja“: das günstigste Konto, das Bargeld annimmt.
+    { wenn: "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && bargeldMoeglich(a), true) },
+    { wenn: "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst", a: geschaeftsErsterFuer((a) => gesellschaft(a) && bargeldMoeglich(a), true) },
   ] as { wenn: string; a: RohAnbieter | undefined }[]
 ).filter((z): z is { wenn: string; a: RohAnbieter } => Boolean(z.a));
+
+/* SEO117 Runde 5 (Semrush Growth Actions, Update content 13, Vault data/seo/seo117/semrush-growth-actions.md): die Suchen „kostenloses geschäftskonto
+   kleinunternehmer“ (480), „kostenloses geschäftskonto gmbh“ (170), „kostenloses geschäftskonto gbr“ (140), „kostenloses online geschäftskonto“ (90),
+   „kostenloses geschäftskonto freiberufler“ (140), „bestes geschäftskonto für selbstständige“ (110) je als Zeile mit dem ersten passenden Konto der Rangfolge.
+   Nur Konten ohne Guthabenzins, ohne Dispo ab Start und mit Karte ohne Kredit (`geschaeftsErsterFuer`). Fehlt ein Konto, fällt die Zeile weg. */
+const nullEuro = (a: RohAnbieter) => w(a, "kontofuehrung") === "0 €";
+const rechtsform = (a: RohAnbieter, form: string) => String(a.werte.fuerWen ?? "").split(/,\s*/).includes(form);
+export const geschaeftsJeSuche: { suche: string; a: RohAnbieter }[] = (
+  [
+    { suche: "Bestes Geschäftskonto für Selbstständige", a: geschaeftsErsterFuer(freiGewerbe) },
+    { suche: "Kostenloses Geschäftskonto Freiberufler", a: geschaeftsErsterFuer((a) => a.werte.freiberufler === true && nullEuro(a)) },
+    { suche: "Kostenloses Geschäftskonto Kleinunternehmer", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && nullEuro(a)) },
+    { suche: "Kostenloses Geschäftskonto GbR", a: geschaeftsErsterFuer((a) => rechtsform(a, "GbR") && nullEuro(a)) },
+    { suche: "Kostenloses Geschäftskonto GmbH", a: geschaeftsErsterFuer((a) => rechtsform(a, "GmbH") && nullEuro(a)) },
+    // Das KT Bank Geschäftskonto eröffnest du nur in einer Filiale (Antrag, siehe Abschnitt „kt-bank“), darum nicht in der Online-Zeile.
+    { suche: "Kostenloses Online Geschäftskonto", a: geschaeftsErsterFuer((a) => nullEuro(a) && a.haus !== "kt-bank") },
+  ] as { suche: string; a: RohAnbieter | undefined }[]
+).filter((z): z is { suche: string; a: RohAnbieter } => Boolean(z.a));
+
+/** Konten für GmbH ohne Guthabenzins, ohne Dispo ab Start, mit Karte ohne Kredit und 0 € Kontoführung (Satz „kostenloses GmbH Konto“). */
+export const geschaeftsGmbhKostenlos = geschaeftsReihe.filter((a) => gruenFuerAlle(a) && rechtsform(a, "GmbH") && nullEuro(a));
 
 /** Merkmale des Siegers als „ohne Zinsen nutzbar, kein Dispo ab Start, die Karte ohne Kredit“. */
 export const siegerMerkmale = (a: RohAnbieter): string[] =>
@@ -142,7 +183,7 @@ export const siegerMerkmale = (a: RohAnbieter): string[] =>
  */
 export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> => {
   const eins = geschaeftsTop[0];
-  const vivid = geschaeftsKonto("vivid-business-free-start");
+  const vivid = geschaeftsErsterFuer(gesellschaft);
   const f: Array<{ frage: string; antwort: string }> = [];
   f.push({
     frage: "Welches ist das beste Geschäftskonto für Muslime?",
@@ -153,7 +194,9 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   const platzEins = geschaeftsSieger ?? geschaeftsReihe[0];
   f.push({
     frage: "Welches Geschäftskonto ist halal?",
-    antwort: `Ein Geschäftskonto ist nicht von sich aus halal. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${geschaeftsAnzahl} Konten in unserem Vergleich schreibt der Anbieter bei ${geschaeftsOhneZinsen}, dass das Hauptkonto keinen Guthabenzins zahlt. Bei ${geschaeftsOhneDispo} wird kein Dispo eingeräumt, bei ${geschaeftsKarteOhneKredit} kommt die Karte ohne Kredit.${platzEins ? ` Vorn steht ${geschaeftsName(platzEins)}.` : ""}`,
+    /* SEO118 Runde 10, A5a: „halal Geschäftskonto“ wortgleich im ersten Satz, mit der Zahl aus der Zeile „Ohne Zinsen nutzbar“ (Muslim-Form, Elias SEO117-14;
+       Bing Platz 1 bei „geschäftskonto für muslime“). Kein eigenes Halal-Urteil: der zweite Satz sagt, dass kein Konto von sich aus halal ist. */
+    antwort: `Ein halal Geschäftskonto fängt beim Guthaben an: Von den ${geschaeftsAnzahl} Konten in unserem Vergleich zahlen ${geschaeftsOhneZinsen} keinen Guthabenzins auf das Hauptkonto. Von sich aus halal ist kein Geschäftskonto, es zählt auch, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Bei ${geschaeftsOhneDispo} wird kein Dispo eingeräumt, bei ${geschaeftsKarteOhneKredit} kommt die Karte ohne Kredit.${platzEins ? ` Vorn steht ${geschaeftsName(platzEins)}.` : ""}`,
   });
   f.push({
     frage: "Ist ein Geschäftskonto ein Girokonto?",
@@ -163,7 +206,7 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   f.push({
     frage: "Gibt es ein islamisches Geschäftskonto in Deutschland?",
     antwort:
-      "Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. Ihr Geschäftskonto wird laut Antrag unverzinslich und ohne Dispo geführt, eröffnen kannst du es in einer Filiale. Daneben gibt es Konten anderer Banken, die laut Anbieter ohne Zinsen und ohne Dispo laufen.",
+      "Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. Ihr Geschäftskonto wird unverzinslich und ohne Dispo geführt, eröffnen kannst du es in einer Filiale. Daneben gibt es Konten anderer Banken, die ohne Zinsen und ohne Dispo laufen.",
   });
   f.push({
     frage: "Ist ein Geschäftskonto mit Zinsen haram?",

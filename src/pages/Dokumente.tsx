@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, ExternalLink, Mail } from "lucide-react";
-import Seo from "@/components/Seo";
+import Seo, { ORGANISATION_KURZ } from "@/components/Seo";
 import Aufruf from "@/components/Aufruf";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { ereignis } from "@/lib/messung";
@@ -21,6 +21,7 @@ import {
   type DokKarte,
   type DokVideo,
 } from "@/data/dokumente";
+import StartAnker from "@/components/StartAnker";
 
 const SITE = "https://finanzmuslim.com";
 
@@ -33,7 +34,7 @@ const jsonLd = {
   url: `${SITE}/dokumente`,
   inLanguage: "de-DE",
   isPartOf: { "@type": "WebSite", name: "finanzmuslim", url: SITE },
-  publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
+  publisher: ORGANISATION_KURZ,
   mainEntity: {
     "@type": "ItemList",
     itemListElement: alleKarten()
@@ -203,7 +204,7 @@ const Dokumente = () => (
     <div className="container py-10 md:py-14">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hover:text-primary">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span className="text-foreground">Dokumente</span>

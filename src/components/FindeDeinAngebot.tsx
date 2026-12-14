@@ -24,7 +24,8 @@ type Props = {
 export const FindeDeinAngebot = ({
   titel = "Finde, was zu dir passt",
   text = "Beantworte ein paar einfache Fragen. Du siehst, welches Depot ohne Zinsen zu dir passt.",
-  knopf = "Jetzt herausfinden",
+  // SEO106 (Linkplan): der Grundknopf führt zum Selbsttest und heißt so (ENDSYSTEM R1.48, Elias vg24-01), nicht „Jetzt herausfinden“.
+  knopf = "Selbsttest starten",
   ziel = "/check?quelle=quiz",
   logos,
   gesamt,

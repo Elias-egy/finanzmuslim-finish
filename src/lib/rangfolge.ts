@@ -1,8 +1,12 @@
 import type { RohAnbieter, RohWert } from "@/data/vergleichHelfer";
+import { halalExtraFuer } from "@/data/halalExtra";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
+import { belegIdFuerOesterreich, depotRechenweg, zusatzZeilen, type LandOptionen } from "@/lib/depotMethodik";
+import { ANBIETER_BELEGE } from "@/data/anbieterBelege";
+import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
 
 /**
  * Rechenkern der Rangfolge für alle sechs Vergleiche (P3, 26.09.2026).
@@ -22,7 +26,7 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    Steuersoftware folgt seit 06.10.2026 derselben Regel: Unbelegte Leistungs- und Preiswerte
  *    zählen 0 Punkte und die Zelle zeigt einen Strich. Das Tor Anlage KAP bleibt: ohne Beleg
  *    dafür gibt es keinen Platz.
- * 2. Partner kaufen keine Note: Halal- und Kosten-Teil lesen weder `link` noch
+ * 2. [Link-Vorrang aufgehoben am 07.12.2026, Regel 20; die Note kennt weiter keinen Link] Partner kaufen keine Note: Halal- und Kosten-Teil lesen weder `link` noch
  *    Finanzfluss-Rang, Etikett, alte Note, Partnerlinks oder Deals. Was wir verdienen, zählt nie. Seit 25.11.2026
  *    kennt die Note den Link gar nicht mehr: Das Kriterium „Bei meinen Lesern beliebt“ ist raus (Regel 8). Nur die Reihenfolge in
  *    Depot, Girokonto und Krypto kennt den eigenen Link (Elias, 06.10.2026: "Die Eins muss
@@ -35,20 +39,19 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    bewertet vor gerankt.
  * 4. Reihenfolge: zuerst Regel 2 (`vorrang`), dann Note, Kosten, Halal, jeweils auf zwei
  *    Stellen gerundet und absteigend, dann Name, Produkt, id. Gleiche Note, Kosten und
- *    Halal teilen den Platz (1, 1, 3), wo Regel 2 gilt nur bei gleichem Link-Stand.
+ *    Halal teilen den Platz (1, 1, 3), seit 07.12.2026 ohne Link-Stand (Regel 20).
  * 5. Die Nummer 1 für Kasten und geführten Vergleich kommt nur aus Einträgen
  *    ohne Einschränkung: Zins-Tor grün und keine rote Grundlage (`BASIS`).
  *    So gilt "gelb halbiert" (Elias, 14.09.2026) für die Liste und "kein Mensch
  *    will Zinsen" (19.09.2026) für die Empfehlung.
- * 6. Platz 1 der Liste ist derselbe Eintrag: der erste ohne Einschränkung rückt nach vorn, alle anderen
+ * 6. [Link-Teil aufgehoben am 07.12.2026, Regel 20: Platz 1 braucht keinen Partnerlink] Platz 1 der Liste ist derselbe Eintrag: der erste ohne Einschränkung rückt nach vorn, alle anderen
  *    behalten ihre Reihenfolge (Elias, 07.11.2026, CV20F: "1 muss immer etwas für die Mehrheit kostengünstig
  *    sein", Regel "Platz 1 nur ohne Abstellen"). Seit 15.11.2026 zählt ein Kredit ab Start im Depot-Vergleich nicht
  *    mehr als Einschränkung (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“,
  *    raw/2026-11-15-elias-rn3-07-uebergabe-phase1-quiz-flatex-nr1-zwei-localhosts.md im Vault). Der Hinweis „Lehne
  *    ihn in Textform ab“ bleibt am Angebot. Im Edelmetall-Vergleich gilt die alte Regel weiter (`KREDIT_NIE_PLATZ_EINS`).
  * 7. Die Reihenfolge liest die angezeigte Note (`anzeigeNote`, eine Stelle, abgerundet), so stehen Zahl und Sterne
- *    immer absteigend (Elias, 08.11.2026, A11). Bei gleicher angezeigter Note steht zuerst der eigene Link (Regel 2),
- *    danach die genaue Note. Die feste Liste `LESER_REIHENFOLGE` (A9) ist seit 15.11.2026 abgelöst durch Regel 8:
+ *    immer absteigend (Elias, 08.11.2026, A11). Bei gleicher angezeigter Note entscheidet die genaue Note (bis 07.12.2026 stand zuerst der eigene Link, Regel 20). Die feste Liste `LESER_REIHENFOLGE` (A9) ist seit 15.11.2026 abgelöst durch Regel 8:
  *    Die Reihenfolge entsteht aus der Note, nicht aus einer Liste.
  * 9. Geschäftskonto (Elias, 23.11.2026, VG2-04: „Ich will jeden einzelnen Anbieter ranken … mach es wirklich, wie du es machen würdest,
  *    unabhängig vom Link“, raw/2026-11-23-elias-vg2-04-alle-anbieter-rein-eine-mailrunde-dach.md im Vault): kein Link-Vorrang. Die Liste
@@ -59,10 +62,9 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  * 10. Depot und Girokonto (Elias, 23.11.2026, VG2-04: „Ich will jeden einzelnen Anbieter ranken … handle nicht immer mit deinen eigenen
  *    Gedanken, sondern bleib offen“): Jeder Anbieter steht auf der Liste (`NUR_VOLLSTAENDIG` gilt dort nicht mehr), in denselben drei Stufen
  *    wie Regel 9 (`stufe`): Zins belegt aus oder abschaltbar, dann offen (der Anbieter belegt dazu nichts), ganz hinten belegt verzinst. Was
- *    nicht belegt ist, zählt 0 Punkte, nie geschätzt. Der Link-Vorrang (Regel 2) bleibt innerhalb der Stufe, `LINK_VORRANG` ist unverändert.
+ *    nicht belegt ist, zählt 0 Punkte, nie geschätzt. Der Link-Vorrang innerhalb der Stufe gilt seit 07.12.2026 nicht mehr (Regel 20).
  * 11. Depot (VG3, Elias 23.11.2026, VG2-05 zu S Broker: „Sparkassenbroker kann sogar ziemlich weit nach vorne … 11 von 12 wusste ich gar
- *    nicht“, raw/2026-11-23-elias-vg2-05-kt-bank-aussehen-sparplan-sbroker-fuehrung.md im Vault): Bei gleicher angezeigter Note und gleichem
- *    Link-Stand steht zuerst der größere Halal-Teil, dann wer mehr Halal-ETFs belegt kaufbar hat, erst danach die genaue Note. Die genaue Note
+ *    nicht“, raw/2026-11-23-elias-vg2-05-kt-bank-aussehen-sparplan-sbroker-fuehrung.md im Vault): Bei gleicher angezeigter Note steht zuerst der größere Halal-Teil, dann wer mehr Halal-ETFs belegt kaufbar hat, erst danach die genaue Note. Die genaue Note
  *    trennt sonst nur der Feinwert (Regel 4). Die Sterne bleiben
  *    absteigend (Regel 7), Platz 1 bleibt Regel 6.
  * 8. Depot, Girokonto und Edelmetall: Die Note ist Halal-Teil und Kosten je zur Hälfte (Elias' Formel). Ein Kriterium „Bei meinen Lesern
@@ -78,26 +80,26 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    Royal Mint Gold-ETC von HANetf 2 (`GEWICHT_ROYAL_MINT`, nur mit Kaufbeleg und nur in den deutschen Listen). Kredit ab Start (Depot,
  *    Edelmetall) und abschaltbarer Dispo ab Start (Girokonto, Geschäftskonto) kosten je 10 % des Halal-Teils (`FAKTOR_KREDIT`,
  *    `FAKTOR_DISPO`), Zinsen, die erst abgeschaltet werden müssen, weiter die Hälfte (`FAKTOR_ABSCHALTBAR`).
- * 13. Depot Deutschland, feste Spitze (Elias, 24.11.2026, VG5-03, wörtlich: „Warum ist Smart Broker VS Broker? Ich würde es sonst
+ * 13. [aufgehoben am 07.12.2026, Regel 20] Depot Deutschland, feste Spitze (Elias, 24.11.2026, VG5-03, wörtlich: „Warum ist Smart Broker VS Broker? Ich würde es sonst
  *    andersrum machen. Dann Flatex, Traders Place, Trading, Scalable, BB Bank. Erstmal“, raw/2026-11-24-elias-vg5-03-ja-beides-s-broker-
  *    eins-feste-reihenfolge.md im Vault): Die Einträge aus `DEPOT_SPITZE` stehen in dieser Reihenfolge vorn, jeder auf eigenem Platz,
  *    alle anderen danach nach Note. Noten und Sterne rechnen weiter nach Regel 8 und 12; an der Spitze gilt die Liste vor Regel 7
  *    (S Broker 4,3 vor Smartbroker+ 4,4). Regel 6 bleibt Wächter für Platz 1. Gilt für Depot und ETF-Sparplan.
- * 14. Feste Noten an der Depot-Spitze und Edelmetall-Spitze (Elias, 25.11.2026, VG5-06, wörtlich: „S-Broker eine 4,6 oder so … Dann Smart
+ * 14. [aufgehoben am 07.12.2026, Regel 20] Feste Noten an der Depot-Spitze und Edelmetall-Spitze (Elias, 25.11.2026, VG5-06, wörtlich: „S-Broker eine 4,6 oder so … Dann Smart
  *    Broker eine 4,5 oder so. Und Flatex auch. Und vielleicht Traders Place auch. Und darüber Scalable 4,4. Trading 2 4,4.“ und „Smart Broker
  *    hat doch alle Edelmetalle … Da kann Smart Broker bei Edelmetall auf 1.“, raw/2026-11-25-elias-vg5-06-edelmetall-smartbroker-eins-depot-
  *    noten-fest.md im Vault): Wer in `DEPOT_FESTE_NOTE` steht, zeigt diese Note statt der gerechneten (`noteGerechnet` behält sie). Die
  *    Seite sagt das offen über der Liste (`SPITZE_SATZ_DEPOT`). Im Edelmetall stand Smartbroker+ fest vorn (`EDELMETALL_SPITZE`, ohne feste Note); seit VG21-03 gilt
  *    dort Regel 18.
- * 16. Platz 1 und 2 mit Partnerlink (Elias, 01.12.2026, VG18, wörtlich: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“,
+ * 16. [aufgehoben am 07.12.2026, Regel 20] Platz 1 und 2 mit Partnerlink (Elias, 01.12.2026, VG18, wörtlich: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“,
  *    raw/2026-12-01-elias-vg18-02-plan-release-heute-logins-einmal.md im Vault): Platz 2 ist der beste Eintrag nach Platz 1, der einen Link hat, Zins
  *    belegt aus oder abschaltbar und keine rote Grundlage (`PLATZ_ZWEI_MIT_LINK`); alle übrigen stehen nach Note. Gibt es keinen, bleibt Platz 2 nach Note.
- * 15. Girokonto, feste Spitze (Elias, 25.11.2026, wörtlich: „Und im Girokonto-Vergleich steht BB Bank auf Platz 1. Und lass uns da gucken,
+ * 15. [aufgehoben am 07.12.2026, Regel 20] Girokonto, feste Spitze (Elias, 25.11.2026, wörtlich: „Und im Girokonto-Vergleich steht BB Bank auf Platz 1. Und lass uns da gucken,
  *    nicht BB Bank, Norris Bank, sorry … Aber also erstmal Norris Bank, BB Bank, Consobank“): norisbank steht fest auf Platz 1
  *    (`GIRO_SPITZE`), alle anderen danach nach Note wie bisher. Die Note blieb bis VG21-03 gerechnet (jetzt Regel 18). Die Seite sagt das offen über der Liste
  *    (`SPITZE_SATZ_GIRO`). Gilt für jede Girokonto-Liste (die Hauptliste). Regel 6 bleibt Wächter für Platz 1. Seit VG21-03 (Regel 18) steht
  *    die Spitze auf drei Plätzen mit festen Noten.
- * 18. Feste Spitzen und Deckel, Durchgang Deutschland (Elias, 02.12.2026, VG21-03, wörtlich: „Ich würde schon Norisbank über die anderen machen.
+ * 18. [aufgehoben am 07.12.2026, Regel 20] Feste Spitzen und Deckel, Durchgang Deutschland (Elias, 02.12.2026, VG21-03, wörtlich: „Ich würde schon Norisbank über die anderen machen.
  *    Also ich würde Norisbank 4,8 und die anderen 4,7 zum Beispiel.“; „dann mach S Broker auf die Eins, Smartbroker auf zwei, Tradersplace auf
  *    drei. Und hier können alle 4,7 haben“; „S Broker auf eins, Flatex auf zwei, Tradersplace auf drei und dann Smartbroker auf vier“; „Bitvavo darf
  *    nicht mit 4,7 Platz drei sein. Mach den auf 4,5 einfach runter“, raw/2026-12-02-elias-vg21-03-durchgang-intern-de-at-ch.md im Vault).
@@ -105,101 +107,46 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    Traders Place je 4,7 auf 1 bis 3 (`EDELMETALL_SPITZE`, `EDELMETALL_FESTE_NOTE`), alle anderen höchstens 4,7 (`EDELMETALL_DECKEL`). ETF-Sparplan:
  *    eigene Spitze S Broker, flatex, Traders Place, Smartbroker+ (`ETF_SPARPLAN_SPITZE`, `RangOptionen.liste`), die Noten bleiben die des Depots. Krypto:
  *    Bitvavo fest 4,5 (`KRYPTO_FESTE_NOTE`). Immer gilt: Die angezeigten Noten steigen in der Reihe nie (Regel 7, `anzeigeNote`).
+ * 19. Halal-Extra (Elias NP3-06 und VL1-02, 06.12.2026, raw/2026-12-06-elias-vl1-02-ja-halal-extra-vl-guide-kampagne.md im Vault): Wer ein
+ *    Halal-Angebot hat, das es im Vergleich bei höchstens zwei Anbietern gibt, bekommt 0,5 Punkte auf die Note, höchstens 5 (`src/data/halalExtra.ts`,
+ *    Liste mit Beleg je Eintrag). Heute KT Bank Giro- und Geschäftskonto (Islamic Banking). Geld zählt dafür nie. comdirect und finvesto nicht:
+ *    Kein Halal-ETF ist dort VL-fähig (FNZ Bank, 06.12.2026), siehe Kopf von `halalExtra.ts`.
+ * 20. Unabhängig (Elias, 07.12.2026, SEO115-07, wörtlich: „mach die Rangfolge oder mach die Methodik so und gib an, dass sie komplett unabhängig ist“,
+ *    raw/2026-12-07-elias-seo115-07-chatgpt-audit-unabhaengig-autoritaet-sport.md im Vault): Die Rangfolge entsteht allein aus der Formel. Kein Platz
+ *    und keine Note werden von Hand gesetzt, ein Partnerlink zählt weder bei gleicher Note (`vorrang`) noch für Platz 1 (Regel 6) oder Platz 2.
+ *    Aufgehoben sind damit die Regeln 13, 14, 15, 16, 17 und 18 (feste Spitzen, feste Noten, Deckel, Platz 2 mit Link, Geschäftskonto-Spitze
+ *    und Haus-Deckel), der Link-Teil der Regeln 2, 6, 7, 10 und 11, und in den Länderlisten die feste `reihenfolge` und die Ausnahme Österreich
+ *    (`landRangfolge.ts`). Es bleiben, für alle gleich: Stufen (Regeln 9 und 10), Halal-Gewichte und Abzüge (Regel 12), Regel 11 ohne Link, Royal Mint
+ *    vorn im Edelmetall (`royalMintKaufbar`), `KREDIT_NIE_PLATZ_EINS`, das Halal-Extra (Regel 19) und `feinwert`. Der Test
+ *    `src/lib/unabhaengig.test.ts` rechnet jede Liste mit und ohne Partnerlinks und verlangt dieselbe Reihenfolge und dieselben Noten.
+ * 21. Methodik 2 (Elias, 07.12.2026, SEO115-14): Depot, ETF-Sparplan und Edelmetall zählen bei den Kosten nur Depotgebühr, Order- und Sparplankosten,
+ *    Steuerabführung und versteckte Gebühren, mit den Finanzfluss-Punkten; eine Mindestgebühr zählt wie eine feste Gebühr (kleine Orders). App-Bewertung,
+ *    Handelsplätze, Service, Sparraten und Intervalle zählen dort nicht, auch nicht im `feinwert`. Halal-Gewichte (Regel 12) und Zins-Check bleiben.
+ *    Siehe `KOSTEN_MERKMALE_DEPOT`, `kostenPunkteDepot`, `depotKosten`.
+ * 22. Methodik Dezember 2026 (Release 2, Elias, 08.12.2026, SEO115-16, wörtlich: „Die Note genau. Ist dann S-Broker auf der 1. Dann Flatex auf der 2.“, Vault
+ *    raw/2026-12-08-elias-seo115-16-methodik-entscheidung-sbroker-flatex-vl.md): Depot-Vergleich Deutschland und ETF-Sparplan (kategorie "depot" ohne `anteilN`)
+ *    rechnen nach den Gewichten aus Elias' Methodik-Rechner (`src/lib/depotMethodik.ts`): jede kaufbare Halal-Anlage 1 Punkt, Royal Mint 1,75, Kosten mit
+ *    Order-Stufen, Handelsplätzen, Kundenservice und Sitz. Die Reihenfolge ist Stufe (Regel 10), dann die genaue, ungerundete und ungekappte Note (`noteExakt`),
+ *    dann der Name; bei genau gleicher Note laufen die Plätze fortlaufend (3 und 4), nicht geteilt (Elias, 08.12.2026, SEO116); kein Halal-Teil, keine Zahl der
+ *    Halal-ETFs, kein Partnerlink entscheidet. Vermögenswirksame Leistungen: +0,5 auf die Note je Depot mit
+ *    belegtem Angebot (`src/data/vlAngebot.ts`), angezeigt höchstens 5,0, geordnet nach der ungekappten Note. Österreich, Schweiz, Edelmetall, Girokonto,
+ *    Geschäftskonto und Krypto rechnen weiter nach Regel 8 bis 12 und 21 (`RangOptionen.alterKern` rechnet den Kern von vor Release 2, nur für Tests).
+ *    Trading 212 steht nicht mehr im Depot-Vergleich Deutschland, im ETF-Sparplan (`AUS_DEM_DEPOT_VERGLEICH` in `src/data/anzeige/depot.ts`) und im Edelmetall-Vergleich
+ *    Deutschland (`AUS_DEM_EDELMETALL_VERGLEICH` in `src/data/edelmetallVergleich.ts`, Elias SEO116-05).
+ * 23. Länderlisten (Prüfung des Release-Kandidaten SEO116, 08.12.2026): Wer eine eigene Zahl der Anlagen führt (`opt.anteilN`, nur die Listen in
+ *    `src/data/land/`), rechnet den Kern, der live steht, ohne Regel 21 und 22 (alle Kostenmerkmale mit den Finanzfluss-Punkten, App und Service entscheiden bei Gleichstand).
+ *    Aufgehoben für Österreich (Elias, 08.12.2026, SEO117-02: „Smart Broker muss auf 1 anhand der 4 Kriterien, Flatex auf 2, Trader Space auf 3. Das muss auch geändert
+ *    werden“, dazu Trading 212 raus): Mit `opt.land = "at"` rechnen Depot und ETF-Sparplan nach Regel 22 und Edelmetalle nach Regel 24, mit den Papieren des Landes (6, 1, 8)
+ *    und den Anbieter-Belegen des deutschen Depots derselben Bank. Die Schweiz bleibt wie live; `src/lib/landUnveraendert.test.ts` hält sie gegen origin/main.
+ * 24. Edelmetall (Elias, 08.12.2026, SEO117-05, „Irgendwelche Kriterien ziehst du da nicht ein“): Der Kosten-Teil zählt zu den Kosten eines Kaufs dieselben Zusatzkriterien wie
+ *    der Depot-Vergleich, Handelsplätze, Kundenservice-Wege und Sitz, nur mit Anbieter-Beleg, sonst 0 Punkte (`edelmetallKosten`). Die App-Bewertung zählt nicht.
  */
 
-/** Regel 13: feste Spitze im deutschen Depot-Vergleich (Elias VG5-03, 24.11.2026, „erstmal“). */
-export const DEPOT_SPITZE: readonly string[] = [
-  "s-broker-direkt-depot",
-  "smartbroker-plus-depot",
-  "flatex-depot",
-  "traders-place-depot",
-  "trading-212-depot",
-  "scalable-capital-free-broker",
-  "bbbank-depot",
-];
-/** Regel 14: feste Noten an der Depot-Spitze (Elias VG5-06, 25.11.2026). BBBank behält die gerechnete Note. */
-export const DEPOT_FESTE_NOTE: Readonly<Record<string, number>> = {
-  "s-broker-direkt-depot": 4.6,
-  "smartbroker-plus-depot": 4.5,
-  "flatex-depot": 4.5,
-  "traders-place-depot": 4.5,
-  "trading-212-depot": 4.4,
-  "scalable-capital-free-broker": 4.4,
-  /* Österreich (Elias VG22-04, 02.12.2026: „Traders Place und Smartbroker einfach die gleichen Sterne. Flatex … 0,2 weniger und Trade Republic
-     auch 0,2 weniger“; „eins zu eins wie in Deutschland“, dort 4,5): Traders Place und Smartbroker+ 4,5, flatex und Trade Republic 4,3. */
-  "traders-place-depot-at": 4.5,
-  "smartbroker-plus-depot-at": 4.5,
-  "flatex-depot-at": 4.3,
-  "trade-republic-depot-at": 4.3,
-};
-/** Regel 18: ETF-Sparplan hat eine eigene Spitze (Elias VG21-03, 02.12.2026: „Flatex auf zwei, Tradersplace drei, Smartbroker vier“). Danach wie im Depot. */
-export const ETF_SPARPLAN_SPITZE: readonly string[] = [
-  "s-broker-direkt-depot",
-  "flatex-depot",
-  "traders-place-depot",
-  "smartbroker-plus-depot",
-  "trading-212-depot",
-  "scalable-capital-free-broker",
-  "bbbank-depot",
-];
-/** Welche feste Spitze eine Liste mit derselben Kategorie hat, wenn sie nicht die Hauptliste ist. */
-export type RangListe = "etf-sparplan";
-/** Regel 18: S Broker, Smartbroker+ und Traders Place fest auf 1 bis 3 im Edelmetall-Vergleich, je 4,7 (Elias VG21-03, 02.12.2026; vorher VG5-06: Smartbroker+ auf 1). */
-export const EDELMETALL_SPITZE: readonly string[] = ["s-broker-direkt-depot", "smartbroker-plus-depot", "traders-place-depot"];
-export const EDELMETALL_FESTE_NOTE: Readonly<Record<string, number>> = {
-  "s-broker-direkt-depot": 4.7,
-  "smartbroker-plus-depot": 4.7,
-  "traders-place-depot": 4.7,
-};
-/** Regel 18: Alle anderen Depots im Edelmetall-Vergleich zeigen höchstens diese Note, damit die Reihe nach der Spitze nie steigt. */
-export const EDELMETALL_DECKEL = 4.7;
-/** Regel 15 und 18: norisbank, BBBank und Consorsbank fest auf 1 bis 3 im Girokonto-Vergleich (Elias, 25.11.2026 und VG21-03, 02.12.2026). */
-export const GIRO_SPITZE: readonly string[] = ["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto"];
-export const GIRO_FESTE_NOTE: Readonly<Record<string, number>> = {
-  "norisbank-top-girokonto": 4.8,
-  "bbbank-bettersmart": 4.7,
-  "consorsbank-girokonto": 4.7,
-};
-/** Regel 18: Bitvavo zeigt 4,5, nicht 4,7 auf Platz 3 (Elias VG21-03, 02.12.2026). */
-export const KRYPTO_FESTE_NOTE: Readonly<Record<string, number>> = { "bitvavo-standard": 4.5 };
 /**
- * Regel 17: Geschäftskonto, feste Spitze und feste Noten (Elias, 01.12.2026, VG20-01, wörtlich: „accountable 4.7 vivid 4.6 n26. 4.6“, Vault
- * raw/2026-12-01-elias-vg20-01-vier-antworten-ueberziehung-geschaeftskonto-flatex-wise.md; vorher VG19-04: „Accountable auf die Eins … Wivid auf
- * die Zwei“). Accountable steht fest auf 1 mit 4,7, der beste Vivid-Tarif auf 2, der beste N26-Tarif auf 3. Elias nennt Häuser, nicht Tarife:
- * Jeder Vivid- und N26-Tarif zeigt höchstens 4,6 (`GESCHAEFT_HAUS_DECKEL`), damit die Sterne in der Reihe bleiben (Regel 7). Alle anderen
- * Tarife rechnen wie bisher. Die gerechnete Note bleibt in `noteGerechnet`. Die Seite sagt das offen über der Liste.
+ * Welche Liste innerhalb einer Kategorie gemeint ist, wenn sie nicht die Hauptliste ist. Seit 07.12.2026 ohne Wirkung auf die Reihenfolge
+ * (Regel 20: keine feste Spitze mehr, auch nicht im ETF-Sparplan); der Typ bleibt, damit die Seiten ihre Liste weiter benennen.
  */
-export const GESCHAEFT_SPITZE: readonly string[] = ["accountable-geschaeftskonto", "vivid-business-free-start", "n26-business-smart"];
-export const GESCHAEFT_FESTE_NOTE: Readonly<Record<string, number>> = { "accountable-geschaeftskonto": 4.7 };
-export const GESCHAEFT_HAUS_DECKEL: Readonly<Record<string, number>> = { vivid: 4.6, n26: 4.6 };
-/** Feste oder gedeckelte Note je Kategorie, sonst undefined (Regel 14, 17 und 18). */
-export const festeNoteFuer = (kategorie: RangKategorie, a: RohAnbieter, gerechnet: number): number | undefined => {
-  if (kategorie === "depot") return DEPOT_FESTE_NOTE[a.id];
-  if (kategorie === "girokonto") return GIRO_FESTE_NOTE[a.id];
-  if (kategorie === "krypto") return KRYPTO_FESTE_NOTE[a.id];
-  if (kategorie === "edelmetall") {
-    const fest = EDELMETALL_FESTE_NOTE[a.id];
-    if (fest !== undefined) return fest;
-    return anzeigeNote(gerechnet) > EDELMETALL_DECKEL ? EDELMETALL_DECKEL : undefined;
-  }
-  if (kategorie !== "geschaeftskonto") return undefined;
-  const fest = GESCHAEFT_FESTE_NOTE[a.id];
-  if (fest !== undefined) return fest;
-  const deckel = a.haus ? GESCHAEFT_HAUS_DECKEL[a.haus] : undefined;
-  return deckel !== undefined && gerechnet > deckel ? deckel : undefined;
-};
-export const spitzenRang = (kategorie: RangKategorie, id: string, liste?: RangListe): number =>
-  liste === "etf-sparplan" && kategorie === "depot"
-    ? ETF_SPARPLAN_SPITZE.indexOf(id)
-    : kategorie === "depot"
-      ? DEPOT_SPITZE.indexOf(id)
-      : kategorie === "edelmetall"
-        ? EDELMETALL_SPITZE.indexOf(id)
-        : kategorie === "girokonto"
-          ? GIRO_SPITZE.indexOf(id)
-          : kategorie === "geschaeftskonto"
-            ? GESCHAEFT_SPITZE.indexOf(id)
-            : -1;
+export type RangListe = "etf-sparplan";
 
 export type RangKategorie = "depot" | "girokonto" | "krypto" | "steuer" | "screener" | "edelmetall" | "geschaeftskonto";
 
@@ -221,8 +168,12 @@ export type Bewertet = {
   kredit: boolean;
   /** Halal-Teil vor dem Abzug für den Kredit. Der geführte Test sortiert damit, wer möglichst viele Anlagen will. */
   halalVorKredit: number;
-  /** Regel 14: gerechnete Note, wenn die angezeigte fest gesetzt ist. */
-  noteGerechnet?: number;
+  /** Regel 19: Punkte aus dem Halal-Extra, die in `note` stecken (0,5), sonst nicht gesetzt. */
+  halalExtra?: number;
+  /** Regel 22: Punkte für belegte vermögenswirksame Leistungen, die in `note` stecken (0,5), sonst nicht gesetzt. */
+  vl?: number;
+  /** Regel 22: Die Note ungerundet und ungekappt (mit Halal-Extra und VL). Danach ordnet die Liste im Depot-Vergleich Deutschland. */
+  noteExakt: number;
 };
 export type NichtBewertet = { anbieter: RohAnbieter; grund: "noch nicht geprüft" | "Anfrage läuft"; fehlt: string[] };
 export type Abgeraten = { anbieter: RohAnbieter; grund: string };
@@ -239,8 +190,18 @@ export type RangOptionen = {
    * Eine Zeile mit 0 fällt weg.
    */
   anteilN?: Record<string, number>;
-  /** Regel 18: Liste mit eigener fester Spitze innerhalb einer Kategorie (ETF-Sparplan rechnet als Depot, steht aber in anderer Reihenfolge). */
+  /** Benennt die Liste (ETF-Sparplan rechnet als Depot). Seit 07.12.2026 ohne Wirkung auf die Reihenfolge (Regel 20). */
   liste?: RangListe;
+  /**
+   * Rechnet den Depot-Kern von vor Release 2 (Regel 12 und 21: ein Halal-ETF zählt 2, Kosten nur Gebühren, Gleichstand nach Halal-Teil) statt der Methodik
+   * Dezember 2026 (Regel 22). Nur die Tests des Kerns setzen das; kein Vergleich auf der Seite tut es.
+   */
+  alterKern?: boolean;
+  /**
+   * Österreich (Elias, 08.12.2026, SEO117-02: Österreich rechnet nach der Methodik Dezember wie Deutschland): Depot und ETF-Sparplan nach Regel 22, Edelmetalle nach Regel 24.
+   * Die Schweiz setzt das nicht und rechnet weiter wie live (Regel 23).
+   */
+  land?: "at";
 };
 
 /** Faktor auf den Halal-Teil, wenn Zinsen ab Start laufen und erst abgeschaltet werden müssen. */
@@ -324,16 +285,11 @@ export { sterne };
  */
 export const KREDIT_NIE_PLATZ_EINS: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["edelmetall"]);
 
-/** Vergleiche, in denen bei gleicher Sternzahl der eigene Link zuerst steht (Regel 2). */
-// Geschäftskonto nicht mehr (Elias, 23.11.2026, VG2-04: „unabhängig vom Link“, raw/2026-11-23-elias-vg2-04-alle-anbieter-rein-eine-mailrunde-dach.md).
-export const LINK_VORRANG: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto"]);
-
-/** Regel 16: Vergleiche, in denen Platz 2 wie Platz 1 einen Partnerlink hat (Elias, 01.12.2026: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“). */
-export const PLATZ_ZWEI_MIT_LINK: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto", "edelmetall", "geschaeftskonto"]);
-
-/** Regel 16: Wer auf Platz 2 nachrücken darf: eigener Link, Zins belegt aus oder abschaltbar, keine rote Grundlage (`BASIS`). */
-export const platzZweiTauglich = (kategorie: RangKategorie, a: RohAnbieter): boolean =>
-  Boolean(a.link) && a.werte.zinsfreiAbStart === "gut" && !(BASIS[kategorie as keyof typeof BASIS] ?? []).some((k) => a.werte[k] === "schlecht");
+/**
+ * Vergleiche, in denen die angezeigte Note (eine Stelle, abgerundet) vor der genauen Note entscheidet, damit Zahl und Sterne in der Reihe nie
+ * steigen (Regel 7). Seit 07.12.2026 liest sie keinen Link mehr (Regel 20); vorher hieß das `LINK_VORRANG`.
+ */
+export const ANZEIGE_REIHENFOLGE: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto"]);
 
 /** Regel 9: 0 belegt zinsfrei, 1 offen, 2 belegt mit Zins. */
 export const geschaeftStufe = (a: RohAnbieter): number => (a.werte[TOR] === "gut" ? 0 : a.werte[TOR] === "schlecht" ? 2 : 1);
@@ -341,7 +297,7 @@ export const geschaeftStufe = (a: RohAnbieter): number => (a.werte[TOR] === "gut
 /**
  * Regel 10 (Elias, 23.11.2026, VG2-04, wörtlich: „Ich will jeden einzelnen Anbieter ranken. Und wenn dann einer sich rausstellt … der zahlt
  * Zinsen … Dann kommt der hinten auf die Liste … handle nicht immer mit deinen eigenen Gedanken, sondern bleib offen.“): Depot und Girokonto
- * zeigen jeden Anbieter und ordnen wie das Geschäftskonto in drei Stufen, der Link-Vorrang (Regel 2) bleibt innerhalb der Stufe.
+ * zeigen jeden Anbieter und ordnen wie das Geschäftskonto in drei Stufen, ein Link-Vorrang innerhalb der Stufe gilt seit 07.12.2026 nicht mehr (Regel 20).
  * Stufe 0: Zins belegt aus oder abschaltbar ("gut", "teils"). Stufe 1: offen, der Anbieter belegt dazu nichts (kein Urteil, kein Abzug).
  * Stufe 2: der Anbieter zahlt Zinsen, die sich nicht abschalten lassen ("schlecht"), er steht ganz hinten, bekommt aber einen Platz.
  */
@@ -360,16 +316,15 @@ export const stufe = (kategorie: RangKategorie, a: RohAnbieter): number =>
 type MitNote = { note: number; anbieter: RohAnbieter };
 
 /**
- * Regel 2 und 7 als Vergleich: angezeigte Note absteigend, bei gleicher angezeigter Note zuerst der eigene Link.
- * 0 heißt, die genaue Note entscheidet. Liste, Kasten und geführter Vergleich nutzen dieselbe Funktion.
+ * Regel 7 und 20 als Vergleich: Stufe (Depot, Girokonto, Geschäftskonto), dann angezeigte Note absteigend. Ein Partnerlink kommt hier nicht vor
+ * (Regel 20, Elias 07.12.2026). 0 heißt, die genaue Note entscheidet. Liste, Kasten und geführter Vergleich nutzen dieselbe Funktion.
  */
 export const vorrang = (kategorie: RangKategorie, p: MitNote, q: MitNote): number =>
   kategorie === "geschaeftskonto"
     ? geschaeftStufe(p.anbieter) - geschaeftStufe(q.anbieter)
-    : LINK_VORRANG.has(kategorie)
+    : ANZEIGE_REIHENFOLGE.has(kategorie)
     ? (STUFEN_ALLE_REIN.has(kategorie) ? stufe(kategorie, p.anbieter) - stufe(kategorie, q.anbieter) : 0) ||
-      anzeigeNote(q.note) - anzeigeNote(p.note) ||
-      Number(Boolean(q.anbieter.link)) - Number(Boolean(p.anbieter.link))
+      anzeigeNote(q.note) - anzeigeNote(p.note)
     : kategorie === "edelmetall"
       ? royalMintKaufbar(q.anbieter) - royalMintKaufbar(p.anbieter)
       : 0;
@@ -432,6 +387,9 @@ type Urteil =
       uneingeschraenkt: boolean;
       kredit?: boolean;
       halalVorKredit?: number;
+      /** Regel 22: ungerundete Note ohne Halal-Extra, nur im Depot-Vergleich Deutschland gesetzt. */
+      noteExakt?: number;
+      vl?: number;
     };
 
 const runde = (x: number) => Math.round(x * 100) / 100;
@@ -467,6 +425,83 @@ const halbe = (halal: number, kosten: number) => 0.5 * halal + 0.5 * kosten;
 
 const kostenAus = (a: RohAnbieter, finanzMax: Record<string, number>): number | null =>
   a.finanzPunkte && Object.keys(a.finanzPunkte).length > 0 ? finanzNote(a, finanzMax, []) : null;
+
+/**
+ * Regel 21, Methodik 2 (Elias, 07.12.2026, SEO115-14, wörtlich: „lass uns eine nehmen, die unseren Werten entspricht und sowas wie App oder so
+ * komplett liegen lässt“, raw/2026-12-07-elias-seo115-14-methodik-nach-unseren-werten.md im Vault; Kriterien und Gründe vor dem Rechnen festgelegt in
+ * data/seo/seo115/methodik-2.md im Vault). Depot, ETF-Sparplan und Edelmetall zählen bei den Kosten nur, was Geld kostet: Depotgebühr, Order- und
+ * Sparplankosten (je fest und in Prozent), Steuerabführung und den Abzug für versteckte Gebühren (`abzug`). Die Punkte je Merkmal bleiben die der
+ * Finanzfluss-Punktetabelle (`DEPOT_FINANZ_MAX`). App-Bewertung, Handelsplätze, Kundenservice, Sparraten und Intervalle zählen nicht, auch nicht bei
+ * Gleichstand (`feinwert` gilt in diesen Listen nicht). Deutschland: 44 Punkte, Edelmetall 34.
+ */
+export const KOSTEN_MERKMALE_DEPOT: readonly string[] = ["depotgebuehr", "orderPauschal", "orderProzent", "etfSparplanPauschal", "etfSparplanProzent", "kapest"];
+
+/** Höchstpunkte der Kosten nach Regel 21: nur die Merkmale aus `KOSTEN_MERKMALE_DEPOT`, die die Liste führt (Edelmetall ohne Sparplan, Schweiz ohne Steuer). */
+export const nurKosten = (finanzMax: Record<string, number>): Record<string, number> =>
+  Object.fromEntries(Object.entries(finanzMax).filter(([k]) => KOSTEN_MERKMALE_DEPOT.includes(k)));
+
+/** Mindestgebühr aus dem Kostenwortlaut des Anbieters („min. 9,90€“, „mindestens 19 €“, „min. 5$“), die erste Angabe zählt. Sonst null. */
+export const mindestGebuehr = (w: RohWert | undefined): number | null => {
+  const m = typeof w === "string" ? w.match(/(?:\bmin\.|\bmindestens)\s*(\d+(?:[.,]\d+)?)\s*(?:€|\$|EUR\b|USD\b)/i) : null;
+  return m ? Number(m[1].replace(",", ".")) : null;
+};
+
+/** Stufen der festen Gebühr wie in `depot_punkte` von bauen.py: Order 0 € 6, bis 1 € 4, bis 5 € 2; Sparplan 0 € 4, bis 1 € 8/3, bis 2 € 4/3. */
+const stufeOrder = (euro: number) => (euro === 0 ? 6 : euro <= 1 ? 4 : euro <= 5 ? 2 : 0);
+const stufeSparplan = (euro: number) => (euro === 0 ? 4 : euro <= 1 ? 8 / 3 : euro <= 2 ? 4 / 3 : 0);
+
+/**
+ * Regel 21, kleine Orders (Elias: Orderkosten auch bei kleinen Beträgen): Eine Mindestgebühr zählt wie eine feste Gebühr, bei Order und Sparplan.
+ * „0,25 %, mindestens 9,90 €“ kostet bei einer kleinen Order 9,90 € und bekommt die Punkte einer festen Gebühr von 9,90 €. Senkt nur, hebt nie.
+ * Zuschläge für kleine Orders („1 € unter 500 €“) stehen als belegte Punkte in `PUNKTE_KORREKTUREN` (Daten, nicht Regel).
+ */
+export const kostenPunkteDepot = (a: RohAnbieter): RohAnbieter["finanzPunkte"] => {
+  const p = a.finanzPunkte;
+  if (!p) return p;
+  const order = mindestGebuehr(a.werte.orderkosten);
+  const sparplan = mindestGebuehr(a.werte.etfSparplanKosten);
+  return {
+    ...p,
+    ...(order !== null && typeof p.orderPauschal === "number" ? { orderPauschal: Math.min(p.orderPauschal, stufeOrder(order)) } : {}),
+    ...(sparplan !== null && typeof p.etfSparplanPauschal === "number"
+      ? { etfSparplanPauschal: Math.min(p.etfSparplanPauschal, stufeSparplan(sparplan)) }
+      : {}),
+  };
+};
+
+/** Kosten-Teil von Depot, ETF-Sparplan und Edelmetall nach Regel 21, 0 bis 5. */
+export const depotKosten = (a: RohAnbieter, finanzMax: Record<string, number>): number | null =>
+  kostenAus({ ...a, finanzPunkte: kostenPunkteDepot(a) }, nurKosten(finanzMax));
+
+/**
+ * Regel 24 (Elias SEO117-05, 08.12.2026: tradegate.direct steht im Gold-Vergleich zu weit oben, „Irgendwelche Kriterien ziehst du da nicht ein“): Der Kosten-Teil im
+ * Edelmetall-Vergleich zählt die Kosten eines Kaufs (Depotgebühr, Order, Steuer, Abzug für versteckte Gebühren, Punkte wie `depotKosten`) und dazu dieselben
+ * Zusatzkriterien wie der Depot-Vergleich: Handelsplätze (Gewicht 3), Kundenservice-Wege (5) und Sitz (1), jeweils nur mit Beleg von der Seite des Anbieters
+ * (`ANBIETER_BELEGE`), sonst 0 Punkte. Die App-Bewertung zählt wie im Depot nicht. Liefert null, wenn der Anbieter keine Kosten-Punkte hat.
+ */
+export type EdelmetallKosten = {
+  /** Punkte der Kostenmerkmale (ohne Abzug) und ihre Höchstpunkte. */
+  kosten: { punkte: number; max: number };
+  abzug: number;
+  zusatz: ReturnType<typeof zusatzZeilen>;
+  teil: number;
+};
+export const edelmetallKosten = (a: RohAnbieter, finanzMax: Record<string, number>, land?: LandOptionen): EdelmetallKosten | null => {
+  if (!a.finanzPunkte || Object.keys(a.finanzPunkte).length === 0) return null;
+  const kp = kostenPunkteDepot(a) ?? {};
+  let punkte = 0;
+  let max = 0;
+  for (const [k, m] of Object.entries(nurKosten(finanzMax))) {
+    punkte += kp[k] ?? 0;
+    max += m;
+  }
+  const abzug = Math.min(0, a.finanzPunkte.abzug ?? 0);
+  const schluessel = land?.belegId ?? a.id;
+  const zusatz = zusatzZeilen(ANBIETER_BELEGE[schluessel], DEPOT_ZUSATZ[schluessel], land?.at);
+  const gesamt = max + zusatz.max;
+  const teil = gesamt === 0 ? 0 : 5 * Math.min(1, Math.max(0, (punkte + abzug + zusatz.punkte) / gesamt));
+  return { kosten: { punkte, max }, abzug, zusatz, teil };
+};
 
 /**
  * "x von N", "mind. x von N" und "x von N bestätigt": x ist die Zahl der belegten Treffer. Alles andere ist kein Beleg.
@@ -529,13 +564,33 @@ const depotUrteil = (
   finanzMax: Record<string, number>,
   kategorie: RangKategorie,
   zeilen: Record<string, number> = ANTEIL_N,
+  neueMethodik = false,
+  liveKern = false,
+  land?: LandOptionen,
 ): Urteil => {
   const tuer = a.werte[TOR];
   // Regel 10: Im Depot-Vergleich steht auch ein Depot mit belegtem Zins auf der Liste (Stufe 2, ganz hinten).
   const alleRein = kategorie === "depot";
   if (alleRein ? a.abgeraten && tuer !== "schlecht" : tuer === "schlecht" || a.abgeraten) return { art: "abgeraten", grund: "Zinsen nicht abschaltbar" };
 
-  const kosten = kostenAus(a, finanzMax) ?? 0;
+  // Regel 22 (Methodik Dezember 2026): Depot-Vergleich Deutschland und ETF-Sparplan rechnen nach Elias' Gewichten, siehe `src/lib/depotMethodik.ts`.
+  if (neueMethodik) {
+    const w = depotRechenweg(a, ANBIETER_BELEGE, land);
+    return {
+      art: "bewertet",
+      halal: w.halal.teil,
+      kosten: w.kosten.teil,
+      note: w.note,
+      uneingeschraenkt: tuer === "gut",
+      kredit: w.kredit,
+      halalVorKredit: w.halal.vorFaktor * w.halal.zinsFaktor,
+      noteExakt: w.noteExakt,
+      vl: w.vl,
+    };
+  }
+  // Regel 21 (Methodik 2): nur Kostenmerkmale, kleine Orders mit Mindestgebühr.
+  // Länderlisten (Regel 23) rechnen die Kosten wie live: alle Merkmale mit den Finanzfluss-Punkten, ohne Regel 21.
+  const kosten = (liveKern ? kostenAus(a, finanzMax) : depotKosten(a, finanzMax)) ?? 0;
   const { halal, halalVorKredit, kredit } = depotHalal(a, zeilen, alleRein);
   const sperrt = kredit && KREDIT_NIE_PLATZ_EINS.has(kategorie);
   return { art: "bewertet", halal, kosten, note: halbe(halal, kosten), uneingeschraenkt: tuer === "gut" && !sperrt, kredit, halalVorKredit };
@@ -548,17 +603,26 @@ const depotUrteil = (
  * Gold- und Silber-ETCs und zur Hälfte alle Halal-Anlagen des Depots, wie im Depot-Vergleich. Kosten bleiben die Kosten
  * eines Kaufs (`EDELMETALL_FINANZ_MAX`). Fast alle Depots haben jedes Metall, so entschied vorher allein der Orderpreis.
  */
-const edelmetallUrteil = (a: RohAnbieter, finanzMax: Record<string, number>, anteilN: Record<string, number> = ANTEIL_N): Urteil => {
+const edelmetallUrteil = (
+  a: RohAnbieter,
+  finanzMax: Record<string, number>,
+  anteilN: Record<string, number> = ANTEIL_N,
+  liveKern = false,
+  land?: LandOptionen,
+): Urteil => {
   const metalle = anteilN === ANTEIL_N ? NUR_METALLE : { halalEdelmetalle: anteilN.halalEdelmetalle ?? 0 };
-  const u = depotUrteil(a, finanzMax, "edelmetall", metalle);
+  const u = depotUrteil(a, finanzMax, "edelmetall", metalle, false, liveKern);
   if (u.art !== "bewertet") return u;
   const alle = depotHalal(a, anteilN);
   const halal = (u.halal + alle.halal) / 2;
+  // Regel 24: Der Kosten-Teil im Edelmetall-Vergleich Deutschland (und Österreich) zählt auch Handelsplätze, Kundenservice-Wege und Sitz mit Anbieter-Beleg wie im Depot.
+  const kosten = liveKern ? (u.kosten ?? 0) : (edelmetallKosten(a, finanzMax, land)?.teil ?? 0);
   return {
     ...u,
     halal,
+    kosten,
     halalVorKredit: ((u.halalVorKredit ?? u.halal) + alle.halalVorKredit) / 2,
-    note: halbe(halal, u.kosten ?? 0),
+    note: halbe(halal, kosten),
   };
 };
 
@@ -631,16 +695,24 @@ const screenerUrteil = (a: RohAnbieter): Urteil => {
   return { art: "bewertet", halal: transparenz, kosten: nutzen, note: halbe(transparenz, nutzen), uneingeschraenkt: true };
 };
 
-const urteil = (a: RohAnbieter, kategorie: RangKategorie, finanzMax: Record<string, number>, anteilN: Record<string, number> = ANTEIL_N): Urteil => {
+const urteil = (
+  a: RohAnbieter,
+  kategorie: RangKategorie,
+  finanzMax: Record<string, number>,
+  anteilN: Record<string, number> = ANTEIL_N,
+  neueMethodik = false,
+  liveKern = false,
+  land?: LandOptionen,
+): Urteil => {
   switch (kategorie) {
     case "steuer":
       return steuerUrteil(a);
     case "screener":
       return screenerUrteil(a);
     case "edelmetall":
-      return edelmetallUrteil(a, finanzMax, anteilN);
+      return edelmetallUrteil(a, finanzMax, anteilN, liveKern, land);
     case "depot":
-      return depotUrteil(a, finanzMax, kategorie, anteilN);
+      return depotUrteil(a, finanzMax, kategorie, anteilN, neueMethodik, liveKern, land);
     default:
       return zinsUrteil(a, kategorie, finanzMax);
   }
@@ -668,7 +740,7 @@ export const unbelegteWerte = (a: RohAnbieter, kategorie: RangKategorie, opt: Ra
           return !(m !== null && Number(m[2]) === n && typeof a.halalAnlagenPunkte?.[key] === "number");
         })
         .map(([key]) => key),
-      ...(kostenAus(a, finanzMax) === null ? ["finanzPunkte"] : []),
+      ...(depotKosten(a, finanzMax) === null ? ["finanzPunkte"] : []),
     ];
   }
   if (kategorie === "steuer") {
@@ -694,7 +766,7 @@ export const halalEtfZahl = (a: RohAnbieter): number => {
   return m ? Number(m[1]) : 0;
 };
 
-/** Regel 11: im Depot bei gleicher angezeigter Note und gleichem Link-Stand zuerst Halal-Teil, dann Zahl der Halal-ETFs. */
+/** Regel 11: im Depot bei gleicher angezeigter Note zuerst Halal-Teil, dann Zahl der Halal-ETFs. */
 export const depotGleichstand = (
   kategorie: RangKategorie,
   p: { halal: number; anbieter: RohAnbieter },
@@ -711,19 +783,32 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const nichtBewertet: NichtBewertet[] = [];
   const abgeraten: Abgeraten[] = [];
 
+  // Regel 22: Depot-Vergleich Deutschland und ETF-Sparplan (ohne eigene Zahl der Anlagen) rechnen nach der Methodik Dezember 2026.
+  // Österreich (`opt.land`, Regel 23 aufgehoben) rechnet ebenso, mit den eigenen Papieren des Landes.
+  const nachGenauerNote = kategorie === "depot" && (!opt.anteilN || opt.land === "at") && !opt.alterKern;
+  // Regel 23: Die Schweiz führt ihre eigene Zahl der Anlagen (`opt.anteilN`) und rechnet weiter wie live, ohne Regel 21 und 22.
+  const liveKern = Boolean(opt.anteilN) && opt.land !== "at" && !opt.alterKern;
   for (const anbieter of liste) {
-    const u = urteil(anbieter, kategorie, finanzMax, anteilN);
+    const land: LandOptionen | undefined = opt.land === "at" ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id), at: true } : undefined;
+    const u = urteil(anbieter, kategorie, finanzMax, anteilN, nachGenauerNote, liveKern, land);
     if (u.art === "abgeraten") abgeraten.push({ anbieter, grund: u.grund });
     else if (u.art === "offen") {
       const angefragt = opt.offeneAnfragen?.has(anbieter.haus ?? anbieter.id) ?? false;
       nichtBewertet.push({ anbieter, grund: angefragt ? "Anfrage läuft" : "noch nicht geprüft", fehlt: u.fehlt });
     } else {
-      // Regel 8: Halal-Teil und Kosten je zur Hälfte, kein weiteres Kriterium (seit 25.11.2026).
-      const festeNote = festeNoteFuer(kategorie, anbieter, runde(u.note));
+      // Regel 8: Halal-Teil und Kosten je zur Hälfte (seit 25.11.2026). Regel 19: dazu das Halal-Extra (VL1, 06.12.2026, `src/data/halalExtra.ts`),
+      // nur im Vergleich selbst, nicht im geführten Test (`opt.anteilN`), der nach den Anlagen des Besuchers rechnet.
+      const extra = opt.anteilN ? 0 : halalExtraFuer(kategorie, anbieter.id);
+      // Regel 22: Im Depot-Vergleich Deutschland steckt die vermögenswirksame Leistung (VL) schon in `u.noteExakt`. Angezeigt wird höchstens 5, geordnet wird nach der ungekappten Note.
+      const noteExakt = (u.noteExakt ?? u.note) + extra;
+      const gerechnet = runde(Math.min(5, noteExakt));
+      // Regel 20 (07.12.2026): Die Note ist immer die gerechnete, nie eine von Hand gesetzte oder gedeckelte.
       bewertet.push({
         anbieter,
-        note: festeNote ?? runde(u.note),
-        ...(festeNote !== undefined ? { noteGerechnet: runde(u.note) } : {}),
+        note: gerechnet,
+        noteExakt,
+        ...(extra > 0 ? { halalExtra: extra } : {}),
+        ...(u.vl ? { vl: u.vl } : {}),
         halal: runde(u.halal),
         kosten: u.kosten === null ? null : runde(u.kosten),
         uneingeschraenkt: u.uneingeschraenkt,
@@ -733,36 +818,27 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
     }
   }
 
+  // Regel 22: Depot Deutschland und ETF-Sparplan ordnen nach Stufe, dann nach der genauen, ungekappten Note. Sonst nichts entscheidet, auch kein Partnerlink.
   const gleichauf = (p: Omit<Bewertet, "platz">, q: Omit<Bewertet, "platz">) =>
-    vorrang(kategorie, p, q) ||
+    nachGenauerNote
+      ? stufe(kategorie, p.anbieter) - stufe(kategorie, q.anbieter) || (Math.abs(q.noteExakt - p.noteExakt) < 1e-9 ? 0 : q.noteExakt - p.noteExakt)
+      : vorrang(kategorie, p, q) ||
     depotGleichstand(kategorie, p, q) ||
-    q.note - p.note || (q.kosten ?? 0) - (p.kosten ?? 0) || q.halal - p.halal || feinwert(q.anbieter) - feinwert(p.anbieter);
+    q.note - p.note || (q.kosten ?? 0) - (p.kosten ?? 0) || q.halal - p.halal ||
+    // Regel 21: In Depot, ETF-Sparplan und Edelmetall entscheiden App-Bewertung und Service-Wege nie, auch nicht bei Gleichstand.
+    (!liveKern && (kategorie === "depot" || kategorie === "edelmetall") ? 0 : feinwert(q.anbieter) - feinwert(p.anbieter));
   bewertet.sort((p, q) => gleichauf(p, q) || nachName(p.anbieter, q.anbieter));
-  // Regel 13 und 15: feste Spitze im deutschen Depot und im Girokonto, alle anderen behalten ihre Reihenfolge dahinter.
-  const spitze = bewertet
-    .filter((b) => spitzenRang(kategorie, b.anbieter.id, opt.liste) >= 0)
-    .sort((p, q) => spitzenRang(kategorie, p.anbieter.id, opt.liste) - spitzenRang(kategorie, q.anbieter.id, opt.liste));
-  if (spitze.length > 0) bewertet.splice(0, bewertet.length, ...spitze, ...bewertet.filter((b) => !spitze.includes(b)));
-  // Regel 6: Platz 1 nur ohne Einschränkung und, wo Regel 2 gilt, über unseren Link (Elias 06.10.: „Die Eins muss immer von uns kaufbar sein“,
-  // A11: „nicht etwas auf die 1 packen, wo wir keinen Link haben“). Hat keiner ohne Einschränkung einen Link, zählt nur die Einschränkung.
-  const mitLink = bewertet.findIndex((b) => b.uneingeschraenkt && (!LINK_VORRANG.has(kategorie) || Boolean(b.anbieter.link)));
-  const ersterFrei = mitLink >= 0 ? mitLink : bewertet.findIndex((b) => b.uneingeschraenkt);
+  // Regel 6: Platz 1 bekommt nur, wer ohne Einschränkung ist (Zins-Tor grün, keine rote Grundlage, Edelmetall ohne Kredit ab Start). Ob wir zu
+  // diesem Anbieter einen Partnerlink haben, spielt seit 07.12.2026 keine Rolle (Regel 20). Alle anderen behalten ihre Reihenfolge nach Formel.
+  const ersterFrei = bewertet.findIndex((b) => b.uneingeschraenkt);
   if (ersterFrei > 0) bewertet.unshift(...bewertet.splice(ersterFrei, 1));
   const vorgezogen = ersterFrei > 0;
-  // Regel 16 (Elias, 01.12.2026, VG18): Platz 1 und 2 haben einen Partnerlink. Hat Platz 2 keinen, rückt der Beste dahinter nach vorn, der einen
-  // hat, Zins belegt aus oder abschaltbar ("gut") und keine rote Grundlage. Alle anderen behalten ihre Reihenfolge. Gibt es keinen, bleibt Platz 2 nach Note.
-  const zweiterMitLink =
-    PLATZ_ZWEI_MIT_LINK.has(kategorie) && bewertet.length > 2 && Boolean(bewertet[0].anbieter.link) && !bewertet[1].anbieter.link
-      ? bewertet.findIndex((b, i) => i > 1 && platzZweiTauglich(kategorie, b.anbieter))
-      : -1;
-  if (zweiterMitLink > 1) bewertet.splice(1, 0, ...bewertet.splice(zweiterMitLink, 1));
-  const zweitVorgezogen = zweiterMitLink > 1;
 
   const gerankt: Bewertet[] = [];
   bewertet.forEach((b, i) => {
     const vorher = gerankt[i - 1];
-    const inSpitze = spitzenRang(kategorie, b.anbieter.id, opt.liste) >= 0 || (vorher && spitzenRang(kategorie, vorher.anbieter.id, opt.liste) >= 0);
-    const platz = vorher && !inSpitze && !(vorgezogen && i === 1) && !(zweitVorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
+    // Regel 22 (Elias, 08.12.2026, SEO116): Bei genau gleicher Note im Depot-Vergleich Deutschland entscheidet der Name, die Plätze laufen fortlaufend (3 und 4), nicht geteilt.
+    const platz = vorher && !nachGenauerNote && !(vorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
     gerankt.push({ ...b, platz });
   });
 

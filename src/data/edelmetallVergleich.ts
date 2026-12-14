@@ -24,7 +24,9 @@ const kategorieVon = (isin: string) => halalAnlagen.find((a) => a.isin === isin)
  * Royal Mint Gold-ETC von HANetf (Elias, 04.11.2026: „mit großem Abstand die Nummer 1“). Er steht nicht
  * unter den 22 Anlagen des Depot-Vergleichs, darum zählt er hier eigens mit. Gründe mit Quelle:
  * Einlösung in Barren und Münzen (hanetf.com, Produktseite RMAU), jährliches Shariah-Zertifikat
- * (halalAnlagen.ts), steuerfrei nach einem Jahr (BFH, Urteil VIII R 7/17 vom 16.06.2020).
+ * (halalAnlagen.ts), steuerfrei nach einem Jahr (BFH, Urteil VIII R 7/17 vom 16.06.2020). SEO118 Runde 13: Der Basisprospekt der HANetf ETC Securities plc
+ * vom 08.09.2026 ordnet die Steuer für Deutschland selbst ein (Section 14 D „Taxation – Germany“: „A sale after the end of the 12-month holding period should not
+ * be a taxable transaction and profits therefore will be tax free“), gelesen 09.12.2026, Kopie Vault data/seo/seo118/r13/belege/.
  */
 export { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "./royalMint";
 /**
@@ -58,7 +60,7 @@ export const EDELMETALL_ZEILEN: VergleichsZeile[] = [
     art: "text",
     gruppe: "halal",
     imRaster: true,
-    hinweis: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, ein jährliches Shariah-Zertifikat liegt vor, und der Gewinn ist nach einem Jahr steuerfrei.",
+    hinweis: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, der ETC ist voll mit Gold gedeckt, ein jährliches Shariah-Zertifikat liegt vor, und mit diesem Lieferanspruch ist der Gewinn nach einem Jahr steuerfrei, davon geht auch sein Verkaufsprospekt aus.",
   },
   {
     key: "gold",
@@ -90,8 +92,16 @@ const anzahl = (a: RohAnbieter, isins: string[]) => {
   return `${mindestens ? "mind. " : ""}${n} von ${isins.length}`;
 };
 
+/**
+ * Nicht im Edelmetall-Vergleich Deutschland (Elias, 08.12.2026, SEO116-05, wörtlich: „Auch dort raus (Empfohlen)“, Vault
+ * raw/2026-12-08-elias-seo116-05-edelmetall-raus-quellen-anbieter.md; Grund wie im Depot-Vergleich: „Die haben mir voll oft nicht geantwortet zu Infos
+ * und so … dann bewerte ich die einfach gar nicht.“, raw/2026-12-08-elias-seo115-16-methodik-entscheidung-sbroker-flatex-vl.md).
+ * Österreich und die Daten selbst bleiben unverändert.
+ */
+export const AUS_DEM_EDELMETALL_VERGLEICH: readonly string[] = ["trading-212-depot"];
+
 export const edelmetallVergleich: RohAnbieter[] = brokerVergleich
-  .filter((a) => !a.abgeraten && a.werte.zinsfreiAbStart !== "schlecht" && (a.halalAnlagenPunkte?.halalEdelmetalle ?? 0) > 0)
+  .filter((a) => !AUS_DEM_EDELMETALL_VERGLEICH.includes(a.id) && !a.abgeraten && a.werte.zinsfreiAbStart !== "schlecht" && (a.halalAnlagenPunkte?.halalEdelmetalle ?? 0) > 0)
   .map((a) => ({
     ...a,
     werte: { ...a.werte, royalMint: belegt(a, ROYAL_MINT) ? "ja" : "noch nicht geprüft", gold: anzahl(a, GOLD_ISINS), silber: anzahl(a, SILBER_ISINS) },
@@ -265,7 +275,7 @@ export const EDELMETALL_WEGE: RohAnbieter[] = [
       einstieg: "ein Anteil, oft unter 100 Euro",
       aufbewahrung: "Tresor der Verwahrstelle, bei RMAU die Royal Mint in Wales",
       sparplan: true,
-      steuer: "Royal Mint steuerfrei, sonst meist Abgeltungsteuer",
+      steuer: "Royal Mint steuerfrei nach 1 Jahr (lieferbar, voll mit Gold gedeckt), sonst je nach Bedingungen",
     },
     quellen: {
       uebergabe: {
@@ -280,20 +290,25 @@ export const EDELMETALL_WEGE: RohAnbieter[] = [
         hinweis:
           "Jährliche Zertifikate liegen vor: Amanie Advisors für den Royal-Mint-ETC und für die Invesco-ETCs, das Al-Qalam-Panel für die WisdomTree-Produkte. Alle sind in unserer Anlagen-Datenbank verlinkt.",
       },
+      /* SEO118 Runde 13: Lieferung bei Invesco (Basisprospekt Invesco Physical Markets plc 04.06.2026, „unallocated account in London with a member of the LBMA“) und
+         WisdomTree (Basisprospekt WisdomTree Metal Securities Limited 06.03.2026, Core Physical und Physical Swiss Gold „for at least 1 kilogram of gold“ an eine Bank),
+         gelesen 09.12.2026, Kopien Vault data/seo/seo118/r13/belege/. */
       ausliefern: {
         url: "https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/",
         stand,
         hinweis:
-          "Nur bei wenigen Produkten. Der Royal-Mint-ETC ist die Ausnahme: Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Bei den meisten anderen geht das nicht.",
+          "Nur bei wenigen Produkten. Der Royal-Mint-ETC ist die Ausnahme: Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Bei Invesco geht es nur auf ein Goldkonto in London, bei WisdomTree Core und Swiss Gold erst ab 1 Kilogramm an eine Bank.",
       },
       anbieter: { url: "/halal-anlagen", stand, hinweis: "Sieben Gold- und Silberprodukte mit Zertifikat stehen in unserer Anlagen-Datenbank, dazu Platin, Palladium und ein Korb." },
       kosten: { url: "/halal-anlagen", stand, hinweis: "Laufende Kosten zwischen 0,12 und 0,49 Prozent im Jahr, je Produkt in der Datenbank ausgewiesen." },
       aufbewahrung: { url: "https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/", stand, hinweis: "Beim Royal-Mint-ETC im eigenen Tresor der Royal Mint in Llantrisant, Wales, und nicht bei einer Bank." },
+      /* SEO117 R5: der frühere Satz „Bei den meisten anderen ETCs geht das nicht, dann greift die Abgeltungsteuer“ hatte keinen Beleg und widersprach
+         VIII R 7/17 (betraf selbst einen anderen Gold-ETC); Urteil am 08.12.2026 auf bundesfinanzhof.de gelesen. */
       steuer: {
         url: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/",
-        stand: "04.11.2026",
+        stand: "08.12.2026",
         hinweis:
-          "Gibt das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020). Der Royal-Mint-ETC gibt diesen Anspruch. Bei den meisten anderen ETCs geht das nicht, dann greift die Abgeltungsteuer. Keine Steuerberatung.",
+          "Gibt das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 zu Xetra-Gold, VIII R 7/17 vom 16.06.2020 zu Gold Bullion Securities, auch mit Wahl auf Geld). Der Royal-Mint-ETC gibt diesen Anspruch, und sein Verkaufsprospekt von HANetf (08.09.2026) rechnet für Privatanleger in Deutschland mit steuerfreiem Gewinn nach zwölf Monaten. Für andere ETCs hängt es an ihren Bedingungen. Keine Steuerberatung.",
       },
     },
   },

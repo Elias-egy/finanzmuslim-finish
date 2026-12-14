@@ -15,7 +15,7 @@ export const STUFE: Record<Stufe, { Icon: typeof CheckCircle2; farbe: string; wo
   prospekt: {
     Icon: CircleDot,
     farbe: "text-primary",
-    wort: "mit Prüfstelle laut Prospekt oder geprüftem Index",
+    wort: "mit Prüfstelle im Prospekt oder geprüftem Index",
   },
   aelter: {
     Icon: AlertCircle,

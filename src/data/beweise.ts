@@ -11,12 +11,11 @@ import { steuerAnzeige } from "@/data/anzeige/steuer";
  */
 
 /**
- * Follower von @finanz.muslim. Quelle: Vault `data/ig-history.csv`, Zeile vom 08.10.2026
- * (13.877, Instagram Graph API). Abgerundet, damit die Zahl auch morgen noch stimmt. Elias will
- * „über 14.000“ (Vault raw 2026-10-08-elias-funnel-instagram-zahl-und-bekannte-logos.md): umstellen,
- * sobald die Messung 14.000 zeigt.
+ * Follower von @finanz.muslim: „22.000“, abgerundet, damit die Zahl auch morgen noch stimmt. Quelle: Elias SEO115-08 (07.12.2026: „Ich habe jetzt
+ * mittlerweile über 22.000 Follower … also ich habe jetzt 22.700“, Vault raw/2026-12-07-elias-seo115-08-sachkunde-follower-linkedin-erst-zeigen.md).
+ * Auf der Seite steht überall „über 22.000“ (Danke, Kooperationen, Autorkasten).
  */
-export const instagramFollower = "13.800";
+export const instagramFollower = "22.000";
 
 /**
  * Follower auf Instagram und TikTok zusammen, abgerundet. Quelle: Instagram 16.671 (Vault

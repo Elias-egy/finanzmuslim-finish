@@ -5,6 +5,7 @@ import AnbieterLogo from "@/components/AnbieterLogo";
 import { hatLogos, logosFuer } from "@/lib/anbieterLogos";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
+import { istPartnerWeg } from "@/lib/anbieterZiel";
 
 export type EmpfehlungsBoxProps = {
   /** Zum Beispiel "Depot" oder "Girokonto". */
@@ -24,7 +25,7 @@ export type EmpfehlungsBoxProps = {
    *  Noetig, sobald die Box nicht auf einen Vergleich zeigt, sondern auf eine
    *  fertige Seite. "Unser Guide-Vergleich" ergibt sonst keinen Sinn. */
   text?: string;
-  /** Eigene Knopfbeschriftung statt "Zu den Vergleichen". */
+  /** Eigene Knopfbeschriftung statt des Ersatztexts. */
   knopf?: string;
 };
 
@@ -67,16 +68,25 @@ const EmpfehlungsBox = ({
         {angebot && (
           <p className="mt-3 border-l-2 border-primary pl-4 text-[16px] font-semibold text-foreground">{angebot}</p>
         )}
-        <p className="mt-5 text-[13px] text-muted-foreground">
-          Werbung. Für dich entstehen keine Mehrkosten.
-        </p>
-        <Link
-          to={linkZiel ?? "/vergleiche"}
-          rel={linkZiel?.startsWith("/out/") ? "sponsored nofollow" : undefined}
-          className="btn-primary mt-2"
-        >
-          Zu {anbieter}
-        </Link>
+        {/* Regel 20 (07.12.2026): „Werbung“ und `sponsored` nur beim Partnerweg (/out/). Ein normaler Link zur Seite des Anbieters trägt keins von beiden. */}
+        {istPartnerWeg(linkZiel) && (
+          <p className="mt-5 text-[13px] text-muted-foreground">
+            Werbung. Für dich entstehen keine Mehrkosten.
+          </p>
+        )}
+        {linkZiel && /^https?:\/\//i.test(linkZiel) ? (
+          <a href={linkZiel} target="_blank" rel="nofollow noopener" className="btn-primary mt-5">
+            Zu {anbieter}
+          </a>
+        ) : (
+          <Link
+            to={linkZiel ?? "/vergleiche"}
+            rel={istPartnerWeg(linkZiel) ? "sponsored nofollow" : undefined}
+            className={istPartnerWeg(linkZiel) ? "btn-primary mt-2" : "btn-primary mt-5"}
+          >
+            Zu {anbieter}
+          </Link>
+        )}
         {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
         <LandKnopf ziel={fertigeVergleiche[kategorie]} className="mt-3" />
         {istFlatexLink(linkZiel) && (
@@ -130,7 +140,8 @@ const EmpfehlungsBox = ({
       {/* Blauer runder Knopf wie jeder Aufruf (VS5-05) */}
       <Link to={linkZiel ?? vergleichsSeite ?? "/vergleiche"} className="group mt-6 inline-block rounded-full">
         <span className="flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-6 text-[16px] font-semibold text-white transition-colors group-hover:bg-[#1f6bff]">
-          {knopf ?? ANKER_VERGLEICH[(linkZiel ?? vergleichsSeite) as keyof typeof ANKER_VERGLEICH] ?? (vergleichsSeite ? `Zum ${kategorie}-Vergleich` : istVergleich ? "Zu den Vergleichen" : "Ansehen")}
+          {/* SEO106 (Linkplan): Ersatztexte nennen das Ziel, keine nichtssagenden Texte wie „Zu den Vergleichen“ oder „Ansehen“. */}
+          {knopf ?? ANKER_VERGLEICH[(linkZiel ?? vergleichsSeite) as keyof typeof ANKER_VERGLEICH] ?? (vergleichsSeite ? `${kategorie} im Vergleich` : istVergleich ? "Alle Vergleiche" : `${kategorie} ansehen`)}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </span>
       </Link>

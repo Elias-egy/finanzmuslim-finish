@@ -41,7 +41,6 @@ export const KRYPTO_PRUEFER = [...new Set(krypto.map((a) => a.zertifizierer.repl
 const BEKANNT = [
   { id: "scalable-capital-free-broker", name: "Scalable Capital", domain: "scalable.capital" },
   { id: "trade-republic-depot", name: "Trade Republic", domain: "traderepublic.com" },
-  { id: "trading-212-depot", name: "Trading 212", domain: "trading212.com" },
   { id: "traders-place-depot", name: "Traders Place", domain: "tradersplace.de" },
   { id: "comdirect-depot", name: "comdirect", domain: "comdirect.de" },
   { id: "consorsbank-depot", name: "Consorsbank", domain: "consorsbank.de" },

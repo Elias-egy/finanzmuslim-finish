@@ -34,6 +34,9 @@ export const ZURUECKGESTELLT: Zurueckgestellt[] = [
   { ids: ["bitpanda-standard-at"], kurznamen: [], grund: "Passive Earn läuft automatisch, Abschalten nur über den Kundenservice (Elias 01.12.2026: raus)", offen: "nichts, Entscheidung von Elias; kommt nur zurück, wenn Passive Earn belegt aus ist" },
   /* VG27-01 (06.12.2026, Elias: „Corner Trader aus, ja“): Cornèrtrader steht in keiner Schweizer Liste, das Konto führt vor allem CFDs. */
   { ids: ["cornertrader-depot-ch"], kurznamen: [], grund: "Elias 06.12.2026: vor allem CFDs, raus", offen: "nichts, Entscheidung von Elias" },
+  /* SEO117 (Elias 08.12.2026, SEO117-02: „Trade 2 und 2 muss ja auch raus“, wie in Deutschland, dort schon seit SEO116-05): Trading 212 steht auch in Österreich nicht mehr in Depot, ETF-Sparplan und Edelmetallen. Die Schweiz bleibt wie live. */
+  { ids: ["trading-212-depot-at", "trading-212-sparplan-at", "trading-212-depot-gold-at"], kurznamen: [], grund: "Trading 212 ist wie in Deutschland aus den Vergleichen raus (Elias SEO117-02)", offen: "nichts, Entscheidung von Elias" },
+  { ids: [], kurznamen: ["degiro-ch"], grund: "DEGIRO-Partnervertrag (DE+CH, 50 € je Registrierung) noch nicht unterschrieben", offen: "Vertrag unterschreiben, Link eintragen, dann Zeile löschen" },
   { ids: ["trade-republic-krypto-at"], kurznamen: [], grund: "Echte Coins, Auszahlung auf eigene Wallet und Bezahlmodell für Österreich ohne Beleg", offen: "Mail 2 an Trade Republic offen, die Krypto-Fragen dort ergänzen" },
 ];
 

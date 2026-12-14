@@ -81,7 +81,7 @@ const KaufTabelle = ({ daten }: { daten: KaufDaten }) => {
                     {z.sparplanBelegt && (
                       <>
                         <Check className="h-4 w-4 shrink-0 text-success" aria-hidden />
-                        <span className="sr-only">Sparplan auf diese Anlage laut Portal: </span>
+                        <span className="sr-only">Sparplan auf diese Anlage, im Portal belegt: </span>
                       </>
                     )}
                     {z.sparplan ?? "–"}

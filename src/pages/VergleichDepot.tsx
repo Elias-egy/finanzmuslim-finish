@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX, brokerVergleich } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
@@ -7,6 +7,9 @@ import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
 import { depotFragen, depotOhneZinsen } from "@/data/depotRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
+import { vornDepot, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungDepot } from "@/data/vergleichEinleitung";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /* Seit 15.11.2026 eine Nummer 1 (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“).
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
@@ -18,17 +21,21 @@ const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Depot", meisteHalal: "Meiste 
 const STAND = juengsterStand(depotAnzeige, "23.11.2026");
 
 /**
- * SEO90 D1: Title, H1 und Meta beginnen mit dem Hauptwort „Depot Vergleich“ (3.700 Suchen gegen 700 bei „bestes depot“, Ahrefs 26.11., KEYWORD-LANDKARTE
- * Regel 1: der Titel nimmt die Schreibweise mit den meisten Suchen). „Das beste Depot für Muslime“ steht in der Unterzeile. Kein Doppelpunkt
- * (Regelbuch seo-und-blog, Nie). Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Test vergleichDepotKopf).
+ * SEO106 (Beitragsplan Gruppe 1, Vault data/seo/quellen/semrush-2026-12/beitragsplan/): Title, H1 und Meta beginnen mit dem Zielwort „halal depot“
+ * (20 Suchen, ChatGPT nennt diese Seite auf Platz 1 für „Welches Depot ist halal in Deutschland?“). Das große Wort „depot vergleich“ (3.600, KD 48)
+ * steht weiter wortgleich darin: „Halal Depot Vergleich“. Elias SEO105-13: „uns ganz klar in die Nische gehen“. „Halal“ benennt das Thema der Seite
+ * (Auszeichnung „Bestes Halal-Depot“, Kriterien), kein Urteil über einzelne Anbieter. Vorher SEO90 D1: „Depot Vergleich 2026 für Muslime“.
+ * Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Tests vergleichDepotKopf, vergleichTitelZielwort).
  */
-const SEO_TITEL = "Depot Vergleich 2026 für Muslime | finanzmuslim";
-const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Das Halal-Depot mit Halal-ETFs, Sukuk und Gold, Kosten in Euro direkt im Blick.`;
+const SEO_TITEL = "Halal Depot Vergleich 2026: die besten Broker";
+const H1 = "Halal Depot Vergleich 2026";
+/* K-Korr4 (Prüfung 5, S4): „Halal“ und „für Muslime“ standen doppelt; der angehängte Zusatz ist raus (Elias SEO106-15). */
+const SEO_TEXT = `Halal Depot Vergleich 2026: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs und Sukuk und sieh vorher, was es dich in Euro kostet.`;
 
 const ReihenfolgeSatz = () => (
   <>
     {sortiertSatz("Depot")}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to="/vergleiche/methodik#tabelle-depot" className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>
@@ -58,11 +65,11 @@ const KRITERIEN = [
     // SEO92, Plan 3.4: die Anlage, die hier als Beispiel steht, ist mit Namen verlinkt (Text unverändert).
     text: (
       <>
-        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt,{" "}
+        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Jede Anlage zählt einen Punkt,{" "}
         <Link to="/halal-anlagen/royal-mint-responsibly-sourced-physical-gold" className="font-semibold text-primary hover:underline">
           Royal Mint Gold
         </Link>{" "}
-        wie ein ETF.
+        1,75 Punkte.
       </>
     ),
   },
@@ -95,7 +102,7 @@ const FAQ = [
   {
     frage: "Was mache ich mit Zinsen, die trotzdem anfallen?",
     antwort:
-      "Du behältst sie nicht, sondern gibst sie weg. Das zählt nicht als Sadaqa, und das Geld gehört nicht in den Bau einer Moschee oder in Koranausgaben, sondern zum Beispiel in Essen und Trinken für Arme. Wichtig: Das Weggeben macht ein verzinstes Konto nicht erlaubt. Deshalb zählt in unserem Vergleich, ob das Konto von Anfang an ohne Zinsen läuft.",
+      `Gib sie weg, das macht das Konto aber nicht erlaubt, darum zählt bei uns, ob es ab Start ohne Zinsen läuft. Was du mit Zinsen und Erträgen machst: [${beitragName("/blog/ertraege-reinigen")}](/blog/ertraege-reinigen).`,
   },
   {
     frage: "Wie entsteht die Reihenfolge?",
@@ -112,21 +119,15 @@ const VergleichDepot = () => (
   <VergleichsSeite
     pfad="/vergleich/depot"
     brotkrumen="Depot-Vergleich"
-    titel="Depot Vergleich 2026"
+    titel={H1}
     untertitel={`Das beste Depot für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    schemaHeadline="Depot Vergleich 2026"
+    schemaHeadline={H1}
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Depots"
-    einleitung={
-      <p>
-        Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe{" "}
-        {depotAnzeige.length} Depots nach {DEPOT_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in
-        normalen Vergleichen fehlt: ob dein Geld dort ohne Zinsen liegt und welche Halal-ETFs, Sukuk und Edelmetalle du
-        kaufen kannst.
-      </p>
-    }
+    vorn={vornDepot}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungDepot(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     depot
     zeilen={DEPOT_ZEILEN}
     anbieter={depotAnzeige}
@@ -136,14 +137,21 @@ const VergleichDepot = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={FILTER}
     stand={STAND}
+    aktualisiert="09.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}
     weiterlesen={[
-      { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
-      { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
-      { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
+      /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
+         SEO108: /blog/traders-place-erfahrungen geht nicht live (Elias SEO108-01, w4), darum keine Karte dorthin. */
+      ...registerKarten("/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal", "/blog/halal-aktien"),
+      /* SEO117 Runde 8 (interne Links): Kinderdepot, bisher nur von zwei Seiten verlinkt. */
+      ...registerKarten("/blog/kinderdepot"),
+      { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
+      { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
+      // SEO106 (Linkplan): Zubringer für den Zakat-Beitrag, Satz aus dem Beitragsregister (wissenBeitraege).
+      { to: "/blog/zakat-auf-aktien-etf-krypto", name: beitragName("/blog/zakat-auf-aktien-etf-krypto"), text: "Rechne aus, was dein Depot an Zakat kostet." },
     ]}
     ratgeber={<DepotRatgeber auszeichnungen={AUSZEICHNUNGEN} kriterien={KRITERIEN} faq={FAQ} />}
     schluss="Diese Seite ist keine Anlageberatung und keine Anlageempfehlung. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust."

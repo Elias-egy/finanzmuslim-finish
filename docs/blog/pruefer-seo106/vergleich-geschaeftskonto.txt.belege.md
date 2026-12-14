@@ -1,0 +1,5 @@
+# Belege zu vergleich-geschaeftskonto (SEO106 K-Korr4, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: vergleich-geschaeftskonto.txt = jeder sichtbare Satz aus src/pages/VergleichGeschaeftskonto.tsx, der in der ganzen Nacht SEO106 (Commits ecf87cb6 bis 1494af89, Basis 5921b16) und in K-Korr4 neu ist oder sich geändert hat, im Stand nach K-Korr4 (aus dem Quelltext gezogen, weil ein Build nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-9a0baaf3: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/VergleichGeschaeftskonto.tsx, Meta des Geschäftskonto-Vergleichs ohne eigene Aussage; die Antwort trägt ~/Documents/dev/fm-blog-acht/src/data/geschaeftskontoVergleich.ts, Feld zinsfreiAbStart je Tarif mit Anbieter-Quelle (beleg(), Z. 73 bis 76) (Zahl „ohne Zinsen nutzbar“ aus den Daten, wie im Test vergleichDepotKopf); Satz nennt nur, was die Daten zählen, 2026-12-05

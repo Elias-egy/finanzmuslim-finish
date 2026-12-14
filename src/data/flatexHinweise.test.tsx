@@ -9,6 +9,7 @@ import { KREDIT_WARNUNG } from "@/components/KreditWarnung";
 import InvestmentStart from "@/pages/InvestmentStart";
 import EmpfehlungsBox from "@/components/EmpfehlungsBox";
 import DepotAufruf from "@/components/vorlagen/DepotAufruf";
+import { TOP3 } from "@/data/depotTop3";
 import { depotFragen, vorteile } from "@/data/depotRatgeber";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import {
@@ -172,6 +173,27 @@ describe("flatex-Pflichten: übrige Knöpfe", () => {
     const karten = [...container.querySelectorAll("li")].filter((li) => li.textContent?.includes("flatex"));
     if (karten.length === 0) return; // flatex nicht unter den Top 3: nichts zu prüfen
     expect(container.querySelectorAll("[data-flatex-risiko]").length).toBeGreaterThan(0);
+  });
+
+  it("Top-3-Karten (DepotAufruf, Regel 20): ein Depot ohne Partnerlink bekommt einen normalen Link ohne Stern und ohne /out/, ein Partner den Partnerknopf mit Stern", () => {
+    const { container } = seite("/x", <DepotAufruf link={(z) => z} />);
+    const karten = [...container.querySelectorAll("[data-depot-karte]")];
+    expect(karten).toHaveLength(3);
+    for (const [i, t] of TOP3.entries()) {
+      const a = karten[i].querySelector("a")!;
+      if (t.partner) {
+        expect(a.getAttribute("href")).toMatch(/^(\/out\/|\/depot-nummer-1$)/);
+        expect(a.textContent).toBe("Zum Angebot*");
+      } else {
+        expect(a.getAttribute("href")).toBe(`https://${t.domain}`);
+        expect(a.getAttribute("rel")).toBe("nofollow noopener");
+        expect(a.getAttribute("target")).toBe("_blank");
+        expect(a.textContent).toBe(`Zu ${t.name}`);
+      }
+    }
+    // Seit Release 2 (08.12.2026) steht Trading 212, das Depot ohne Partnerlink, nicht mehr im Vergleich: Die Top 3 haben alle einen Partnerlink. Der Weg ohne
+    // Partnerlink ist in normalerLink.test.tsx und unabhaengig.test.ts geprüft; hier gilt die Prüfung oben für jede Karte.
+    expect(TOP3.every((t) => typeof t.partner === "boolean")).toBe(true);
   });
 });
 

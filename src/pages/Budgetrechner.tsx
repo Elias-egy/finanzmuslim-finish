@@ -3,6 +3,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { sparquote } from "@/data/rechnerQuellen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /budgetrechner
@@ -15,7 +16,7 @@ import { sparquote } from "@/data/rechnerQuellen";
 const faq = [
   {
     q: "Was rechnet der Budgetrechner?",
-    a: "Er zieht von deinem Netto das ab, was du für Wohnen, feste Kosten und den Alltag ausgibst. Was übrig bleibt, ist der freie Teil. Der Kreis zeigt, wie groß jeder Teil ist, die Balken darunter vergleichen deine Aufteilung mit der 50/30/20-Faustregel.",
+    a: "Er ist ein Haushaltsrechner: Er zieht von deinem Netto das ab, was du für Wohnen, feste Kosten und den Alltag ausgibst. Was übrig bleibt, ist der freie Teil. Der Kreis zeigt, wie groß jeder Teil ist, die Balken darunter vergleichen deine Aufteilung mit der 50/30/20-Faustregel.",
   },
   {
     q: "Was ist die 50/30/20-Regel?",
@@ -27,7 +28,7 @@ const faq = [
   },
   {
     q: "Wo trage ich Zakat und Sadaqa ein?",
-    a: "Sadaqa und regelmäßige Unterstützung für die Familie kommen unter Mehr Angaben in das Feld Geben. Zakat gehört nicht in den Monat: Sie wird einmal im Jahr auf das Vermögen fällig, das ein Mondjahr lang über der Nisab-Grenze lag. Dafür gibt es den Zakat-Rechner.",
+    a: "Sadaqa und regelmäßige Unterstützung für die Familie kommen unter Mehr Angaben in das Feld Geben. Zakat gehört nicht in den Monat: Sie wird einmal im Jahr auf das Vermögen fällig, das ein Mondjahr lang über der Nisab-Grenze lag. Dafür gibt es den Zakat Rechner.",
   },
   {
     q: "Wie viel sparen die Deutschen im Schnitt?",
@@ -46,8 +47,8 @@ const faq = [
 const Budgetrechner = () => (
   <>
     <Seo
-      title="Budgetrechner 2026 für dein Netto im Monat | finanzmuslim"
-      description="Sieh auf einen Blick, wohin dein Netto geht und was übrig bleibt. Vier Zahlen eingeben, Ergebnis als Kreis, Vergleich mit der bekannten 50/30/20-Regel."
+      title="Budgetrechner 2026: Haushaltsrechner für dein Netto"
+      description="Budgetrechner und Haushaltsrechner in einem: Sieh, wohin dein Netto jeden Monat geht und was übrig bleibt. Mit dem Vergleich zur bekannten 50/30/20-Regel."
       path="/budgetrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Budgetrechner", path: "/budgetrechner" }]}
       jsonLd={[
@@ -64,12 +65,16 @@ const Budgetrechner = () => (
       title="Budgetrechner"
       intro={
         <p>
-          Sieh, wohin dein Geld jeden Monat geht und was übrig bleibt. Vier Zahlen reichen.
+          Der Budgetrechner ist ein Haushaltsrechner: Er zieht von deinem Netto Wohnen, feste Kosten und Alltag ab
+          und zeigt, wie viel im Monat frei bleibt. Bei 3.000 € netto und 2.200 € Ausgaben sind es 800 €.
         </p>
       }
       unterRechner={
         <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-          <h2 className="text-[19px] font-bold text-foreground">So wird gerechnet</h2>
+          <h2 className="text-[19px] font-bold text-foreground">Wie rechne ich mein Haushaltsbudget?</h2>
+          <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+            Du ziehst von deinem Netto Wohnen, feste Kosten und Alltag ab, der Rest ist der freie Teil. So sieht die Formel aus.
+          </p>
           <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-[26px] text-foreground md:text-[18px]">
             Frei = Netto − Wohnen − feste Kosten − Alltag
           </p>
@@ -94,23 +99,31 @@ const Budgetrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Der freie Teil hat einen Namen</h2>
+            <h2 className="text-2xl font-bold text-foreground">Was mache ich mit dem freien Teil?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Was übrig bleibt, verschwindet, wenn es keinen Platz hat. Deshalb bekommt der grüne
-              Teil am Tag nach dem Gehalt ein eigenes Ziel: ein Notgroschen, die Hajj, das Auto ohne
-              Kredit, ein Depot. Der{" "}
+              Gib ihm am Tag nach dem Gehalt ein eigenes Ziel: ein Notgroschen, die Hajj, das Auto ohne
+              Kredit, ein Depot. Was übrig bleibt, ist dein finanzieller Spielraum, und der verschwindet,
+              wenn er keinen Platz hat. Der{" "}
               <Link to="/sparzielrechner" className="text-primary hover:underline">
                 Sparzielrechner
               </Link>{" "}
               rechnet aus, wann du damit am Ziel bist. Was du zur Seite legst, bevor du ausgibst,
-              gibst du nicht mehr aus.
+              gibst du nicht mehr aus.{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich. K-Korr4 (Prüfung 5, S4): ohne angehängtes „für Muslime“. */}
+              Konten ohne Zins und ohne Dispo zeigt der{" "}
+              <Link to="/vergleich/girokonto" className="text-primary hover:underline">
+                Halal Girokonto Vergleich
+              </Link>
+              . Wer Schulden hat, findet die Reihenfolge in{" "}
+              <Link to="/blog/dispo-und-schulden" className="text-primary hover:underline">{beitragName("/blog/dispo-und-schulden")}</Link>
+              .
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Was die Faustregel nicht weiß</h2>
+            <h2 className="text-2xl font-bold text-foreground">Passt die 50/30/20-Regel zu meinem Budget?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              50/30/20 stammt aus den USA und rechnet mit amerikanischen Mieten. In München oder
+              Nur zum Teil, denn 50/30/20 stammt aus den USA und rechnet mit amerikanischen Mieten. In München oder
               Frankfurt liegt das Wohnen allein oft über 40 Prozent, dann ist die Hälfte fürs Nötige
               nicht zu halten. Das ist kein Grund, die Regel wegzuwerfen, sondern sie zu lesen wie
               gemeint: Der letzte Teil, das Aufbauen, ist der, der nie auf null fallen sollte. Wenn
@@ -135,7 +148,7 @@ const Budgetrechner = () => (
       weitereRechner={[
         { name: "Sparzielrechner", desc: "wann du mit dem freien Teil am Ziel bist.", to: "/sparzielrechner" },
         { name: "Renditerechner", desc: "was aus dem freien Teil in einem Depot wird.", to: "/renditerechner" },
-        { name: "Zakat-Rechner", desc: "was einmal im Jahr auf dein Erspartes fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "was einmal im Jahr auf dein Erspartes fällt.", to: "/zakat-rechner" },
       ]}
     >
       <BudgetRechner />

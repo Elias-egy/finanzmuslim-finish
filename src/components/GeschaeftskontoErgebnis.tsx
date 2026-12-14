@@ -14,12 +14,19 @@ import "@/styles/checkErgebnis.css";
  */
 type Props = { e: GErgebnis; onNeu: () => void; bereit: boolean };
 
-const Knopf = ({ e, text }: { e: GErgebnis; text?: string }) => (
-  <a href={e.link} className="hc-btn hc-erg-btn">
-    {text ?? e.knopf}*
-    <ArrowRight className="hc-pfeil" aria-hidden />
-  </a>
-);
+/** Mit Partnerlink der Knopf mit Stern; ohne (Regel 20) ein normaler Link „Zu {Name}“ zur Website, ohne Stern, ohne /out/, `rel="nofollow noopener"`. */
+const Knopf = ({ e, text }: { e: GErgebnis; text?: string }) =>
+  e.partner ? (
+    <a href={e.link} className="hc-btn hc-erg-btn">
+      {text ?? e.knopf}*
+      <ArrowRight className="hc-pfeil" aria-hidden />
+    </a>
+  ) : (
+    <a href={e.link} target="_blank" rel="nofollow noopener" data-normaler-link className="hc-btn hc-erg-btn">
+      {`Zu ${e.anbieter.name}`}
+      <ArrowRight className="hc-pfeil" aria-hidden />
+    </a>
+  );
 
 const GeschaeftskontoErgebnis = ({ e, onNeu, bereit }: Props) => {
   const a = e.anbieter;
@@ -75,11 +82,11 @@ const GeschaeftskontoErgebnis = ({ e, onNeu, bereit }: Props) => {
         <h2 className="hc-erg-h3">Jetzt bei {a.name} eröffnen</h2>
         <div className="hc-wb-cta">
           <Knopf e={e} text={`Bei ${a.name} eröffnen`} />
-          <span className="hc-wb-werbung">Werbung</span>
+          {e.partner && <span className="hc-wb-werbung">Werbung</span>}
         </div>
       </section>
 
-      <p className="hc-werbung">{WERBEHINWEIS}</p>
+      {e.partner && <p className="hc-werbung">{WERBEHINWEIS}</p>}
       <button type="button" onClick={onNeu} className="hc-neu hc-neu--klein">
         Check neu starten
       </button>

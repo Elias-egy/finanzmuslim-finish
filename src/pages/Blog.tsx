@@ -6,6 +6,7 @@ import AdSlot from "@/components/AdSlot";
 import NewsletterBox from "@/components/NewsletterBox";
 import { beitragPfad, themen, wissenBeitraege, type WissenBeitrag, type WissenThema } from "@/data/wissenBeitraege";
 import eliasPortrait from "@/assets/elias-autor.webp";
+import StartAnker from "@/components/StartAnker";
 
 const LINKEDIN = "https://www.linkedin.com/in/elias-el-gendy";
 
@@ -16,7 +17,7 @@ const LINKEDIN = "https://www.linkedin.com/in/elias-el-gendy";
  */
 /* Reihenfolge nach dem Leser (Seiten-Prüfer SEO46, Skill leser-finanzmuslim): ETF, Girokonto, Gold, Aktien vorn, Krypto und Kredit ans Ende. */
 const VORNE = ["halal-etfs", "girokonto-ohne-zinsen", "halal-gold-kaufen", "sind-aktien-halal"];
-const HINTEN = ["ist-bitcoin-halal", "halal-kredit-ohne-zinsen"];
+const HINTEN = ["ist-bitcoin-halal"];
 const rang = (slug: string) => (VORNE.includes(slug) ? VORNE.indexOf(slug) - 100 : HINTEN.includes(slug) ? 100 + HINTEN.indexOf(slug) : 0);
 const fertig = wissenBeitraege.filter((b) => !b.bald).sort((x, y) => rang(x.slug) - rang(y.slug));
 /**
@@ -64,7 +65,9 @@ const Blog = () => {
   return (
     <main className="bg-background">
       <Seo
-        title="Blog: Halal investieren und Geld anlegen | finanzmuslim"
+        /* SEO108 (bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ nur auf /blog/halal-investieren, darum nicht mehr im Title der Übersicht; kein Hauptwort eines Beitrags.
+           SEO115 Muss 1 (ergebnis-muss-soll.md): Title und H1 der Übersicht ohne Geldwort („Geld halal anlegen“ raus), damit /blog nicht die Wörter der Einzelbeiträge zieht. */
+        title="Alle Beiträge zu Geld im Islam | finanzmuslim"
         description="Lerne, wie du dein Geld halal anlegst: Halal ETFs, Gold und ein Girokonto ohne Zinsen. Beiträge von Elias El-Gendy für Muslime in Deutschland."
         path="/blog"
         brotkrumen={[{ name: "Blog", path: "/blog" }]}
@@ -72,7 +75,7 @@ const Blog = () => {
       <div className="container py-10 md:py-14">
         <nav aria-label="Brotkrumen" className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 text-[15px] leading-6 text-foreground/60">
           <Link to="/" className="hover:text-foreground hover:underline">
-            Start
+            <StartAnker />
           </Link>
           <span aria-hidden>/</span>
           <span aria-current="page" className="text-foreground">Blog</span>
@@ -80,7 +83,7 @@ const Blog = () => {
 
         <header className="mx-auto mt-6 max-w-5xl">
           <p className="inline-block rounded-[3px] bg-[hsl(var(--blog-marke))] px-2.5 py-1 text-[15px] leading-5 text-foreground">Blog</p>
-          <h1 className="mt-6 text-[32px] leading-[38px] tracking-[-0.045em] text-foreground [text-wrap:balance] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]">Geld halal anlegen</h1>
+          <h1 className="mt-6 text-[32px] leading-[38px] tracking-[-0.045em] text-foreground [text-wrap:balance] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]">Alle Beiträge</h1>
           <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
             Finde, was du kaufst, wo du es kaufst und was es kostet: von Halal ETFs bis zum Girokonto ohne Zinsen.
           </p>

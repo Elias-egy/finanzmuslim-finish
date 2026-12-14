@@ -1,10 +1,20 @@
 import { Link } from "react-router-dom";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RKurzGesagt, RListe, RTabelle, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { SCREENER_ZEILEN, SCREENER_FILTER } from "@/data/screenerVergleich";
 import { screenerAnzeige } from "@/data/anzeige/screener";
 import { zahlwort } from "@/data/anzahlen";
+import { beitragName } from "@/data/wissenBeitraege";
+import {
+  SCREENER_REIHE,
+  namenReihe,
+  screenerJaNein,
+  screenerMassstab,
+  screenerPasstZuReihe,
+  screenerWasPasst,
+  screenerZaehl,
+} from "@/data/zitierbarKryptoScreener";
 
 /**
  * Vergleich der Apps, die einzelne Aktien auf Halal prüfen.
@@ -13,6 +23,10 @@ import { zahlwort } from "@/data/anzahlen";
  * vergleicht Werkzeuge, die dieselbe Arbeit machen wie wir. Deshalb steht unter
  * der Tabelle offen, wofür man sie überhaupt braucht und wo unsere eigene Liste
  * aufhört. Wer nur die geprüften ETFs kaufen will, braucht keine App.
+ *
+ * SEO106: Der Beitragsplan schlug das Zielwort „zoya“ (720 Suchen) vorn vor. Zurückgenommen (Hauptsitzung SEO106, Frage an Elias): Regelbuch
+ * seo-und-blog, Nie: „Keine Werbung für Krypto und Prüf-Apps“, und Zoya zahlt uns eine Vergütung; ein Markenname vorn im Title nur mit Elias' Wort.
+ * Title und H1 wie vorher; die Meta nennt die vier Apps in der Reihenfolge der alten Meta und hebt keine hervor, 150 bis 160 Zeichen.
  */
 
 /* VG23-02 (Elias 03.12.2026: „links das Inhaltsverzeichnis ist perfekt. Das kannst du überall machen … das Beispiel für alle anderen
@@ -48,6 +62,58 @@ const BrauchstDuText = () => (
   </>
 );
 
+/**
+ * SEO116 Hebel 6 (Vault data/seo/seo116/maximum-urteil.md): dieselben Bausteine wie bei Depot, Girokonto, ETF-Sparplan und Edelmetallen seit Release 1:
+ * Tabelle der Apps mit der Spalte „Passt zu“, „Kurz gesagt“ mit je einer Zahl, Tabelle „Wenn du …, nimm …“. Alle Werte aus `screenerAnzeige` (Helfer in
+ * `zitierbarKryptoScreener.ts`). Die Seite hat keine Nummer 1 (`ohneNummerEins`), darum kein „Vorn“ und in „Nimm“ alle Apps, die zur Lage passen. Keine Werbung
+ * für Prüf-Apps (Regelbuch seo-und-blog, Nie): kein Link, nur Namen.
+ */
+const AnbieterTabelle = () => (
+  <>
+    <RText>Die {zahlwort(SCREENER_REIHE.length)} Apps im Vergleich, mit dem, was beim Prüfen einer Aktie zählt.</RText>
+    <RTabelle
+      unterschrift="Die Screening-Apps im Vergleich: Maßstab, Depot verbinden, Zakat Rechner und wozu sie passen"
+      kopf={["App", "Maßstab", "Depot verbinden", "Zakat Rechner", "Passt zu"]}
+      zeilen={SCREENER_REIHE.map((a, i) => [
+        a.name,
+        screenerMassstab(a),
+        screenerJaNein(a, "depot"),
+        screenerJaNein(a, "zakat"),
+        screenerPasstZuReihe(SCREENER_REIHE)[i],
+      ])}
+    />
+  </>
+);
+
+const kurzGesagt = () => {
+  const z = screenerZaehl;
+  return [
+    { titel: "Maßstab", text: `${z.aaoifi} von ${z.alle} Apps prüfen nach AAOIFI, die vierte lässt dich unter fünf Regelwerken wählen.` },
+    { titel: "Gremium", text: `Bei ${z.gremium} von ${z.alle} Apps ist das Prüfgremium mit Namen genannt.` },
+    { titel: "Reinigung", text: `${z.reinigung} von ${z.alle} Apps rechnen den Betrag zum Reinigen aus.` },
+    { titel: "Zakat", text: `${z.zakat} von ${z.alle} Apps haben einen Zakat Rechner.` },
+    { titel: "Deutsche Aktien", text: `${z.deutsch} von ${z.alle} Apps führen Deutschland unter ihren Märkten, alle ${z.englisch} sind auf Englisch.` },
+  ];
+};
+
+const WasPasstText = () => {
+  const zeilen = screenerWasPasst();
+  return (
+    <>
+      <RText>
+        Welche App passt, hängt davon ab, was dir wichtig ist. Je Lage stehen hier alle Apps der Liste, die dazu passen.
+      </RText>
+      {zeilen.length > 0 && (
+        <RTabelle
+          unterschrift="Die Screening-Apps, die je Lage passen"
+          kopf={["Wenn du …", "Nimm"]}
+          zeilen={zeilen.map(({ wenn, apps }) => [wenn, namenReihe(apps)])}
+        />
+      )}
+    </>
+  );
+};
+
 const UrteileText = () => (
   <>
     <RText>
@@ -72,9 +138,9 @@ const UrteileText = () => (
       ]}
     />
     <RText>
-      Die drei Grenzwerte, um die es geht, stehen im{" "}
+      Die drei Grenzwerte, um die es geht, stehen im Beitrag{" "}
       <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
-        Beitrag „Sind Aktien haram?“
+        {beitragName("/blog/sind-aktien-haram")}
       </Link>
       , und wie man den zu spendenden Anteil ausrechnet, zeigt der{" "}
       <Link to="/bereinigungsrechner" className="font-semibold text-primary hover:underline">
@@ -96,7 +162,7 @@ const Reihenfolge = () => (
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
       Beides zählt je zur Hälfte. Nachvollziehbar heißt: Prüfgremium mit Namen, Zahlen hinter dem
       Urteil und Reinigungsbetrag. Zum Nutzen zählen die kostenlose Fassung, ETFs und Fonds, das
-      Verbinden des Depots und der Zakat-Rechner.
+      Verbinden des Depots und der Zakat Rechner.
     </p>
   </section>
 );
@@ -153,14 +219,24 @@ const FAQ = [
   },
 ];
 
+/**
+ * B15 Paket 1 (S/umstellen.tsv Z. 26): weg vom Markennamen auf „halal aktien check“, ohne Zoya im Titel. Der Plan schreibt „drei Apps“, die Daten
+ * führen so viele Apps, wie screenerAnzeige zählt (Musaffa, Zoya, Islamicly, Finispia): die Zahl kommt aus den Daten.
+ */
+/* SEO112 (Prüfer B 24): „halal check“ (880 Suchen, KD 7) gehört dieser Seite, „halal aktien“ der Seite /blog/halal-aktien; darum „Halal Check für Aktien“ statt „Halal Aktien Check“. */
+export const SCREENER_TITEL = `Halal Check für Aktien: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Zielwort „halal check“ (880 Suchen, KD 7, SEO112 Prüfer B 24, neuer als titel.tsv 05.12.; Test vergleichTitelZielwort), danach „Aktien prüfen“ aus titel.tsv, unterscheidet sich von der H1 (SCREENER_TITEL), unter 60 Zeichen. */
+export const SCREENER_TITLE_TAG = `Halal Check: Aktien prüfen mit ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
+
 const VergleichScreener = () => (
   <VergleichsSeite
     pfad="/vergleich/screening-apps"
     brotkrumen="Screening-Apps"
-    titel="Halal-Aktien prüfen: die Apps im Vergleich"
+    titel={SCREENER_TITEL}
     untertitel={`${zahlwort(screenerAnzeige.length, true)} Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden`}
-    seoTitel="Halal Aktien prüfen: Screening-Apps im Vergleich"
-    seoText="Ist diese Aktie halal? Musaffa, Zoya, Islamicly und Finispia im Vergleich: Maßstab, Prüfgremium, deutsche Aktien, Reinigungsbetrag und Preis."
+    seoTitel={SCREENER_TITLE_TAG}
+    /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+    seoText="Halal Check für Aktien: Musaffa, Zoya, Islamicly und Finispia im Vergleich, mit Maßstab, Prüfgremium, deutschen Aktien und Preis je App. So prüfst du Aktien."
     einheit="Apps"
     reihenfolge={<Reihenfolge />}
     einleitung={
@@ -179,8 +255,8 @@ const VergleichScreener = () => (
       </>
     }
     weiterlesen={[
-      { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Die Grenzwerte hinter dem Urteil einer App." },
-      { to: "/blog/ertraege-reinigen", name: "Aktienbereinigung", text: "Was mit dem unreinen Anteil der Dividende geschieht." },
+      { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Die Grenzwerte hinter dem Urteil einer App." },
+      { to: "/blog/ertraege-reinigen", name: beitragName("/blog/ertraege-reinigen"), text: "Was mit dem unreinen Anteil der Dividende geschieht." },
     ]}
     zeilen={SCREENER_ZEILEN}
     anbieter={screenerAnzeige}
@@ -190,14 +266,27 @@ const VergleichScreener = () => (
     filter={SCREENER_FILTER}
     stand="16.09.2026"
     standHinweis="Alle Angaben beim Anbieter geprüft"
+    aktualisiert="08.12.2026"
     quellenHinweis="Alle Angaben stammen von den Seiten der Anbieter und aus dem App Store, geprüft zwischen dem 16.09. und dem 21.10.2026. Bei Zoya erhalten wir eine Vergütung, wenn du über unseren Link startest (Werbung). Die übrigen Apps sind keine Partner von uns, und keine bezahlt für die Aufnahme."
     kriterien={KRITERIEN}
     faq={FAQ}
     ratgeber={
       <BeschreibungsBlock
         abschnitte={[
-          { id: "brauchst-du-eine-app", titel: "Brauchst du so eine App?", ueberschrift: "Brauchst du so eine App überhaupt?", inhalt: <BrauchstDuText /> },
+          {
+            id: "brauchst-du-eine-app",
+            titel: "Brauchst du so eine App?",
+            ueberschrift: "Brauchst du so eine App überhaupt?",
+            inhalt: (
+              <>
+                <BrauchstDuText />
+                <AnbieterTabelle />
+                <RKurzGesagt punkte={kurzGesagt()} />
+              </>
+            ),
+          },
           { id: "verschiedene-urteile", titel: "Warum zwei Apps verschiedene Urteile fällen", inhalt: <UrteileText /> },
+          { id: "welche-app-passt", titel: "Welche App passt?", ueberschrift: "Welche Screening-App passt zu dir?", inhalt: <WasPasstText /> },
         ]}
         kriterienTitel="Worauf wir bei Halal achten"
         kriterien={KRITERIEN}

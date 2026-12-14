@@ -1,4 +1,4 @@
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { GIRO_ZEILEN, GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BESONDERS_JE_PRODUKT } from "@/data/girokontoBesondersDaten";
@@ -7,7 +7,10 @@ import { giroFragen, giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
-import { sortiertSatz } from "@/data/reihenfolgeText";
+import { sortiertSatz, reihenfolgeAntwort } from "@/data/reihenfolgeText";
+import { vornGirokonto, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungGirokonto } from "@/data/vergleichEinleitung";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -19,12 +22,15 @@ const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 const AKTUALISIERT = UPDATE_TAG;
 
 /**
- * SEO90 G2: Title und Meta nach einer Regel: Hauptwort „Girokonto Vergleich“ (14.000 Suchen, Ahrefs 26.11.) plus Jahr plus „für Muslime“, kein
- * Doppelpunkt, Title unter 60 Zeichen. Meta mit Hauptwort, Zahl der Konten und zwei Zahlen aus den Daten (ohne Zinsen nutzbar, ohne Dispo ab
- * Start) und „Halal Girokonto“ (VG22, SEO99), 150 bis 160 Zeichen. Alle Zahlen kommen aus derselben Quelle wie die Kennzahl im Kopf und der Text.
+ * SEO106 (Beitragsplan Gruppe 1, Vault data/seo/quellen/semrush-2026-12/beitragsplan/): Title, H1 und Meta beginnen mit dem Zielwort „halal girokonto“
+ * (20 Suchen, keine Google-Liste); das große Wort „girokonto vergleich“ (14.800, KD 65, oben Finanzfluss, Finanztip, Check24) steht weiter wortgleich
+ * darin. Elias SEO105-13: „uns ganz klar in die Nische gehen“. „Halal“ benennt das Thema der Seite (Auszeichnung „Bestes Halal-Girokonto“, Kriterien),
+ * kein Urteil über einzelne Banken. Vorher SEO90 G2: „Girokonto Vergleich 2026 für Muslime“. Title unter 60 Zeichen, Meta 150 bis 160 mit den Zahlen
+ * aus derselben Quelle wie die Kennzahl im Kopf und der Text.
  */
-const SEO_TITEL = "Girokonto Vergleich 2026 für Muslime | finanzmuslim";
-const SEO_TEXT = `Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Halal Girokonto finden, mit Kosten in Euro im Blick.`;
+const SEO_TITEL = "Halal Girokonto Vergleich 2026: die besten Banken";
+/* K-Korr4 (Prüfung 5, S4): „Halal“ und „für Muslime“ standen doppelt; der angehängte Zusatz ist raus (Elias SEO106-15). */
+const SEO_TEXT = `Halal Girokonto Vergleich 2026: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto für den Alltag und sieh die Kosten in Euro.`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */
 const BESONDERS: Record<string, string[]> = Object.fromEntries(
@@ -37,7 +43,7 @@ const BESONDERS: Record<string, string[]> = Object.fromEntries(
 const ReihenfolgeSatz = () => (
   <>
     {sortiertSatz("Girokonto")}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to="/vergleiche/methodik#tabelle-girokonto" className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>
@@ -68,9 +74,10 @@ const KRITERIEN = [
 ];
 
 /* VG22 (SEO99): zwei neue Fragen in `giroFragen()`, höchstens 10 Fragen je Seite. „Muss ich das Tagesgeld nutzen …?“ (Kasten „Ein Tagesgeld kommt oft dazu:
-   ignoriere es“ und Abschnitt „Guthaben ohne Zinsen“) und „Wie entsteht die Reihenfolge?“ („So vergleichen wir“, Methodik-Seite) fielen als Frage weg. */
+   ignoriere es“ und Abschnitt „Guthaben ohne Zinsen“) fielen als Frage weg. „Wie entsteht die Reihenfolge?“ steht seit SEO117 (M1, Elias: keine eigenen Mengengrenzen) wieder als Frage da. */
 const FAQ = [
   ...giroFragen(),
+  { frage: "Wie entsteht die Reihenfolge?", antwort: reihenfolgeAntwort("Konto") },
   // SEO86 (A14, höchstens 10 Fragen): „Was ist an einem normalen Girokonto problematisch?“ fiel weg (doppelt zu „Was ist ein halal Girokonto?“ und zu den
   // Abschnitten „Zinsen und Dispo“); „Reicht es, den Dispo nicht zu nutzen?“ steht jetzt in „Ist ein Dispokredit haram?“ (giroRatgeber.ts, mit Quelle).
   // SEO86 Beleg-Kommentar (MUSS 8): OFFEN, Halal-Prüfer entscheidet. Gefunden ist nur das Verwandte: Für Dividenden von Firmen mit kleinem Zinsanteil nennt MSCI
@@ -83,7 +90,7 @@ const FAQ = [
   {
     frage: "Was mache ich mit Zinsen, die trotzdem anfallen?",
     antwort:
-      "Du behältst sie nicht, sondern gibst sie weg. Das zählt nicht als Sadaqa, und das Geld gehört nicht in den Bau einer Moschee oder in Koranausgaben, sondern zum Beispiel in Essen und Trinken für Arme. Wichtig: Das Weggeben macht ein verzinstes Konto nicht erlaubt. Deshalb zählt in unserem Vergleich, ob das Konto von Anfang an ohne Zinsen läuft.",
+      `Gib sie weg, das macht das Konto aber nicht erlaubt, darum zählt bei uns, ob es ab Start ohne Zinsen läuft. Was du mit Zinsen und Erträgen machst: [${beitragName("/blog/ertraege-reinigen")}](/blog/ertraege-reinigen).`,
   },
 ];
 
@@ -91,33 +98,33 @@ const VergleichGirokonto = () => (
   <VergleichsSeite
     pfad="/vergleich/girokonto"
     brotkrumen="Girokonto-Vergleich"
-    titel="Girokonto Vergleich 2026"
+    titel="Halal Girokonto Vergleich 2026"
     untertitel={`Das beste Girokonto für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Konten"
-    einleitung={
-      <p>
-        Über dein Girokonto kommt das Gehalt und geht die Miete. Ich habe {girokontoAnzeige.length} Konten nach{" "}
-        {GIRO_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in normalen Vergleichen fehlt: ob dein Geld ab
-        Start ohne Zinsen liegt, ob dir kein Dispo eingeräumt wird und ob die Karte ohne Kreditrahmen kommt.
-      </p>
-    }
+    vorn={vornGirokonto}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungGirokonto(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     zeilen={GIRO_ZEILEN}
     anbieter={girokontoAnzeige}
     sortiertNach={<ReihenfolgeSatz />}
     weiterlesen={[
-      { to: "/blog/girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", text: "Dein Konto in zehn Minuten umstellen." },
-      { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
-      { to: "/blog/dispo-und-schulden", name: "Dispo und Schulden", text: "Zwei Wege aus dem Minus." },
-      { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
+      /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Konto“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
+         SEO108: die Erfahrungsseiten KT Bank und Norisbank gehen erst mit Elias' eigenem Test live (raw/2026-12-06-elias-seo108-01-…), darum hier keine Karten dorthin. */
+      ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland"),
+      { to: "/blog/kreditkarte-halal", name: beitragName("/blog/kreditkarte-halal"), text: "Was gilt islamisch, und was reicht im Alltag." },
+      { to: "/blog/dispo-und-schulden", name: beitragName("/blog/dispo-und-schulden"), text: "Zwei Wege aus dem Minus." },
+      { to: "/blog/zinsen-im-islam", name: beitragName("/blog/zinsen-im-islam"), text: "Warum Geld gegen mehr Geld verboten ist." },
+      // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
+      { to: "/blog/ratenzahlung-haram", name: beitragName("/blog/ratenzahlung-haram"), text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"
     finanzMax={GIRO_FINANZ_MAX}
     filter={FILTER}
     stand={AKTUALISIERT}
+    aktualisiert="09.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, Gebühren im Ausland und „Besonders“ Stand 19.09.2026. Kontoführung beim Anbieter geprüft, Stand 27.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}

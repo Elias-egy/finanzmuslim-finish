@@ -7,7 +7,10 @@ import VergleichGeschaeftskonto from "./VergleichGeschaeftskonto";
 import VergleichEdelmetalle from "./VergleichEdelmetalle";
 import VergleichKrypto from "./VergleichKrypto";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
-import { UPDATE_MONAT } from "@/data/vergleichUpdate";
+import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
+import { kryptoAnzeige } from "@/data/anzeige/krypto";
+import { juengsterStand } from "@/lib/juengsterStand";
+import { datumLang } from "@/components/vergleich/AutorZeile";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
@@ -17,7 +20,9 @@ import { giroFragen } from "@/data/giroRatgeber";
 
 // SEO90 (30.11.2026): Die drei Vergleiche tragen das Hauptwort mit den meisten Suchen vorn (Ahrefs 25./26.11.: „depot vergleich“ 3.700 gegen „bestes depot“ 700,
 // „girokonto vergleich“ 14.000, „geschäftskonto vergleich“ 15.000). SEO81 (25.11.) hatte das Depot auf „bestes depot“ umgestellt, das war überholt.
-// Title: Hauptwort, Jahr, „für Muslime“, „| finanzmuslim“, unter 60 Zeichen, nie ein Doppelpunkt (Regelbuch seo-und-blog, Nie). Meta 150 bis 160 Zeichen.
+// Title: Hauptwort, Jahr, kurzer Zusatz nach dem Doppelpunkt, unter 60 Zeichen (SEO106 K-Titel: ohne „| finanzmuslim“, titel.tsv). Meta 150 bis 160 Zeichen. Doppelpunkt: seit 02.12.2026 wieder erlaubt (Regelbuch seo-und-blog.md,
+// Nie Z. 144; Elias raw/2026-12-02-elias-seo99-17: „Darf der Doppelpunkt wieder in die Titel? Na klar“), Vorbild ein kurzer Zusatz nach dem Doppelpunkt:
+// höchstens einer. Vorher (03.11.) „Titel nie mit Doppelpunkt“.
 // SEO93-04 (01.12.2026), Elias: „Es gibt einen Unterschied zwischen Blog oder ich mache einen Girokonto-Vergleich wie bei Finanzfluss. Und darunter noch
 // sozusagen ein Beschreibungsblock.“ (Vault raw/2026-12-01-elias-seo93-04-vergleich-wie-finanzfluss-kein-blog-dezember-update.md). Die Blog-Bausteine aus
 // SEO90 (Das Wichtigste, Autor mit LinkedIn, Veröffentlicht und Aktualisiert, datePublished und author im Schema) sind auf Vergleichen verboten; oben
@@ -47,6 +52,7 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         <Seite />
       </MemoryRouter>,
     );
+  const hoechstensEinDoppelpunkt = (s: string | null | undefined) => ((s ?? "").match(/:/g) ?? []).length <= 1;
   const meta = () => document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
   const webPage = () =>
     [...document.head.querySelectorAll('script[type="application/ld+json"]')]
@@ -54,25 +60,26 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
       .find((k) => k["@type"] === "WebPage");
 
   const SEITEN = [
-    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Depot Vergleich 2026", title: "Depot Vergleich 2026 für Muslime | finanzmuslim", anzeige: depotAnzeige },
-    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Girokonto Vergleich 2026", title: "Girokonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: girokontoAnzeige },
-    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto Vergleich 2026", title: "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: geschaeftskontoAnzeige },
+    // SEO106 (Beitragsplan Gruppe 1): Depot und Girokonto tragen das Halal-Wort vorn, das große Wort steht wortgleich darin.
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Halal Depot Vergleich 2026", title: "Halal Depot Vergleich 2026: die besten Broker", anzeige: depotAnzeige },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Halal Girokonto Vergleich 2026", title: "Halal Girokonto Vergleich 2026: die besten Banken", anzeige: girokontoAnzeige },
+    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto Vergleich 2026", title: "Geschäftskonto Vergleich 2026: bestes kostenloses Konto", anzeige: geschaeftskontoAnzeige },
   ];
 
   for (const { name, Seite, pfad, h1, title, anzeige } of SEITEN) {
     describe(name, () => {
-      it("Title beginnt mit dem Hauptwort, endet mit der Marke, hat unter 60 Zeichen und keinen Doppelpunkt; H1 ist das Hauptwort mit Jahr", () => {
+      it("Title beginnt mit dem Hauptwort, endet mit der Marke, hat unter 60 Zeichen und höchstens einen Doppelpunkt; H1 ist das Hauptwort mit Jahr", () => {
         const { container } = zeige(Seite, pfad);
         expect(container.querySelector("h1")?.textContent).toBe(h1);
         expect(document.title).toBe(title);
         expect(document.title.length).toBeLessThan(60);
-        expect(document.title).not.toContain(":");
+        expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
       });
 
       it("Meta beginnt mit dem Hauptwort, hat 150 bis 160 Zeichen und trägt die Zahlen aus den Daten", () => {
         zeige(Seite, pfad);
         const m = meta();
-        expect(m.startsWith(title.split(" | ")[0])).toBe(true);
+        expect(m.startsWith(h1)).toBe(true);
         expect(m.length).toBeGreaterThanOrEqual(150);
         expect(m.length).toBeLessThanOrEqual(160);
         expect(m).toContain(`${anzeige.length} `);
@@ -87,14 +94,14 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         if (k?.headline) expect(k.headline).toBe(container.querySelector("h1")?.textContent);
       });
 
-      it("jede FAQ-Antwort steht im Quelltext (nicht nur im Schema), höchstens 10 Fragen", () => {
+      it("jede FAQ-Antwort steht im Quelltext (nicht nur im Schema)", () => {
         const { container } = zeige(Seite, pfad);
         const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
           .flatMap((s) => JSON.parse(s.textContent ?? "[]"))
           .find((k) => k["@type"] === "FAQPage");
         const fragen = faq.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
         expect(fragen.length).toBeGreaterThan(0);
-        expect(fragen.length).toBeLessThanOrEqual(10);
+        // SEO117 (Elias 08.12.2026: keine eigenen Mengengrenzen): keine Obergrenze für Fragen.
         const sichtbar = (container.textContent ?? "").replace(/\s+/g, " ");
         for (const f of fragen) expect(sichtbar, f.name).toContain(f.acceptedAnswer.text.replace(/\s+/g, " "));
       });
@@ -125,15 +132,25 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(namen.length).toBeGreaterThan(0);
         for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
-        expect(text).toContain("Aktualisiert am: 3. Dezember 2026");
+        // Der Seitenstand ist UPDATE_TAG, außer ein Beleg der Daten ist jünger (Krypto: Finst-Sicherheitsdaten vom 07.12.2026; VergleichsSeite seitenStand).
+        // SEO116: Krypto trägt zusätzlich den Tag der inhaltlichen Änderung (`aktualisiert`, 08.12.2026: Kurz gesagt, Tabellen), wenn er jünger ist.
+        // SEO117 (Prüfung Release 2, M-B): Depot, ETF-Sparplan, Edelmetalle und Girokonto haben im Release neue Plätze oder neue Abschnitte und tragen ebenfalls den 08.12.2026.
+        const tagZahl = (t: string) => t.split(".").reverse().join("");
+        const datenStand = juengsterStand(kryptoAnzeige, "16.09.2026");
+        // SEO117 Runde 8: Depot und ETF-Sparplan bekamen am 09.12.2026 neue Karten unter „Mehr dazu im Blog“.
+        // SEO118 Runde 10 (Paket A): Edelmetalle, Girokonto und Geschäftskonto bekamen am 09.12.2026 neue Fragen und Sätze.
+        const stand = name === "Krypto" ? (tagZahl("09.12.2026") > tagZahl(datenStand) ? "09.12.2026" : datenStand) : ["Depot", "ETF-Sparplan", "Edelmetalle", "Girokonto", "Geschäftskonto"].includes(name) ? "09.12.2026" : UPDATE_TAG;
+        const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+        expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });
 
-      it("Title und H1 ohne Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
+      it("Title und H1 mit höchstens einem Doppelpunkt, Title unter 60 Zeichen ohne festen Zusatz (SEO106 K-Titel)", () => {
         const { container } = zeige(Seite, pfad);
-        expect(container.querySelector("h1")?.textContent).not.toContain(":");
-        expect(document.title).not.toContain(":");
+        expect(hoechstensEinDoppelpunkt(container.querySelector("h1")?.textContent)).toBe(true);
+        expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
         expect(document.title.length).toBeLessThan(60);
-        expect(document.title.endsWith(" | finanzmuslim")).toBe(true);
+        // SEO106 K-Titel (Vault beitragsplan/titel/titel.tsv): die Titles stehen ohne „| finanzmuslim“, sonst kämen Depot, Girokonto und Geschäftskonto über 60.
+        expect(document.title.endsWith("für Muslime"), document.title).toBe(false);
       });
 
       it("direkt unter der H1 steht als H2 die Unterzeile mit dem Monat des Updates", () => {
@@ -197,12 +214,12 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     { name: "Depot", Seite: VergleichDepot, pfad: "/at/vergleich/depot", h1: "Depot Vergleich Österreich 2026", title: "Depot Vergleich Österreich 2026 für Muslime | finanzmuslim" },
     { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/at/vergleich/girokonto", h1: "Girokonto Vergleich Österreich 2026", title: "Girokonto Vergleich Österreich 2026 für Muslime" },
   ]) {
-    it(`Österreich ${name}: eigener Title unter 60 Zeichen ohne Doppelpunkt, H1 mit Land, Meta 150 bis 160 Zeichen mit der Zahl der Länderliste`, () => {
+    it(`Österreich ${name}: eigener Title unter 60 Zeichen mit höchstens einem Doppelpunkt, H1 mit Land, Meta 150 bis 160 Zeichen mit der Zahl der Länderliste`, () => {
       const { container } = zeige(Seite, pfad);
       expect(container.querySelector("h1")?.textContent).toBe(h1);
       expect(document.title).toBe(title);
       expect(document.title.length).toBeLessThan(60);
-      expect(document.title).not.toContain(":");
+      expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
       expect(document.title).not.toContain("(");
       const m = meta();
       expect(m.startsWith(title.split(" | ")[0])).toBe(true);
@@ -213,9 +230,36 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     });
   }
 
+  /* SEO117 (Elias 08.12.2026): Österreich zeigt den 8. Dezember (sichtbar und im Schema dateModified), die Schweiz bleibt beim Tag des Monats-Updates. */
+  /* SEO117 Runde 8: Depot, ETF-Sparplan und Girokonto bekamen am 09.12.2026 Nebenwörter der österreichischen Suche (AT_AKTUALISIERT). */
+  for (const { name, Seite, pfad, tag } of [
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", tag: "09.12.2026" },
+    { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan", tag: "09.12.2026" },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", tag: "09.12.2026" },
+    { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle", tag: "08.12.2026" },
+    { name: "Krypto", Seite: VergleichKrypto, pfad: "/vergleich/krypto", tag: "09.12.2026" },
+  ]) {
+    it(`Österreich ${name}: „Aktualisiert am“ und Schema dateModified tragen den ${tag}`, () => {
+      const { container } = zeige(Seite, `/at${pfad}`);
+      const text = (container.textContent ?? "").replace(/\u00a0/g, " ");
+      expect(text).toContain(`Aktualisiert am: ${datumLang(tag)}`);
+      expect(text).not.toContain(`Aktualisiert am: ${datumLang(UPDATE_TAG)}`);
+      expect(document.head.innerHTML).toContain(tag.split(".").reverse().join("-"));
+    });
+  }
+
   it("Depot: die Unterzeile trägt den Monat des Dezember-Updates (SEO93-04), das Hauptwort steht vorn", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");
     expect(container.textContent).toContain(`Das beste Depot für Muslime ${UPDATE_MONAT}`);
     expect(UPDATE_MONAT).toBe("12/2026");
+  });
+
+  // SEO117 R4 Prüfung A: „depot eröffnen“ (2.400) gehört der geplanten Seite /blog/depot-eroeffnen (Writer-Entwurf), hier nur als Satz, nicht als H2 (Kannibalisierung)
+  it("Depot: H2 „So eröffnest du dein Depot“ ohne das Hauptwort der geplanten Seite, Satz „Willst du ein Depot eröffnen …“ bleibt", () => {
+    const { container } = zeige(VergleichDepot, "/vergleich/depot");
+    const h2 = container.querySelector("h2#depot-eroeffnen")!;
+    expect(h2.textContent).toBe("So eröffnest du dein Depot");
+    expect([...container.querySelectorAll("h2, h3")].some((h) => /^Depot eröffnen/i.test(h.textContent ?? ""))).toBe(false);
+    expect(container.textContent).toContain("Willst du ein Depot eröffnen");
   });
 });

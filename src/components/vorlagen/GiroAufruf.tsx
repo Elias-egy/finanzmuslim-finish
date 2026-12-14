@@ -6,6 +6,7 @@ import FindeDeinAngebot from "@/components/FindeDeinAngebot";
 import { logosFuer } from "@/lib/anbieterLogos";
 import { CheckRaster } from "@/components/vorlagen/DepotAufruf";
 import { GIRO_CHECK, GIRO_TOP2 } from "@/data/giroTop2";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 type Props = {
   /** Überschrift des Blocks; ohne sie steht der Block unter der Überschrift der Seite. */
@@ -46,7 +47,7 @@ const GiroAufruf = ({ titel, gross, einleitung = "Diese zwei bekannten zahlen di
         className="mt-5"
         titel="Du willst ein Girokonto ohne Zinsen?"
         text="Ich habe gerankt, welche Girokonten ohne Zinsen sind."
-        knopf="Zum Vergleich"
+        knopf={ANKER_VERGLEICH["/vergleich/girokonto"]}
         logos={logosFuer("Girokonto").logos}
         gesamt={logosFuer("Girokonto").gesamt}
         ziel={link("/vergleich/girokonto", "alle")}

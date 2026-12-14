@@ -52,6 +52,7 @@ export const gruppen: Gruppe[] = [
   {
     key: "sukuk",
     titel: "Sukuk",
+    zusatz: "islamische Anleihen",
     passt: (a) => a.kategorie === "sukuk",
     kosten: true,
     groesse: true,

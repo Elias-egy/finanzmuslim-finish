@@ -38,6 +38,10 @@ const AT_METALL_UNIVERSUM =
   "Royal Mint Physical Gold ETC (XS2115336336), HANetf, Registrations „Austria“. ETCs sind keine OGAW und stehen nicht im FMA-Register.";
 
 /**
+ * Seit 07.12.2026 (Elias SEO115-07, Regel 20 in `src/lib/rangfolge.ts`) liest niemand mehr die Felder `reihenfolge`: Die Seiten ordnen die Länderlisten allein
+ * nach der Formel von `rangfolge()` (`src/lib/landRangfolge.ts`), ohne Link-Pflicht für Platz 1 und 2 und ohne die Ausnahme der Punkte 3, 3a und 3b. Die Felder und
+ * die Regeln darunter bleiben als Daten und Geschichte liegen.
+ *
  * VG16 Rangfolge (30.11.2026, Elias: erst alle Anbieter geordnet und begründet, ohne auf Geld zu achten, damit die Reihenfolge
  * nach einer Woche nicht wechselt). Regeln der `reihenfolge` in allen fünf Listen:
  * 1. Sie folgt der angezeigten Note (eine Stelle, abgerundet, Formel `rangfolge.ts`), nie dem Link oder der Provision.
@@ -56,16 +60,16 @@ const AT_METALL_UNIVERSUM =
  *    Depot und Sparplan: Smartbroker+ (4,6) auf 2, Trade Republic auf 3; Gold: Trade Republic (4,5) auf 2. Platz 1 bleibt Traders Place. Die DKB ist nicht
  *    mehr auf 2 gezwungen. Die Ausnahme steht in `landRangfolge.ts` (`LISTEN_NACH_NOTE_AT`).
  * 4. Automatisch verzinste Anbieter stehen nicht auf der Seite (Erste Bank, `zurueckgestellt.ts`), 0,000 % im Preisblatt und
- *    Zins nur nach Aktivierung (Trade Republic, Trading 212) zählen als ohne Zinsen.
+ *    Zins nur nach Aktivierung (Trade Republic; Trading 212 seit SEO117 zurückgestellt) zählen als ohne Zinsen.
  */
 export const OESTERREICH: LandDaten = {
   "depot": {
     entwurf: false,
     stand: "01.12.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; eigene Halal-Prüfung mit Anbieter-Belegen. Traders Place, Smartbroker+ und DKB: Belege des deutschen Vergleichs, dasselbe Depot. Zulassung der Halal-Anlagen in Österreich: FMA-Register (Fondssuche ausländische OGAW, abgefragt am 01.12.2026) und die Prospekte der ETC-Emittenten Invesco und WisdomTree, Royal Mint laut HANetf. Kaufbar: Trade Republic nach seiner Liste „Handelsuniversum Österreich“, Trading 212 nach seiner Instrumentenliste, Smartbroker+ nach seiner Wertpapier-Schnittstelle, flatex nach dem flatex.at Fondsfinder (alle 01.12.2026), Bitpanda, Scalable und die DKB nach justETF und Finanzfluss (Portal-Belege), N26 und Traders Place nach den Belegen des deutschen Vergleichs. Trading 212, Bitpanda, N26 und easybank: Zeilen aus dem Finanzfluss-Vergleich Österreich, Preise von N26 und easybank aus ihren eigenen Preisblättern. Bank Direkt und Börse Live (beide Raiffeisenlandesbank Oberösterreich): Konditionen der Bank, Stand Oktober 2026. DADAT: Zins und Papiere schriftlich von der Bank (Mail vom 27.11.2026). Was ein Anbieter nicht belegt, steht als offen.",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; eigene Halal-Prüfung mit Anbieter-Belegen. Traders Place, Smartbroker+ und DKB: Belege des deutschen Vergleichs, dasselbe Depot. Zulassung der Halal-Anlagen in Österreich: FMA-Register (Fondssuche ausländische OGAW, abgefragt am 01.12.2026) und die Prospekte der ETC-Emittenten Invesco und WisdomTree, für Royal Mint die Registrierungsliste von HANetf. Kaufbar: Trade Republic nach seiner Liste „Handelsuniversum Österreich“, Smartbroker+ nach seiner Wertpapier-Schnittstelle, flatex nach dem flatex.at Fondsfinder (alle 01.12.2026), Bitpanda, Scalable und die DKB nach justETF und Finanzfluss (Portal-Belege), N26 und Traders Place nach den Belegen des deutschen Vergleichs. Bitpanda, N26 und easybank: Zeilen aus dem Finanzfluss-Vergleich Österreich, Preise von N26 und easybank aus ihren eigenen Preisblättern. Bank Direkt und Börse Live (beide Raiffeisenlandesbank Oberösterreich): Konditionen der Bank, Stand Oktober 2026. DADAT: Zins und Papiere schriftlich von der Bank (Mail vom 27.11.2026). Was ein Anbieter nicht belegt, steht als offen.",
     /* Prüfung 2 (S-2): ein Satz, er steht am Handy unter der Liste. */
     einleitung: ["Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe {anzahl} Depots verglichen, die du mit Wohnsitz in Österreich eröffnen kannst, vor allem danach, ob dein Geld dort ohne Zinsen liegt, welche Halal-ETFs und welches Gold du kaufen kannst und ob die Bank die KESt für dich abführt."],
-    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die sechs Halal-ETFs und Fonds, den Sukuk-ETF und die acht Edelmetall-ETCs kaufen, die in Österreich zugelassen sind? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
+    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die sechs Halal-ETFs und Fonds, den Sukuk-ETF und die acht Edelmetall-ETCs kaufen, die in Österreich zugelassen sind? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}, {"titel": "Kosten", "text": "Es zählen Depotgebühr, Orderkosten, Sparplankosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und der Sitz der depotführenden Bank in Deutschland oder Österreich, die letzten drei nur mit Beleg vom Anbieter. Bei den Handelsplätzen reicht ein Handelsplatz im Inland. Halal und Kosten zählen je zur Hälfte."}],
     reihenfolge: ["traders-place-depot-at", "smartbroker-plus-depot-at", "flatex-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     /* VG24-02 (Elias 03.12.2026: „Österreich Depot … sieht ein bisschen vollgeklatscht aus … Vielleicht weil man keinen Filter hat“): ein Filter wie beim
@@ -213,18 +217,18 @@ export const OESTERREICH: LandDaten = {
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "19.09.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Reiter Kontokonditionen, „Zinssätze Verrechnungskonto … EUR-Verrechnungskonto Guthabenzinssatz 0% p.a. … Fremdwährungs-Verrechnungskonto (USD, CHF, GBP) Guthabenzinssatz 0% p.a.“ / Zinskonto (tradersplace.de/angebot/uebersicht/zinskonto): „Um das Zinskonto zu eröffnen, benötigst du ein Traders Place Depot. Einzahlungen auf das Zinskonto können nur von deinem bestehenden Traders Place Verrechnungskonto erfolgen“"
           },
           "orderkosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Handelsplatz gettex: „Gebühr je Order bei Aktien, ETFs, Fonds und Anleihen“ „€ 0,00“, „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“."
           },
           "etfSparplanKosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: „Sparpläne in ETFs und Fonds unserer Premium Partner Amundi, DWS, DJE, DWS xtrackers, iShares und Vanguard“ „€ 0,00“, „Sonstige Sparpläne in ETFs und Fonds“ „€ 0,50“."
           },
           "kapest": {
@@ -4369,6 +4373,8 @@ export const OESTERREICH: LandDaten = {
   "krypto": {
     entwurf: false,
     stand: "30.11.2026",
+    // SEO106: eigene Meta, weil die geerbte mit „Für Österreich.“ über 160 Zeichen lag (169); 150 bis 160 Zeichen.
+    seoText: "Krypto Börsen Vergleich 2026 für Muslime in Österreich: {anzahl} Angebote ohne Zinsen nutzbar. Sieh, wo du echte Coins bekommst und sie auf die eigene Wallet holst.",
     quellenHinweis: "Basis: Finanzfluss Krypto-Börsen-Vergleich (Deutschland), Stand 14.09.2026, für Anbieter mit demselben Angebot in Österreich; Trade Republic mit Belegen für Österreich. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Ich habe {anzahl} Anbieter verglichen, die du mit Wohnsitz in Österreich nutzen kannst, vor allem danach, ob du echte Coins bekommst, sie auf deine eigene Wallet holen kannst und ob dein Guthaben ab Start ohne Zinsen und ohne Staking liegt."],
     reihenfolge: ["bitvavo-standard-at", "finst-standard-at", "bitpanda-standard-at", "trade-republic-krypto-at"],
@@ -4491,7 +4497,7 @@ export const OESTERREICH: LandDaten = {
           "auszahlungBitcoin": "2,61 €",
           "sparplan": true,
           "regulierung": "MiCA-Lizenz (Niederlande)",
-          "sicherheit": "2FA per SMS",
+          "sicherheit": "2FA mit gekoppelter App (Gerätebindung)",
           "einzahlung": "SEPA-Echtzeitüberweisung",
           "mindestbetrag": "0,05€"
         },
@@ -4547,9 +4553,9 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Finanzfluss Krypto-Börsen-Vergleich (Deutschland), dasselbe Angebot für Kunden in Österreich."
           },
           "sicherheit": {
-            "url": "https://www.finanzfluss.de/vergleich/krypto-boersen/",
-            "stand": "14.09.2026",
-            "hinweis": "Finanzfluss Krypto-Börsen-Vergleich (Deutschland), dasselbe Angebot für Kunden in Österreich."
+            "url": "https://finst.com/en/security",
+            "stand": "07.12.2026",
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich. Finst-Sicherheitsseite, abgerufen am 07.12.2026 (englisch): „2-Factor Authentication (2FA) is enabled by default to protect you and your assets“ und „Pair your account with trusted devices, ensuring that only you have access to your account and assets.“ Finst-Hilfe „Does Finst offer Two-Factor Authentication (2FA)?“ (Stand der Seite 26.03.2023): „you’ll need either a confirmation from a paired device (App) or an SMS code“; auf dem gekoppelten Gerät zählen Sicherheitszertifikat und PIN, Fingerabdruck oder Gesichtserkennung, im Web-Login wird ein QR-Code mit der App gescannt („only the owner of the phone can ever access the account“), der SMS-Code ist der Ersatz. Finst-Ratgeber vom 27.08.2025: „Link your account to trusted devices so that only you have access to your account and assets.“ Ersetzt „2FA per SMS“ aus dem Finanzfluss-Vergleich (Stand 14.09.2026)."
           },
           "einzahlung": {
             "url": "https://www.finanzfluss.de/vergleich/krypto-boersen/",
@@ -4566,7 +4572,7 @@ export const OESTERREICH: LandDaten = {
           "gebuehren": 100,
           "transparenz": 100,
           "transferkosten": 40,
-          "sicherheit": 25,
+          "sicherheit": 50,
           "verifizierung": 40,
           "bezahlmethoden": 50,
           "mica": 30,
@@ -4768,13 +4774,15 @@ export const OESTERREICH: LandDaten = {
   "edelmetalle": {
     entwurf: false,
     stand: "01.12.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert laut HANetf, kaufbar laut Liste des Anbieters, justETF Österreich oder laut deutschem Vergleich bei demselben Depot. Die sieben Edelmetall-ETCs von Invesco und WisdomTree: Österreich genannt in den Prospekten der Emittenten (04.06.2026 und 06.03.2026). Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert nach der Liste von HANetf, kaufbar nach der Liste des Anbieters, justETF Österreich oder dem deutschen Vergleich bei demselben Depot. Die sieben Edelmetall-ETCs von Invesco und WisdomTree: Österreich genannt in den Prospekten der Emittenten (04.06.2026 und 06.03.2026). Halal-ETFs und Fonds: Zulassung im FMA-Register, abgefragt am 01.12.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Gold kaufst du im Depot als Wertpapier, hinter jedem Anteil liegt echtes Gold im Tresor. Ich habe {anzahl} Depots verglichen, in denen du mit Wohnsitz in Österreich den Royal Mint Gold-ETC kaufen kannst. Wie Gewinne daraus in Österreich besteuert werden, klärst du am besten mit einem Steuerberater."],
     reihenfolge: ["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "smartbroker-plus-depot-gold-at", "flatex-depot-gold-at", "scalable-capital-depot-gold-at", "bitpanda-depot-gold-at", "trading-212-depot-gold-at", "dkb-depot-gold-at", "dadat-depot-gold-at"],
+    /* SEO106 K-Titel: die deutsche H1 „Edelmetalle kaufen 2026: Gold und Silber im Depot“ nennt Silber; in Österreich zählt nur Gold (DACH1 Prüfung 2, S-8). */
+    titel: "Edelmetalle kaufen 2026: Gold im Depot",
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
-    seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf.",
+    seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf in Euro.",
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
-    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur solche Depots stehen in diesem Vergleich."}, {"titel": "Royal Mint kaufbar", "text": "Kannst du dort den Royal Mint Gold-ETC kaufen? Er ist in Österreich registriert, nur solche Depots stehen hier."}, {"titel": "Halal-Anlagen im selben Depot", "text": "Bekommst du im selben Depot auch Halal-ETFs und Fonds, den Sukuk-ETF und die weiteren Edelmetall-ETCs, die in Österreich zugelassen sind? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot."}, {"titel": "Kosten pro Kauf", "text": "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Handelsplätze, Steuerabführung, Service und App."}],
+    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur solche Depots stehen in diesem Vergleich."}, {"titel": "Royal Mint kaufbar", "text": "Kannst du dort den Royal Mint Gold-ETC kaufen? Er ist in Österreich registriert, nur solche Depots stehen hier."}, {"titel": "Halal-Anlagen im selben Depot", "text": "Bekommst du im selben Depot auch Halal-ETFs und Fonds, den Sukuk-ETF und die weiteren Edelmetall-ETCs, die in Österreich zugelassen sind? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot."}, {"titel": "Kosten pro Kauf", "text": "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und der Sitz der depotführenden Bank in Deutschland oder Österreich, die letzten drei nur mit Beleg vom Anbieter. Bei den Handelsplätzen reicht ein Handelsplatz im Inland."}],
     anbieter: [
       {
         "id": "traders-place-depot-gold-at",
@@ -4800,18 +4808,18 @@ export const OESTERREICH: LandDaten = {
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "19.09.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Reiter Kontokonditionen, „Zinssätze Verrechnungskonto … EUR-Verrechnungskonto Guthabenzinssatz 0% p.a. … Fremdwährungs-Verrechnungskonto (USD, CHF, GBP) Guthabenzinssatz 0% p.a.“ / Zinskonto (tradersplace.de/angebot/uebersicht/zinskonto): „Um das Zinskonto zu eröffnen, benötigst du ein Traders Place Depot. Einzahlungen auf das Zinskonto können nur von deinem bestehenden Traders Place Verrechnungskonto erfolgen“"
           },
           "orderkosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Handelsplatz gettex: „Gebühr je Order bei Aktien, ETFs, Fonds und Anleihen“ „€ 0,00“, „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“."
           },
           "etfSparplanKosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: „Sparpläne in ETFs und Fonds unserer Premium Partner Amundi, DWS, DJE, DWS xtrackers, iShares und Vanguard“ „€ 0,00“, „Sonstige Sparpläne in ETFs und Fonds“ „€ 0,50“."
           },
           "kapest": {
@@ -5738,9 +5746,11 @@ export const OESTERREICH: LandDaten = {
   "etf-sparplan": {
     entwurf: false,
     stand: "01.12.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich laut justETF, Stand 11/2026. Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026; kaufbar nach den Listen der Anbieter (Stand 01.12.2026). Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    // SEO106: eigene Meta, weil die geerbte mit „Für Österreich.“ über 160 Zeichen lag (173) und „ab 1 €“ nur für Deutschland belegt ist.
+    seoText: "ETF Sparplan Vergleich 2026 in Österreich: {anzahl} Depots mit kostenlosem ETF-Sparplan, ohne Zinsen nutzbar und mit Halal-ETFs, die in Österreich zugelassen sind.",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich von justETF, Stand 11/2026. Halal-ETFs und Fonds: Zulassung im FMA-Register, abgefragt am 01.12.2026; kaufbar nach den Listen der Anbieter (Stand 01.12.2026). Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe {anzahl} Depots verglichen, in denen der ETF-Sparplan für Kunden in Österreich nichts kostet und die sechs in Österreich zugelassenen Halal-ETFs und Fonds kaufbar sind."],
-    kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich. Gezählt werden alle sechs Halal-ETFs und Fonds mit Zulassung für Österreich."}],
+    kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich. Gezählt werden alle sechs Halal-ETFs und Fonds mit Zulassung für Österreich."}, {"titel": "Kosten", "text": "Es zählen Depotgebühr, Orderkosten, Sparplankosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und der Sitz der depotführenden Bank in Deutschland oder Österreich, die letzten drei nur mit Beleg vom Anbieter. Bei den Handelsplätzen reicht ein Handelsplatz im Inland. Halal und Kosten zählen je zur Hälfte."}],
     reihenfolge: ["traders-place-sparplan-at", "smartbroker-plus-sparplan-at", "trade-republic-sparplan-at", "scalable-capital-sparplan-at", "trading-212-sparplan-at", "bitpanda-sparplan-at", "n26-sparplan-at"],
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     anbieter: [
@@ -5767,18 +5777,18 @@ export const OESTERREICH: LandDaten = {
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "19.09.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Reiter Kontokonditionen, „Zinssätze Verrechnungskonto … EUR-Verrechnungskonto Guthabenzinssatz 0% p.a. … Fremdwährungs-Verrechnungskonto (USD, CHF, GBP) Guthabenzinssatz 0% p.a.“ / Zinskonto (tradersplace.de/angebot/uebersicht/zinskonto): „Um das Zinskonto zu eröffnen, benötigst du ein Traders Place Depot. Einzahlungen auf das Zinskonto können nur von deinem bestehenden Traders Place Verrechnungskonto erfolgen“"
           },
           "orderkosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Handelsplatz gettex: „Gebühr je Order bei Aktien, ETFs, Fonds und Anleihen“ „€ 0,00“, „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“."
           },
           "etfSparplanKosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: „Sparpläne in ETFs und Fonds unserer Premium Partner Amundi, DWS, DJE, DWS xtrackers, iShares und Vanguard“ „€ 0,00“, „Sonstige Sparpläne in ETFs und Fonds“ „€ 0,50“."
           },
           "kapest": {

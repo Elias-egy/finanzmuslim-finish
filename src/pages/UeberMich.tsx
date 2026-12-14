@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import Aufruf from "@/components/Aufruf";
-import Seo from "@/components/Seo";
+import Seo, { GRUENDER_TITEL, LINKEDIN_ELIAS, ORGANISATION_ID, PERSON_ID, PERSON_PRUEFUNGEN, organizationJsonLd } from "@/components/Seo";
+import { INSTAGRAM, LINKEDIN_FIRMA, PROFILE, TL } from "@/components/blog/bausteine";
+import { Tabelle } from "@/components/beitrag";
+import { ANZAHL_DEPOTS, ANZAHL_HALAL_ANLAGEN, ANZAHL_KONTEN, ANZAHL_KRYPTO } from "@/data/anzahlen";
 import { BookOpen, Mail, Scale, ShieldCheck } from "lucide-react";
 import portrait from "@/assets/story-elias-paneele.jpg";
 
@@ -14,25 +17,41 @@ import portrait from "@/assets/story-elias-paneele.jpg";
 
 const SITE = "https://finanzmuslim.com";
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  url: `${SITE}/ueber-mich`,
-  mainEntity: {
-    "@type": "Person",
-    "@id": `${SITE}/ueber-mich#elias`,
-    name: "Elias El-Gendy",
-    jobTitle: "Gründer von finanzmuslim",
-    email: "elias@finanzmuslim.com",
+/**
+ * SEO115 (Upgrade 6, Vault data/seo/seo115/entwuerfe-upgrades-3-6.md): ProfilePage mit der Person (gleiche @id wie in jedem Beitrag, sameAs gleich `PROFILE`) und, als zweiter
+ * Knoten, derselbe Organization-Block wie auf der Startseite (`organizationJsonLd`, sameAs gleich `ORGANISATION_SAMEAS` in Seo.tsx). Nichts Neues erfunden: Sitz Hamburg steht im Impressum.
+ * SEO115-08 (Elias 07.12.2026, Vault raw/2026-12-07-elias-seo115-08-sachkunde-follower-linkedin-erst-zeigen.md): Sachkundeprüfungen § 34d (Oktober 2025) und § 34f (März 2026) bestanden, über 22.000 Follower,
+ * LinkedIn-Firmenseite existiert. Nicht gesetzt: foundingDate (Elias: „kein Gründungsjahr, es ist ja kein festes Unternehmen“).
+ * SEO115-10 (Vault data/seo/seo115/audit-restpunkte.md Punkt 1): Kammer und Ort nach Elias' Wortlaut vom 03.11.2026
+ * (raw/2026-11-03-elias-seo36-linkedin-entwurf-feedback-foto-grau.md: „Finanzanlagenfachmann … 25.3.26 in Hamburg und 34D … 10.10.2025 Frankfurt an der Oder“),
+ * Prüfungstitel nach VersVermV Anlage 2 und FinVermV Anlage 2, „vor der Industrie- und Handelskammer“ nach § 34d Abs. 5 und § 34f Abs. 2 Nr. 4 GewO.
+ * SEO115-12 (Elias 07.12.2026): nur sagen, was er hat. Die Prüfungen stehen als abgeschlossen mit amtlichem Titel und Kammer da, Verneinungen fehlen in Text und Schema.
+ */
+const person = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
     url: `${SITE}/ueber-mich`,
-    sameAs: [
-      "https://instagram.com/finanz.muslim",
-      "https://tiktok.com/@finanz.muslim",
-      "https://youtube.com/@finanz.muslim",
-      "https://www.linkedin.com/in/elias-el-gendy",
-    ],
+    mainEntity: {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: "Elias El-Gendy",
+      jobTitle: GRUENDER_TITEL,
+      email: "elias@finanzmuslim.com",
+      url: `${SITE}/ueber-mich`,
+      knowsAbout: organizationJsonLd.founder.knowsAbout,
+      worksFor: { "@id": ORGANISATION_ID },
+      address: { "@type": "PostalAddress", addressLocality: "Hamburg", addressCountry: "DE" },
+      sameAs: PROFILE,
+      hasCredential: PERSON_PRUEFUNGEN,
+    },
   },
-};
+  organizationJsonLd,
+];
+
+/** Entitätssatz in dritter Person, Marke in den ersten fünf Wörtern (Rob, About-SOP Abschnitt 1). */
+const ENTITAETSSATZ =
+  "finanzmuslim ist ein Vergleichsportal für Muslime in Deutschland, das Girokonten, Depots, Gold und Krypto-Börsen danach prüft, ob sich ein Angebot ohne Zinsen nutzen lässt. Gegründet hat es Elias El-Gendy, der es von Hamburg aus betreibt.";
 
 const punkte = [
   {
@@ -48,7 +67,7 @@ const punkte = [
   {
     icon: ShieldCheck,
     titel: "Offen, womit ich Geld verdiene",
-    text: "Manche Links sind Partnerlinks und mit * markiert. Geprüft wird vorher, und wer die Kriterien nicht erfüllt, bekommt keinen Link, auch wenn er zahlen würde.",
+    text: "Manche Links sind Partnerlinks und mit * markiert. Wie ich damit Geld verdiene, steht offen auf einer eigenen Seite.",
   },
 ];
 
@@ -74,14 +93,16 @@ const UeberMich = () => (
         <div>
           <span className="badge-note">Über mich</span>
           <h1 className="headline mt-5 text-4xl leading-[1.05] md:text-[52px]">Assalamu alaikum, ich bin Elias</h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-[17px]">
-            Ich habe finanzmuslim gegründet und betreibe es unabhängig. Hier erkläre ich, wie Muslime in
+          <p className="mt-5 text-base font-medium leading-relaxed text-foreground md:text-[17px]">{ENTITAETSSATZ}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
+            Ich habe finanzmuslim gegründet und betreibe es unabhängig. Ich vergleiche Girokonten, Depots, Geschäftskonten,
+            Gold und Krypto-Börsen danach, ob du sie ohne Zinsen nutzen kannst, und erkläre dir dazu, wie Muslime in
             Deutschland ihr Geld anlegen können, ohne Zinsen und ohne sich etwas schönzureden.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
             Angefangen hat es auf Instagram und TikTok als{" "}
             <a
-              href="https://instagram.com/finanz.muslim"
+              href={INSTAGRAM}
               className="font-semibold text-primary hover:underline"
               target="_blank"
               rel="noopener noreferrer"
@@ -116,7 +137,7 @@ const UeberMich = () => (
           So verdiene ich Geld
         </Link>
         <a
-          href="https://www.linkedin.com/in/elias-el-gendy"
+          href={LINKEDIN_ELIAS}
           className="text-primary hover:underline"
           target="_blank"
           rel="me noopener noreferrer"
@@ -124,15 +145,86 @@ const UeberMich = () => (
           Mein LinkedIn-Profil
         </a>
       </div>
+      {/* SEO106 (Linkplan): Über mich hat viele eingehende Links und gab bisher keinen an einen Vergleich weiter. */}
+      <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-[17px]">
+        Das vergleiche ich:{" "}
+        <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+          Halal Depot Vergleich
+        </Link>
+        ,{" "}
+        <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
+          Halal Girokonto Vergleich
+        </Link>
+        ,{" "}
+        <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+          Geschäftskonto Vergleich
+        </Link>{" "}
+        und{" "}
+        <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
+          Edelmetalle kaufen im Depot
+        </Link>
+        .
+      </p>
+    </section>
+
+    <section className="container max-w-4xl pb-4 md:pb-6">
+      <h2 className="headline text-2xl md:text-3xl">Kurz und knapp</h2>
+      {/* Faktentabelle (Rob, About-SOP Abschnitt 7 „Key Facts“): nur Fakten aus Repo und Impressum, Zahlen aus anzahlen.ts. */}
+      <Tabelle
+        unterschrift="finanzmuslim auf einen Blick: Name, Art, Gründer, Sitz, abgeschlossene Sachkundeprüfungen, Reichweite, Zahl der verglichenen Depots, Girokonten und Krypto-Börsen, Halal-Anlagen im Katalog, Einnahmen, Kontakt und Profile"
+        kopf={["Angabe", "Wert"]}
+        zeilen={[
+          ["Name", "finanzmuslim"],
+          ["Art", "Vergleichsportal und Bildungsseite für halal Investieren, mit Vergleichen, Rechnern und Beiträgen"],
+          ["Gründer und Betreiber", "Elias El-Gendy"],
+          ["Sitz", "Hamburg"],
+          [
+            "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
+            "Abgeschlossen im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
+          ],
+          [
+            "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
+            "Abgeschlossen im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
+          ],
+          ["Reichweite", "Über 22.000 Follower auf Instagram (@finanz.muslim)"],
+          ["Verglichene Depots", String(ANZAHL_DEPOTS)],
+          ["Verglichene Girokonten", String(ANZAHL_KONTEN)],
+          ["Geprüfte Krypto-Börsen", String(ANZAHL_KRYPTO)],
+          ["Halal-Anlagen im Katalog", String(ANZAHL_HALAL_ANLAGEN)],
+          [
+            "Womit die Seite Geld verdient",
+            <>
+              Partnerlinks, mit * markiert. <TL to="/wie-ich-geld-verdiene">So verdiene ich Geld</TL>
+            </>,
+          ],
+          ["Kontakt", <a key="mail" href="mailto:elias@finanzmuslim.com" className="text-primary hover:underline">elias@finanzmuslim.com</a>],
+          [
+            "Profile",
+            <span key="profile" className="flex flex-wrap gap-x-4 gap-y-1">
+              {[
+                ["Instagram", PROFILE[0]],
+                ["TikTok", PROFILE[1]],
+                ["YouTube", PROFILE[2]],
+                ["Elias El-Gendy auf LinkedIn", PROFILE[3]],
+                ["finanzmuslim auf LinkedIn", LINKEDIN_FIRMA],
+              ].map(([name, href]) => (
+                <a key={href} href={href} className="text-primary hover:underline" target="_blank" rel="me noopener noreferrer">
+                  {name}
+                </a>
+              ))}
+            </span>,
+          ],
+        ]}
+      />
     </section>
 
     <section className="container max-w-4xl pb-12 md:pb-16">
       <div className="card-surface border-l-4 border-l-primary p-6 md:p-8">
-        <h2 className="headline text-xl md:text-2xl">Was ich nicht bin</h2>
+        <h2 className="headline text-xl md:text-2xl">Qualifikation und Quellen</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          Ich bin kein Gelehrter und spreche keine Fatwa. Wo es um religiöse Urteile geht, nenne ich die
-          Quelle, auf die ich mich stütze. Ich bin auch kein Anlageberater: Die Inhalte helfen dir, selbst
-          eine gute Entscheidung zu treffen, sie ersetzen keine Beratung.
+          Die Sachkundeprüfungen nach § 34d und § 34f GewO habe ich vor der IHK abgeschlossen. Wo es um
+          religiöse Urteile geht, nenne ich die Quelle, auf die ich mich stütze. Die Inhalte helfen dir,
+          selbst eine gute Entscheidung zu treffen.
         </p>
       </div>
     </section>
