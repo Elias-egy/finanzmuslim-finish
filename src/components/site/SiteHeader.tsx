@@ -101,6 +101,7 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // VG23-09: Geschäftskonto-Beitrag öffnet die Geschäftskonto-Runde mit der Herkunft „blog“.
   [GESCHAEFT_BLOG_PFAD]: { ziel: geschaeftCheckLink("blog"), text: KOPF_AUFRUF, ohneZum: true },
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
+  "/blog/halal-sparen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
   "/blog/kreditkarte-halal": KOPF_KONTO,
 };

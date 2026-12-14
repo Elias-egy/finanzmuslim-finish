@@ -143,6 +143,8 @@ export const festeRouten: Route[] = [
   wissenBeitrag("halal-kredit", "HalalKreditOhneZinsen.tsx"),
   wissenBeitrag("haus-kaufen-ohne-zinsen", "HausKaufenOhneZinsen.tsx"),
   wissenBeitrag("girokonto-ohne-zinsen", "GirokontoOhneZinsen.tsx"),
+  // GS1 Nr. 8 (13.12.2026): „halal sparen“.
+  wissenBeitrag("halal-sparen", "HalalSparen.tsx"),
   wissenBeitrag("sind-versicherungen-haram", "IstVersicherungHaram.tsx"),
   wissenBeitrag("ist-leasing-haram", "IstLeasingHaram.tsx"),
   wissenBeitrag("ratenzahlung-haram", "RatenzahlungHaram.tsx"),

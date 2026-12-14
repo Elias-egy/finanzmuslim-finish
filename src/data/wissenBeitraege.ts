@@ -74,6 +74,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "ertraege-reinigen", name: "Dividenden reinigen: was du mit Zinsen und Erträgen machst", motiv: "reinigen", desc: "Rechne aus, welchen Anteil du weitergibst, und wer es für dich macht.", thema: "Investieren", datum: "9. Dezember 2026" },
 
   { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime", motiv: "karte", desc: "Stell dein Girokonto in zehn Minuten um.", thema: "Alltag", datum: "9. Dezember 2026" },
+  { slug: "halal-sparen", name: "Halal sparen 2026: wohin mit dem Geld ohne Tagesgeld und Sparbuch", motiv: "karte", desc: "Sieh, wo dein Erspartes ohne Zinsen liegt, vom Notgroschen bis zum Sukuk-ETF.", thema: "Alltag", datum: "13. Dezember 2026" },
   { slug: "kreditkarte-halal", name: "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "9. Dezember 2026" },
   { slug: "dispo-und-schulden", name: "Dispo kündigen 2026: Die zwei Wege aus dem Minus", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "9. Dezember 2026" },
   // SEO118 Runde 14 (09.12.2026): /blog/halal-kredit freigegeben (Elias SEO118-07), zurück an der alten Stelle nach „dispo-und-schulden“.
