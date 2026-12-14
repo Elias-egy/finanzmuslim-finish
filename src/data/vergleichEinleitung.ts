@@ -24,8 +24,11 @@ export const einleitungDepot = (): string[] => [
 ];
 
 export const einleitungGeschaeftskonto = (): string[] => [
-  `Ich habe ${geschaeftskontoAnzeige.length} Geschäftskonten von ${new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size} Anbietern für Selbstständige und Gründer verglichen.`,
+  // GS2 A4: „für Muslime“ im ersten Absatz (Titel und H1 bleiben ohne, Regel SEO106-15).
+  `Ich habe ${geschaeftskontoAnzeige.length} Geschäftskonten für Muslime verglichen, von ${new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size} Anbietern für Selbstständige und Gründer.`,
   "Dabei habe ich darauf geachtet, dass dein Geld ohne Guthabenzins liegt, dir kein Dispo eingeräumt wird und die Karte ohne Kredit kommt.",
+  // GS2 A4: die KT Bank steht mit Beleg im Vergleich (KT GeschäftsKonto, Antrag auf kt-bank.de) und ist die einzige Bank, die „islamische Bank“ heißt (Elias SEO100-06).
+  "Eine islamische Bank für Firmenkunden ist die KT Bank, ihr GeschäftsKonto steht in der Liste.",
 ];
 
 export const einleitungEdelmetalle = (): string[] => [

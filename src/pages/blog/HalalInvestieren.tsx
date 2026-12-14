@@ -187,6 +187,7 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   blick: { id: "auf-einen-blick", text: "Halal investieren auf einen Blick" },
   was: { id: "was-ist-halal-investieren", text: "Was heißt halal oder islamkonform investieren?" },
+  muslim: { id: "wie-kann-ich-als-muslim-investieren", text: "Wie kann ich als Muslim investieren?" },
   start: { id: "so-faengst-du-an", text: "Wie fange ich an, halal zu investieren?" },
   geld: { id: "wie-viel-geld-zum-start", text: "Wie viel Geld brauche ich zum Start?" },
   raten: { id: "halal-investieren-50-100-500", text: "Halal investieren mit 50, 100 oder 500 € im Monat" },
@@ -213,6 +214,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.blick.id, titel: H.blick.text },
   { id: H.was.id, titel: H.was.text },
+  { id: H.muslim.id, titel: H.muslim.text },
   { id: H.start.id, titel: H.start.text },
   { id: H.s1.id, titel: H.s1.text, tief: true },
   { id: H.s2.id, titel: H.s2.text, tief: true },
@@ -406,7 +408,7 @@ const HalalInvestieren = () => (
         <p data-antwort-zuerst>
           Halal investieren heißt, dein Geld in einem Depot ohne Zinsen anzulegen, in geprüfte Anlagen wie einen Halal ETF ab {pz(etfK.min)} im Jahr. {depotOhneZinsen} von {depotAnzahl} Depots kannst du ohne Zinsen nutzen.
         </p>
-        <p>Für den Anfang reichen drei Dinge: ein Depot ohne Zinsen, eine geprüfte Anlage und ein Sparplan.</p>
+        <p>Als Muslim brauchst du für den Anfang drei Dinge: ein Depot ohne Zinsen, eine geprüfte Anlage und einen Sparplan.</p>
       </Fliesstext>
 
       <section>
@@ -510,6 +512,16 @@ const HalalInvestieren = () => (
           <p>{KAUF_FINANZEN}</p>
           <p>{ZINS_RIBA} Darum zählt auch, wo dein Geld liegt, solange es noch nicht angelegt ist.</p>
           <p>{DEPOT_HALAL_SATZ}</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        {/* GS2 A3 (ki-sichtbarkeit-diagnose.md, ChatGPT-Frage „Wie kann ich als Muslim investieren?“): die Frage als eigene H2, Antwort im ersten Satz, nur aus den vier Schritten dieses Beitrags. */}
+        <H2 id={H.muslim.id}>{H.muslim.text}</H2>
+        <Fliesstext>
+          <p>
+            In vier Schritten: Depot ohne Zinsen eröffnen, Zinsen aufs Guthaben auslassen, einen Halal ETF wählen und den Sparplan einrichten. Wie das geht, zeige ich dir gleich darunter.
+          </p>
         </Fliesstext>
       </section>
 
