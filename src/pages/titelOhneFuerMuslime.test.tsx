@@ -37,6 +37,8 @@ import Budgetrechner from "./Budgetrechner";
 import Sparzielrechner from "./Sparzielrechner";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
 import SBrokerErfahrungen from "./blog/SBrokerErfahrungen";
+import AltersvorsorgeHalal from "./blog/AltersvorsorgeHalal";
+import HalalSparen from "./wissen/HalalSparen";
 import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import Zakat from "./blog/Zakat";
 import SpendenImIslam from "./blog/SpendenImIslam";
@@ -92,6 +94,9 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/blog/norisbank-erfahrungen", NorisbankErfahrungen],
   // GS1 (13.12.2026): S Broker Erfahrungen.
   ["/blog/s-broker-erfahrungen", SBrokerErfahrungen],
+  // GS2 (14.12.2026): Altersvorsorge halal und Halal sparen aus GS1 nachgetragen.
+  ["/blog/altersvorsorge-halal", AltersvorsorgeHalal],
+  ["/blog/halal-sparen", HalalSparen],
   ["/blog/traders-place-erfahrungen", TradersPlaceErfahrungen],
   ["/blog/zakat", Zakat],
   ["/blog/spenden-im-islam", SpendenImIslam],
@@ -142,7 +147,7 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
 
   it("Alle Seiten aus titel.tsv, Plan v3, den sechs neuen Beiträgen der Nacht und den GS1-Beiträgen sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
     // GS1/GS2 (14.12.2026): Wortgrenze je neuem Beitrag angehoben (E6: anheben mit Kommentar, nichts kürzen).
-    expect(SEITEN.length).toBe(40);
+    expect(SEITEN.length).toBe(43);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 
