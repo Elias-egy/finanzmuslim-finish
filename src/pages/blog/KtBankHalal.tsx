@@ -484,12 +484,12 @@ const KtBankHalal = () => (
         <Fliesstext>
           {/* Elias SEO118-09: „muss ich benutzen als Muslim? … in meinem Vergleich extra für Muslime ist es trotzdem unten“. Die Frage selbst ist Überschrift auf /blog/islamische-bank-deutschland (kein Kannibalisieren), hier steht nur die Logik. */}
           <p>
-            {/* GS2 (14.12.2026): Prüfer-Fund, Gelehrtenaussage braucht Quelle; die Seite nennt keine Namen (Test), darum Weg zur Quelle auf der Bank-Seite. */}
+            {/* GS2 (14.12.2026): Prüfer-Fund, die Aussage der Gelehrten braucht ihre Quelle; die Seite nennt keine Namen (Test), darum Weg zur Bank-Seite, die sie belegt. */}
             Für ein Konto zum Geld lagern ja. Musst du als Muslim zur KT Bank?
           </p>
           <p>
-            Nach der Gelehrtenquelle im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL> lässt sich ein Girokonto bei einer
-            normalen Bank schwer als haram bezeichnen, vor allem, solange es keine echte Alternative gibt.
+            Was Gelehrte dazu sagen, steht mit Quelle im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>: Ein Girokonto bei einer
+            normalen Bank lässt sich schwer als haram bezeichnen, vor allem, solange es keine echte Alternative gibt.
           </p>
           <p>Wichtig ist nach ihnen, dass du keine Zinsen bekommst und keinen Dispo nutzt.</p>
           <p>Zum Geld lagern ist die KT Bank gut. Für den Alltag ist sie für viele Muslime nicht nutzbar, denn da zählen auch Karte, Bargeld und App.</p>
