@@ -75,6 +75,8 @@ const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAl
 // SEO117 R5: zwei neue Seiten (Hauptwörter „depot eröffnen“ 2.400 und „kinderdepot“ 3.600).
 const DepotEroeffnen = lazy(() => import("./pages/blog/DepotEroeffnen.tsx"));
 const Kinderdepot = lazy(() => import("./pages/blog/Kinderdepot.tsx"));
+// GS1 Nr. 6 (13.12.2026): neue Seite „altersvorsorge halal“ (Muslim-Variante, Google-Familie; „altersvorsorgedepot“ 33.100 nur Nebenwort).
+const AltersvorsorgeHalal = lazy(() => import("./pages/blog/AltersvorsorgeHalal.tsx"));
 // SEO118 Runde 14 (09.12.2026, Elias SEO118-07: Freigabe nach Umsetzung, S Broker als Erstes): die zwei Versus-Seiten wieder eingehängt (vorher SEO106 B7 zurückgestellt).
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
 const SBrokerErfahrungen = lazy(() => import("./pages/blog/SBrokerErfahrungen.tsx"));
@@ -226,6 +228,7 @@ const App = () => (
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
             <Route path="/blog/depot-eroeffnen" element={<DepotEroeffnen />} />
             <Route path="/blog/kinderdepot" element={<Kinderdepot />} />
+            <Route path="/blog/altersvorsorge-halal" element={<AltersvorsorgeHalal />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
