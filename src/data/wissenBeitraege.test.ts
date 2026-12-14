@@ -37,7 +37,7 @@ const datei = (slug: string) => {
   if (slug === "depot-eroeffnen") return "src/pages/blog/DepotEroeffnen.tsx";
   if (slug === "kinderdepot") return "src/pages/blog/Kinderdepot.tsx";
   // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
-  if (["norisbank-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
+  if (["norisbank-erfahrungen", "s-broker-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;
 };
 

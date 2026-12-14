@@ -63,6 +63,16 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Bewertung der App norisbank im App Store", quelle: "App-Store-Seite der App norisbank Mobile", url: "https://apps.apple.com/de/app/norisbank-mobile/id425156857", stand: "06.12.2026" },
     { aussage: "Kundenberichte zur Norisbank bei Finanztip zu App, Service und Online-Umzug", quelle: "Erfahrungsseite zur Norisbank bei Finanztip", url: "https://www.finanztip.de/erfahrungen/norisbank/", stand: "06.12.2026" },
   ],
+  /* GS1 (13.12.2026): S Broker Erfahrungen, gelesen am 13.12.2026; höchstens 8 Zeilen (Test quellenAbschnitt). */
+  "s-broker-erfahrungen": [
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto, Depotführung 0 Euro, Sofortorder 0,95 Euro, Sparpläne ab 5 Euro ohne Ausführungsentgelt", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "13.12.2026" },
+    { aussage: "Bei einem Verrechnungskonto beim S Broker wird das Tagesgeldkonto KontoPlus bei der Depoteröffnung mit eröffnet; Voraussetzungen ab 18 Jahren und ein Girokonto bei einer Sparkasse oder Bank", quelle: "Wertpapierdepot beim S Broker", url: "https://www.sbroker.de/handel/depots-konten/depots-uebersicht/wertpapierdepot", stand: "13.12.2026" },
+    { aussage: "Welche Halal ETFs und Fonds beim S Broker kaufbar sind", quelle: "Wertpapiersuche von S Broker", url: "https://www.sbroker.de/", stand: "11.11.2026" },
+    { aussage: "DepotPlus nutzt das Girokonto des Kunden als externes Verrechnungskonto, Depotführung entgeltfrei", quelle: "AGB und Preisübersicht des S Broker DepotPlus, gültig ab 17.11.2026", url: "https://www.sbroker.de/fileadmin/redaktion/pdf/DepotPlus/Preisblatt_DepotPlus.pdf", stand: "13.12.2026" },
+    { aussage: "Anteil positiver und negativer Kundenberichte zum S Broker bei Finanztip", quelle: "Erfahrungsseite zum S Broker bei Finanztip", url: "https://www.finanztip.de/erfahrungen/s-broker/", stand: "13.12.2026" },
+    { aussage: "Note sehr gut (4,3) für das S Broker Direkt-Depot", quelle: "Depot-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/depot/", stand: "13.12.2026" },
+    { aussage: "Ablauf des Depotübertrags zum S Broker", quelle: "Depotübertrag beim S Broker", url: "https://sbroker.de/service/leistungen/depotuebertrag", stand: "13.12.2026" },
+  ],
   "traders-place-erfahrungen": [
     { aussage: "Verrechnungskonto bei Traders Place mit 0 Prozent Guthabenzins, Zinsen nur auf dem Zinskonto", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen", stand: "09.12.2026" },
     { aussage: "Welche Halal ETFs, Sukuk und Edelmetalle bei Traders Place kaufbar sind", quelle: "Wertpapiersuche von Traders Place", url: "https://www.tradersplace.de/wertpapiersuche", stand: "16.10.2026" },

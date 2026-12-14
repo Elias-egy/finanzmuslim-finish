@@ -11,6 +11,7 @@ import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
+import SBrokerErfahrungen from "./blog/SBrokerErfahrungen";
 import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
 import {
@@ -133,6 +134,14 @@ const FRAGE_SEITEN: Seite[] = [
     pfad: "/blog/norisbank-erfahrungen",
     kern: ["Norisbank", "Zins"],
     fragen: ["Ist die Norisbank für Muslime geeignet?"],
+  },
+  // GS1 (13.12.2026): S Broker Erfahrungen.
+  {
+    name: "S Broker Erfahrungen",
+    Seite: SBrokerErfahrungen,
+    pfad: "/blog/s-broker-erfahrungen",
+    kern: ["S Broker", "Halal ETFs"],
+    fragen: ["Wo entstehen beim S Broker Zinsen und was wählst du ab?"],
   },
   {
     name: "Traders Place Erfahrungen",

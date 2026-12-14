@@ -34,6 +34,7 @@ import Auswanderungsrechner from "./Auswanderungsrechner";
 import Budgetrechner from "./Budgetrechner";
 import Sparzielrechner from "./Sparzielrechner";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
+import SBrokerErfahrungen from "./blog/SBrokerErfahrungen";
 import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import Zakat from "./blog/Zakat";
 import SpendenImIslam from "./blog/SpendenImIslam";
@@ -85,6 +86,8 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/blog/kt-bank-erfahrungen", KtBankHalal],
   // SEO107 E3: die sechs neuen Beiträge der Nacht.
   ["/blog/norisbank-erfahrungen", NorisbankErfahrungen],
+  // GS1 (13.12.2026): S Broker Erfahrungen.
+  ["/blog/s-broker-erfahrungen", SBrokerErfahrungen],
   ["/blog/traders-place-erfahrungen", TradersPlaceErfahrungen],
   ["/blog/zakat", Zakat],
   ["/blog/spenden-im-islam", SpendenImIslam],
@@ -133,8 +136,8 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  it("38 Seiten aus titel.tsv, Plan v3 und den sechs neuen Beiträgen der Nacht sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
-    expect(SEITEN.length).toBe(38);
+  it("39 Seiten aus titel.tsv, Plan v3, den sechs neuen Beiträgen der Nacht und S Broker Erfahrungen (GS1) sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
+    expect(SEITEN.length).toBe(39);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 

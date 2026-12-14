@@ -77,6 +77,7 @@ const DepotEroeffnen = lazy(() => import("./pages/blog/DepotEroeffnen.tsx"));
 const Kinderdepot = lazy(() => import("./pages/blog/Kinderdepot.tsx"));
 // SEO118 Runde 14 (09.12.2026, Elias SEO118-07: Freigabe nach Umsetzung, S Broker als Erstes): die zwei Versus-Seiten wieder eingehängt (vorher SEO106 B7 zurückgestellt).
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
+const SBrokerErfahrungen = lazy(() => import("./pages/blog/SBrokerErfahrungen.tsx"));
 const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
 const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
@@ -225,6 +226,7 @@ const App = () => (
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
+            <Route path="/blog/s-broker-erfahrungen" element={<SBrokerErfahrungen />} />
             <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
