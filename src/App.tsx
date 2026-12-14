@@ -81,6 +81,7 @@ const SBrokerErfahrungen = lazy(() => import("./pages/blog/SBrokerErfahrungen.ts
 const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
 const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
+const RevolutHalal = lazy(() => import("./pages/blog/RevolutHalal.tsx"));
 // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht (Bau-Helfer N1 bis N3).
 const NorisbankErfahrungen = lazy(() => import("./pages/blog/NorisbankErfahrungen.tsx"));
 const TradersPlaceErfahrungen = lazy(() => import("./pages/blog/TradersPlaceErfahrungen.tsx"));
@@ -214,6 +215,8 @@ const App = () => (
             <Route path="/blog/islamische-bank-deutschland" element={<IslamischeBankDeutschland />} />
             <Route path="/blog/kt-bank-erfahrungen" element={<KtBankHalal />} />
             <Route path="/blog/norisbank-erfahrungen" element={<NorisbankErfahrungen />} />
+            {/* GS1 Nr. 4 (13.12.2026): „revolut halal“ zieht von der Karte revolut-alternative auf diese Seite um (D36). */}
+            <Route path="/blog/revolut-halal" element={<RevolutHalal />} />
             <Route path="/blog/traders-place-erfahrungen" element={<TradersPlaceErfahrungen />} />
             <Route path="/blog/zakat" element={<Zakat />} />
             <Route path="/blog/spenden-im-islam" element={<SpendenImIslam />} />
