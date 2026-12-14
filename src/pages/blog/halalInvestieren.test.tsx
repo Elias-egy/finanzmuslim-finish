@@ -57,7 +57,6 @@ describe("/blog/halal-investieren", () => {
       "Kurz gesagt",
       "Halal investieren auf einen Blick",
       "Was heißt halal oder islamkonform investieren?",
-      "Wie kann ich als Muslim investieren?", // GS2 A3
       "Wie fange ich an, halal zu investieren?",
       "Wie viel Geld brauche ich zum Start?",
       "Halal investieren mit 50, 100 oder 500 € im Monat", // SEO117 Runde 3 (wettbewerb-runde3.md, halal investieren Punkt 2)

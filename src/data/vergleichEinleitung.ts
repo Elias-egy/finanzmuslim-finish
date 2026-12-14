@@ -13,12 +13,8 @@ import { etfSparplanDepots } from "./abgeleiteteVergleiche";
 
 export const einleitungGirokonto = (): string[] => [
   "Über dein Girokonto kommt das Gehalt und geht die Miete.",
-  // GS2 A5: „für Muslime“ im ersten Absatz (Titel und H1 bleiben ohne, Regel SEO106-15).
-  `Ich habe ${girokontoAnzeige.length} Girokonten für Muslime nach ${GIRO_ZEILEN.length - 1} Kriterien verglichen.`,
+  `Ich habe ${girokontoAnzeige.length} Konten nach ${GIRO_ZEILEN.length - 1} Kriterien verglichen.`,
   "Dabei zählt vor allem, was in normalen Vergleichen fehlt: ob dein Geld ab Start ohne Zinsen liegt, ob dir kein Dispo eingeräumt wird und ob die Karte ohne Kreditrahmen kommt.",
-  // GS2 A5: die zwei Wege getrennt. Die KT Bank steht mit Beleg im Vergleich (KT GiroKonto, zinsfreiAbStart und keinDispoAbStart mit Quelle auf kt-bank.de)
-  // und ist die einzige Bank, die „islamische Bank“ heißt (Elias SEO100-06); alle anderen Konten sind Girokonten bei normalen Banken.
-  "Du hast zwei Wege: eine islamische Bank, das ist die KT Bank mit ihrem Girokonto in der Liste, oder ein Girokonto ohne Zinsen bei einer normalen Bank.",
 ];
 
 export const einleitungDepot = (): string[] => [
@@ -28,11 +24,8 @@ export const einleitungDepot = (): string[] => [
 ];
 
 export const einleitungGeschaeftskonto = (): string[] => [
-  // GS2 A4: „für Muslime“ im ersten Absatz (Titel und H1 bleiben ohne, Regel SEO106-15).
-  `Ich habe ${geschaeftskontoAnzeige.length} Geschäftskonten für Muslime verglichen, von ${new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size} Anbietern für Selbstständige und Gründer.`,
+  `Ich habe ${geschaeftskontoAnzeige.length} Geschäftskonten von ${new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size} Anbietern für Selbstständige und Gründer verglichen.`,
   "Dabei habe ich darauf geachtet, dass dein Geld ohne Guthabenzins liegt, dir kein Dispo eingeräumt wird und die Karte ohne Kredit kommt.",
-  // GS2 A4: die KT Bank steht mit Beleg im Vergleich (KT GeschäftsKonto, Antrag auf kt-bank.de) und ist die einzige Bank, die „islamische Bank“ heißt (Elias SEO100-06).
-  "Eine islamische Bank für Firmenkunden ist die KT Bank, ihr GeschäftsKonto steht in der Liste.",
 ];
 
 export const einleitungEdelmetalle = (): string[] => [
