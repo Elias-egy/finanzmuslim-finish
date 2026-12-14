@@ -17,7 +17,6 @@ import {
   SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { Base44AppBilder } from "@/components/blog/appBilderPaar";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -140,12 +139,6 @@ export const FOTOS: Record<"startseite" | "vorteile" | "girokonto", EintragFoto>
     breite: 1456,
     hoehe: 819,
   },
-  girokonto: {
-    src: "/blog/kt-bank/kt-bank-girokonto.jpg",
-    alt: "GiroKonto-Seite der KT Bank: Ihr Konto für jeden Tag. Einfach digital eröffnet",
-    breite: 1456,
-    hoehe: 820,
-  },
 };
 const KT_APP_BILDER = KONTO_APP_BILDER["kt-bank"] ?? [];
 
@@ -160,9 +153,7 @@ export const H = {
   kritik: { id: "was-kunden-kritisieren", text: "Was Kunden kritisieren" },
   app: { id: "wie-gut-ist-die-app", text: "Wie gut ist die KT Bank App?" },
   kosten: { id: "was-kostet-das-girokonto", text: "Was kostet das Girokonto der KT Bank?" },
-  eroeffnen: { id: "konto-eroeffnen", text: "Wie eröffne ich ein Girokonto bei der KT Bank?" },
   kuveyt: { id: "wer-steht-hinter-der-kt-bank", text: "Wer steht hinter der KT Bank?" },
-  bafin: { id: "bafin-meldungen", text: "Was hat die BaFin zur KT Bank veröffentlicht?" },
   halal: { id: "ist-die-kt-bank-halal", text: "Ist die KT Bank halal?" },
   reicht: { id: "reicht-halal", text: "Reicht es, dass die KT Bank islamisch ist?" },
   alltag: { id: "schwaechen-im-alltag", text: "Wo hakt es im Alltag?" },
@@ -175,14 +166,12 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kunden.id, titel: H.kunden.text },
   { id: H.lob.id, titel: H.lob.text, tief: true },
   { id: H.kritik.id, titel: H.kritik.text, tief: true },
-  { id: H.app.id, titel: H.app.text },
-  { id: H.kosten.id, titel: H.kosten.text },
-  { id: H.eroeffnen.id, titel: H.eroeffnen.text },
-  { id: H.kuveyt.id, titel: H.kuveyt.text },
-  { id: H.bafin.id, titel: H.bafin.text },
   { id: H.halal.id, titel: H.halal.text },
   { id: H.reicht.id, titel: H.reicht.text },
   { id: H.alltag.id, titel: H.alltag.text, tief: true },
+  { id: H.app.id, titel: H.app.text },
+  { id: H.kosten.id, titel: H.kosten.text },
+  { id: H.kuveyt.id, titel: H.kuveyt.text },
   { id: H.fuerWen.id, titel: H.fuerWen.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
@@ -217,9 +206,6 @@ const FRAGEN: Frage[] = [
       <>
         Guthaben auf dem GiroKonto ({extern(KT_QUELLEN.informationsbogen, "Informationsbogen")}) und im {extern(KT_QUELLEN.festgeld, "FestgeldKonto")} sind bis 100.000 € über die Entschädigungseinrichtung deutscher Banken
         gesichert. Das {extern(KT_QUELLEN.beteiligungskonto, "BeteiligungsKonto")} ist nicht gesetzlich gesichert.
-      </>,
-      <>
-        Was die BaFin zur Bank veröffentlicht hat, steht oben unter „{H.bafin.text}“.
       </>,
     ],
   },
@@ -379,7 +365,7 @@ const KtBankHalal = () => (
               <strong>Kosten:</strong> Das Girokonto kostet 0 € im Monat, die Plastikkarte 30 € im Jahr.
             </li>
             <li>
-              <strong>Lob:</strong> Kunden loben die Beratung und das kostenlose Konto.
+              <strong>Lob:</strong> Kunden loben das kostenlose Konto und dass die Bank ihre Werte vertritt.
             </li>
             <li>
               <strong>Kritik:</strong> Die App und die Erreichbarkeit schneiden schwach ab. Apple Pay fehlt.
@@ -387,11 +373,15 @@ const KtBankHalal = () => (
             <li>
               <strong>Für wen:</strong> Zum Geld lagern bei einer islamischen Bank, gern als Zweitkonto neben einem Konto für den Alltag.
             </li>
+            <li>
+              <strong>Alternative für den Alltag:</strong> Mein Platz 1 ist die <NameLink datenId={NR_EINS.id} name="Norisbank" /> mit der Note {NR_EINS_NOTE}{NR_EINS_ZINS_UND_DISPO ? ", ohne Guthabenzinsen und ohne Dispo ab Start" : ""}.
+            </li>
           </ul>
           <p>
             Alle {giroAnzahl} Konten nebeneinander siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
+        <Base44SatzAufruf frage="Welche Girokonten ohne Zinsen passen im Alltag besser?" linkText={ANKER_GIRO} ziel={GIRO} stelle="text-kurz" />
       </section>
 
 
@@ -443,10 +433,6 @@ const KtBankHalal = () => (
           />
         </div>
         <Fliesstext>
-          <p>
-            Bei {extern(KT_QUELLEN.finanztip, "Finanztip")} sind {BEWERTUNGEN.finanztip.positiv} % der {BEWERTUNGEN.finanztip.berichte} Kundenberichte positiv und {BEWERTUNGEN.finanztip.negativ} % negativ.
-            Eine Gesamtnote gibt Finanztip nicht, darum steht es nicht in der Tabelle.
-          </p>
           {/* Elias SEO118-07 (Nachsatz): „bei uns auch in der Community oft schlechtes Feedback … du musst auch nicht zitieren“; Inhalt nur, was er nennt: App schlecht bewertet,
               man nutzt sie, weil sie die einzige islamische Bank ist. Maßvoll, ohne Zitat und ohne Kraftwort. */}
           <p>
@@ -458,10 +444,7 @@ const KtBankHalal = () => (
         <H3 id={H.lob.id}>{H.lob.text}</H3>
         <Fliesstext>
           <p>
-            Am häufigsten loben Kunden die Beratung. Bei {extern(KT_QUELLEN.finanztip, "Finanztip")} schreibt ein Kunde am 04.07.2025: „Die Mitarbeiter sind sehr engagiert und arbeiten professionell.“
-          </p>
-          <p>
-            Gelobt wird auch das kostenlose Konto. Im {extern(KT_QUELLEN.appStore, "App Store")} schreibt ein Kunde am 23.11.2026, Überweisungen und Goldkonto seien kostenfrei.
+            Gelobt wird das kostenlose Konto. Im {extern(KT_QUELLEN.appStore, "App Store")} schreibt ein Kunde am 23.11.2026, Überweisungen und Goldkonto seien kostenfrei.
           </p>
           <p>Ein Kunde lobt am 15.04.2026, dass die Bank seine Werte vertritt. Für viele Muslime ist genau das der Grund, ein Konto dort zu eröffnen.</p>
         </Fliesstext>
@@ -474,129 +457,7 @@ const KtBankHalal = () => (
           <p>
             Im {extern(KT_QUELLEN.appStore, "App Store")} nennen Kunden am 14.01.2025 und am 27.03.2026 einen Kundenservice, den man mehrmals anrufen oder anschreiben muss.
           </p>
-          <p>
-            Zur Kontoeröffnung schreibt ein Kunde bei Finanztip am 12.10.2020: „Ich habe 3 Wochen alles versucht ein Girokonto zu eröffnen.“ Im App Store berichtet ein Kunde am 29.08.2025 von
-            einem Fehler bei der SMS-Bestätigung.
-          </p>
           <p>Fehlendes Apple Pay ist ein Dauerthema. Ein Bericht bei Finanztip vom 08.07.2024 nennt es als Erstes, im App Store kommt es 2026 mehrfach.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.app.id}>{H.app.text}</H2>
-        <Base44Foto foto={FOTOS.startseite} />
-        <Fliesstext>
-          <p>
-            Eher schwach. Im {extern(KT_QUELLEN.appStore, "App Store")} hat die App „KT Bank Mobile Banking“ {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, bei{" "}
-            {extern(KT_QUELLEN.googlePlay, "Google Play")} {BEWERTUNGEN.googlePlay.note} aus {BEWERTUNGEN.googlePlay.anzahl} Rezensionen (Stand {STAND}).
-          </p>
-          <p>
-            Am 26.10.2026 kam eine neue App heraus. Auf ihrer {extern(KT_QUELLEN.girokonto, "GiroKonto-Seite")} wirbt die Bank damit, dass du Daueraufträge verwaltest und Devisen und Gold kaufst.
-          </p>
-          <p>
-            Viele finden das neue Design besser. Im {extern(KT_QUELLEN.appStore, "App Store")} schreibt ein Kunde am 27.10.2026: „Die neue App ist super! Sieht sehr schick aus und einfach zu bedienen!“
-          </p>
-          <p>
-            Andere berichten von Problemen. Am 02.11.2026 schreibt ein Kunde: „Seit dem letzten Update hängt die App sehr häufig.“ Am 03.11.2026 und 30.11.2026 lässt sich die App bei Kunden gar nicht öffnen.
-          </p>
-          <p>Am 28.10.2026 vermisst ein Kunde, dass die App den Namen des Empfängers bei einer Überweisung vorschlägt. So sieht die App im App Store aus:</p>
-        </Fliesstext>
-        {KT_APP_BILDER.length > 0 && <Base44AppBilder bilder={KT_APP_BILDER} />}
-      </section>
-
-      <section>
-        <H2 id={H.kosten.id}>{H.kosten.text}</H2>
-        <Fliesstext>
-          <p>
-            Das {extern(KT_QUELLEN.girokonto, "GiroKonto")} kostet 0 € im Monat. Einen Dispo gibt es nicht. Die Bank schreibt: „Kostenlos bedeutet bei uns kostenlos“.
-          </p>
-        </Fliesstext>
-        <Base44Foto foto={FOTOS.vorteile} />
-        <div className={TABELLE_KLASSE}>
-          <RuhigeTabelle
-            merkmalTitel="Merkmal"
-            kompakt
-            beschriftung="Das Girokonto der KT Bank: Kontoführung, Zinsen, Dispo, Karten, Apple Pay und Bargeld"
-            spalten={["KT Bank"]}
-            zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
-            quelle={`Angaben der Bank aus meinem Girokonto-Vergleich, Stand ${STAND}.`}
-          />
-        </div>
-        <Fliesstext>
-          <p>
-            Die Mastercard kostet 30 € im Jahr, so steht es im {extern(KT_QUELLEN.plv, "Preis- und Leistungsverzeichnis")} der Bank. Das sind 2,50 € im Monat. Die virtuelle Karte kostet nichts. Beim
-            Einsatz in einer Fremdwährung kostet das 1,50 %.
-          </p>
-          <p>
-            Drei Bargeldauszahlungen im Monat in Euro sind kostenfrei, jede weitere kostet 3,00 €. An mehr als 2.500 Euronet-Automaten in Deutschland hebst du mit der Karte kostenfrei ab.
-          </p>
-          <p>
-            {KT_MINUS.einzahlen ? "Bargeld einzahlen geht nicht. Geld kommt nur per Überweisung von einem anderen Konto auf dein KT-Konto." : ""} Überweisungen im Online-Banking kosten nichts, in der Filiale
-            sind es 1,50 €.
-          </p>
-        </Fliesstext>
-      </section>
-
-      <Base44Aufruf erster form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
-
-      <section>
-        <H2 id={H.eroeffnen.id}>{H.eroeffnen.text}</H2>
-        <Base44Foto foto={FOTOS.girokonto} />
-        <Fliesstext>
-          <p>Das GiroKonto eröffnest du komplett online, in rund 10 Minuten.</p>
-          <p>Du bestätigst dich per Video-Ident mit Personalausweis oder Reisepass, oder per Konto-Ident über das Online-Banking deines bisherigen Kontos.</p>
-          <p>Zur Eröffnung reicht ein Geldeingang von nur 1 €. Einen Mindestgeldeingang im Monat gibt es nicht.</p>
-          <p>Mit dem kostenlosen Kontowechselservice informiert die Bank deine Zahlungspartner über die neue Bankverbindung.</p>
-          <p>Neben Euro führt die Bank das Konto auf Wunsch in anderen Währungen, etwa in US-Dollar oder Türkischer Lira.</p>
-          <p>Wie lange es insgesamt bis zum fertigen Konto dauert, nennt die Bank nicht. Was Kunden erlebt haben, steht oben unter „Was Kunden kritisieren“.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.kuveyt.id}>{H.kuveyt.text}</H2>
-        <Fliesstext>
-          <p>
-            Die KT Bank AG ist ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. ({extern(KT_QUELLEN.ueberUns, "Über uns")}). Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait
-            Finance House.
-          </p>
-          <p>
-            Auf ihrer {extern(KT_QUELLEN.islamicBanking, "Seite zum Islamic Banking")} nennt die Bank das Kuwait Finance House ihre Muttergesellschaft, seit 1977 am Markt. Der Sitz der KT Bank ist in Frankfurt
-            am Main, am Platz der Einheit 2.
-          </p>
-          {/* Kein eigenes H2 zur Sicherheit: „Ist die KT Bank sicher?“ ist Überschrift auf /blog/islamische-bank-deutschland (Elias SEO118-07, kein Kannibalisieren). */}
-          <p>
-            Dein Geld auf dem GiroKonto ist bis 100.000 € gesichert, das BeteiligungsKonto nicht. Wie sicher die Bank ist, steht im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>.
-          </p>
-        </Fliesstext>
-      </section>
-
-      {/* Abschnitt zur BaFin: nur Sachangaben der drei BaFin-Meldungen mit Link und Datum, keine Wertung. */}
-      <section>
-        <H2 id={H.bafin.id}>{H.bafin.text}</H2>
-        <Fliesstext>
-          <p>Die BaFin veröffentlicht Maßnahmen gegen Banken auf ihrer Seite. Zur KT Bank stehen dort drei Meldungen. Ich gebe nur wieder, was dort steht.</p>
-          <p>
-            {extern(KT_QUELLEN.bafin2026, "Meldung vom 18.11.2026")}: Die BaFin hat bei der KT Bank erneut erhebliche Mängel bei der Prävention von Geldwäsche und Terrorismusfinanzierung festgestellt. Sie hat
-            angeordnet, dass die Bank diese Mängel beseitigt.
-          </p>
-          <p>Außerdem muss die Bank ihre Kundendaten aktualisieren. Das Mandat des Sonderbeauftragten hat die BaFin erweitert. Für versäumte Fristen droht sie Zwangsgeld an.</p>
-          <p>
-            Dazu setzte die BaFin zwei Bußgelder fest: 140.000 € wegen Verstößen gegen das Geldwäschegesetz und 11.000 € wegen fehlerhafter und unterlassener Meldungen an den Kontenvergleich der BaFin sowie
-            Verstößen gegen Informationspflichten.
-          </p>
-          <p>Das größere Bußgeld betrifft die Jahre 2024 und 2025: Die Bank habe Geschäftsbeziehungen nicht kontinuierlich überwacht und Geldwäscheverdachtsmeldungen verspätet abgegeben.</p>
-          <p>Die beiden Bußgeldbescheide sind seit dem 22.05.2026 und dem 04.09.2026 rechtskräftig, der Bescheid mit den Maßnahmen seit dem 14.10.2026.</p>
-          <p>
-            {extern(KT_QUELLEN.bafin2025, "Meldung vom 23.01.2025")}: Die BaFin hat 30 Bußgelder von je 20.000 € festgesetzt, zusammen 600.000 €, wegen Verstößen gegen das Geldwäschegesetz und das
-            Kreditwesengesetz. Der Bescheid ist rechtskräftig.
-          </p>
-          <p>
-            {extern(KT_QUELLEN.bafin2023, "Meldung vom 24.11.2023")}: Die BaFin verpflichtete die Bank zu einer ordnungsgemäßen Geschäftsorganisation und bestellte einen Sonderbeauftragten, der die Umsetzung
-            überwacht.
-          </p>
-          <p>
-            Dazu ordnete die BaFin 2023 an, dass die Bank zusätzliche Eigenmittel vorhält, bis die organisatorischen Mängel beseitigt sind. Ein Bußgeld über 7.500 € setzte die BaFin ebenfalls fest.
-          </p>
         </Fliesstext>
       </section>
 
@@ -662,7 +523,79 @@ const KtBankHalal = () => (
             Deswegen habe ich {giroAnzahl} Girokonten für Muslime verglichen: Welche sind ohne Zinsen im Alltag gut nutzbar, mit Apple Pay, Bargeld und einer App, die läuft?
           </p>
         </Fliesstext>
-        <Base44Aufruf {...GIRO_TOP3_AUFRUF} stelle="text-mitte" />
+        <Base44Aufruf {...GIRO_TOP3_AUFRUF} erster stelle="text-mitte" />
+      </section>
+
+      <section>
+        <H2 id={H.app.id}>{H.app.text}</H2>
+        <Base44Foto foto={FOTOS.startseite} />
+        <Fliesstext>
+          <p>
+            Eher schwach. Im {extern(KT_QUELLEN.appStore, "App Store")} hat die App „KT Bank Mobile Banking“ {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, bei{" "}
+            {extern(KT_QUELLEN.googlePlay, "Google Play")} {BEWERTUNGEN.googlePlay.note} aus {BEWERTUNGEN.googlePlay.anzahl} Rezensionen (Stand {STAND}).
+          </p>
+          <p>
+            Am 26.10.2026 kam eine neue App heraus. Viele finden das Design besser. Im {extern(KT_QUELLEN.appStore, "App Store")} schreibt ein Kunde am 27.10.2026: „Die neue App ist super! Sieht sehr schick aus und einfach zu bedienen!“
+          </p>
+          <p>
+            Andere berichten von Problemen. Am 02.11.2026 schreibt ein Kunde: „Seit dem letzten Update hängt die App sehr häufig.“ Am 03.11.2026 und 30.11.2026 lässt sich die App bei Kunden gar nicht öffnen.
+          </p>
+          <p>So sieht die App im App Store aus:</p>
+        </Fliesstext>
+        {KT_APP_BILDER.length > 0 && <Base44AppBilder bilder={KT_APP_BILDER} />}
+      </section>
+
+      <section>
+        <H2 id={H.kosten.id}>{H.kosten.text}</H2>
+        <Fliesstext>
+          <p>
+            Das {extern(KT_QUELLEN.girokonto, "GiroKonto")} kostet 0 € im Monat. Einen Dispo gibt es nicht. Die Bank schreibt: „Kostenlos bedeutet bei uns kostenlos“.
+          </p>
+        </Fliesstext>
+        <Base44Foto foto={FOTOS.vorteile} />
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Merkmal"
+            kompakt
+            beschriftung="Das Girokonto der KT Bank: Kontoführung, Zinsen, Dispo, Karten, Apple Pay und Bargeld"
+            spalten={["KT Bank"]}
+            zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
+            quelle={`Angaben der Bank aus meinem Girokonto-Vergleich, Stand ${STAND}.`}
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            Die Mastercard kostet 30 € im Jahr, so steht es im {extern(KT_QUELLEN.plv, "Preis- und Leistungsverzeichnis")} der Bank. Das sind 2,50 € im Monat. Die virtuelle Karte kostet nichts. Beim
+            Einsatz in einer Fremdwährung kostet das 1,50 %.
+          </p>
+          <p>
+            Drei Bargeldauszahlungen im Monat in Euro sind kostenfrei, jede weitere kostet 3,00 €. An mehr als 2.500 Euronet-Automaten in Deutschland hebst du mit der Karte kostenfrei ab.
+          </p>
+          <p>
+            {KT_MINUS.einzahlen ? "Bargeld einzahlen geht nicht. Geld kommt nur per Überweisung von einem anderen Konto auf dein KT-Konto." : ""} Überweisungen im Online-Banking kosten nichts, in der Filiale
+            sind es 1,50 €.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <Base44Aufruf form="match" art="konto" titel={`Welches der ${giroAnzahl} Konten für Muslime passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+
+      <section>
+        <H2 id={H.kuveyt.id}>{H.kuveyt.text}</H2>
+        <Fliesstext>
+          <p>
+            Die KT Bank AG ist ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. ({extern(KT_QUELLEN.ueberUns, "Über uns")}). Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait
+            Finance House.
+          </p>
+          <p>
+            Auf ihrer {extern(KT_QUELLEN.islamicBanking, "Seite zum Islamic Banking")} nennt die Bank das Kuwait Finance House ihre Muttergesellschaft, seit 1977 am Markt. Der Sitz der KT Bank ist in Frankfurt
+            am Main, am Platz der Einheit 2.
+          </p>
+          {/* Kein eigenes H2 zur Sicherheit: „Ist die KT Bank sicher?“ ist Überschrift auf /blog/islamische-bank-deutschland (Elias SEO118-07, kein Kannibalisieren). */}
+          <p>
+            Dein Geld auf dem GiroKonto ist bis 100.000 € gesichert, das BeteiligungsKonto nicht. Wie sicher die Bank ist, steht im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>.
+          </p>
+        </Fliesstext>
       </section>
 
       <section>
