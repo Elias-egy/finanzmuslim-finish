@@ -551,6 +551,14 @@ export const DepotRatgeber = ({
         </Link>
         .
       </RText>
+      {/* GS2 Nr. 7 (14.12.2026): VL für Muslime gehört /blog/vermoegenswirksame-leistungen-halal; hier nur der Link mit dem Namen der Seite (beitragName). */}
+      <RText>
+        Geld vom Arbeitgeber anlegen:{" "}
+        <Link to="/blog/vermoegenswirksame-leistungen-halal" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/vermoegenswirksame-leistungen-halal")}
+        </Link>
+        .
+      </RText>
 
       <RH2 id="depot-wechseln">Depot wechseln oder kündigen</RH2>
       <RText>

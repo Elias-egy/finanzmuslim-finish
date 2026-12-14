@@ -10,6 +10,7 @@ import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import RevolutHalal from "./blog/RevolutHalal";
 import N26Halal from "./blog/N26Halal";
+import VermoegenswirksameLeistungenHalal from "./blog/VermoegenswirksameLeistungenHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
@@ -144,6 +145,14 @@ const FRAGE_SEITEN: Seite[] = [
     pfad: "/blog/n26-halal",
     kern: ["N26", "Zinsen"],
     fragen: ["Ist N26 halal?"],
+  },
+  // GS2 Nr. 7 (14.12.2026): Vermögenswirksame Leistungen halal, Frage steht wörtlich als H3 der FAQ.
+  {
+    name: "Vermögenswirksame Leistungen halal",
+    Seite: VermoegenswirksameLeistungenHalal,
+    pfad: "/blog/vermoegenswirksame-leistungen-halal",
+    kern: ["Vermögenswirksame Leistungen halal", "Zinsen"],
+    fragen: ["Sind vermögenswirksame Leistungen halal?", "Wo kann ich vermögenswirksame Leistungen anlegen?"],
   },
   // SEO107 E3: Erfahrungsseiten der Nacht (Bau-Helfer N1), Frage steht wörtlich als H2.
   {

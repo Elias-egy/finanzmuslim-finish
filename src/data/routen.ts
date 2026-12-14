@@ -123,6 +123,8 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/kinderdepot", quelle: ["src/pages/blog/Kinderdepot.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // GS1 Nr. 6 (13.12.2026): „altersvorsorge halal“ (Google-Familie, Semrush 0), Altersvorsorgedepot nur Nebenwort.
   { pfad: "/blog/altersvorsorge-halal", quelle: ["src/pages/blog/AltersvorsorgeHalal.tsx", "src/data/altersvorsorgeZulage.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS2 Nr. 7 (14.12.2026): „vermögenswirksame leistungen halal“ (Ahrefs 0 bis 10), „vermögenswirksame leistungen“ nur Nebenwort.
+  { pfad: "/blog/vermoegenswirksame-leistungen-halal", quelle: ["src/pages/blog/VermoegenswirksameLeistungenHalal.tsx", "src/data/halalAnlagen.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht.
   { pfad: "/blog/halal-aktien", quelle: ["src/pages/blog/HalalAktien.tsx", "src/data/top100Aktien.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/goldsparplan", quelle: ["src/pages/blog/Goldsparplan.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.8" },

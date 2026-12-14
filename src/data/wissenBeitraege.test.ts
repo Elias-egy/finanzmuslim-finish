@@ -44,6 +44,8 @@ const datei = (slug: string) => {
   if (slug === "kinderdepot") return "src/pages/blog/Kinderdepot.tsx";
   // GS1 Nr. 6: neue Seite unter src/pages/blog.
   if (slug === "altersvorsorge-halal") return "src/pages/blog/AltersvorsorgeHalal.tsx";
+  // GS2 Nr. 7: neue Seite unter src/pages/blog.
+  if (slug === "vermoegenswirksame-leistungen-halal") return "src/pages/blog/VermoegenswirksameLeistungenHalal.tsx";
   // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
   if (["norisbank-erfahrungen", "s-broker-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;

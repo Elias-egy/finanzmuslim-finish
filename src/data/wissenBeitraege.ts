@@ -62,6 +62,8 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "depot-eroeffnen", name: "Depot eröffnen 2026: Schritt für Schritt ohne Zinsen", motiv: "handy", desc: "Sieh in fünf Schritten, wie du ein Depot eröffnest und was du je Depot auslässt, damit dein Guthaben ohne Zinsen bleibt.", thema: "Investieren", datum: "9. Dezember 2026" },
   // GS1 Nr. 6 (13.12.2026): Name = H1 (Test wissenBeitraege).
   { slug: "altersvorsorge-halal", name: "Altersvorsorge halal 2026: Depot, Riester, Betriebsrente", motiv: "etf", desc: "Sieh, was bei Riester, Betriebsrente und Rentenversicherung gilt und bei welchen Depots du ab 2027 ein Altersvorsorgedepot bekommst.", thema: "Investieren", datum: "13. Dezember 2026" },
+  // GS2 Nr. 7 (14.12.2026): Name = H1 (Test wissenBeitraege).
+  { slug: "vermoegenswirksame-leistungen-halal", name: "Vermögenswirksame Leistungen halal 2026: Depots und Zulage", motiv: "etf", desc: "Sieh, warum Bausparvertrag und Banksparplan Zinsen tragen, welche Depots VL annehmen und ob Halal ETFs dabei sind.", thema: "Investieren", datum: "14. Dezember 2026" },
   { slug: "kinderdepot", name: "Kinderdepot 2026: Geld fürs Kind anlegen ohne Zinsen", motiv: "etf", desc: "Sieh, bei welchen Depots dein Kind ohne Zinsen spart und wie du sein Kinderdepot eröffnest.", thema: "Investieren", datum: "9. Dezember 2026" },
   // SEO118 Runde 14 (09.12.2026): wieder eingehängt (Elias SEO118-07).
   { slug: "s-broker-vs-trade-republic", name: "S Broker vs Trade Republic vs Smartbroker+: Welches Depot ist das beste für Muslime in 2026?", motiv: "handy", desc: "Sieh, wo du als Muslim die meisten Halal ETFs ohne Zinsen kaufst und was die Order bei den drei kostet.", thema: "Investieren", datum: "9. Dezember 2026" },

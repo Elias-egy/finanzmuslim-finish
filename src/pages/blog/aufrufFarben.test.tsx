@@ -11,6 +11,7 @@ import N26Halal from "./N26Halal";
 import SBrokerVsTradeRepublic from "./SBrokerVsTradeRepublic";
 import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
 import TradeRepublicHalal from "./TradeRepublicHalal";
+import VermoegenswirksameLeistungenHalal from "./VermoegenswirksameLeistungenHalal";
 import IslamischeBankDeutschland from "./IslamischeBankDeutschland";
 import NorisbankErfahrungen from "./NorisbankErfahrungen";
 import SBrokerErfahrungen from "./SBrokerErfahrungen";
@@ -38,6 +39,8 @@ const SEITEN: [string, string, ComponentType][] = [
   ["/blog/norisbank-erfahrungen", "Norisbank Erfahrungen", NorisbankErfahrungen],
   // GS1 (13.12.2026): S Broker Erfahrungen.
   ["/blog/s-broker-erfahrungen", "S Broker Erfahrungen", SBrokerErfahrungen],
+  // GS2 Nr. 7 (14.12.2026): Vermögenswirksame Leistungen halal (Selbsttest, Top 3, Schluss).
+  ["/blog/vermoegenswirksame-leistungen-halal", "Vermögenswirksame Leistungen halal", VermoegenswirksameLeistungenHalal],
   ["/blog/traders-place-erfahrungen", "Traders Place Erfahrungen", TradersPlaceErfahrungen],
   ["/blog/goldsparplan", "Goldsparplan", Goldsparplan],
   ["/blog/halal-aktien", "Halal Aktien", HalalAktien],
