@@ -8,6 +8,7 @@ import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic
 import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic";
 import { TITEL as TITEL_KT } from "@/pages/blog/KtBankHalal";
 import { TITEL as TITEL_REVOLUT } from "@/pages/blog/RevolutHalal";
+import { TITEL as TITEL_N26 } from "@/pages/blog/N26Halal";
 import { TITEL as TITEL_TRADE_REPUBLIC } from "@/pages/blog/TradeRepublicHalal";
 import { TITEL as TITEL_NORISBANK } from "@/pages/blog/NorisbankErfahrungen";
 import { TITEL as TITEL_TRADERS_PLACE } from "@/pages/blog/TradersPlaceErfahrungen";
@@ -29,6 +30,8 @@ const datei = (slug: string) => {
   if (slug === "kt-bank-erfahrungen") return "src/pages/blog/KtBankHalal.tsx";
   // GS1 Nr. 4 (13.12.2026): Revolut halal, Bauart der Bank-Seiten.
   if (slug === "revolut-halal") return "src/pages/blog/RevolutHalal.tsx";
+  // GS1 Nr. 5 (13.12.2026): N26 halal, Bauart der Bank-Seiten.
+  if (slug === "n26-halal") return "src/pages/blog/N26Halal.tsx";
   // SEO103-8: die neuen Beiträge nach den Mustern liegen ebenfalls unter src/pages/blog.
   if (slug === "s-broker-vs-trade-republic") return "src/pages/blog/SBrokerVsTradeRepublic.tsx";
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
@@ -108,6 +111,7 @@ describe("Blog-Register", () => {
     expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
     expect(name("kt-bank-erfahrungen")).toBe(TITEL_KT);
     expect(name("revolut-halal")).toBe(TITEL_REVOLUT);
+    expect(name("n26-halal")).toBe(TITEL_N26);
     // SEO107 E3 (Z04): die H1 heißt jetzt „Trade Republic Zinsen deaktivieren: …“, das Register zieht nach.
     expect(name("trade-republic-halal")).toBe(TITEL_TRADE_REPUBLIC);
   });

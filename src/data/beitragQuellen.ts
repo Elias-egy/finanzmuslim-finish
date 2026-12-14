@@ -123,6 +123,16 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Order bei Revolut: 0,25 % des Orderbetrags, mindestens 1 €, eine Order im Monat ohne Gebühr im Standard-Konto", quelle: "Hilfeseite von Revolut zu den Handelsgebühren", url: "https://help.revolut.com/de-DE/help/wealth/stocks/trading-stocks/trading-fees/what-fees-will-i-be-charged-for-my-trading/", stand: "06.10.2026" },
     { aussage: "Zinsen sind Riba, Zinsen zu spenden macht ein verzinstes Konto nicht erlaubt", quelle: H },
   ],
+  "n26-halal": [
+    { aussage: "Zinsen gibt es bei N26 nur auf dem separaten Tagesgeldkonto, das du nach dem N26 Konto selbst eröffnest", quelle: "Hilfeseite von N26 zum Tagesgeldkonto", url: "https://support.n26.com/de-de/app-und-produkte/savings-und-invest/was-ist-das-n26-tagesgeldkonto-de-iban", stand: "13.12.2026" },
+    { aussage: "Kontoführung 0 € im Girokonto, eingeräumte und geduldete Kontoüberziehung je 13,4 % p.a.", quelle: "Entgeltinformation Girokonto der N26 Bank SE, Datum 19.11.2026", url: "https://docs.n26.com/legal/01+DE/02+ZKG/de/13zkg-pricelist-standard-account-de.pdf", stand: "13.12.2026" },
+    { aussage: "Den Dispokredit beantragst du nur in der App, er lässt sich dort jederzeit kündigen", quelle: "Hilfeseite von N26 zum Dispokredit", url: "https://support.n26.com/de-de/app-und-produkte/dispokredit-und-kredit/wie-bekomme-ich-einen-dispokredit", stand: "13.12.2026" },
+    { aussage: "Spaces sind Unterkonten, die parallel zum Hauptkonto existieren", quelle: "Seite von N26 zu den Spaces", url: "https://n26.com/de-de/spaces", stand: "13.12.2026" },
+    { aussage: "Aktien, ETFs und ETCs bei N26, Order 0,90 €, Depot und ETF-Sparplan ohne Gebühr, Liste der kaufbaren Halal ETFs", quelle: "Seite von N26 zu Aktien und ETFs", url: "https://n26.com/de-de/aktien-und-etfs", stand: "13.12.2026" },
+    { aussage: "Krypto kaufen, verkaufen und tauschen in der App, Risikohinweis zum Totalverlust", quelle: "Seite von N26 zu Krypto", url: "https://n26.com/de-de/krypto", stand: "13.12.2026" },
+    { aussage: "Die N26 Bank SE ist Mitglied der Entschädigungseinrichtung deutscher Banken, Einlagen bis 100.000 € erstattet", quelle: "Preis- und Leistungsverzeichnis von N26", url: "https://docs.n26.com/legal/01+DE/01+Account/de/13account-pricelist-de.pdf", stand: "13.12.2026" },
+    { aussage: "Zinsen sind Riba, Zinsen zu spenden macht ein verzinstes Konto nicht erlaubt", quelle: H },
+  ],
   "trade-republic-halal": [
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten und lassen sich in der App deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
     { aussage: "Welche Halal ETFs und Fonds bei Trade Republic kaufbar sind", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },

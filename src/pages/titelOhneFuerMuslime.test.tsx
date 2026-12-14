@@ -12,6 +12,7 @@ import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import RevolutHalal from "./blog/RevolutHalal";
+import N26Halal from "./blog/N26Halal";
 import ScalableVsTradeRepublic from "./blog/ScalableVsTradeRepublic";
 import HalalInvestieren from "./blog/HalalInvestieren";
 import HalalEtf from "./blog/HalalEtf";
@@ -86,6 +87,7 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/blog/islamische-bank-deutschland", IslamischeBankDeutschland],
   ["/blog/kt-bank-erfahrungen", KtBankHalal],
   ["/blog/revolut-halal", RevolutHalal],
+  ["/blog/n26-halal", N26Halal],
   // SEO107 E3: die sechs neuen Beiträge der Nacht.
   ["/blog/norisbank-erfahrungen", NorisbankErfahrungen],
   // GS1 (13.12.2026): S Broker Erfahrungen.
