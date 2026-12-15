@@ -388,10 +388,11 @@ describe("Österreich VG17: neue Partnerlinks", () => {
     expect(kurznameZurueckgestellt("easybank-depot-at")).toBe(true);
   });
 
-  it("Scalable und Smartbroker+ ruhen weiter, Vivid Business läuft seit VG20 über financeAds 3448 (Textlink 120568 unter dem Kurznamen vivid-business), der Eintrag vivid-business-financeads bleibt inaktive Notiz", () => {
-    expect(kurznameZurueckgestellt("scalable-at")).toBe(true);
+  it("Scalable Österreich läuft seit VW5 über cpid 6, Smartbroker+ ruht weiter, Vivid Business läuft seit VG20 über financeAds 3448 (Textlink 120568 unter dem Kurznamen vivid-business), der Eintrag vivid-business-financeads bleibt inaktive Notiz", () => {
+    expect(kurznameZurueckgestellt("scalable-at")).toBe(false);
+    expect(START_LINKS["scalable-at"]).toContain("cpid=6");
     expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
-    expect(partnerLinks.find((p) => p.kurzname === "scalable-at")?.notiz).toMatch(/abgelehnt/);
+    expect(partnerLinks.find((p) => p.kurzname === "scalable-at")?.aktiv).toBe(true);
     const v = partnerLinks.find((p) => p.kurzname === "vivid-business-financeads");
     expect(v?.aktiv).toBe(false);
     expect(partnerLinks.find((p) => p.kurzname === "vivid-business")?.aktiv).toBe(true);

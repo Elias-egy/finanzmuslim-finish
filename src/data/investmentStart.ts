@@ -2550,7 +2550,7 @@ export const startPartner: StartPartner[] = [
     pfad: "/dein-investmentstart/scalable-at",
     link: START_LINKS["scalable-at"],
     risikoUrl: "https://de.scalable.capital/risiko",
-    /* VG16 (30.11.2026): Zins schriftlich belegt (Scalable, Mail 26.11.2026). Seite bleibt aus, bis financeAds 1428 angenommen ist. */
+    /* VG16 (30.11.2026): Zins schriftlich belegt (Scalable, Mail 26.11.2026). VW5 (15.12.2026): Seite offen, AT-Link aus dem Direktprogramm (cpid 6). */
     titel: ["In 10 Minuten steht", "dein Depot."],
     knopf: "Bei Scalable eröffnen →",
     videoHinweis: false,
