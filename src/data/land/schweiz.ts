@@ -17,6 +17,7 @@
  * Rahmen eingeräumt wird, ein Minus aber nicht ausgeschlossen ist (Sollzins als Preisposition, Überzug nur mit Einverständnis, nichts bei der
  * Eröffnung); „schlecht“, wenn bei der Eröffnung ein Rahmen eingeräumt wird; sonst offen (null).
  * Krypto und ETF-Sparplan bleiben „in Vorbereitung“, bis mehr als ein Anbieter belegt ist.
+ * VW6-05 (16.12.2026): Girokonten um zehn Banken ergänzt, Überzug bei SGKB, Valiant, BLKB, AKB belegt (data/vergleiche-ausbau/vw6d/schweiz-girokonten-ergaenzung.md).
  */
 import { leereListe, type LandDaten } from "./typen";
 
@@ -892,11 +893,11 @@ export const SCHWEIZ: LandDaten = {
   "girokonto": {
     /* VG18 (01.12.2026, Elias: „Nur Privatkonto“): das Schweizer Privatkonto geht mit dem Dezember-Update live, N26 mit Link auf Platz 1. Depot, Gold, Krypto und Sparplan bleiben Entwurf, bis es Links gibt. */
     entwurf: false, /* VW6 (16.12.2026, Elias: „Schweiz online“): Privatkonto öffentlich. */
-    stand: "06.12.2026",
+    stand: "16.12.2026",
     quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Bank Linth, Bank CIC und Zak (rot, Zins läuft automatisch): Antwort der Bank vom 26.11.2026, Kontosortiment und Zinsseite der Banken, gelesen am 23.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, kann dein Konto nicht ins Minus gehen (kein Überzug möglich), und kommt die Karte ohne Kreditrahmen?"],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten? Schreibt der Anbieter dazu nichts Ausdrückliches, steht „Offen“, das ist kein Urteil. Geht das nicht, steht das Konto ganz hinten."}, {"titel": "Kein Überzug möglich", "text": "Kann dein Konto nicht ins Minus gehen? Grün steht nur, wenn die Bank das belegt. Gelb heißt: Es wird kein Überzug eingeräumt, ein ungeplantes Minus ist aber möglich. Rot: Ein Überzug wird bei der Eröffnung eingeräumt."}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
-    reihenfolge: ["neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "postfinance-privatkonto-ch", "bank-wir-privatkonto-top-ch", "zugerkb-privatkonto-fix-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "raiffeisen-privatkonto-ch", "bekb-privatkonto-ch", "baloise-bank-soba-easy-ch", "bcv-privatkonto-ch", "sparkasse-schwyz-privatkonto-ch", "tkb-privatkonto-ch", "hbl-privatkonto-ch", "lukb-privatkonto-ch", "szkb-privatkonto-ch", "sgkb-privatkonto-ch", "ca-next-bank-extra-ch", "abs-privatkonto-ch", "revolut-standard-ch", "bps-suisse-privatkonto-ch", "fkb-privatkonto-ch", "bcge-privatkonto-ch", "bcvs-privatkonto-ch", "akb-privatkonto-ch", "bancastato-prima-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "yuh-konto-ch", "zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"],
+    reihenfolge: ["neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "sgkb-privatkonto-ch", "postfinance-privatkonto-ch", "clientis-sparcassa-1816-privatkonto-ch", "bank-wir-privatkonto-top-ch", "zugerkb-privatkonto-fix-ch", "akb-privatkonto-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "blkb-privatkonto-ch", "okb-privatkonto-basis-ch", "ukb-kontopaket-klassik-ch", "raiffeisen-privatkonto-ch", "bank-cler-privatkonto-ch", "bcj-compte-revenu-ch", "bekb-privatkonto-ch", "baloise-bank-soba-easy-ch", "bcv-privatkonto-ch", "sparkasse-schwyz-privatkonto-ch", "tkb-privatkonto-ch", "hbl-privatkonto-ch", "nkb-zahlen-click-ch", "lukb-privatkonto-ch", "glkb-servicekonto-privat-easy-ch", "szkb-privatkonto-ch", "ca-next-bank-extra-ch", "abs-privatkonto-ch", "revolut-standard-ch", "bps-suisse-privatkonto-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bcge-privatkonto-ch", "bank-eki-privatkonto-ch", "bcvs-privatkonto-ch", "valiant-privatkonto-ch", "bancastato-prima-ch", "bcn-compte-prive-ch", "yuh-konto-ch", "zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"],
     anbieter: [
       {
         "id": "n26-standard-ch",
@@ -2055,7 +2056,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "sgkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": null,
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "Debitkarte, 50 CHF im Jahr",
@@ -2071,6 +2072,11 @@ export const SCHWEIZ: LandDaten = {
           "appIos": "4,6 / 5"
         },
         "quellen": {
+          "keinDispoAbStart": {
+            "url": "https://www.sgkb.ch/.dam/4ac8c467-63d1-438a-8c21-972c64fa81b4/Debit_Mastercard_Bedingungen_2023.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "SGKB, Bedingungen Debit Mastercard („Version 2024“), Ziff. 7 Deckungspflicht: „Die Debit Mastercard darf nur verwendet werden, wenn auf dem Konto die erforderliche Deckung (Guthaben oder zugesprochene Kreditlimite) vorhanden ist.“ Ziff. 8: „Trotz der Überprüfung des aktuellen Kontosaldos zum Zeitpunkt der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo im Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
           "zinsfreiAbStart": {
             "url": "https://www.sgkb.ch/.dam/3fbaecf1-9e90-4be5-8c3a-9671a5cbdf26/sgkb-factsheet-privatkonto.pdf",
             "stand": "30.11.2026",
@@ -2241,7 +2247,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "valiant",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": null,
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat (0 CHF im Lila Set), ab 28 Jahren gratis nur im Set",
           "debitkarte": "Debit Mastercard",
@@ -2257,6 +2263,11 @@ export const SCHWEIZ: LandDaten = {
           "appIos": "4,6 / 5"
         },
         "quellen": {
+          "keinDispoAbStart": {
+            "url": "https://www.valiant.ch/zinssatz-barometer",
+            "stand": "16.12.2026",
+            "hinweis": "Valiant, Zinssatz-Barometer: „Der Sollzins beträgt 12% (Ausnahme Kontokorrent: 11% + ¼% Kommission pro Quartal). Änderungen der Bedingungen und Preise sind jederzeit möglich.“ Kein Rahmen bei Eröffnung belegt, Sollzins als Preisposition. Teils (Elias VG27-01)."
+          },
           "zinsfreiAbStart": {
             "url": "https://www.valiant.ch/en/privatkunden/zahlen-konten-privatkonto",
             "stand": "30.11.2026",
@@ -2402,7 +2413,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "blkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": null,
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat (0 CHF ab 10.000 CHF Vermögen, mit Hypothek oder bis 25 Jahre)",
           "debitkarte": "Visa Debit, 40 CHF im Jahr",
@@ -2418,6 +2429,11 @@ export const SCHWEIZ: LandDaten = {
           "appIos": "4,6 / 5"
         },
         "quellen": {
+          "keinDispoAbStart": {
+            "url": "https://www.blkb.ch/zinssaetze",
+            "stand": "16.12.2026",
+            "hinweis": "BLKB, Konten: Zinsen, Sollzinsen: „Privatkonto & Sparkonto CHF 10.000%“, „Kontokorrent CHF 8.000% zzgl. Kreditkommission von 0.250% p. Q. auf dem höchsten Sollsaldo“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
           "zinsfreiAbStart": {
             "url": "https://www.blkb.ch/dam/pdf/konto/Zinssaetze_Privatpersonen.pdf",
             "stand": "30.11.2026",
@@ -3144,7 +3160,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "akb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": null,
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "AKB Debit Mastercard, 0 CHF",
@@ -3160,6 +3176,11 @@ export const SCHWEIZ: LandDaten = {
           "appIos": null
         },
         "quellen": {
+          "keinDispoAbStart": {
+            "url": "https://www.akb.ch/documents/30573/89695/basisdokumente.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "AKB, Basisdokumente, Bedingungen AKB Debit Mastercard, Ziff. 7: „Die Karte darf nur verwendet werden, wenn auf dem Konto die erforderliche Deckung (Guthaben oder zugesprochene Kreditlimite) vorhanden ist.“ Ziff. 8: „Trotz der Überprüfung des aktuellen Kontosaldos zum Zeitpunkt bzw. bei der Reservierung der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo zum Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
           "zinsfreiAbStart": {
             "url": "https://www.akb.ch/documents/30573/89699/zinssaetze-private.pdf",
             "stand": "16.12.2026",
@@ -4133,6 +4154,786 @@ export const SCHWEIZ: LandDaten = {
           "einzahlen": 0,
           "mobilesBezahlen": 0,
           "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "ukb-kontopaket-klassik-ch",
+        "name": "Urner Kantonalbank",
+        "produkt": "Kontopaket Klassik",
+        "domain": "ukb.ch",
+        "haus": "ukb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "4 CHF im Monat (2,75 CHF mit Rabatt)",
+          "debitkarte": "Debit Mastercard, im Kontopaket enthalten",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten aller Kantonalbanken",
+          "bargeldEinzahlen": "kostenlos in den 24-Stunden-Zonen",
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.ukb.ch/hilfe-und-services/services/zinsen",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Zinsen, Aktuelle Zinssätze, Privatkonten: „Kontopaket Klassik 0.000%“ und „Privatkonto 0.000%“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.ukb.ch/dam/jcr:bf564765-bfc7-4a89-bcc8-e6d5271a9b46/Basisdokumente.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Unsere Basisdokumente (PDF, ohne Datum), Bedingungen Debit Mastercard, Abschnitt Belastungsrecht: „Trotz Überprüfung des aktuellen Kontosaldos zum Zeitpunkt bzw. zur Reservierung der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo zum Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ „Bei Überschreitung des Guthabens kann die Bank den geschuldeten Betrag sofort einfordern.“ Kein Rahmen bei Eröffnung belegt, ein Minus ist nicht ausgeschlossen, ein Sollzins steht nirgends. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.ukb.ch/private/konten-und-karten/konten/kontopaket-klassik",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Kontopaket Klassik: „Kostenlose Debit Mastercard (Debit Mastercard Stu bis 26 Jahre)“. Factsheet Kontopaket Klassik (© UKB 04.2026): „Anzahl Debit Mastercards 1“. Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://www.ukb.ch/private/konten-und-karten/konten/kontopaket-klassik",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Kontopaket Klassik: „CHF 4.00 ohne Rabatt“ und „CHF 2.75 mit Rabatt“. Factsheet (© UKB 04.2026): „Monatlicher Paketpreis ohne Rabatt CHF 4.00“, „Monatlicher Paketpreis mit Rabatt CHF 2.75“. Rabatt bei einem von: „Hypothek von mindestens 100'000 Franken“, „Vorsorgekonto 3a mit einer jährlichen Einzahlung von mindestens 500 Franken“, „Wertschriftendepot von mindestens 15’000 Franken“."
+          },
+          "debitkarte": {
+            "url": "https://www.ukb.ch/private/konten-und-karten/konten/kontopaket-klassik",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Kontopaket Klassik: „1 kostenlose Debit Mastercard“, im Paketpreis enthalten. Zum Vergleich Factsheet Privatkonto (ohne Paket): „Debit Mastercard CHF 40.00“."
+          },
+          "abhebungen": {
+            "url": "https://www.ukb.ch/private/konten-und-karten/konten/kontopaket-klassik",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Kontopaket Klassik: „Schweizweit kostenlos Bargeld an den Kantonalbank-Bancomaten beziehen“. Bancomat bei Fremdbanken: „CHF 2.00 pro Bezug“."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.ukb.ch/dam/jcr:7315c19b-65b4-4a86-90f9-dbc88877c72b/Factsheet-Kontopaket-Klassik.2026-04-14-14-53-40.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Factsheet Kontopaket Klassik (© UKB 04.2026): „24-Stunden-Zone: Rund um die Uhr kostenlos Bargeld beziehen oder einzahlen in unseren 24-Stunden-Zonen.“"
+          },
+          "sepaKostenlos": {
+            "url": "https://www.ukb.ch/dam/jcr:506d19c9-a880-4733-83be-83555253228b/Factsheet%20Privatkonto.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "UKB, Factsheet Privatkonto (ohne Datum), Zahlungsverkehr: „E-Banking-Zahlungen Schweiz und SEPA-Zahlungen kostenlos“. Kontopaket Klassik (Produktseite): „Kostenloses Mobile- und E-Banking“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "okb-privatkonto-basis-ch",
+        "name": "Obwaldner Kantonalbank",
+        "produkt": "Privatkonto Basis (Service-Set Bezahlen Basis)",
+        "domain": "okb.ch",
+        "haus": "okb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "3,75 CHF im Monat (3 CHF mit OKB-Rabatt)",
+          "debitkarte": "Debit Mastercard, im Service-Set enthalten",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten der OKB und aller Kantonalbanken in CHF und EUR",
+          "bargeldEinzahlen": "kostenlos an OKB-Bancomaten in CHF und EUR",
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.okb.ch/private/konten-und-karten/privatkonten/privatkonto-basis",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Service-Set Bezahlen Basis, Abschnitt Zinsen: „Zinssatz 0,000 %“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.okb.ch/private/konten-und-karten/zahlen-und-fakten/zinssaetze",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Zinssätze, Konto-Überzugszins: „Der generelle Sollzins bei einem allfälligen Überzug des Kontos beträgt 9,5 Prozent. Dieser Zins gilt für alle Kontoarten, mit Ausnahme von Konten mit einer vertraglich geregelten Kreditlimite.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.okb.ch/.dam/01d39e05-351f-4923-94d0-4fb81d40b6f4/OKB-Preisliste.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Preise, Gebühren und Konditionen „1. Oktober 2026“, Debit- und Bankkarten: „Eine Debit Mastercard ist kostenlos im Service-Set Bezahlen Basis oder Plus enthalten.“ Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://www.okb.ch/.dam/01d39e05-351f-4923-94d0-4fb81d40b6f4/OKB-Preisliste.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Preisliste „1. Oktober 2026“, Konten, Monatsgebühr für Kontoführung Privatkonto Basis: „mit OKB-Rabatt: CHF 3.00“, „ohne OKB-Rabatt: CHF 3.75“. Rabatt: „Der OKB-Rabatt wird gewährt, sofern ein Kundenvermögen von mindestens CHF 30’000.00, eine Hypothek oder ein Kredit von mindestens CHF 100’000.00 oder eine Kredit-/Prepaid-Karte (exklusive Travel) bei der OKB geführt werden.“"
+          },
+          "debitkarte": {
+            "url": "https://www.okb.ch/private/konten-und-karten/privatkonten/privatkonto-basis",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Service-Set Bezahlen Basis: „Kostenlose Debit Mastercard“, im Set enthalten (Gebühr siehe Kontoführung)."
+          },
+          "abhebungen": {
+            "url": "https://www.okb.ch/.dam/01d39e05-351f-4923-94d0-4fb81d40b6f4/OKB-Preisliste.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Preisliste „1. Oktober 2026“, Bargeldbezug Privatkonto Basis: „Bancomat OKB kostenlos für CHF und EUR“, „Bancomat / Geldautomat andere Kantonalbanken kostenlos für CHF und EUR“, „andere Institute CHF 2.00 / EUR 3.50 pro Bezug“."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.okb.ch/.dam/01d39e05-351f-4923-94d0-4fb81d40b6f4/OKB-Preisliste.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Preisliste „1. Oktober 2026“: „Bargeldeinzahlung an OKB-Bancomaten kostenlos für CHF und EUR“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.okb.ch/.dam/01d39e05-351f-4923-94d0-4fb81d40b6f4/OKB-Preisliste.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "OKB, Preisliste „1. Oktober 2026“, Zahlungsausgang Inland CHF, Privatkonto Basis: „E-Banking-Auftrag kostenlos“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "nkb-zahlen-click-ch",
+        "name": "Nidwaldner Kantonalbank",
+        "produkt": "ZAHLEN Click",
+        "domain": "nkb.ch",
+        "haus": "nkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "4,50 CHF im Monat (3,40 CHF ermässigt)",
+          "debitkarte": "Visa Debit, im Paket enthalten",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten aller Kantonalbanken",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.nkb.ch/zahlen-click",
+            "stand": "16.12.2026",
+            "hinweis": "NKB, ZAHLEN Click, Produkt-Konditionen: „Zinssatz 0,000 %“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.nkb.ch/services/zinsen",
+            "stand": "16.12.2026",
+            "hinweis": "NKB, Zinsen (Seitenfuß „Alle Angaben ohne Gewähr, 14. Dezember 2026“): „Bei kurzfristigen Kontoüberzügen belastet die Nidwaldner Kantonalbank einen Sollzins, welcher sich nach dem Markt richtet. Dieser Sollzins beträgt derzeit und bis auf Weiteres 9,0 %.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.nkb.ch/private/ihre-beduerfnisse/zahlen-privat",
+            "stand": "16.12.2026",
+            "hinweis": "NKB, Zahlen Privat, Karten: „Visa Debit direkte Kontobelastung“; Paket ZAHLEN Click: „Debitkarte und Konto inklusive“. Die Bank nennt die Karte Visa Debit."
+          },
+          "kontofuehrung": {
+            "url": "https://www.nkb.ch/zahlen-click",
+            "stand": "16.12.2026",
+            "hinweis": "NKB, ZAHLEN Click, Produkt-Konditionen: „Gebühr monatlich CHF 4.50 bzw. CHF 3.40 ermässigt“. Zusatzleistungen: „Sie profitieren von vergünstigten Paketpreisen, wenn Sie ein Finanzierungsprodukt über mindestens CHF 100’000 oder ein Vermögen von mindestens CHF 50’000 bei der NKB besitzen (inkl. Vorsorgevermögen).“"
+          },
+          "debitkarte": {
+            "url": "https://www.nkb.ch/zahlen-click",
+            "stand": "16.12.2026",
+            "hinweis": "NKB, ZAHLEN Click, Ihre Vorteile und Leistungen: „1 Privatkonto“, „1 Visa Debit-Karte“. Zahlen Privat, Visa Debit einzeln: „Jahresgebühr CHF 50“."
+          },
+          "abhebungen": {
+            "url": "https://www.nkb.ch/zahlen-click",
+            "stand": "16.12.2026",
+            "hinweis": "NKB, ZAHLEN Click, Ihre Vorteile und Leistungen: „gebührenfreier Bargeldbezug an allen Bancomaten der Kantonalbanken“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "glkb-servicekonto-privat-easy-ch",
+        "name": "Glarner Kantonalbank",
+        "produkt": "Servicekonto Privat easy (Glarner Set)",
+        "domain": "glkb.ch",
+        "haus": "glkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "1 CHF im Monat (4 CHF im Glarner Set mit Debit Mastercard)",
+          "debitkarte": "Glarner Debit Mastercard, 3 CHF im Monat (nur im Glarner Set)",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten der GLKB und anderer Kantonalbanken in CHF",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://glkb.ch/die-glkb/zinsen",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Zinsen, Servicekonten Privat: „Servicekonto Privat easy 0,000 %“. Factsheet Servicekonto Privat und Privat easy („Gültig ab 01.07.2026“): „Zinssatz 0.000 %“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://glkb.ch/die-glkb/zinsen",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Zinsen, Guthabenzinsen: „Sofern nicht anders vereinbart, gelten für Kontoüberzüge ab dem 01.04.2023 folgende Sollzinssätze: CHF-Konten 9.500%, Fremdwährungskonten 10.500%“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://glkb.ch/.dam/3f96c8cc-498e-4124-a5c6-0214c062840a/glkb-basisleistungen-pk-gebuehrenuebersicht.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Gebührenübersicht Basisleistungen Privatkunden („Gültig ab 01.07.2026“), Karten: „Glarner Debit Mastercard CHF 3“. Die Bank nennt die Karte Debit Mastercard, Einkauf in der Schweiz „kostenlos“."
+          },
+          "kontofuehrung": {
+            "url": "https://glkb.ch/.dam/430c19ff-dbac-4879-96fd-90d280883fc3/glkb-servicekonto-privat-und-privat-easy-factsheet.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Factsheet Servicekonto Privat/Privat easy („Gültig ab 01.07.2026“): „Servicekonto Privat easy § CHF 1.– pro Monat als Einzelkonto § CHF 4.– pro Monat im Glarner Set (Konto, Glarner Debit Mastercard und Vorteilsprogramm)“."
+          },
+          "debitkarte": {
+            "url": "https://glkb.ch/.dam/430c19ff-dbac-4879-96fd-90d280883fc3/glkb-servicekonto-privat-und-privat-easy-factsheet.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Factsheet („Gültig ab 01.07.2026“): „Die Glarner Debit Mastercard oder eine Kreditkarte sind nur in Verbindung mit dem Glarner Set erhältlich“. Gebührenübersicht: „Glarner Debit Mastercard CHF 3“ (pro Monat im Set)."
+          },
+          "abhebungen": {
+            "url": "https://glkb.ch/.dam/3f96c8cc-498e-4124-a5c6-0214c062840a/glkb-basisleistungen-pk-gebuehrenuebersicht.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Gebührenübersicht („Gültig ab 01.07.2026“), Bargeldbezug in CHF ab CHF-Konto: „an GLKB-Bancomaten kostenlos“, „an Bancomaten anderer Kantonalbanken kostenlos“, „an Bancomaten anderer CH-Institute CHF 2“."
+          },
+          "sepaKostenlos": {
+            "url": "https://glkb.ch/.dam/3f96c8cc-498e-4124-a5c6-0214c062840a/glkb-basisleistungen-pk-gebuehrenuebersicht.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "GLKB, Gebührenübersicht („Gültig ab 01.07.2026“): „Zahlungsauftrag via GLKB E-Banking § Servicekonto kostenlos“, „Dauerauftrag via GLKB E-Banking kostenlos“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 7.5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bcn-compte-prive-ch",
+        "name": "Banque Cantonale Neuchâteloise",
+        "produkt": "Compte Privé",
+        "domain": "bcn.ch",
+        "haus": "bcn",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "1 CHF im Monat (5 CHF ohne BCN-Netbanking)",
+          "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten der Kantonalbanken in der Schweiz",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://bcn.ch/particuliers/au-quotidien/les-comptes/prive",
+            "stand": "16.12.2026",
+            "hinweis": "BCN, Compte Privé, Informations sur le compte: „Taux d'intérêt créditeur 0,0000%“."
+          },
+          "karteOhneKredit": {
+            "url": "https://bcn.ch/particuliers/au-quotidien/les-cartes/debit-mastercard-bcn",
+            "stand": "16.12.2026",
+            "hinweis": "BCN, Debit Mastercard BCN: „Débit“, „Paiement par acomptes Non“. Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://bcn.ch/particuliers/au-quotidien/les-comptes/prive",
+            "stand": "16.12.2026",
+            "hinweis": "BCN, Compte Privé: „Frais de tenue de compte CHF 1.- / mois (CHF 5.- / mois sans BCN-Netbanking)“."
+          },
+          "debitkarte": {
+            "url": "https://bcn.ch/particuliers/au-quotidien/les-cartes/debit-mastercard-bcn",
+            "stand": "16.12.2026",
+            "hinweis": "BCN, Debit Mastercard BCN, Cotisations et frais: „Cotisation annuelle de la carte principale CHF 50.-“."
+          },
+          "abhebungen": {
+            "url": "https://bcn.ch/particuliers/au-quotidien/les-cartes/debit-mastercard-bcn",
+            "stand": "16.12.2026",
+            "hinweis": "BCN, Debit Mastercard BCN: „Retrait aux distributeurs des banques cantonales suisses Gratuit“; „Retrait aux distributeurs d'autres établissements Retrait en CHF: CHF 2.-“."
+          },
+          "sepaKostenlos": {
+            "url": "https://bcn.ch/particuliers/au-quotidien/les-comptes/prive",
+            "stand": "16.12.2026",
+            "hinweis": "BCN, Compte Privé, Transactions en Suisse et en CHF: „BCN-Netbanking Sans frais“; „Paiement e-banking en Europe en EUR/SEPA CHF 0.50“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 7.5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bcj-compte-revenu-ch",
+        "name": "Banque Cantonale du Jura",
+        "produkt": "Compte revenu",
+        "domain": "bcj.ch",
+        "haus": "bcj",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "2 CHF im Monat (0 CHF im ePACK)",
+          "debitkarte": "Debit Mastercard, 50 CHF im Jahr (0 CHF im ePACK)",
+          "applePay": true,
+          "abhebungen": "gratis an BCJ- und Kantonalbank-Bancomaten in CHF und EUR",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/f4f2ba3b6263c05933427d7769346345f4dc95d03a9f516f1056f9ab57d1d9d6.pdf/Taux_20260109.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Taux des comptes („Valables dès le 1er septembre 2026“), Comptes privés: „Revenu … Taux d’intérêt 0.00%“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/f4f2ba3b6263c05933427d7769346345f4dc95d03a9f516f1056f9ab57d1d9d6.pdf/Taux_20260109.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Taux des comptes („Valables dès le 1er septembre 2026“): „Intérêts débiteurs sur comptes : 9.5 %“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Tarif des prestations („Valable dès le 1er novembre 2026“), Cartes de débit: „Debit Mastercard® CHF“. Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Tarif des prestations („Valable dès le 1er novembre 2026“), Particuliers, comptes: „Compte revenu … Frais de gestion CHF 2.– / mois“, „Gratuit dans un ePACK“; Clientèle „Dès 25 ans“."
+          },
+          "debitkarte": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Tarif des prestations („Valable dès le 1er novembre 2026“), Particuliers, cartes: „Debit Mastercard® CHF Cotisation annuelle CHF 50.–“, „Gratuit dans un ePACK“."
+          },
+          "applePay": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Tarif des prestations („Valable dès le 1er novembre 2026“), Cartes: „Portefeuille numérique Payez facilement avec votre smartphone, montre connectée grâce à Apple Pay, Samsung Pay, Google Pay, Garmin Pay, etc.“"
+          },
+          "abhebungen": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Tarif des prestations („Valable dès le 1er novembre 2026“), Debit Mastercard CHF: „Retrait CHF et EUR, distributeurs BCJ Gratuit“, „Retrait CHF et EUR, distributeurs des banques cantonales Gratuit“, „Retrait CHF, distributeurs autres banques CHF 2.– par retrait“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "BCJ, Tarif des prestations („Valable dès le 1er novembre 2026“), Trafic des paiements: „Ordre de paiement via BCJ-Net Gratuit“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bank-avera-privatkonto-ch",
+        "name": "Bank Avera",
+        "produkt": "Privatkonto (Paket Debit)",
+        "domain": "bank-avera.ch",
+        "haus": "bank-avera",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF (ab 10 ausgehenden Transaktionen im Monat, sonst 4 CHF)",
+          "debitkarte": "Debit Mastercard, 0 CHF (gleiche Bedingung)",
+          "applePay": null,
+          "abhebungen": "gratis an allen Bancomaten in der Schweiz",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://bank-avera.ch/private/zahlen-sparen/kontoeroeffnung/privatkonto",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Avera, Privatkonto, Paket Debit „Basispaket mit Privatkonto und Debit Mastercard“: „Zinssatz 0,000 %“."
+          },
+          "karteOhneKredit": {
+            "url": "https://bank-avera.ch/application/files/1817/2321/6033/2024.08.01_Privatkonto.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Avera, Factsheet Privatkonto („August 2024“): „Das Privatkonto ist das Basiskonto für all Ihre Zahlungs- und Wertschriftengeschäfte, Debit Mastercard inklusive.“ Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://bank-avera.ch/application/files/1817/2321/6033/2024.08.01_Privatkonto.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Avera, Factsheet Privatkonto („August 2024“): „Keine Kontoführungsgebühren und kostenlose Debit Mastercard bei häufiger Nutzung.“ „Angebot ist gültig ab mindestens 10 ausgehenden Transaktionen (inkl. TWINT und Zahlungsverkehr) pro Monat. Darunter wird eine Gebühr von CHF 4.– pro Monat erhoben.“"
+          },
+          "debitkarte": {
+            "url": "https://bank-avera.ch/application/files/1817/2321/6033/2024.08.01_Privatkonto.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Avera, Factsheet Privatkonto („August 2024“): „Gratis Debit Mastercard (inkl. kostenloser Zusatzkarte)“ mit derselben Bedingung (10 ausgehende Transaktionen im Monat)."
+          },
+          "abhebungen": {
+            "url": "https://bank-avera.ch/private/zahlen-sparen/kontoeroeffnung/privatkonto",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Avera, Privatkonto: „Ihr Guthaben ist jederzeit verfügbar, mit kostenlosem Bargeldbezug mit der Debit Mastercard an allen Bancomaten in der Schweiz.“"
+          },
+          "sepaKostenlos": {
+            "url": "https://bank-avera.ch/download_file/255/1935",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Avera, Konditionen – Preise und Gebühren („Stand 17. Dezember 2025“), E-Banking: „Einmalzahlungen ausführen“ in den Spalten Kontoübertrag, Inland CHF, Inland EUR und SEPA je „Gratis“; „Dauerauftrag ausführen“ je „Gratis“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bank-eki-privatkonto-ch",
+        "name": "Bank EKI",
+        "produkt": "Privatkonto",
+        "domain": "bankeki.ch",
+        "haus": "bank-eki",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "3 CHF im Monat (0 CHF ab 10.000 CHF Gesamtguthaben)",
+          "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten im Inland",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bankeki.ch/privatkunden/zahlen/konten/privatkonto-/-60",
+            "stand": "16.12.2026",
+            "hinweis": "Bank EKI, Privatkonto / Privatkonto 60+, Konditionen: „Zinssatz 0.00%“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“), Kontoführung und Versand: „Überzugszins 8%“. Produktseite: „Rückzüge im Rahmen des Guthabens unbeschränkt möglich“, „Überzugszins 8%“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“): „Debit Mastercard (Jahresgebühr) CHF 50.–“. Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“): „Privatkonto / Privatkonto 60 plus CHF 3.–/Monat oder kostenlos, wenn Bedingung 1) erfüllt“. Bedingung: „Wenn Ihr Gesamtguthaben und/oder Kredite/Hypotheken mind. CHF 10’000.– (Durchschnittssaldo pro Monat) betragen, schenken wir Ihnen die Kontoführungsgebühr von CHF 3.– pro Monat.“"
+          },
+          "debitkarte": {
+            "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“): „Debit Mastercard (Jahresgebühr) CHF 50.–“."
+          },
+          "abhebungen": {
+            "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“), Debit Mastercard: „Bancomatbezug Inland kostenlos“, „Bancomatbezug Ausland CHF 5.– + Devisenkurs“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "clientis-sparcassa-1816-privatkonto-ch",
+        "name": "Clientis Sparcassa 1816",
+        "produkt": "Privatkonto",
+        "domain": "clientis.ch",
+        "haus": "clientis-sparcassa-1816",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF",
+          "debitkarte": "Debit Mastercard, 0 CHF",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten in der Schweiz",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://spc.clientis.ch/documents/2138086/4723592/SPC_Zinssaetze_Kontosortiment.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Zinssätze und Kontosortiment („gültig ab 01.09.2026“), Zahlen: „Privatkonto 0.00 % ohne Einschränkung Ab 26 Jahre“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://spc.clientis.ch/de/privatkunden/konten/zahlkonten/privatkonto",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Privatkonto, Produktprofil: „Kontoüberziehung Nur nach vorgängiger Vereinbarung“, „Sollzins 8% p.a. netto“. Kein Rahmen bei Eröffnung. Teils (Elias VG27-01: Überzug nur mit Einverständnis)."
+          },
+          "karteOhneKredit": {
+            "url": "https://spc.clientis.ch/documents/2138086/4723592/SPC_Preise_und_Gebuehren.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Preise und Gebühren („gültig ab 01.08.2026“), 4. Debit Mastercard: „Jahresgebühr kostenlos“. Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://spc.clientis.ch/documents/2138086/4723592/SPC_Preise_und_Gebuehren.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Preise und Gebühren („gültig ab 01.08.2026“), 1. Kontoführung, Spalte „Privatkonto, myMix Zahlen (spesenfrei)“: „Kontoführung, Kontoabschluss kostenlos“. Fußnote: „Bei kommerzieller Nutzung, sowie in den definierten Fällen, wird das Privatkonto spesenpflichtig geführt“ (Spalte „Privatkonto (spesenpflichtig)“: „CHF 3.−/Monat“)."
+          },
+          "debitkarte": {
+            "url": "https://spc.clientis.ch/de/privatkunden/konten/zahlkonten/privatkonto",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Privatkonto: „Neu: Debit Mastercard ohne Jahresgebühr“. Preise und Gebühren: „Jahresgebühr kostenlos“."
+          },
+          "abhebungen": {
+            "url": "https://spc.clientis.ch/documents/2138086/4723592/SPC_Preise_und_Gebuehren.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Preise und Gebühren („gültig ab 01.08.2026“), Debit Mastercard: „Bargeldbezug Inland kostenlos“, „Bargeldbezug Ausland CHF 5.−/Bezug“. Privatkonto-Seite: „Schweizweit kostenlose Bancomatbezüge und kostenlos bezahlen mit der Debit Mastercard“."
+          },
+          "sepaKostenlos": {
+            "url": "https://spc.clientis.ch/de/privatkunden/konten/zahlkonten/privatkonto",
+            "stand": "16.12.2026",
+            "hinweis": "Clientis Sparcassa 1816, Privatkonto: „Kostenloses Ausführen von Easy-Zahlungsaufträgen“, „Kostenlose e-Banking-Zahlungen im Inland in CHF“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bank-cler-privatkonto-ch",
+        "name": "Bank Cler",
+        "produkt": "Privatkonto",
+        "domain": "cler.ch",
+        "haus": "bank-cler",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "1 CHF im Monat (0 CHF ab 25.000 CHF Vermögen oder mit Hypothek)",
+          "debitkarte": "Visa Debit, 50 CHF im Jahr (0 CHF ab 25.000 CHF Vermögen oder mit Hypothek)",
+          "applePay": true,
+          "abhebungen": "gratis an Bank-Cler-Bancomaten in CHF und EUR",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010051_zinssaetze-pk_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Zinssätze für Privatkunden (Druckvermerk „901 0051 VP72 1.26“), Zahlen: „Privatkonto 0,000 %“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010051_zinssaetze-pk_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Zinssätze für Privatkunden („901 0051 VP72 1.26“): „Sollzins bei Überzügen auf CHF-Konto: 11,5 % pro Jahr“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010015_kartengebuehren_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Kartengebühren („901 0015 VP72 6.26“): „Bank Cler Visa Debit (CHF)“, Bargeld und Zahlungen ab Konto. Die Bank nennt die Karte Visa Debit."
+          },
+          "kontofuehrung": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010035_privatkonto_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Factsheet Privatkonto („901 0035 VP72 9.26“): „Kontoführung: 1 CHF pro Monat“. Fußnote: „1 Privatkonto kostenlos, wenn folgende Bedingungen erfüllt sind: Konto- und Depotvermögen pro Kundenstamm jederzeit mehr als 25 000 CHF oder eine Hypothek oder ein Baukredit der Bank Cler und kein Zak-Konto auf diesem Kundenstamm.“"
+          },
+          "debitkarte": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010015_kartengebuehren_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Kartengebühren („901 0015 VP72 6.26“), Bank Cler Visa Debit (CHF), Kontokorrent/Privatkonto: „Jahresgebühr 50 CHF“; Fußnote: „Visa Debit kostenlos, wenn folgende Bedingungen erfüllt sind: Konto- und Depotvermögen pro Kundenstamm jederzeit mehr als 25 000 CHF oder eine Hypothek oder ein Baukredit der Bank Cler und kein Zak-Konto auf diesem Kundenstamm.“"
+          },
+          "applePay": {
+            "url": "https://www.cler.ch/de/zahlen-und-sparen/karten/visa-debit",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Visa Debit: „Die Visa Debit kann mittels der one App ganz einfach bei Apple Pay, Samsung Pay, Google Pay sowie bei weiteren Anbietern hinterlegt werden.“"
+          },
+          "abhebungen": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010015_kartengebuehren_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Kartengebühren („901 0015 VP72 6.26“), Visa Debit: „Bargeldbezug an Bank Cler Bancomaten • Bezug von CHF kostenlos • Bezug von EUR kostenlos“. Privatkonto-Factsheet: „viermal pro Monat kostenlose Bezüge an fremden Geldautomaten, jeder weitere Bezug 2 CHF“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010045_zahlungsverkehr_de.pdf",
+            "stand": "16.12.2026",
+            "hinweis": "Bank Cler, Einzelgebühren Zahlungsverkehr („901 0045 VP72 2.22“): „CHF-Zahlung in der Schweiz via E-Banking kostenlos“, „EUR-Zahlung in der Schweiz via E-Banking kostenlos“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 7.5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
           "support": 0,
           "kontowechsel": 0,
           "app": 0,

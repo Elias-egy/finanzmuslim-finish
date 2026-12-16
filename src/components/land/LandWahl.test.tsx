@@ -154,14 +154,15 @@ describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
     expect(zeichen.filter((z) => z === "ja")).toHaveLength(daten.filter((a) => a.werte.kapest === true).length);
   });
 
-  it("führt Scalable in Österreich mit Zinsbeleg in Depot, Edelmetallen und ETF-Sparplan, aber ohne Link (VG16)", () => {
+  it("führt Scalable in Österreich mit Zinsbeleg in Depot, Edelmetallen und ETF-Sparplan, seit VW5 mit Österreich-Link (VG16, VW5)", () => {
     expect(landFreigegeben("at", "/vergleich/edelmetalle")).toBe(true);
     // VG16 (30.11.2026): Scalable schrieb am 26.11.2026 „Zinsen gibt es nur im separaten Tagesgeldkonto.“ und „Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“
     for (const pfad of ["/vergleich/depot", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       const liste = landVergleich("at", pfad);
       const s = liste?.anbieter.find((a) => /scalable/i.test(a.id));
       expect(s, pfad).toBeDefined();
-      expect(s?.link, pfad).toBeUndefined();
+      // VW5 (15.12.2026): Scalable schaltete das Österreich-Programm frei (cpid 6, nur AT-Links); seit VW6D hängt der Link an allen drei Einträgen.
+      expect(s?.link, pfad).toBe("/out/scalable-at");
     }
     // VG7 (25.11.2026): Der Zinsbeleg für Österreich liegt vor (Preis- und Leistungsverzeichnis Österreich „Verrechnungskonten: 0,00 % p.a.“), Scalable steht wieder im Depot.
     expect(landVergleich("at", "/vergleich/depot")?.anbieter.some((a) => /scalable/i.test(a.id))).toBe(true);
@@ -275,7 +276,7 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
 
   it("VG17/VG20/VW6: Edelmetalle, Krypto und ETF-Sparplan der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“", () => {
     expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(1);
-    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(35);
+    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(45);
     expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(7);
     for (const [pfad, Seite] of [
       ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],

@@ -181,7 +181,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     // VG21-03 (02.12.2026): 15 neue Konten (7 österreichische Banken, bunq, Revolut, Vivid), ohne Link.
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(25);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
-    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(36);
+    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(46);
     expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
     expect(SCHWEIZ.edelmetalle.anbieter).toHaveLength(2);
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
@@ -363,7 +363,9 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
       expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
       expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/ungeplantes Minus ist aber möglich|ein Minus wird aber nicht ausgeschlossen/);
     }
-    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
+    // VW6-05 (16.12.2026): SGKB, Valiant, BLKB und AKB sind belegt (teils); Überzug offen bleibt bei BCN und Bank Avera (kein Beleg gefunden).
+    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
+    for (const id of ["bcn-compte-prive-ch", "bank-avera-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
     // Jede gesetzte Ampel hat Adresse und Zitat.
     for (const a of SCHWEIZ.girokonto.anbieter) {
       if (a.werte.keinDispoAbStart == null) continue;
