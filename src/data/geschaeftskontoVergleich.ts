@@ -114,7 +114,7 @@ const N26: Halal = {
   keinDispoAbStart: beleg(
     N26_AGB,
     "N26 AGB Ziffer 2.3",
-    "AGB „N26 Girokonto“ (Version 3.1, 19.11.2026), Ziffer 2.3: „Das Konto wird als Guthabenkonto geführt. Bitte beachte die Überziehungsmöglichkeit aufgrund zeitlich versetzter Synchronisierungsvorgänge (Ziffer 11). Darüber hinaus kann abhängig von deiner Bonität separat ein Überziehungskreditvertrag mit uns geschlossen werden.“",
+    "AGB „N26 Girokonto“ (Version 3.1, 19.11.2026), Ziffer 2.3: „Das Konto wird als Guthabenkonto geführt. Bitte beachte die Überziehungsmöglichkeit aufgrund zeitlich versetzter Synchronisierungsvorgänge (Ziffer 11). Darüber hinaus kann abhängig von deiner Bonität separat ein Überziehungskreditvertrag mit uns geschlossen werden.“ Preis- und Leistungsverzeichnis (Version 4.7, 09.12.2026), Zinssätze: „Dispokredit 13,4% p.a. Sollzinsen“. Teils wie N26 in der Schweiz (Elias VG27-01, 06.12.2026: gut ist nur „nicht möglich“; VW6-04, 16.12.2026: „Dispo bei N26 ist aber ein größerer Punkt“): Es wird kein Rahmen eingeräumt, N26 bietet den Dispokredit aber an und ein Minus ist möglich.",
   ),
   karteOhneKredit: beleg(
     N26_AGB,
@@ -659,8 +659,8 @@ type Tarif = {
   halal: Halal;
   /** Zins ab Start: gut belegt ohne Zins (Standard), unbekannt offen, schlecht belegt mit Zins. */
   zins?: Stand;
-  /** Dispo ab Start: gut, wo der Anbieter „nicht verfügbar“ oder „nur auf Antrag“ belegt (Standard), sonst unbekannt. */
-  dispo?: Stand;
+  /** Dispo ab Start: gut, wo der Anbieter „nicht verfügbar“ oder „nur auf Antrag“ belegt (Standard), sonst unbekannt. teils: kein Rahmen ab Start, aber ein Dispokredit im eigenen Preisverzeichnis und ein Minus möglich (N26, Elias VW6-04). */
+  dispo?: Stand | "teils";
   /** Karte ohne Kredit: gut bei belegter Debitkarte, schlecht bei nur einer Kreditkarte, sonst unbekannt. */
   karte: Stand;
   /** Marke der Debitkarte, nur wenn der Anbieter sie nennt. */
@@ -719,6 +719,30 @@ const buchungFrei = (a: "unbegrenzt" | number, k: number): Pick<KostenEingabe, "
 });
 
 const VIVID_ANBINDUNG = ["DATEV", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"];
+/** VW6D (16.12.2026): Preise und Bargeld laut Vivid selbst statt Finanzfluss (11.11.). Preis im Monat bei monatlicher Zahlung. */
+const VIVID_PREISE = "https://help-business.vivid.money/en/articles/8757219-what-are-the-different-plans-available";
+const VIVID_ABHEBEN = "https://help-business.vivid.money/en/articles/16761076-what-fees-apply-when-i-withdraw-cash-from-an-atm";
+const vividBelege = (tarif: string, preis: number, abheben?: { text: string; zitat: string }): Pick<Tarif, "texte" | "eigeneQuellen"> => ({
+  ...(abheben ? { texte: { abheben: abheben.text } } : {}),
+  eigeneQuellen: {
+    kontofuehrung: {
+      url: VIVID_PREISE,
+      stand: "16.12.2026",
+      anzeige: "Vivid Hilfe-Center, Tarife",
+      hinweis: `Vivid Hilfe-Center „What are the different plans available?“, gelesen 16.12.2026: ${tarif} ${preis.toLocaleString("de-DE")} € im Monat bei monatlicher Zahlung.`,
+    },
+    ...(abheben
+      ? {
+          abheben: {
+            url: VIVID_ABHEBEN,
+            stand: "08.09.2026",
+            anzeige: "Vivid Hilfe-Center, Bargeld abheben",
+            hinweis: `Vivid Hilfe-Center „What fees apply when I withdraw cash from an ATM?“ (08.09.2026, gelesen 16.12.2026): ${abheben.zitat}`,
+          },
+        }
+      : {}),
+  },
+});
 const vividKosten = (kontofuehrung: number, abheben: Gebuehr): KostenEingabe => ({
   kontofuehrung,
   ...buchungFrei("unbegrenzt", 0),
@@ -731,11 +755,24 @@ const vividKosten = (kontofuehrung: number, abheben: Gebuehr): KostenEingabe => 
 });
 
 const N26_ANBINDUNG = ["Lexware Office", "SevDesk", "Papierkram"];
+/** Bargeld abheben in der Eurozone: Preis- und Leistungsverzeichnis N26 (Version 4.7, 09.12.2026), je Tarif einige Abhebungen frei, danach 2,00 €. Gerechnet wird wie bei allen Tarifen der Preis nach den freien (Qonto, Kontist, Vivid). */
+const N26_PREISE = "https://docs.n26.com/legal/01+DE/01+Account/de/13account-pricelist-de.pdf";
+const n26Abheben = (frei: number): Pick<Tarif, "texte" | "eigeneQuellen"> => ({
+  texte: { abheben: `${frei} im Monat frei, danach 2 €` },
+  eigeneQuellen: {
+    abheben: {
+      url: N26_PREISE,
+      stand: "16.12.2026",
+      anzeige: "N26 Preis- und Leistungsverzeichnis",
+      hinweis: `Preis- und Leistungsverzeichnis N26 (Version 4.7, 09.12.2026), Abhebungen an Geldautomaten in der Eurozone: „${frei} Abhebungen kostenlos pro Kalendermonat, 2,00 € für jede weitere Abhebung“.`,
+    },
+  },
+});
 const n26Kosten = (kontofuehrung: number, unterkonten: number): KostenEingabe => ({
   kontofuehrung,
   ...buchungFrei("unbegrenzt", 0),
   debitkarte: 0,
-  abheben: { euro: 0 },
+  abheben: { euro: 2 },
   einzahlen: { prozent: 1.5 },
   unterkonten,
   buchhaltung: N26_ANBINDUNG,
@@ -812,19 +849,19 @@ const TARIFE: Tarif[] = [
     kosten: { kontofuehrung: 9.99, ...buchungFrei(75, 0.2), debitkarte: 0, abheben: { euro: 2 }, einzahlen: "nicht möglich", unterkonten: 5, buchhaltung: ["DATEV", "eigenes Tool"], einlagensicherung: "ja" },
     fuerWen: ["Freiberufler", "Gewerbe", "UG", "GmbH"], einlagenLand: "Niederlande",
   },
-  { id: "vivid-freelance-standard", haus: "vivid", name: "Vivid", produkt: "Freelance Standard", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Standard", kosten: vividKosten(0, { euro: 0 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-business-free-start", haus: "vivid", name: "Vivid", produkt: "Business Free Start", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Free Start", kosten: vividKosten(0, { euro: 0 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-business-basic", haus: "vivid", name: "Vivid", produkt: "Business Basic", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Basic", kosten: vividKosten(8.21, { euro: 0 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-freelance-prime", haus: "vivid", name: "Vivid", produkt: "Freelance Prime", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Prime", kosten: vividKosten(8.21, { euro: 0 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-business-pro", haus: "vivid", name: "Vivid", produkt: "Business Pro", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Pro", kosten: vividKosten(22.49, { prozent: 0 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-freelance-pro", haus: "vivid", name: "Vivid", produkt: "Freelance Pro", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro", kosten: vividKosten(22.49, { euro: 0 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-freelance-pro-plus", haus: "vivid", name: "Vivid", produkt: "Freelance Pro+", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro+", kosten: vividKosten(48.79, { euro: 0 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-business-enterprise", haus: "vivid", name: "Vivid", produkt: "Business Enterprise", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Enterprise", kosten: vividKosten(94.01, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich" },
-  { id: "vivid-business-enterprise-plus", haus: "vivid", name: "Vivid", produkt: "Business Enterprise+", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Enterprise+", kosten: vividKosten(296.31, { prozent: 0 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich" },
-  { id: "n26-business-standard", haus: "n26", name: "N26", produkt: "Business Standard", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Standard", kosten: n26Kosten(0, 0), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland" },
-  { id: "n26-business-smart", haus: "n26", name: "N26", produkt: "Business Smart", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Smart", kosten: n26Kosten(4.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland" },
-  { id: "n26-business-go", haus: "n26", name: "N26", produkt: "Business Go", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Go", kosten: n26Kosten(9.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland" },
-  { id: "n26-business-metal", haus: "n26", name: "N26", produkt: "Business Metal", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Metal", kosten: n26Kosten(16.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland" },
+  { id: "vivid-freelance-standard", haus: "vivid", name: "Vivid", produkt: "Freelance Standard", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Standard", kosten: vividKosten(0, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Standard", 0, { text: "200 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Standard: 200 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-business-free-start", haus: "vivid", name: "Vivid", produkt: "Business Free Start", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Free Start", kosten: vividKosten(0, { prozent: 2 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Free Start", 0, { text: "100 € im Monat frei, danach 2 %", zitat: "„Free Start: 100 EUR free per month, then 2%“" }) },
+  { id: "vivid-business-basic", haus: "vivid", name: "Vivid", produkt: "Business Basic", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Basic", kosten: vividKosten(8.9, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Basic", 8.9, { text: "200 € im Monat frei, danach 1 %", zitat: "„Basic: 200 EUR free per month, then 1%“" }) },
+  { id: "vivid-freelance-prime", haus: "vivid", name: "Vivid", produkt: "Freelance Prime", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Prime", kosten: vividKosten(8.9, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Prime", 8.9, { text: "1.000 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Prime: 1,000 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-business-pro", haus: "vivid", name: "Vivid", produkt: "Business Pro", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Pro", kosten: vividKosten(24.9, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Pro", 24.9, { text: "500 € im Monat frei, danach 1 %", zitat: "„Pro, Enterprise and Enterprise+: 500 EUR free per month, then 1%“" }) },
+  { id: "vivid-freelance-pro", haus: "vivid", name: "Vivid", produkt: "Freelance Pro", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro", kosten: vividKosten(24.9, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Pro", 24.9, { text: "1.500 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Pro: 1,500 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-freelance-pro-plus", haus: "vivid", name: "Vivid", produkt: "Freelance Pro+", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro+", kosten: vividKosten(50, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Pro+", 50, { text: "2.000 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Pro+: 2,000 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-business-enterprise", haus: "vivid", name: "Vivid", produkt: "Business Enterprise", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Enterprise", kosten: vividKosten(96, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Enterprise", 96, { text: "500 € im Monat frei, danach 1 %", zitat: "„Pro, Enterprise and Enterprise+: 500 EUR free per month, then 1%“" }) },
+  { id: "vivid-business-enterprise-plus", haus: "vivid", name: "Vivid", produkt: "Business Enterprise+", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Enterprise+", kosten: vividKosten(319, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Enterprise+", 319, { text: "500 € im Monat frei, danach 1 %", zitat: "„Pro, Enterprise and Enterprise+: 500 EUR free per month, then 1%“" }) },
+  { id: "n26-business-standard", haus: "n26", name: "N26", produkt: "Business Standard", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Standard", kosten: n26Kosten(0, 0), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(2) },
+  { id: "n26-business-smart", haus: "n26", name: "N26", produkt: "Business Smart", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Smart", kosten: n26Kosten(4.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(3) },
+  { id: "n26-business-go", haus: "n26", name: "N26", produkt: "Business Go", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Go", kosten: n26Kosten(9.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(5) },
+  { id: "n26-business-metal", haus: "n26", name: "N26", produkt: "Business Metal", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Metal", kosten: n26Kosten(16.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(8) },
   {
     // Unterkonten: Finanzfluss 4, Lexware selbst „Solo bis 2“ (Recherche 23.11.2026). Bei Widerspruch zählt der niedrigere Wert.
     id: "lexware-solo", haus: "lexware", name: "Lexware", produkt: "Geschäftskonto Solo", domain: "lexware.de", halal: LEXWARE, karte: "gut", marke: "VISA", zeile: "Lexware Solo",

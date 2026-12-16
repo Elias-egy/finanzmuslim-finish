@@ -88,8 +88,13 @@ describe("Geschäftskonto: Daten", () => {
     }
   });
 
-  it("nennt als Kostenquelle den Finanzfluss-Vergleich mit Stand 11.11.2026", () => {
+  it("nennt als Kostenquelle den Finanzfluss-Vergleich mit Stand 11.11.2026, Vivid seit VW6D mit Vivids eigener Tarifseite", () => {
     for (const a of ausFinanzfluss(geschaeftskontoVergleich)) {
+      if (a.haus === "vivid") {
+        expect(a.quellen!.kontofuehrung.url, a.id).toContain("help-business.vivid.money");
+        expect(a.quellen!.abheben.url, a.id).toContain("help-business.vivid.money");
+        continue;
+      }
       expect(a.quellen!.kontofuehrung.url).toBe("https://www.finanzfluss.de/vergleich/geschaeftskonto/");
       expect(a.quellen!.kontofuehrung.stand).toBe("11.11.2026");
     }
@@ -98,7 +103,8 @@ describe("Geschäftskonto: Daten", () => {
   it("wertet bei den 29 ersten Tarifen Zinsen und Dispo grün und die Karte grün, nur Grenke Business (ohne Girocard, nur Kreditkarte) rot", () => {
     for (const a of geschaeftskontoVergleich.filter((x) => HAEUSER.includes(x.haus!))) {
       expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
-      expect(a.werte.keinDispoAbStart, a.id).toBe("gut");
+      // VW6D (Elias VW6-04, 16.12.2026): N26 Business teils wie N26 in der Schweiz (Dispokredit im Preisverzeichnis, AGB 2.3)
+      expect(a.werte.keinDispoAbStart, a.id).toBe(a.haus === "n26" ? "teils" : "gut");
       expect(a.werte.karteOhneKredit, a.id).toBe(a.id === "grenke-business" ? "schlecht" : "gut");
     }
   });
@@ -553,7 +559,7 @@ describe("Geschäftskonto: Seite", () => {
 
   it("nennt in der Kostenfrage die Spanne aus den Daten", () => {
     const k = GESCHAEFT_FAQ.find((f) => f.frage === "Was kostet ein Geschäftskonto?")!.antwort;
-    expect(k).toContain("von 0 € bis 296 €");
+    expect(k).toContain("von 0 € bis 319 €"); // VW6D: Vivid Enterprise+ 319 € laut Vivid (vorher Finanzfluss 296,31 €)
     const kostenlos = geschaeftskontoAnzeige.filter((a) => a.werte.kontofuehrung === "0 €").length;
     expect(k).toContain(`${zahlwort(kostenlos, true)} Konten in dieser Liste haben keine Kontoführung`);
   });

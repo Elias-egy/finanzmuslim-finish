@@ -246,8 +246,10 @@ describe("Herkunft Geschäftskonto (VG23-09, 03.12.2026)", () => {
 
   it("jede Herkunft hat ihr eigenes Kürzel in der Kennung: Beitrag fgbl, Freebie fgfr, Stichwort Business fgbu", () => {
     const kurz = { blog: "fgbl", freebie: "fgfr", business: "fgbu", kopf: "fgko", menue: "fgme", homepage: "fghp" } as const;
+    // VW6D: Bei „Bargeld ja“ ist das Match seit N26 Business „teils“ ein Konto ohne Partnerlink (ING), darum hier der Weg zum Partnerkonto
+    const mitPartner = { rechtsform: "gewerbe", bargeld: "nein", wichtig: "kosten" } as const;
     for (const [q, vorn] of Object.entries(kurz)) {
-      const src = new URL(gErgebnisAus(alle, q as GQuelle)!.link, "https://finanzmuslim.com").searchParams.get("src")!;
+      const src = new URL(gErgebnisAus(mitPartner, q as GQuelle)!.link, "https://finanzmuslim.com").searchParams.get("src")!;
       expect(src.startsWith(vorn), q).toBe(true);
     }
   });
