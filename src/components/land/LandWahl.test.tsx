@@ -275,8 +275,8 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
 
   it("VG17/VG20/VW6: Edelmetalle, Krypto und ETF-Sparplan der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“", () => {
     expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(1);
-    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(23);
-    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(8);
+    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(35);
+    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(7);
     for (const [pfad, Seite] of [
       ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
     ] as const) {
@@ -298,7 +298,7 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
   it("die Schweizer Entwürfe zeigen ihre Anbieter und sagen nie „Dispo“, sondern „Überzug“", () => {
     for (const [pfad, Seite, mindestens] of [
       ["/ch/vergleich/girokonto?entwurf=1", <VergleichGirokonto key="g" />, 8],
-      ["/ch/vergleich/depot?entwurf=1", <VergleichDepot key="d" />, 8],
+      ["/ch/vergleich/depot?entwurf=1", <VergleichDepot key="d" />, 7],
       ["/ch/vergleich/edelmetalle?entwurf=1", <VergleichEdelmetalle key="e" />, 1],
     ] as const) {
       const { container, unmount } = zeige(pfad, Seite);

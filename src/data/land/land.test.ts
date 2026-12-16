@@ -181,7 +181,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     // VG21-03 (02.12.2026): 15 neue Konten (7 österreichische Banken, bunq, Revolut, Vivid), ohne Link.
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(25);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
-    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(23);
+    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(36);
     expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
     expect(SCHWEIZ.edelmetalle.anbieter).toHaveLength(2);
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
