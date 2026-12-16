@@ -68,11 +68,13 @@ export const zinsDispoZeile = (
   zinsfrei: string | undefined,
   keinDispo: string | undefined,
   land: Land = "de",
+  /** Geschäftskonto (VW6D, N26 Business): „teils“ heißt dort Dispo auf Antrag, nichts ist abzuschalten. */
+  teilsText?: string,
 ): { text: string; zeichen: "ja" | "teils" | "offen" | "nein" } => {
   const dispo = KREDIT_WORT[land];
   const lt = land === "de" ? null : GIRO_AMPEL_TEXT[land];
   if (zinsfrei === "gut" && keinDispo === "gut") return { text: lt ? `Ohne Zinsen, ${lt.gut}` : `Ohne Zinsen, ohne ${dispo}`, zeichen: "ja" };
-  if (zinsfrei === "gut" && keinDispo === "teils") return { text: lt ? `Ohne Zinsen, ${lt.teils}` : `Ohne Zinsen, ${dispo} abschaltbar`, zeichen: "teils" };
+  if (zinsfrei === "gut" && keinDispo === "teils") return { text: lt ? `Ohne Zinsen, ${lt.teils}` : `Ohne Zinsen, ${teilsText ?? `${dispo} abschaltbar`}`, zeichen: "teils" };
   if (zinsfrei === "gut" && keinDispo === "schlecht" && lt) return { text: `Ohne Zinsen, ${lt.schlecht}`, zeichen: "nein" };
   if (zinsfrei === "teils" && keinDispo === "gut") return { text: lt ? `Zinsen abschaltbar, ${lt.gut}` : `Zinsen abschaltbar, ohne ${dispo}`, zeichen: "teils" };
   if (zinsfrei === "teils" && keinDispo === "teils") return { text: lt ? `Zinsen abschaltbar, ${lt.teils}` : `Zinsen und ${dispo} abschaltbar`, zeichen: "teils" };
@@ -237,7 +239,7 @@ export const GiroKacheln = ({ w }: { w: GiroWerte }) => {
 /** Haken, Kacheln und „Besonders“ in einem Stück, für Karte und Nummer-1-Kasten. */
 export const GiroInhalt = ({ w, besonders }: { w: GiroWerte; besonders?: string[] }) => {
   const land = useLand();
-  const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land);
+  const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land, w.buchungen !== undefined ? "Dispo auf Antrag" : undefined);
   const Icon = z.zeichen === "ja" ? Check : z.zeichen === "teils" ? TriangleAlert : z.zeichen === "nein" ? X : Minus;
   const farbe =
     z.zeichen === "ja" ? "text-success" : z.zeichen === "teils" ? "text-warning" : z.zeichen === "nein" ? "text-destructive" : "text-muted-foreground/60";
