@@ -557,6 +557,7 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Free Broker",
         "domain": "scalable.capital",
         "haus": "scalable-at",
+        "link": "/out/scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 6",
@@ -5287,6 +5288,7 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Free Broker",
         "domain": "scalable.capital",
         "haus": "scalable-at",
+        "link": "/out/scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 6",
@@ -6043,6 +6045,7 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Free Broker",
         "domain": "scalable.capital",
         "haus": "scalable-at",
+        "link": "/out/scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 6",
