@@ -19,6 +19,8 @@ const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
+// VW6 (16.12.2026): schlanke Link-Seite für die Instagram-Bio, noindex.
+const Links = lazy(() => import("./pages/Links.tsx"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Tools = lazy(() => import("./pages/Tools.tsx"));
@@ -241,6 +243,8 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            {/* VW6 (16.12.2026): Link-Seite für die Instagram-Bio (Vergleich Deutschland, Österreich, Schweiz, Impressum), noindex, nicht in der Sitemap. */}
+            <Route path="/links" element={<Links />} />
             <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />

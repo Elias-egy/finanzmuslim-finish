@@ -1,6 +1,6 @@
 /**
  * Schweiz-Version der Vergleiche (DACH1, 23.11.2026). HANDGEPFLEGT, Stand 06.12.2026 (VG27-01: Privatkonto 23 mit drei roten, Depot 9, VG17: Rangfolge geprüft,
- * Edelmetalle 2). Seit VG18 (01.12.2026, Elias) war nur das Privatkonto öffentlich; seit VG20 (01.12.2026, Elias: „Schweiz an sich mal draußen lassen“) ist die Schweiz ganz draußen: alle Listen `entwurf: true`, keine Sitemap, noindex, keine Umstellung. Beträge in CHF direkt im Wert, wo die Quelle CHF nennt (Finanzfluss Broker-Vergleich
+ * Edelmetalle 2). Seit VW6 (16.12.2026, Elias: „Schweiz online“) sind Depot und Privatkonto öffentlich, Edelmetalle, Krypto und ETF-Sparplan bleiben Entwurf. Seit VG18 (01.12.2026, Elias) war nur das Privatkonto öffentlich; seit VG20 (01.12.2026, Elias: „Schweiz an sich mal draußen lassen“) ist die Schweiz ganz draußen: alle Listen `entwurf: true`, keine Sitemap, noindex, keine Umstellung. Beträge in CHF direkt im Wert, wo die Quelle CHF nennt (Finanzfluss Broker-Vergleich
  * Schweiz, Stand 01.10.2026; Preislisten der Banken). flatex trägt die Halal-Belege des deutschen Vergleichs (dasselbe Depot, Wohnsitz
  * außerhalb Deutschlands laut flatex möglich).
  *
@@ -23,10 +23,10 @@ import { leereListe, type LandDaten } from "./typen";
 export const SCHWEIZ: LandDaten = {
 
   "depot": {
-    /* Prüfung DACH1 M-3 (23.11.2026): bis die Lücken geklärt sind „In Vorbereitung“. */
-    entwurf: true,
+    /* VW6 (16.12.2026, Elias: „Schweiz online“): Depot ist öffentlich. */
+    entwurf: false,
     stand: "06.12.2026",
-    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot. Trading 212: Hilfeseiten des Anbieters und justETF Schweiz. neon invest, Yuh, PostFinance, Migros Bank, DEGIRO und Zürcher Kantonalbank: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und den Preislisten der Anbieter, Zins, Kredit und Papiere aus Seiten der Anbieter, gelesen am 30.11.2026. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Was ein Anbieter nicht belegt, steht als offen.",
+    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot. neon invest, Yuh, PostFinance, Migros Bank, DEGIRO und Zürcher Kantonalbank: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und den Preislisten der Anbieter, Zins, Kredit und Papiere aus Seiten der Anbieter, gelesen am 30.11.2026. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Was ein Anbieter nicht belegt, steht als offen.",
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in der Schweiz eröffnen kannst. Die Preise stehen in CHF, wo der Anbieter sie so nennt.", "Für Muslime entscheiden zwei Punkte: Liegt dein Geld ohne Zinsen, und welche Halal-ETFs und welches Gold kannst du dort kaufen?"],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen."}, {"titel": "Halal-Anlagen für die Schweiz", "text": "Kannst du dort die zehn Halal-ETFs kaufen, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in der Schweiz zugelassen ist."}],
     reihenfolge: ["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "yuh-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"],
@@ -881,7 +881,7 @@ export const SCHWEIZ: LandDaten = {
   },
   "girokonto": {
     /* VG18 (01.12.2026, Elias: „Nur Privatkonto“): das Schweizer Privatkonto geht mit dem Dezember-Update live, N26 mit Link auf Platz 1. Depot, Gold, Krypto und Sparplan bleiben Entwurf, bis es Links gibt. */
-    entwurf: true,
+    entwurf: false, /* VW6 (16.12.2026, Elias: „Schweiz online“): Privatkonto öffentlich. */
     stand: "06.12.2026",
     quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Bank Linth, Bank CIC und Zak (rot, Zins läuft automatisch): Antwort der Bank vom 26.11.2026, Kontosortiment und Zinsseite der Banken, gelesen am 23.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, kann dein Konto nicht ins Minus gehen (kein Überzug möglich), und kommt die Karte ohne Kreditrahmen?"],

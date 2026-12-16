@@ -57,6 +57,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   if (pathname.startsWith("/gratis/") || pathname === "/guide")
     return <Schlicht className={istFreebieSeite(pathname) ? "freebie-weiss" : ""}>{children}</Schlicht>;
   if (pathname.startsWith("/danke/")) return <Schlicht eigenerKopf>{children}</Schlicht>;
+  // VW6 (16.12.2026, Elias: Link-Seite für die Instagram-Bio): /links bringt Wortmarke, Knöpfe und Impressum selbst mit, hier nur die
+  // weiße Fläche ohne Menü und ohne Guide-Leiste.
+  if (pathname === "/links") return <div className="min-h-screen bg-background">{children}</div>;
   // RN5: der Halal-Finanz-Check läuft im Vollbild ohne Menü, kein Knopf führt aus dem Ablauf heraus.
   // RN7: Kopf, Fuß und Impressum-Links bringt die Seite selbst mit (Verkaufsseite wie bei Perspective), hier nur die weiße Fläche.
   // SEO89: der Geschäftskonto-Check läuft genauso ohne Menü.

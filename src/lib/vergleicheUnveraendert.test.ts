@@ -92,13 +92,13 @@ describe("Release 2: alle Vergleiche außer Depot Deutschland und ETF-Sparplan D
     expect(jetzt["DE Edelmetall"].nichtBewertet).toEqual(alt["DE Edelmetall"].nichtBewertet);
     expect(jetzt["DE Edelmetall"].abgeraten).toEqual(alt["DE Edelmetall"].abgeraten);
   });
-  it("der Depot-Vergleich Deutschland, der ETF-Sparplan und der Edelmetall-Vergleich Deutschland haben Trading 212 nicht mehr, Österreich seit SEO117 auch nicht, die Schweiz schon", () => {
+  it("der Depot-Vergleich Deutschland, der ETF-Sparplan und der Edelmetall-Vergleich Deutschland haben Trading 212 nicht mehr, Österreich seit SEO117 und die Schweiz seit VW6-02 (Elias 16.12.2026) auch nicht", () => {
     expect(depotAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(etfSparplanDepots.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(alt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(true);
     expect(jetzt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(false);
     expect(edelmetallAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("AT") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(false);
-    expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("CH") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(true);
+    expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("CH") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(false);
   });
 });

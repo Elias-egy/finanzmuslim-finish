@@ -177,7 +177,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     ...NEU_CH_DEPOT.map((id) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)),
   ];
 
-  it("zählt Einträge; Schweiz: seit VG20 ganz draußen (Elias 01.12.2026), alle Listen Entwurf", () => {
+  it("zählt Einträge; Schweiz: seit VW6 (Elias 16.12.2026) Girokonto und Depot öffentlich, der Rest Entwurf", () => {
     // VG21-03 (02.12.2026): 15 neue Konten (7 österreichische Banken, bunq, Revolut, Vivid), ohne Link.
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(25);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
@@ -187,9 +187,9 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
     expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
     expect(SCHWEIZ["etf-sparplan"].anbieter).toHaveLength(0);
-    expect(SCHWEIZ.girokonto.entwurf, "VG20: Schweiz ganz draußen (Elias 01.12.2026: „Schweiz an sich mal draußen lassen“)").toBe(true);
-    expect(landHatFreigegebenes("ch")).toBe(false);
-    expect(SCHWEIZ.depot.entwurf).toBe(true);
+    expect(SCHWEIZ.girokonto.entwurf, "VW6: Schweiz online (Elias 16.12.2026)").toBe(false);
+    expect(landHatFreigegebenes("ch")).toBe(true);
+    expect(SCHWEIZ.depot.entwurf).toBe(false);
     expect(OESTERREICH.girokonto.stand).toBe("06.12.2026");
     for (const l of [SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("06.12.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
@@ -498,10 +498,13 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     ]);
   });
 
-  it("Schweiz ist ganz draußen: kein Vergleich freigegeben, keine Länderwahl, keine Sitemap", () => {
-    for (const pfad of Object.keys(LAND_VERGLEICHE)) expect(landFreigegeben("ch", pfad), pfad).toBe(false);
-    expect(landHatFreigegebenes("ch")).toBe(false);
-    for (const liste of Object.values(SCHWEIZ)) expect(liste.entwurf).toBe(true);
+  it("Schweiz online (VW6, Elias 16.12.2026): Girokonto und Depot freigegeben, Krypto, Edelmetalle und ETF-Sparplan bleiben Entwurf", () => {
+    const offen = ["/vergleich/girokonto", "/vergleich/depot"];
+    for (const pfad of Object.keys(LAND_VERGLEICHE)) expect(landFreigegeben("ch", pfad), pfad).toBe(offen.includes(pfad));
+    expect(landHatFreigegebenes("ch")).toBe(true);
+    expect(SCHWEIZ.girokonto.entwurf).toBe(false);
+    expect(SCHWEIZ.depot.entwurf).toBe(false);
+    for (const k of ["krypto", "edelmetalle", "etf-sparplan"] as const) expect(SCHWEIZ[k].entwurf, k).toBe(true);
   });
 
   it("Traders Place: Kosten ETF-Sparplan in Kurzform wie in Deutschland", () => {

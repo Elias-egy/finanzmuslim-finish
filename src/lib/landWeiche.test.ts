@@ -44,7 +44,11 @@ describe("Weiche zum Land (VG21)", () => {
     expect(landZiel("/out/bunq", "at", "/check/geschaeftskonto")).toBeNull();
     expect(landZiel("/out/bunq", "at", "/vergleich/girokonto")).toBe("/at/vergleich/girokonto");
   });
-  it("nie in die Schweiz, solange sie Entwurf ist", () => {
-    for (const p of ["/vergleich/depot", "/vergleich/girokonto", "/vergleiche", "/out/norisbank", "/out/kraken"]) expect(landZiel(p, "ch"), p).toBeNull();
+  it("Schweiz (VW6, Elias 16.12.2026): Depot, Girokonto und Übersicht gehen in die Schweiz-Fassung, alles ohne fertige Liste bleibt deutsch", () => {
+    expect(landZiel("/vergleich/depot", "ch")).toBe("/ch/vergleich/depot");
+    expect(landZiel("/vergleich/girokonto", "ch")).toBe("/ch/vergleich/girokonto");
+    expect(landZiel("/vergleiche", "ch")).toBe("/ch/vergleiche");
+    expect(landZiel("/out/norisbank", "ch")).toBe("/ch/vergleich/girokonto");
+    for (const p of ["/vergleich/krypto", "/vergleich/edelmetalle", "/vergleich/etf-sparplan", "/out/kraken", "/", "/links"]) expect(landZiel(p, "ch"), p).toBeNull();
   });
 });

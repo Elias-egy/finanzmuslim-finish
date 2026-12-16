@@ -57,11 +57,11 @@ describe("Länderwahl (DACH1)", () => {
   it("zeigt die Länder mit öffentlichem Vergleich mit Flagge, der aktuelle ist markiert und jeder Eintrag ist ein Link auf dieselbe Seite", () => {
     const { container } = zeige("/at/vergleich/depot", <LandWahl />);
     const links = [...container.querySelectorAll("a")] as HTMLAnchorElement[];
-    // Schweiz: seit VG20 (01.12.2026, Elias: „Schweiz an sich mal draußen lassen“) ist kein Vergleich der Schweiz öffentlich, deshalb steht die Flagge nicht da.
-    expect(links.map((a) => a.textContent)).toEqual(["DE", "AT"]);
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/vergleich/depot?land=de", "/at/vergleich/depot"]);
-    expect(links.map((a) => a.getAttribute("aria-current"))).toEqual([null, "true"]);
-    expect(container.querySelectorAll("svg").length).toBe(2);
+    // Schweiz: seit VW6 (16.12.2026, Elias: „Schweiz online“) sind Depot und Privatkonto der Schweiz öffentlich, deshalb steht die Flagge da.
+    expect(links.map((a) => a.textContent)).toEqual(["DE", "AT", "CH"]);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/vergleich/depot?land=de", "/at/vergleich/depot", "/ch/vergleich/depot"]);
+    expect(links.map((a) => a.getAttribute("aria-current"))).toEqual([null, "true", null]);
+    expect(container.querySelectorAll("svg").length).toBe(3);
     expect(links[1].getAttribute("aria-label")).toBe("Österreich");
   });
 });
@@ -99,8 +99,12 @@ describe("Länderseite ohne Liste (DACH1)", () => {
   it("Übersicht Schweiz: Kacheln ohne fertige Version stehen grau, kein Link in eine leere Seite", () => {
     const { container } = zeige("/ch/vergleiche", <Vergleiche />);
     const links = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
-    // VG20 (01.12.2026): Die Schweiz ist ganz draußen, alle Kacheln bleiben grau.
-    for (const pfad of ["/vergleich/girokonto", "/vergleich/depot", "/vergleich/krypto", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
+    // VW6 (16.12.2026): Girokonto und Depot der Schweiz sind öffentlich und verlinkt, Krypto, Edelmetalle und ETF-Sparplan bleiben grau.
+    for (const pfad of ["/vergleich/girokonto", "/vergleich/depot"]) {
+      expect(landFreigegeben("ch", pfad), pfad).toBe(true);
+      expect(links.includes(`/ch${pfad}`), pfad).toBe(true);
+    }
+    for (const pfad of ["/vergleich/krypto", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       expect(landFreigegeben("ch", pfad), pfad).toBe(false);
       expect(links.includes(`/ch${pfad}`), pfad).toBe(false);
     }
@@ -257,21 +261,22 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
 });
 
 describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
-  it("die Schweizer Depot- und Privatkonto-Seite zeigen trotz Daten nur „In Vorbereitung“ (Schweiz seit VG20 ganz draußen)", () => {
-    for (const [pfad, Seite] of [["/ch/vergleich/depot", <VergleichDepot key="d" />], ["/ch/vergleich/girokonto", <VergleichGirokonto key="g" />]] as const) {
+  it("die Schweizer Depot- und Privatkonto-Seite sind seit VW6 (Elias 16.12.2026: „Schweiz online“) öffentlich, ohne Trading 212 (VW6-02)", () => {
+    for (const [pfad, Seite, name] of [["/ch/vergleich/depot", <VergleichDepot key="d" />, "Swissquote"], ["/ch/vergleich/girokonto", <VergleichGirokonto key="g" />, "neon"]] as const) {
       const { container, unmount } = zeige(pfad, Seite);
-      expect(container.textContent).toContain("In Vorbereitung");
-      expect(container.textContent).not.toContain("Swissquote");
-      expect(container.querySelectorAll("table").length).toBe(0);
+      expect(container.textContent, pfad).not.toContain("In Vorbereitung");
+      expect(container.textContent, pfad).toContain(name);
+      expect(container.textContent, pfad).not.toContain("Trading 212");
       unmount();
     }
-    expect(landFreigegeben("ch", "/vergleich/girokonto")).toBe(false);
+    expect(landFreigegeben("ch", "/vergleich/girokonto")).toBe(true);
+    expect(landFreigegeben("ch", "/vergleich/depot")).toBe(true);
   });
 
-  it("VG17/VG20: Edelmetalle und Privatkonto der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“ (Elias 01.12.2026: „Schweiz an sich mal draußen lassen“)", () => {
-    expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(2);
+  it("VG17/VG20/VW6: Edelmetalle, Krypto und ETF-Sparplan der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“", () => {
+    expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(1);
     expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(23);
-    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(9);
+    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(8);
     for (const [pfad, Seite] of [
       ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
     ] as const) {
@@ -280,10 +285,10 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
       expect(container.querySelectorAll("table").length, pfad).toBe(0);
       unmount();
     }
-    const privat = zeige("/ch/vergleich/girokonto", <VergleichGirokonto key="g" />);
-    expect(privat.container.textContent).toContain("In Vorbereitung");
-    expect(privat.container.querySelectorAll("table").length).toBe(0);
-    privat.unmount();
+    const sparplan = zeige("/ch/vergleich/etf-sparplan", <VergleichEtfSparplan key="s" />);
+    expect(sparplan.container.textContent).toContain("In Vorbereitung");
+    expect(sparplan.container.querySelectorAll("table").length).toBe(0);
+    sparplan.unmount();
     expect(landFreigegeben("ch", "/vergleich/edelmetalle")).toBe(false);
     expect(landFreigegeben("ch", "/vergleich/etf-sparplan")).toBe(false);
   });
@@ -294,7 +299,7 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
     for (const [pfad, Seite, mindestens] of [
       ["/ch/vergleich/girokonto?entwurf=1", <VergleichGirokonto key="g" />, 8],
       ["/ch/vergleich/depot?entwurf=1", <VergleichDepot key="d" />, 8],
-      ["/ch/vergleich/edelmetalle?entwurf=1", <VergleichEdelmetalle key="e" />, 2],
+      ["/ch/vergleich/edelmetalle?entwurf=1", <VergleichEdelmetalle key="e" />, 1],
     ] as const) {
       const { container, unmount } = zeige(pfad, Seite);
       const text = container.textContent ?? "";

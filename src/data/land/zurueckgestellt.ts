@@ -33,8 +33,10 @@ export const ZURUECKGESTELLT: Zurueckgestellt[] = [
   { ids: ["bitpanda-standard-at"], kurznamen: [], grund: "Passive Earn läuft automatisch, Abschalten nur über den Kundenservice (Elias 01.12.2026: raus)", offen: "nichts, Entscheidung von Elias; kommt nur zurück, wenn Passive Earn belegt aus ist" },
   /* VG27-01 (06.12.2026, Elias: „Corner Trader aus, ja“): Cornèrtrader steht in keiner Schweizer Liste, das Konto führt vor allem CFDs. */
   { ids: ["cornertrader-depot-ch"], kurznamen: [], grund: "Elias 06.12.2026: vor allem CFDs, raus", offen: "nichts, Entscheidung von Elias" },
-  /* SEO117 (Elias 08.12.2026, SEO117-02: „Trade 2 und 2 muss ja auch raus“, wie in Deutschland, dort schon seit SEO116-05): Trading 212 steht auch in Österreich nicht mehr in Depot, ETF-Sparplan und Edelmetallen. Die Schweiz bleibt wie live. */
+  /* SEO117 (Elias 08.12.2026, SEO117-02: „Trade 2 und 2 muss ja auch raus“, wie in Deutschland, dort schon seit SEO116-05): Trading 212 steht auch in Österreich nicht mehr in Depot, ETF-Sparplan und Edelmetallen. In der Schweiz folgt die Streichung mit VW6-02 (unten). */
   { ids: ["trading-212-depot-at", "trading-212-sparplan-at", "trading-212-depot-gold-at"], kurznamen: [], grund: "Trading 212 ist wie in Deutschland aus den Vergleichen raus (Elias SEO117-02)", offen: "nichts, Entscheidung von Elias" },
+  /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“, raw/2026-12-16-elias-vw6-02-pass-selbst-vl-konzept-spaeter-t212-ch-raus.md): Trading 212 kommt auch in der Schweiz aus allen Vergleichen (Depot, Edelmetalle; einen Schweizer ETF-Sparplan gibt es noch nicht). */
+  { ids: ["trading-212-depot-ch", "trading-212-depot-gold-ch"], kurznamen: [], grund: "Trading 212 ist wie in Deutschland und Österreich aus den Vergleichen raus (Elias VW6-02, 16.12.2026: Ja, auch raus)", offen: "nichts, Entscheidung von Elias" },
   { ids: [], kurznamen: ["degiro-ch"], grund: "DEGIRO-Partnervertrag (DE+CH, 50 € je Registrierung) noch nicht unterschrieben", offen: "Vertrag unterschreiben, Link eintragen, dann Zeile löschen" },
   { ids: ["trade-republic-krypto-at"], kurznamen: [], grund: "Echte Coins, Auszahlung auf eigene Wallet und Bezahlmodell für Österreich ohne Beleg", offen: "Mail 2 an Trade Republic offen, die Krypto-Fragen dort ergänzen" },
 ];

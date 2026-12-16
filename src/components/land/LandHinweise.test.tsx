@@ -48,20 +48,20 @@ describe("Hinweise für Österreich (VG21)", () => {
     expect(document.cookie).toContain("fm_land=de");
   });
 
-  it("Flagge im Kopf: nie für Roboter, nie für die Schweiz (Entwurf)", () => {
+  it("Flagge im Kopf: nie für Roboter, für die Schweiz seit VW6 (Elias 16.12.2026) wie für Österreich", () => {
     setzeBrowser("Europe/Vienna", "Mozilla/5.0 (compatible; Googlebot/2.1)");
     expect(zeige(<KopfLand />).container.querySelector("[data-kopf-land]")).toBeNull();
     vi.restoreAllMocks();
     setzeBrowser("Europe/Zurich");
-    expect(zeige(<KopfLand />).container.querySelector("[data-kopf-land]")).toBeNull();
+    expect(zeige(<KopfLand />).container.querySelector("[data-kopf-land='ch']")).toBeTruthy();
   });
 
-  it("Knopf „Depots für Österreich ansehen“ nur in Wien, nie in Berlin und nie für die Schweiz", () => {
+  it("Knopf „Depots für Österreich ansehen“ nur in Wien, nie in Berlin, in Zürich für die Schweiz (VW6)", () => {
     setzeBrowser("Europe/Berlin");
     expect(zeige(<LandKnopf kategorie="depot" />).container.textContent).toBe("");
     vi.restoreAllMocks();
     setzeBrowser("Europe/Zurich");
-    expect(zeige(<LandKnopf kategorie="depot" />).container.textContent).toBe("");
+    expect(zeige(<LandKnopf kategorie="depot" />).container.textContent).toBe("Depots für die Schweiz ansehen");
     vi.restoreAllMocks();
     setzeBrowser("Europe/Vienna");
     const k = zeige(<LandKnopf kategorie="depot" />).container;
