@@ -12,11 +12,13 @@ describe("Startseiten der Partner", () => {
 });
 
 describe("Startseiten Österreich (DACH1, Prüfung M-1 und M-2)", () => {
-  it("Scalable Österreich: Zins belegt (Mail 26.11.2026), Startseite bleibt aus bis zum AT-Programm (VG16)", () => {
+  it("Scalable Österreich: Zins belegt (Mail 26.11.2026), Startseite offen mit AT-Link aus cpid 6 (VW5)", () => {
     const p = startPartner.find((x) => x.kurzname === "scalable-at")!;
     expect(p.zinsBelegFehlt).toBeUndefined();
     expect(JSON.stringify(p.faqs)).toContain("Zinsen gibt es nur im separaten Tagesgeldkonto");
-    expect(startSeiteOffen(p)).toBe(false);
+    expect(startSeiteOffen(p)).toBe(true);
+    expect(p.link).toContain("cpid=6");
+    expect(p.link).not.toContain("cpid=1&");
     const text = JSON.stringify([p.titel, p.chips, p.fakten, p.checklisteTitel, p.checkliste, p.faqs]);
     expect(text).not.toMatch(/riba-frei|zinsfrei|Halal-Depot|ohne Zinsen nutzbar/i);
   });

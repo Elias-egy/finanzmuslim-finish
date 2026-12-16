@@ -404,9 +404,9 @@ export const partnerLinks: PartnerLink[] = [
     kurzname: "scalable-at",
     anbieter: "Scalable Capital",
     ziel: "/dein-investmentstart/scalable-at",
-    /* DACH1 Prüfung 2: zurückgestellt, bis der Beleg da ist (src/data/land/zurueckgestellt.ts). */
+    /* VW5 (15.12.2026): AT-Link belegt, nicht mehr zurückgestellt. */
     aktiv: !kurznameZurueckgestellt("scalable-at"),
-    notiz: "Link ruht. financeAds 1428 (Scalable Österreich) steht seit 30.11.2026 im Portal auf „abgelehnt“ (Grund steht im Portal nicht). Scalable Affiliate-Team, Mail vom 26.11.2026: „Bitte beachte, dass Du für die Bewerbung von Österreich erst beim österreichischen Partnerprogramm zugelassen werden musst. … Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“ (~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt). Der Link hier ist der deutsche Direktlink (PartnerID 1017), für Österreich nicht erlaubt. Zurückgestellt (src/data/land/zurueckgestellt.ts), bis Scalable den Weg für Österreich freigibt (Frage an Scalable nach Elias' „senden“).",
+    notiz: "Österreich-Link aus dem Scalable-Direktprogramm (PartnerID 1017), Programm „Scalable Capital AT“ (cpid 6): Scalable Affiliate-Team, Mail vom 09.12.2026: „Du wurst für das Österreichische Programm freigeschalten, bitte verwende für für Österreich ausschließlich die österreichischen Links.“ (Zoho, Mail 09.12.2026 14:22, Kennung 555d6a00). Teilnahmebedingungen am 15.12.2026 von Elias bestätigt, Textlink „Broker Trading (no crypto)“ (wmid 284) aus dem Portal. Provision laut Portal 15.12.2026: 60 € je Broker- oder Wealth-Sale, 6 € je Lead. Der deutsche Link (cpid 1) ist für Österreich nicht erlaubt (Mail 26.11.2026).",
     land: "at",
   },
   {
