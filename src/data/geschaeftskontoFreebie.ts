@@ -11,6 +11,7 @@
  */
 import { geschaeftsReihe } from "@/data/geschaeftsRatgeber";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 /** Seite der ganzen Rangliste: direkter Link „zum ganzen Vergleich“, ohne Umweg. */
 export const GESCHAEFT_VERGLEICH_PFAD = "/vergleich/geschaeftskonto";
@@ -35,13 +36,19 @@ export const gkLink = (a: RohAnbieter): string => `${a.link}?src=${gkSrc(a)}`;
 const gruen = (a: RohAnbieter) =>
   a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut" && a.werte.karteOhneKredit === "gut";
 
-/** Platz 1 bis 3 in der Reihenfolge des Geschäftskonto-Vergleichs: je Haus das erste Konto, alle drei Halal-Merkmale grün, mit Partnerlink. */
+/**
+ * Platz 1 bis 3 in der Reihenfolge des Geschäftskonto-Vergleichs: je Haus das erste Konto, alle drei Halal-Merkmale grün, mit Knopf
+ * (Partnerlink oder normaler Link, wie im Geschäftskonto-Check). Seit VW6D (16.12.2026) zählt die echte Top 3, nicht nur Konten mit
+ * Partnerlink (Regelbuch freebies-und-guides, Elias VG26-02: „meine Top 3 muss nicht die mit dem Partnerlinks sein“); ohne Partnerlink
+ * führt die Karte in den Vergleich statt zum Anbieter.
+ */
 export const GESCHAEFT_PLAETZE: RohAnbieter[] = (() => {
   const gesehen = new Set<string>();
   const aus: RohAnbieter[] = [];
   for (const a of geschaeftsReihe) {
     const haus = a.haus ?? a.id;
-    if (!a.link || !gruen(a) || gesehen.has(haus)) continue;
+    const knopf = Boolean(a.link) || normalerLink({ name: a.name, domain: a.domain }) !== null;
+    if (!knopf || !gruen(a) || gesehen.has(haus)) continue;
     gesehen.add(haus);
     aus.push(a);
   }

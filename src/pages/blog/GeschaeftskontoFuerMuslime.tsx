@@ -1,4 +1,5 @@
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { GESCHAEFT_PLAETZE } from "@/data/geschaeftskontoFreebie";
 import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, YOUTUBE } from "@/components/blog/bausteine";
@@ -146,9 +147,8 @@ const SCHLUSS = {
   ziel: NR_EINS_LINK,
   partner: true,
 };
-const TOP_LOGOS = TOP.filter((a) => a.link)
-  .slice(0, 3)
-  .map((a) => ({ id: a.id, name: a.name, domain: a.domain }));
+/** Die Logos im Block 1 sind die drei Konten der Top 3 (Freebie /vorlagen/geschaeftskonto-vergleich, Ziel des Knopfs), seit VW6D (16.12.2026) die echte Top 3, auch ohne Partnerlink. */
+const TOP_LOGOS = GESCHAEFT_PLAETZE.map((a) => ({ id: a.id, name: a.name, domain: a.domain }));
 
 /** Daten, die fest im Text stehen und nur gelten, solange der Vergleich sie trägt (Test). */
 export const DATEN_AUSSAGEN = {
@@ -156,8 +156,8 @@ export const DATEN_AUSSAGEN = {
   fuenfVorn: TOP.length === 5,
   /** Alle fünf haben laut Daten eine Debitkarte (Satz unter „Kreditkarte oder Debitkarte“) */
   alleDebitkarte: TOP.every((a) => w(a, "debitkarte") !== ""),
-  /** Die drei Logos im Block 1 sind drei Konten mit Partnerlink */
-  dreiMitLink: TOP_LOGOS.length === 3,
+  /** Die drei Logos im Block 1 sind die drei Konten der Top 3 im Freebie */
+  dreiLogos: TOP_LOGOS.length === 3,
   /** Platz 1 hat einen Partnerlink */
   nrEinsMitLink: Boolean(NR_EINS.link),
   /** Die KT Bank steht im Vergleich */

@@ -46,7 +46,8 @@ describe("Geschäftskonto-Freebie /vorlagen/geschaeftskonto-vergleich", () => {
       expect(kopf[i]).toContain(`Nr. ${i + 1}`);
     });
     const karten = [...container.querySelectorAll("[data-gk-karte]")].map((k) => k.getAttribute("data-gk-karte"));
-    expect(karten).toEqual(soll.map((a) => a.link!.replace("/out/", "")));
+    // Ohne Partnerlink trägt die Karte die Kennung des Kontos und führt in den Vergleich (VW6D, Regelbuch freebies-und-guides VG26-02).
+    expect(karten).toEqual(soll.map((a) => (a.link ? a.link.replace("/out/", "") : a.id)));
     // Platz 1 des Freebies ist Platz 1 der Rangliste mit Partnerlink.
     expect(GESCHAEFT_PLAETZE[0].id).toBe(geschaeftsReihe.find((a) => a.link)!.id);
   });
@@ -86,7 +87,12 @@ describe("Geschäftskonto-Freebie /vorlagen/geschaeftskonto-vergleich", () => {
 
   it("führt jeden Knopf über den aktiven Partnerlink des Vergleichs mit eigener gk-Kennung", () => {
     const { container } = zeige();
-    for (const a of GESCHAEFT_PLAETZE) {
+    const mitLink = GESCHAEFT_PLAETZE.filter((a) => a.link);
+    // Ohne Partnerlink führt die Karte in den Vergleich, nie zum Anbieter (VW6D, Regelbuch freebies-und-guides VG26-02).
+    for (const a of GESCHAEFT_PLAETZE.filter((x) => !x.link)) {
+      expect(container.querySelector(`[data-gk-karte="${a.id}"] a`)!.getAttribute("href")).toBe("/vergleich/geschaeftskonto");
+    }
+    for (const a of mitLink) {
       const partner = a.link!.replace("/out/", "");
       expect(findPartnerLink(partner)?.aktiv, partner).toBe(true);
       expect(container.querySelector(`[data-gk-karte="${partner}"] a`)!.getAttribute("href")).toBe(`/out/${partner}?src=${gkSrc(a)}`);
@@ -96,7 +102,7 @@ describe("Geschäftskonto-Freebie /vorlagen/geschaeftskonto-vergleich", () => {
     }
     for (const s of Object.values(GK_SRC)) expect(istGueltigeQuelle(s), s).toBe(true);
     // Kein Link der Seite führt zu einem Anbieter ohne Partnerlink.
-    expect(container.querySelectorAll("[data-gk-wahl] a[href^='/out/']")).toHaveLength(3);
+    expect(container.querySelectorAll("[data-gk-wahl] a[href^='/out/']")).toHaveLength(mitLink.length);
   });
 
   it("verlinkt „Zum ganzen Geschäftskonto-Vergleich“ direkt auf /vergleich/geschaeftskonto", () => {

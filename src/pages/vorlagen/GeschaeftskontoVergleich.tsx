@@ -30,7 +30,7 @@ const w = (a: RohAnbieter, k: string) => String(a.werte[k] ?? "").trim();
  * ein Depot ohne Zinsen … ist relativ clean. Ist relativ gut. Aber … diese Geschäftskonten muss dann auch so angepasst werden“):
  * sechs Zeilen wie im Broker-Freebie (`BrokerVergleich.tsx`), erst die Kosten, dann was du bekommst. Jede Zelle ist ein Wert aus dem
  * Vergleich, nur kürzer gesetzt („Unbegrenzt kostenlos“ unter „Kostenlose Buchungen“ als „Unbegrenzt“, bei der Karte nur der Preis).
- * Die drei Halal-Merkmale sind bei allen drei grün (nur solche Konten nimmt `GESCHAEFT_PLAETZE`); sie stehen darum einmal im Satz
+ * Die drei Halal-Merkmale sind bei allen drei grün (nur solche Konten nimmt `GESCHAEFT_PLAETZE`, seit VW6D auch ohne Partnerlink); sie stehen darum einmal im Satz
  * über der Tabelle statt dreimal als Haken, wie „Alle drei zahlen keine Zinsen“ beim Broker.
  */
 const ZEILEN: [string, (a: RohAnbieter) => ReactNode][] = [
@@ -151,17 +151,25 @@ const GeschaeftskontoVergleich = () => {
             <p className="mt-1 text-[15px] leading-snug text-foreground">Werbung: Über meine Links bekomme ich eine Provision, für dich kostet es nichts extra.</p>
             <ul className="mt-4 grid gap-4">
               {DREI.map((a, i) => (
-                <li key={a.id} className={`rounded-xl bg-card p-4 ${i < 1 ? "border-2 border-primary" : "border border-border"}`} data-gk-karte={partnerVon(a)}>
+                <li key={a.id} className={`rounded-xl bg-card p-4 ${i < 1 ? "border-2 border-primary" : "border border-border"}`} data-gk-karte={a.link ? partnerVon(a) : a.id}>
                   <div className="flex items-center gap-3">
                     <AnbieterLogo name={a.name} domain={a.domain ?? ""} gross />
                     {!ANBIETER_LOGOS[a.domain ?? ""] && <p className="text-[20px] font-extrabold leading-tight text-foreground">{a.name}</p>}
                     <span className="ml-auto text-[13px] font-bold text-primary">{PLATZ(i)}</span>
                   </div>
                   <p className="mt-2 text-[16px] leading-snug text-foreground">{`Am besten für ${bestFuer(a)}.`}</p>
-                  <a href={gkLink(a)} rel="sponsored noopener" onClick={() => klick(a)} className="btn-spark mt-3 w-full">
-                    Bei {a.name} eröffnen*
-                    <ArrowRight className="h-5 w-5" aria-hidden />
-                  </a>
+                  {a.link ? (
+                    <a href={gkLink(a)} rel="sponsored noopener" onClick={() => klick(a)} className="btn-spark mt-3 w-full">
+                      Bei {a.name} eröffnen*
+                      <ArrowRight className="h-5 w-5" aria-hidden />
+                    </a>
+                  ) : (
+                    /* Ohne Partnerlink kein Anbieter-Knopf, sondern der Weg in den Vergleich (Regelbuch freebies-und-guides, VG26-02). */
+                    <Link to={GESCHAEFT_VERGLEICH_PFAD} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary px-4 py-3 text-[17px] font-bold text-primary">
+                      Im Vergleich ansehen
+                      <ArrowRight className="h-5 w-5" aria-hidden />
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
