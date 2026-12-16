@@ -191,7 +191,9 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(landHatFreigegebenes("ch")).toBe(true);
     expect(SCHWEIZ.depot.entwurf).toBe(false);
     expect(OESTERREICH.girokonto.stand).toBe("06.12.2026");
-    for (const l of [SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("06.12.2026");
+    // VW6-05 (16.12.2026): Schweizer Girokonto um zehn Banken ergänzt, Stand 16.12.
+    expect(SCHWEIZ.girokonto.stand).toBe("16.12.2026");
+    expect(SCHWEIZ.depot.stand).toBe("06.12.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
   });
 
