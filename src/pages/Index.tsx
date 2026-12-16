@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import Aufruf from "@/components/Aufruf";
-import { LandStartZeile } from "@/components/land/LandStartZeile";
 import Seo, { startseiteJsonLd } from "@/components/Seo";
 import WissenSlider, { type WissenKarte } from "@/components/WissenSlider";
 import { beitragBySlug, beitragPfad } from "@/data/wissenBeitraege";
@@ -234,11 +233,6 @@ const Index = () => {
                   </Aufruf>
                 </div>
               )}
-              {/* VW6 (16.12.2026, Elias: „Auf finanzmuslim.com sieht man Deutschland, Österreich und Schweiz sofort. Ich werde noch immer gefragt
-                  ‚gibt es Österreich?‘“): eine kleine Länderzeile, drei Links auf die Vergleichsübersichten. Am Handy steht sie direkt unter der
-                  Unterzeile (order-2 nach dem Absatz, das Foto darunter ist flex-1 und gibt die Höhe her, die Kacheln bleiben, wo sie waren, FOTO1);
-                  am Laptop unter dem Knopf. */}
-              <LandStartZeile className="max-md:order-2 mt-2 md:mt-5" />
             </div>
           </div>
 
