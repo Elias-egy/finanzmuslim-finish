@@ -51,12 +51,14 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02)`, () => {
       /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“): Trading 212 ist auch in der Schweiz aus Depot und Edelmetallen raus. Die übrigen Anbieter behalten
          Note, Halal-Teil und Kosten-Teil, nur die Plätze rücken nach (Reihenfolge gleich, Platz neu gezählt). */
-      const ohne = (a: Aufnahme[string]) => a.gerankt.filter((g) => !g[0].startsWith("trading-212"));
+      // VW6-05 (Elias 16.12.2026): neon invest ist aus dem Schweizer Depot raus, belegt ohne Halal-ETF.
+      const raus = (id: string) => id.startsWith("trading-212") || id === "neon-invest-depot-ch";
+      const ohne = (a: Aufnahme[string]) => a.gerankt.filter((g) => !raus(g[0]));
       const alter = ohne(alt[name]);
       expect(neu[name].gerankt.map((g) => [g[0], g[2], g[3], g[4]])).toEqual(alter.map((g) => [g[0], g[2], g[3], g[4]]));
       expect(neu[name].gerankt.map((g) => g[1])).toEqual(alter.length === alt[name].gerankt.length ? alter.map((g) => g[1]) : alter.map((_, i) => i + 1));
-      expect(neu[name].nichtBewertet).toEqual(alt[name].nichtBewertet.filter((i) => !i.startsWith("trading-212")));
-      expect(neu[name].abgeraten).toEqual(alt[name].abgeraten.filter((i) => !i.startsWith("trading-212")));
+      expect(neu[name].nichtBewertet).toEqual(alt[name].nichtBewertet.filter((i) => !raus(i)));
+      expect(neu[name].abgeraten).toEqual(alt[name].abgeraten.filter((i) => !raus(i)));
     });
   }
   it("Österreich Depot live (vor SEO117): Smartbroker+ 4,63 auf 1, Traders Place 4,39 auf 2", () => {
