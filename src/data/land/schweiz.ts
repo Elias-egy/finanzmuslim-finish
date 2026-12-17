@@ -26,11 +26,11 @@ export const SCHWEIZ: LandDaten = {
   "depot": {
     /* VW6 (16.12.2026, Elias: „Schweiz online“): Depot ist öffentlich. */
     entwurf: false,
-    stand: "06.12.2026",
+    stand: "17.12.2026",
     quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot. neon invest, Yuh, PostFinance, Migros Bank, DEGIRO und Zürcher Kantonalbank: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und den Preislisten der Anbieter, Zins, Kredit und Papiere aus Seiten der Anbieter, gelesen am 30.11.2026. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Was ein Anbieter nicht belegt, steht als offen.",
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in der Schweiz eröffnen kannst. Die Preise stehen in CHF, wo der Anbieter sie so nennt.", "Für Muslime entscheiden zwei Punkte: Liegt dein Geld ohne Zinsen, und welche Halal-ETFs und welches Gold kannst du dort kaufen?"],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen."}, {"titel": "Halal-Anlagen für die Schweiz", "text": "Kannst du dort die zehn Halal-ETFs kaufen, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in der Schweiz zugelassen ist."}],
-    reihenfolge: ["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "yuh-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"],
+    reihenfolge: ["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"],
     anteilN: {"halalEtfsFonds": 10, "halalSukuk": 1, "halalEdelmetalle": 1},
     anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "USD Sukuk", "0 von 1": "nicht kaufbar"}, "halalEdelmetalle": {"1 von 1": "Royal Mint Gold", "0 von 1": "nicht kaufbar"}},
     anbieter: [
@@ -343,7 +343,7 @@ export const SCHWEIZ: LandDaten = {
         "domain": "yuh.com",
         "haus": "yuh",
         "werte": {
-          "zinsfreiAbStart": null,
+          "zinsfreiAbStart": "gut",
           "halalEtfsFonds": null,
           "halalSukuk": null,
           "kreditAbStart": "gut",
@@ -358,6 +358,11 @@ export const SCHWEIZ: LandDaten = {
           "halalEdelmetalle": null
         },
         "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.yuh.com/de/pricing/",
+            "stand": "17.12.2026",
+            "hinweis": "Yuh Preisseite, Abschnitt Sparen (gelesen 17.12.2026): Zinsen nur „für Barvermögen in den Sparprojekten“, „0%“. Schriftlich von Yuh (Mail der Yuh Crew vom 17.12.2026) auf die Frage, ob Guthaben auf dem Hauptkonto verzinst wird: „Guthaben werden nicht verzinst.“"
+          },
           "kreditAbStart": {
             "url": "https://www.yuh.com/de/app/invest/",
             "stand": "30.11.2026",
@@ -893,11 +898,11 @@ export const SCHWEIZ: LandDaten = {
   "girokonto": {
     /* VG18 (01.12.2026, Elias: „Nur Privatkonto“): das Schweizer Privatkonto geht mit dem Dezember-Update live, N26 mit Link auf Platz 1. Depot, Gold, Krypto und Sparplan bleiben Entwurf, bis es Links gibt. */
     entwurf: false, /* VW6 (16.12.2026, Elias: „Schweiz online“): Privatkonto öffentlich. */
-    stand: "16.12.2026",
+    stand: "17.12.2026",
     quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Bank Linth, Bank CIC und Zak (rot, Zins läuft automatisch): Antwort der Bank vom 26.11.2026, Kontosortiment und Zinsseite der Banken, gelesen am 23.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, kann dein Konto nicht ins Minus gehen (kein Überzug möglich), und kommt die Karte ohne Kreditrahmen?"],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten? Schreibt der Anbieter dazu nichts Ausdrückliches, steht „Offen“, das ist kein Urteil. Geht das nicht, steht das Konto ganz hinten."}, {"titel": "Kein Überzug möglich", "text": "Kann dein Konto nicht ins Minus gehen? Grün steht nur, wenn die Bank das belegt. Gelb heißt: Es wird kein Überzug eingeräumt, ein ungeplantes Minus ist aber möglich. Rot: Ein Überzug wird bei der Eröffnung eingeräumt."}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
-    reihenfolge: ["neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "sgkb-privatkonto-ch", "postfinance-privatkonto-ch", "clientis-sparcassa-1816-privatkonto-ch", "bank-wir-privatkonto-top-ch", "zugerkb-privatkonto-fix-ch", "akb-privatkonto-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "blkb-privatkonto-ch", "okb-privatkonto-basis-ch", "ukb-kontopaket-klassik-ch", "raiffeisen-privatkonto-ch", "bank-cler-privatkonto-ch", "bcj-compte-revenu-ch", "bekb-privatkonto-ch", "baloise-bank-soba-easy-ch", "bcv-privatkonto-ch", "sparkasse-schwyz-privatkonto-ch", "tkb-privatkonto-ch", "hbl-privatkonto-ch", "nkb-zahlen-click-ch", "lukb-privatkonto-ch", "glkb-servicekonto-privat-easy-ch", "szkb-privatkonto-ch", "ca-next-bank-extra-ch", "abs-privatkonto-ch", "revolut-standard-ch", "bps-suisse-privatkonto-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bcge-privatkonto-ch", "bank-eki-privatkonto-ch", "bcvs-privatkonto-ch", "valiant-privatkonto-ch", "bancastato-prima-ch", "bcn-compte-prive-ch", "yuh-konto-ch", "zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"],
+    reihenfolge: ["yuh-konto-ch", "neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "sgkb-privatkonto-ch", "postfinance-privatkonto-ch", "clientis-sparcassa-1816-privatkonto-ch", "bank-wir-privatkonto-top-ch", "zugerkb-privatkonto-fix-ch", "akb-privatkonto-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "blkb-privatkonto-ch", "okb-privatkonto-basis-ch", "ukb-kontopaket-klassik-ch", "raiffeisen-privatkonto-ch", "bank-cler-privatkonto-ch", "bcj-compte-revenu-ch", "bekb-privatkonto-ch", "baloise-bank-soba-easy-ch", "bcv-privatkonto-ch", "sparkasse-schwyz-privatkonto-ch", "tkb-privatkonto-ch", "hbl-privatkonto-ch", "nkb-zahlen-click-ch", "lukb-privatkonto-ch", "glkb-servicekonto-privat-easy-ch", "szkb-privatkonto-ch", "ca-next-bank-extra-ch", "abs-privatkonto-ch", "revolut-standard-ch", "bps-suisse-privatkonto-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bcge-privatkonto-ch", "bank-eki-privatkonto-ch", "bcvs-privatkonto-ch", "valiant-privatkonto-ch", "bancastato-prima-ch", "bcn-compte-prive-ch", "zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"],
     anbieter: [
       {
         "id": "n26-standard-ch",
@@ -1472,7 +1477,7 @@ export const SCHWEIZ: LandDaten = {
         "domain": "yuh.com",
         "haus": "yuh",
         "werte": {
-          "zinsfreiAbStart": null,
+          "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
@@ -1489,6 +1494,11 @@ export const SCHWEIZ: LandDaten = {
           "appIos": "4,7 / 5"
         },
         "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.yuh.com/de/pricing/",
+            "stand": "17.12.2026",
+            "hinweis": "Yuh Preisseite, Abschnitt Sparen (gelesen 17.12.2026): Zinsen nur „für Barvermögen in den Sparprojekten“, „0%“. Schriftlich von Yuh (Mail der Yuh Crew vom 17.12.2026) auf die Frage, ob Guthaben auf dem Hauptkonto verzinst wird: „Guthaben werden nicht verzinst.“"
+          },
           "karteOhneKredit": {
             "url": "https://www.yuh.com/en/pricing/",
             "stand": "30.11.2026",

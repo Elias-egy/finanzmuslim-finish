@@ -192,8 +192,8 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.depot.entwurf).toBe(false);
     expect(OESTERREICH.girokonto.stand).toBe("06.12.2026");
     // VW6-05 (16.12.2026): Schweizer Girokonto um zehn Banken ergänzt, Stand 16.12.
-    expect(SCHWEIZ.girokonto.stand).toBe("16.12.2026");
-    expect(SCHWEIZ.depot.stand).toBe("06.12.2026");
+    expect(SCHWEIZ.girokonto.stand).toBe("17.12.2026");
+    expect(SCHWEIZ.depot.stand).toBe("17.12.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
   });
 
@@ -203,10 +203,10 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     }
     // VG17: Reihenfolge = Ergebnis von rangfolge() (Stufe, Note), Beweis im Test „Schweiz: feste Reihenfolge“ in landRangfolge.test.ts.
     // VG27-01 (06.12.2026): „Überzug“ zählt nur grün, wenn die Bank belegt, dass das Konto nicht ins Minus gehen kann; N26 und UBS sind gelb, neon führt.
-    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch"]);
-    // Ganz unten die drei roten (Zins läuft automatisch), davor Yuh (Zins offen).
+    // VW6F (17.12.2026): Yuh belegt schriftlich „Guthaben werden nicht verzinst.“ und führt nach Note (data/vergleiche-ausbau/vw6f/yuh-antwort-zins.md im Vault).
+    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["yuh-konto-ch", "neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch"]);
+    // Ganz unten die drei roten (Zins läuft automatisch).
     expect(SCHWEIZ.girokonto.reihenfolge!.slice(-3)).toEqual(["zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"]);
-    expect(SCHWEIZ.girokonto.reihenfolge!.at(-4)).toBe("yuh-konto-ch");
     expect(SCHWEIZ.depot.reihenfolge!.slice(0, 3)).toEqual(["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch"]);
     expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
     // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.

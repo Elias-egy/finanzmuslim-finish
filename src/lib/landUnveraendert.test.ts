@@ -12,6 +12,7 @@ import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ
  * aufgehoben, `opt.land = "at"`), ohne Trading 212; die Österreich-Werte der Datei sind der Stand live davor und stehen unten als Gegenüberstellung.
  * Die drei Schweizer Einträge der Datei sind mit VG27 (Zweig vg26-at-freebies) bewusst neu aufgenommen: flatex ohne automatischen Kredit (03.12.2026), DEGIRO-Antworten (02.12.2026),
  * Privatkonten nach Anbieterbeleg neu eingestuft (Kriterium „Kein Überzug möglich“), Zak, CIC und Bank Linth rot dazu, Cornèrtrader raus.
+ * VW6F (17.12.2026): Yuh zurück in Schweizer Girokonto und Depot, Zins auf dem Hauptkonto schriftlich belegt („Guthaben werden nicht verzinst.“); Aufnahme für ch depot und ch girokonto neu.
  */
 type Bild = Array<[string, number, number, number, number | null]>;
 type Aufnahme = Record<string, { gerankt: Bild; nichtBewertet: string[]; abgeraten: string[] }>;
