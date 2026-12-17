@@ -69,7 +69,7 @@ describe("/ueber-mich zitierbar", () => {
     );
     // SEO115-12 (Elias 07.12.2026): nur sagen, was er hat. Keine Zeile über Status, Register oder Erlaubnis.
     expect(t).not.toMatch(/Status|Vermittler registriert|Vermittlerregister|Erlaubnis|Anlageberatung/);
-    expect(t).toContain("Über 22.000 Follower auf Instagram");
+    expect(t).toContain("Über 24.000 Follower auf Instagram");
     expect(t).not.toMatch(/TauRes|Abonnenten|gegründet|seit \d{4}|Gründungsjahr/i);
     const firma = [...tabellen[0].querySelectorAll("a")].find((a) => a.getAttribute("href") === LINKEDIN_FIRMA);
     expect(firma).toBeTruthy();

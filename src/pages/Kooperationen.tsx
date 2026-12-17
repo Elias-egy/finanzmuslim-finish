@@ -23,7 +23,7 @@ import { Check, Mail } from "lucide-react";
 const STAND = "03.12.2026";
 
 const reichweite = [
-  { wert: "Über 22.000", was: "Follower auf Instagram", wo: "@finanz.muslim" },
+  { wert: "Über 24.000", was: "Follower auf Instagram", wo: "@finanz.muslim" },
   { wert: "4,3 Mio.+", was: "Aufrufe auf Instagram", wo: "in den letzten 30 Tagen" },
   { wert: "6.100+", was: "Follower auf TikTok", wo: "@finanz.muslim" },
   { wert: "Über 1.600", was: "Abonnenten im Newsletter", wo: "Stand 03.12.2026" },
