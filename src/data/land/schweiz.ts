@@ -439,7 +439,7 @@ export const SCHWEIZ: LandDaten = {
           "intervalle": "kein Sparplan",
           "handelsplaetze": "CH, EU, USA, Sonstige",
           "appIos": "4,3 / 5",
-          "kundenservice": "Telefon",
+          "kundenservice": "E-Mail, Telefon",
           "halalEdelmetalle": "0 von 1"
         },
         "quellen": {
@@ -479,9 +479,9 @@ export const SCHWEIZ: LandDaten = {
             "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. DEGIRO Schweiz, Preise: SIX Swiss Exchange „PROVISION CHF 5 + BEARBEITUNG CHF 1“"
           },
           "etfSparplanKosten": {
-            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "url": "https://www.degiro.ch/helpdesk/de/ueberweisungen-und-geld/kann-ich-automatische-investitionen-oder-automatische-monatliche",
             "stand": "30.11.2026",
-            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: „nicht möglich“; DEGIRO bietet keinen Sparplan"
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: „nicht möglich“. DEGIRO Schweiz, Helpdesk (gelesen 17.12.2026): „Aus diesem Grund bieten wir keine automatischen Investitionen an; Sie müssen Orders zum Kauf oder Verkauf von Finanzprodukten manuell eingeben.“"
           },
           "sparrate": {
             "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
@@ -504,9 +504,9 @@ export const SCHWEIZ: LandDaten = {
             "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
           },
           "kundenservice": {
-            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
-            "stand": "30.11.2026",
-            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+            "url": "https://www.degiro.ch/helpdesk/de/node/4",
+            "stand": "17.12.2026",
+            "hinweis": "DEGIRO Schweiz, Helpdesk „Kontaktieren Sie uns“ (gelesen 17.12.2026): E-Mail „Sie können uns Ihre Frage oder Ihren Kommentar 24 Stunden am Tag, 7 Tage die Woche schicken. clients@degiro.ch“; Telefon „Sie erreichen unseren Kundenservice und Orderdesk von Montag bis Freitag zwischen 08:00 und 17:30 Uhr unter +41 435 086 329“. Kein Chat genannt."
           }
         },
         "finanzPunkte": {
@@ -520,7 +520,7 @@ export const SCHWEIZ: LandDaten = {
           "intervalle": 0.0,
           "handelsplaetze": 2,
           "kapest": 0,
-          "kundenservice": 2,
+          "kundenservice": 3,
           "app": 5,
           "abzug": 0
         },
