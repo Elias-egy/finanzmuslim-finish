@@ -1,11 +1,11 @@
 {
- "stand": "17.12.2026",
+ "stand": "18.12.2026",
  "quelle": "Yahoo Finance, Terminkurse GC=F und SI=F, in Euro umgerechnet",
  "hinweis": "Terminkurs, nicht Spotpreis. Abweichung meist ein bis zwei Prozent. Fuer eine taggenaue Berechnung den Preis des eigenen Stichtags verwenden.",
- "goldPreisJeGramm": 111.08,
- "silberPreisJeGramm": 1.307,
- "nisabGoldEuro": 9442,
- "nisabSilberEuro": 778,
+ "goldPreisJeGramm": 109.91,
+ "silberPreisJeGramm": 1.278,
+ "nisabGoldEuro": 9343,
+ "nisabSilberEuro": 761,
  "nisabGoldGramm": 85,
  "nisabSilberGramm": 595
 }
