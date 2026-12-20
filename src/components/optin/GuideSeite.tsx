@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import GuideBlaettern from "@/components/optin/GuideBlaettern";
 import OptinKarte, { type KartenFreebie } from "@/components/optin/OptinKarte";
@@ -6,7 +7,8 @@ import OptinKarte, { type KartenFreebie } from "@/components/optin/OptinKarte";
  * Die eine Anmeldeseite für jeden Guide (GG2-04, Elias 20.12.2026, raw/2026-12-20-elias-gg2-04-guide-seite-nach-vorbild-roadmap-
  * stephanie-case.md im Vault). Vorbilder: acquisition.com/roadmap-pf (großer Titel, Bild statt Text, sehr großer Knopf, alles auf dem
  * ersten Schirm) und stephaniekase.com (links das Produkt, rechts zwei Felder und ein Knopf, der Hinweis klein unten in der Mitte).
- * Ein neuer Guide bringt nur Texte und drei Seitenbilder mit.
+ * Ein neuer Guide bringt nur Texte und drei Seitenbilder mit. Ein Titel über 42 Zeichen wird kleiner gesetzt, damit er in zwei Zeilen
+ * passt, und „Halal-Investieren“ bricht nie am Bindestrich um.
  */
 export type GuideSeiteProps = {
   freebie: KartenFreebie;
@@ -27,7 +29,16 @@ const GuideSeite = ({ freebie, pille, titel, satz, zahl, seiten, alt }: GuideSei
           <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
           {pille}
         </p>
-        <h1 className="headline mt-3 text-balance text-[31px] font-extrabold leading-[1.06] sm:text-[40px] lg:text-[50px]">{titel}</h1>
+        <h1
+          className={`headline mt-3 text-balance font-extrabold leading-[1.06] ${titel.length > 42 ? "text-[28px] sm:text-[38px] lg:text-[42px]" : "text-[31px] sm:text-[40px] lg:text-[50px]"}`}
+        >
+          {titel.split(" ").map((w, i) => (
+            <Fragment key={i}>
+              {i > 0 && " "}
+              {w.includes("-") ? <span className="whitespace-nowrap">{w}</span> : w}
+            </Fragment>
+          ))}
+        </h1>
         <p className="mt-2.5 text-balance text-[16px] leading-snug text-foreground/75 lg:mt-4 lg:text-[19px]">{satz}</p>
       </div>
 
