@@ -9,8 +9,8 @@ const freebie = optinFreebie("girokonto-guide")!;
  * Anmeldeseite des Girokonto Guide (GG1, 20.12.2026). Gleicher Aufbau wie /guide (GuideAnmeldung, AG4-03, Elias nach dem Muster von
  * Acquisition.com): kurze Überschrift, ein Satz, kleines Bild, Vorname, E-Mail, ein Knopf, darunter nur der schlichte
  * Datenschutz-Satz in der Karte, kein Newsletter-Haken (AG4-05). Das Bild ist das Dreier-Mockup, nie das Titelblatt mit Foto
- * (AG4-15). Drei Einwände unter dem Formular wie auf /guide (SEO89). Die Überschrift sagt es wie Elias im Video: „in weniger
- * als 15 Minuten“.
+ * (AG4-15). Drei Einwände unter dem Formular wie auf /guide (SEO89). Die Überschrift sagt es wie Elias im Video (weniger als
+ * 15 Minuten), kurz genug für zwei Zeilen am Handy wie auf /guide (GG2-03).
  */
 const EINWAENDE = [
   {
@@ -38,7 +38,7 @@ const KontoAnmeldung = () => (
       </span>
 
       <h1 className="headline mt-3 text-balance text-[28px] font-extrabold leading-[1.07] sm:text-[42px]">
-        Dein Girokonto ohne Zinsen, in weniger als 15 Minuten
+        Girokonto ohne Zinsen in unter 15 Minuten
       </h1>
 
       <p className="mt-2.5 text-[15.5px] leading-snug text-foreground/75 sm:text-[18px]">

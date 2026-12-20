@@ -39,7 +39,7 @@ describe("Seite /girokonto-guide", () => {
 
   it("zeigt wie /guide: Überschrift wie im Video, Satz, Bild, Vorname, E-Mail, ein Knopf, Datenschutz-Satz, kein Häkchen", () => {
     const { container } = zeige();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Dein Girokonto ohne Zinsen, in weniger als 15 Minuten");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Girokonto ohne Zinsen in unter 15 Minuten");
     expect(screen.getByRole("img", { name: /Girokonto Guide/ })).toBeTruthy();
     expect(screen.getByLabelText("Vorname")).toBeTruthy();
     expect(screen.getByLabelText("E-Mail-Adresse")).toBeTruthy();
