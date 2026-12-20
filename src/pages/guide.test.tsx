@@ -51,12 +51,11 @@ describe("Seite /guide", () => {
     expect(ALTE_GUIDE_SCHLUESSEL).toEqual(expect.arrayContaining(["start-2026", "aufbau-2026", "tiefe-2026"]));
   });
 
-  it("zeigt wie die Acquisition-Seite: Titel, Satz mit 30 Sekunden und Mail-Hinweis, Bild, Vorname, E-Mail, Knopf „Guide schicken“", () => {
+  it("zeigt wie die Acquisition-Seite: Titel, ein Satz, blätternder Guide, Vorname, E-Mail, Knopf „Guide schicken“", () => {
     zeige();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Finde heraus, was dich vom Halal-Investieren abhält");
-    expect(screen.getByText(/Hol dir deinen Halal Starter Guide in 30 Sekunden/).textContent).toBe(
-      "Hol dir deinen Halal Starter Guide in 30 Sekunden. Bei Fragen antworte einfach auf meine Mail, ich helfe dir.",
-    );
+    expect(screen.getByText("Dein Konto ohne Zinsen und dein erstes Halal-Investment.")).toBeTruthy();
+    expect(screen.getByText("Über 900 Leute haben ihn schon angefordert.")).toBeTruthy();
     expect(screen.getByRole("img", { name: /Halal Starter Guide/ })).toBeTruthy();
     expect(screen.getByLabelText("Vorname")).toBeTruthy();
     expect(screen.getByLabelText("E-Mail-Adresse")).toBeTruthy();

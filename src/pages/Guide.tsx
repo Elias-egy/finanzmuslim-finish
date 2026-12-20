@@ -28,7 +28,7 @@ const Guide = () => (
 
     {/* Das main setzt Layout (Schlicht), hier genau eines je Seite (SEO118 R10 C1). */}
     <div>
-      <GuideAnmeldung voll />
+      <GuideAnmeldung />
     </div>
   </div>
 );

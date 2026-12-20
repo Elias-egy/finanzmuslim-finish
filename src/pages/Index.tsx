@@ -25,7 +25,8 @@ import { beitragBySlug, beitragPfad } from "@/data/wissenBeitraege";
 import Tagesgewinner from "@/components/TagesgewinnerSpaeter";
 import MotivBild from "@/components/MotivBild";
 import OsWelt, { OS_GRUND } from "@/components/OsWelt";
-import guideVorschau from "@/assets/halal-starter-guide-vorschau.webp";
+import GuideBlaettern from "@/components/optin/GuideBlaettern";
+import { STARTER_GUIDE_SEITEN } from "@/components/optin/starterGuideSeiten";
 import { MIT_OS } from "@/config/phase";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
 import { DIENST_META } from "@/data/dienstleistung";
@@ -344,16 +345,9 @@ const Index = () => {
         <span className="absolute right-0 top-0 rounded-bl-2xl bg-[#E0523F] px-5 py-2.5 text-[15px] font-extrabold uppercase italic tracking-wide text-white sm:text-[17px]">
           Ganz neu
         </span>
-        <img
-          src={guideVorschau}
-          alt="Die ersten Seiten des Halal Starter Guide"
-          width={960}
-          height={540}
-          className="mx-auto h-auto w-full max-w-[520px] mix-blend-multiply dark:mix-blend-normal"
-          loading="lazy"
-          draggable={false}
-        />
-        <h2 className="mt-3 text-[26px] font-extrabold uppercase leading-tight tracking-tight sm:text-[34px]">
+        {/* GG2-07: derselbe blätternde Guide wie auf /guide, sonst ist der Block unverändert. */}
+        <GuideBlaettern seiten={STARTER_GUIDE_SEITEN} alt="Der Halal Starter Guide von finanzmuslim" erstWennSichtbar />
+        <h2 className="mt-8 text-[26px] font-extrabold uppercase leading-tight tracking-tight sm:text-[34px]">
           Halal Starter Guide
         </h2>
         <Aufruf to="/guide" gross className="mx-auto mt-5 block max-w-[520px]">

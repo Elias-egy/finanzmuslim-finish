@@ -13,11 +13,13 @@ export type GuideSeiteProps = {
   pille: string;
   titel: string;
   satz: string;
+  /** Eine belegte Zahl unter dem Knopf, sonst weglassen. */
+  zahl?: string;
   seiten: [string, string, string];
   alt: string;
 };
 
-const GuideSeite = ({ freebie, pille, titel, satz, seiten, alt }: GuideSeiteProps) => (
+const GuideSeite = ({ freebie, pille, titel, satz, zahl, seiten, alt }: GuideSeiteProps) => (
   <section className="container pb-8 pt-2 max-lg:[.einwilligung-offen_&]:pb-[380px] lg:flex lg:min-h-[calc(100vh-150px)] lg:flex-col lg:justify-center lg:pb-4 lg:pt-0">
     <div className="mx-auto grid w-full max-w-[460px] items-center lg:max-w-[1060px] lg:grid-cols-[440px_1fr] lg:gap-x-20">
       <div className="text-center lg:col-start-2 lg:row-start-1 lg:self-end lg:text-left">
@@ -34,7 +36,7 @@ const GuideSeite = ({ freebie, pille, titel, satz, seiten, alt }: GuideSeiteProp
       </div>
 
       <div className="lg:col-start-2 lg:row-start-2 lg:mt-7 lg:self-start">
-        <OptinKarte freebie={freebie} ohneUeberschrift schlicht />
+        <OptinKarte freebie={freebie} ohneUeberschrift schlicht knopfHinweis={zahl} />
       </div>
     </div>
 

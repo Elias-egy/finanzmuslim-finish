@@ -341,7 +341,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
                 {sendet ? "Wird gesendet …" : freebie.knopf}
                 {!sendet && <ArrowRight className="h-5 w-5" aria-hidden />}
               </button>
-              {knopfHinweis && <p className="text-center text-[15px] font-medium leading-snug text-foreground">{knopfHinweis}</p>}
+              {knopfHinweis && <p className="text-center text-[15px] font-medium leading-snug text-foreground lg:col-span-full">{knopfHinweis}</p>}
               </fieldset>
             </form>
 
