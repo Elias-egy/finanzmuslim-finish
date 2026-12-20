@@ -16,7 +16,7 @@ const GuideAnmeldung = () => (
     satz="Dein Konto ohne Zinsen und dein erstes Halal-Investment."
     zahl="Über 900 Leute haben ihn schon angefordert."
     seiten={STARTER_GUIDE_SEITEN}
-    alt="Der Halal Starter Guide von finanzmuslim: Titelseite und die Seite „Was kaufst du im Depot?“"
+    alt="Der Halal Starter Guide von finanzmuslim: Titelseite und die Seite „Welche App soll ich nehmen?“"
   />
 );
 
