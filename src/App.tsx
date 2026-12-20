@@ -18,6 +18,7 @@ const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
+const GirokontoGuide = lazy(() => import("./pages/GirokontoGuide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -238,6 +239,8 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            {/* GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), nirgends verlinkt, noindex wie /guide. */}
+            <Route path="/girokonto-guide" element={<GirokontoGuide />} />
             <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />

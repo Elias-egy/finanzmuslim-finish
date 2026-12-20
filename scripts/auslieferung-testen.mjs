@@ -107,6 +107,8 @@ const pruefen = [
   ["/anfaengerguide.pdf", 200],
   ["/guides/finanzmuslim-xxl-guide-mt6puo.pdf", 200],
   ["/guides/finanzmuslim-halal-klartext-guide-k7r2xq.pdf", 200],
+  // GG1 (20.12.2026): PDF des Girokonto Guide (Lead Magnet des YouTube-Videos), Mail und Danke-Seite verlinken darauf.
+  ["/guides/finanzmuslim-girokonto-guide.pdf", 200],
 ];
 
 server.listen(0, "127.0.0.1", async () => {

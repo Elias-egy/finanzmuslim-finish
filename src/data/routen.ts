@@ -283,6 +283,8 @@ export const nichtIndexiert: string[] = [
   "/sparkassen-broker",
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
+  // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
+  "/girokonto-guide",
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
   // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf, noindex und nicht in der Sitemap.
@@ -440,6 +442,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/sparkassen-broker", grund: "Brücke zum Verschicken in DMs (DM2), nicht im Hauptsystem, setzt noindex" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
+  { pfad: "/girokonto-guide", grund: "Anmeldeseite Girokonto Guide für das YouTube-Video (GG1), setzt noindex wie /guide" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },

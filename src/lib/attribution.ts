@@ -160,6 +160,10 @@ export const VALID_SRC = [
   "nr1noris2",
   "nr1noris3",
   "nr1noris2nd",
+  // GG1 (20.12.2026): Knöpfe im Girokonto Guide (PDF), je Bank einer.
+  "ggnoris",
+  "ggbb",
+  "ggcons",
   // BT1: Broker-Freebie /vorlagen/broker-vergleich, je Stelle (src/data/brokerFreebie.ts BROKER_SRC).
   "bvsb",
   "bvsbd",

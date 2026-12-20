@@ -20,7 +20,8 @@ export type FreebieId =
   | "vertrags-ampel"
   | "rizq"
   | "gold-check"
-  | "auto-abo-check";
+  | "auto-abo-check"
+  | "girokonto-guide";
 
 export type OptinFreebie = {
   id: FreebieId;
@@ -46,6 +47,11 @@ export type OptinFreebie = {
   seite: string;
   schluessel?: string;
   motiv?: MotivName;
+  /**
+   * GG1 (20.12.2026): wie der Guide eine eigene Anmeldeseite, nur Vorname und E-Mail, danach sofort die Danke-Seite (keine Klickfragen,
+   * keine /gratis-Seite). Für den Girokonto Guide, den Lead Magnet des YouTube-Videos.
+   */
+  direkt?: boolean;
 };
 
 export const optinFreebies: OptinFreebie[] = [
@@ -140,6 +146,19 @@ export const optinFreebies: OptinFreebie[] = [
     schluessel: "voll-2ak6",
     motiv: "auto",
   },
+  // GG1 (20.12.2026): Lead Magnet des YouTube-Videos „54 Girokonten verglichen“, eine nirgends verlinkte Anmeldeseite (noindex) wie /guide.
+  {
+    id: "girokonto-guide",
+    name: "Girokonto Guide",
+    objekt: "den Girokonto Guide",
+    deinObjekt: "dein Girokonto Guide",
+    ueberschrift: ["Dein", "Girokonto Guide"],
+    nutzen: "Hol dir meine drei besten Girokonten ohne Zinsen mit Bedingungen, Bonus und der Checkliste für deinen Kontowechsel.",
+    knopf: "Guide schicken",
+    frage: "Du willst den Girokonto Guide?",
+    seite: "/girokonto-guide",
+    direkt: true,
+  },
 ];
 
 export const optinFreebie = (id?: string) => optinFreebies.find((f) => f.id === id);
@@ -163,7 +182,7 @@ export const vollPdfPfad = (f: OptinFreebie, pdfPfad: string) => `/downloads/v/$
 /** Alle Adressen, die als Datei existieren müssen, aber nicht in den Index gehören. */
 export const optinAdressen = (): string[] => [
   // Der Guide hat keine eigene Opt-in-Seite mehr: /gratis/guide leitet auf /guide (weiterleitungen in routen.ts).
-  ...optinFreebies.filter((f) => f.id !== "guide").map((f) => `/gratis/${f.id}`),
+  ...optinFreebies.filter((f) => f.id !== "guide" && !f.direkt).map((f) => `/gratis/${f.id}`),
   ...optinFreebies.map((f) => `/danke/${f.id}`),
   ...optinFreebies.filter((f) => f.schluessel).map((f) => vollPfad(f)),
 ];
