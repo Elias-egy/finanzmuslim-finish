@@ -100,6 +100,13 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
   const [stufe, setStufe] = useState<Stufe | undefined>();
   const [vorhaben, setVorhaben] = useState<Vorhaben[]>([]);
   const [gemerkt, setGemerkt] = useState<Gemerkt | null>(() => gemerktLesen());
+  const [mailOffen, setMailOffen] = useState(false);
+  /**
+   * GG2-10 (Elias 20.12.2026: „wenn man darauf klickt schon die vorgefertigte Mail zum anklicken steht … aber nicht, dass sie einfach
+   * hinterlegt wird“): Auf den Guide-Seiten bleiben die Felder immer stehen, die zuletzt benutzte Adresse ist nur ein Vorschlag.
+   */
+  const einKlickKarte = !schlicht && !!gemerkt;
+  const vorschlag = schlicht && gemerkt && !email ? gemerkt : null;
   const frage = useRef<HTMLParagraphElement>(null);
   const emailFeld = useRef<HTMLInputElement>(null);
   const zurueck = useRef(false);
@@ -246,7 +253,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
       )}
 
       <div>
-        {schritt === 1 && gemerkt && (
+        {schritt === 1 && gemerkt && einKlickKarte && (
           <>
             {!ohneUeberschrift && (
               <>
@@ -275,7 +282,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
           </>
         )}
 
-        {schritt === 1 && !gemerkt && (
+        {schritt === 1 && !einKlickKarte && (
           <>
             {!ohneUeberschrift && (
               <>
@@ -298,19 +305,40 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
                 onChange={(e) => setVorname(e.target.value)}
                 className={feld}
               />
-              <input
-                ref={emailFeld}
-                type="email"
-                name="email"
-                autoComplete="email"
-                inputMode="email"
-                placeholder="E-Mail-Adresse"
-                aria-label="E-Mail-Adresse"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={feld}
-              />
+              <div
+                className="relative"
+                onFocus={() => setMailOffen(true)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setMailOffen(false)}
+              >
+                <input
+                  ref={emailFeld}
+                  type="email"
+                  name="email"
+                  autoComplete={vorschlag ? "off" : "email"}
+                  inputMode="email"
+                  placeholder="E-Mail-Adresse"
+                  aria-label="E-Mail-Adresse"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={feld}
+                />
+                {vorschlag && mailOffen && (
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setEmail(vorschlag.email);
+                      if (!vorname.trim() && vorschlag.vorname) setVorname(vorschlag.vorname);
+                      setFehler(null);
+                      emailFeld.current?.focus();
+                    }}
+                    className="absolute inset-x-0 top-full z-20 mt-1 flex min-h-[48px] items-center truncate rounded-lg border border-border bg-background px-4 text-left text-[16px] text-foreground shadow-lg hover:bg-accent"
+                  >
+                    <span className="truncate">{vorschlag.email}</span>
+                  </button>
+                )}
+              </div>
               <input
                 type="text"
                 name="firma"

@@ -6,6 +6,8 @@ import { KONTO_LEAD } from "@/data/kontoLeadMagnets";
 import { optinAdressen, optinFreebie } from "@/data/optin";
 import { festeRouten, nichtIndexiert } from "@/data/routen";
 import { istGueltigeQuelle } from "@/lib/attribution";
+import { merken } from "@/lib/merken";
+import { EINWILLIGUNG } from "@/lib/optin";
 import Danke from "./Danke";
 import GirokontoGuide from "./GirokontoGuide";
 
@@ -64,6 +66,21 @@ describe("Seite /girokonto-guide", () => {
     expect(url).toContain("hook.eu1.make.com");
     expect(JSON.parse(init.body as string)).toMatchObject({ email: "lea@example.com", vorname: "lea", freebie: "girokonto-guide" });
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Glückwunsch, Lea!");
+  });
+
+  it("zeigt Wiederkehrern leere Felder und die letzte Adresse nur als Vorschlag zum Antippen (GG2-10)", () => {
+    merken({ email: "lea@example.com", vorname: "Lea", einwilligung: EINWILLIGUNG, freebie: "guide" });
+    zeige();
+    const mail = screen.getByLabelText("E-Mail-Adresse") as HTMLInputElement;
+    expect(mail.value).toBe("");
+    expect(screen.queryByText("lea@example.com")).toBeNull();
+    fireEvent.focus(mail);
+    fireEvent.click(screen.getByRole("button", { name: "lea@example.com" }));
+    expect(mail.value).toBe("lea@example.com");
+    expect((screen.getByLabelText("Vorname") as HTMLInputElement).value).toBe("Lea");
+    expect(screen.queryByRole("button", { name: "lea@example.com" })).toBeNull();
+    fireEvent.change(mail, { target: { value: "andere@example.com" } });
+    expect(mail.value).toBe("andere@example.com");
   });
 });
 
