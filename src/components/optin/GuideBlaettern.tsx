@@ -1,6 +1,6 @@
 /**
  * Der Guide zum Blättern (GG2-04, Elias 20.12.2026: „das Buch als Animation … leicht geblättert“). Drei echte Seiten liegen als Stapel,
- * die oberste blättert nach links weg und kommt hinten wieder herein. Nur CSS (`.guide-blatt` in index.css); wer weniger Bewegung
+ * die Titelseite blättert einmal nach links weg und liegt danach hinten, die zweite Seite bleibt still vorn (GG2-05). Nur CSS (`.guide-blatt` in index.css); wer weniger Bewegung
  * eingestellt hat, sieht den ruhigen Stapel. Reihenfolge: Titelseite, erste Innenseite, eine Anbieter-Seite.
  */
 const GuideBlaettern = ({ seiten, alt }: { seiten: [string, string, string]; alt: string }) => (
