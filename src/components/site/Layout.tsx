@@ -54,7 +54,8 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   // VG23-06 (Elias 03.12.2026, mit Bild der Acquisition-Roadmap-Seite): „deutlich weniger Ablenkung … alles, was Ablenkung
   // machen kann … wo man das eingeben muss, am besten entfernen aus der Seite“. /guide läuft darum wie die Opt-in-Seiten:
   // nur die Wortmarke oben, unten nur Impressum und Datenschutz, kein Menü, kein Aufruf-Knopf, kein großer Fuß.
-  if (pathname.startsWith("/gratis/") || pathname === "/guide")
+  // GG2 (20.12.2026): /girokonto-guide genauso schlicht wie /guide.
+  if (pathname.startsWith("/gratis/") || pathname === "/guide" || pathname === "/girokonto-guide")
     return <Schlicht className={istFreebieSeite(pathname) ? "freebie-weiss" : ""}>{children}</Schlicht>;
   if (pathname.startsWith("/danke/")) return <Schlicht eigenerKopf>{children}</Schlicht>;
   // RN5: der Halal-Finanz-Check läuft im Vollbild ohne Menü, kein Knopf führt aus dem Ablauf heraus.
