@@ -53,6 +53,8 @@ export type KartenFreebie = Pick<OptinFreebie, "ueberschrift" | "nutzen" | "knop
 
 type Props = {
   freebie: KartenFreebie;
+  /** GG2-04: ohne Rahmen, Felder am Laptop nebeneinander, sehr großer Knopf. Den Datenschutz-Satz zeigt dann die Seite selbst (GuideSeite). */
+  schlicht?: boolean;
   /** `seite`: eigene Opt-in-Seite mit Kopf und H1. `eingebettet`: an der Schnittkante einer Vorlage. */
   variante?: "seite" | "eingebettet";
   /** Ohne eigene Überschrift, wenn die Seite drumherum schon eine hat (z. B. /guide). */
@@ -83,7 +85,7 @@ type Props = {
  * Nach Vorname und Adresse geht es sofort auf /danke/guide; die Stufe wird nicht mehr gefragt (Make legt ohne Stufe
  * alle in „Einsteiger“, dort hängt die Mail mit dem einen Guide).
  */
-const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = false, knopfHinweis, nachAbsenden }: Props) => {
+const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = false, schlicht = false, knopfHinweis, nachAbsenden }: Props) => {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const [schritt, setSchritt] = useState<1 | 2 | 3>(1);
@@ -217,7 +219,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
   const Ueberschrift = variante === "seite" ? "h1" : "h2";
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-border bg-card p-6 text-left shadow-[0_4px_24px_rgba(0,0,0,0.08)] sm:p-8">
+    <div className={schlicht ? "relative text-left" : "relative overflow-hidden rounded-lg border border-border bg-card p-6 text-left shadow-[0_4px_24px_rgba(0,0,0,0.08)] sm:p-8"}>
 
       {variante === "seite" && (
         <div className="mb-5 flex items-center gap-3">
@@ -285,7 +287,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
             )}
 
             <form onSubmit={absenden} noValidate className={ohneUeberschrift ? "" : "mt-5"}>
-              <fieldset disabled={sendet} className="flex flex-col gap-3">
+              <fieldset disabled={sendet} className={schlicht ? "grid gap-3 lg:grid-cols-2" : "flex flex-col gap-3"}>
               <input
                 type="text"
                 name="vorname"
@@ -320,16 +322,22 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
                 className="hidden"
               />
               {/* Elias AG4-05 (24.11.2026): no newsletter tick box, only a plain notice with the privacy link. */}
-              <p className="text-[13px] leading-snug text-muted-foreground">
-                Mit dem Absenden hast du die{" "}
-                <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zur Kenntnis genommen.
-              </p>
+              {!schlicht && (
+                <p className="text-[13px] leading-snug text-muted-foreground">
+                  Mit dem Absenden hast du die{" "}
+                  <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zur Kenntnis genommen.
+                </p>
+              )}
               {fehler && (
-                <p role="alert" className="text-[14px] leading-relaxed text-destructive">
+                <p role="alert" className="text-[14px] leading-relaxed text-destructive lg:col-span-full">
                   {fehler}
                 </p>
               )}
-              <button type="submit" disabled={sendet} className="btn-leuchte mt-1 h-[52px] w-full px-6 text-[17px] disabled:opacity-60">
+              <button
+                type="submit"
+                disabled={sendet}
+                className={`btn-leuchte w-full px-6 disabled:opacity-60 ${schlicht ? "h-[64px] text-[20px] lg:col-span-full" : "mt-1 h-[52px] text-[17px]"}`}
+              >
                 {sendet ? "Wird gesendet …" : freebie.knopf}
                 {!sendet && <ArrowRight className="h-5 w-5" aria-hidden />}
               </button>
@@ -337,12 +345,14 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
               </fieldset>
             </form>
 
-            <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">
-              Hinweise zur Erfolgsmessung und zum Widerruf:{" "}
-              <Link to="/datenschutz" className="text-primary underline underline-offset-2">
-                Datenschutz
-              </Link>
-            </p>
+            {!schlicht && (
+              <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">
+                Hinweise zur Erfolgsmessung und zum Widerruf:{" "}
+                <Link to="/datenschutz" className="text-primary underline underline-offset-2">
+                  Datenschutz
+                </Link>
+              </p>
+            )}
           </>
         )}
 
