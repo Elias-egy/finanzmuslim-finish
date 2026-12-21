@@ -11,6 +11,8 @@ import VergleichScreener from "./VergleichScreener";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
+import RevolutHalal from "./blog/RevolutHalal";
+import N26Halal from "./blog/N26Halal";
 import ScalableVsTradeRepublic from "./blog/ScalableVsTradeRepublic";
 import HalalInvestieren from "./blog/HalalInvestieren";
 import HalalEtf from "./blog/HalalEtf";
@@ -34,6 +36,10 @@ import Auswanderungsrechner from "./Auswanderungsrechner";
 import Budgetrechner from "./Budgetrechner";
 import Sparzielrechner from "./Sparzielrechner";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
+import SBrokerErfahrungen from "./blog/SBrokerErfahrungen";
+import AltersvorsorgeHalal from "./blog/AltersvorsorgeHalal";
+import VermoegenswirksameLeistungenHalal from "./blog/VermoegenswirksameLeistungenHalal";
+import HalalSparen from "./wissen/HalalSparen";
 import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import Zakat from "./blog/Zakat";
 import SpendenImIslam from "./blog/SpendenImIslam";
@@ -83,8 +89,16 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/vergleich/etf-sparplan", VergleichEtfSparplan],
   ["/blog/islamische-bank-deutschland", IslamischeBankDeutschland],
   ["/blog/kt-bank-erfahrungen", KtBankHalal],
+  ["/blog/revolut-halal", RevolutHalal],
+  ["/blog/n26-halal", N26Halal],
   // SEO107 E3: die sechs neuen Beiträge der Nacht.
   ["/blog/norisbank-erfahrungen", NorisbankErfahrungen],
+  // GS1 (13.12.2026): S Broker Erfahrungen.
+  ["/blog/s-broker-erfahrungen", SBrokerErfahrungen],
+  // GS2 (14.12.2026): Altersvorsorge halal und Halal sparen aus GS1 nachgetragen.
+  ["/blog/altersvorsorge-halal", AltersvorsorgeHalal],
+  ["/blog/vermoegenswirksame-leistungen-halal", VermoegenswirksameLeistungenHalal],
+  ["/blog/halal-sparen", HalalSparen],
   ["/blog/traders-place-erfahrungen", TradersPlaceErfahrungen],
   ["/blog/zakat", Zakat],
   ["/blog/spenden-im-islam", SpendenImIslam],
@@ -133,8 +147,9 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  it("38 Seiten aus titel.tsv, Plan v3 und den sechs neuen Beiträgen der Nacht sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
-    expect(SEITEN.length).toBe(38);
+  it("Alle Seiten aus titel.tsv, Plan v3, den sechs neuen Beiträgen der Nacht und den GS1-Beiträgen sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
+    // GS1/GS2 (14.12.2026): Wortgrenze je neuem Beitrag angehoben (E6: anheben mit Kommentar, nichts kürzen).
+    expect(SEITEN.length).toBe(44);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 

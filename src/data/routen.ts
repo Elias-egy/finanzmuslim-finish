@@ -101,11 +101,17 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/halal-etf", quelle: ["src/pages/blog/HalalEtf.tsx", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO118 Runde 14 (09.12.2026): die zwei Versus-Seiten freigegeben (Elias SEO118-07), vorher SEO106 B7 zurückgestellt.
   { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS1 (13.12.2026): S Broker Erfahrungen, Gameplan Nr. 2.
+  { pfad: "/blog/s-broker-erfahrungen", quelle: ["src/pages/blog/SBrokerErfahrungen.tsx", "src/data/depotRatgeber.ts", "src/data/halalAnlagen.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/s-broker-vs-trade-republic", quelle: ["src/pages/blog/SBrokerVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO106 B4a: Bank-Seite (Plan v3 B2) und KT-Bank-Seite (B5); /blog/bestes-bankkonto-fuer-muslime und die vier Alternativen-Seiten waren nie live und sind ohne Rest weg.
   { pfad: "/blog/islamische-bank-deutschland", quelle: ["src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO118 Runde 14 (09.12.2026): die zwei Erfahrungsseiten freigegeben (Elias SEO118-07, Liste runde14a.md), vorher SEO108 noindex.
   { pfad: "/blog/kt-bank-erfahrungen", quelle: ["src/pages/blog/KtBankHalal.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS1 Nr. 4 (13.12.2026): neue Seite „Revolut halal“, Bauart der Bank-Seiten.
+  { pfad: "/blog/revolut-halal", quelle: ["src/pages/blog/RevolutHalal.tsx", "src/pages/blog/bankDaten.ts", "src/data/zinsHinweise.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS1 Nr. 5 (13.12.2026): neue Seite „N26 halal“, Bauart der Bank-Seiten.
+  { pfad: "/blog/n26-halal", quelle: ["src/pages/blog/N26Halal.tsx", "src/pages/blog/bankDaten.ts", "src/data/zinsHinweise.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/norisbank-erfahrungen", quelle: ["src/pages/blog/NorisbankErfahrungen.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
   { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
@@ -115,6 +121,10 @@ export const festeRouten: Route[] = [
   // SEO117 R5 (08.12.2026): neue Seiten „depot eröffnen“ (2.400) und „kinderdepot“ (3.600), Elias SEO117-21.
   { pfad: "/blog/depot-eroeffnen", quelle: ["src/pages/blog/DepotEroeffnen.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/kinderdepot", quelle: ["src/pages/blog/Kinderdepot.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS1 Nr. 6 (13.12.2026): „altersvorsorge halal“ (Google-Familie, Semrush 0), Altersvorsorgedepot nur Nebenwort.
+  { pfad: "/blog/altersvorsorge-halal", quelle: ["src/pages/blog/AltersvorsorgeHalal.tsx", "src/data/altersvorsorgeZulage.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS2 Nr. 7 (14.12.2026): „vermögenswirksame leistungen halal“ (Ahrefs 0 bis 10), „vermögenswirksame leistungen“ nur Nebenwort.
+  { pfad: "/blog/vermoegenswirksame-leistungen-halal", quelle: ["src/pages/blog/VermoegenswirksameLeistungenHalal.tsx", "src/data/halalAnlagen.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht.
   { pfad: "/blog/halal-aktien", quelle: ["src/pages/blog/HalalAktien.tsx", "src/data/top100Aktien.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/goldsparplan", quelle: ["src/pages/blog/Goldsparplan.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.8" },
@@ -135,6 +145,8 @@ export const festeRouten: Route[] = [
   wissenBeitrag("halal-kredit", "HalalKreditOhneZinsen.tsx"),
   wissenBeitrag("haus-kaufen-ohne-zinsen", "HausKaufenOhneZinsen.tsx"),
   wissenBeitrag("girokonto-ohne-zinsen", "GirokontoOhneZinsen.tsx"),
+  // GS1 Nr. 8 (13.12.2026): „halal sparen“.
+  wissenBeitrag("halal-sparen", "HalalSparen.tsx"),
   wissenBeitrag("sind-versicherungen-haram", "IstVersicherungHaram.tsx"),
   wissenBeitrag("ist-leasing-haram", "IstLeasingHaram.tsx"),
   wissenBeitrag("ratenzahlung-haram", "RatenzahlungHaram.tsx"),

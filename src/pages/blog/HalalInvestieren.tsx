@@ -553,7 +553,7 @@ const HalalInvestieren = () => (
         <Fliesstext>
           <p>
             Mit einem Sparplan kauft dein Depot jeden Monat für einen festen Betrag. Ein Beispiel: {SPARRATE_BEISPIEL}&nbsp;€ im Monat sind nach einem Jahr {euro(jahresSumme)}. Bei
-            einem ETF mit {pz(beispielKosten)} kostet das {kostenBeispielJahr} im Jahr. So geht halal sparen ohne Sparbuch.
+            einem ETF mit {pz(beispielKosten)} kostet das {kostenBeispielJahr} im Jahr. So legst du Geld an, ohne ein Sparbuch zu brauchen.
           </p>
           {/* SEO106 (Linkplan): Schritt 4 heißt Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich.
               K-Korr4 (Prüfung 5, M1): Elias' freigegebener Wortlaut statt „Welches Depot … siehst du im …“ (Nie: CTA „Welches Depot hat deine Halal ETFs ohne Zinsen?“, SEO28). */}

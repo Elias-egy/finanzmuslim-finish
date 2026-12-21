@@ -198,12 +198,12 @@ const DEPOT_FREI_ALLE = drei.every((d) => d.anbieter.werte.depotgebuehr === "0�
 
 /**
  * Kurzform für die Tabellenzelle, nur solange zinsHinweis für diese Ampelfarbe einen Satz hat (REPO zinsHinweise.ts): sbroker „Dein
- * Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Das KontoPlus ist ein eigenes Konto: Beantrage es nicht.“; smartbroker „Zinsen gibt
+ * Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Zinsen gibt es nur auf dem Tagesgeldkonto KontoPlus: Zahl dort nichts ein.“; smartbroker „Zinsen gibt
  * es nur auf dem Zinskonto, das du eigens eröffnen müsstest. Eröffne es nicht.“; flatex „Dein Guthaben auf dem Cash-Konto hat 0 % Zinsen.
  * Du musst nichts einstellen.“ Der Kredit kommt aus kreditKurz („Kredit ab Start dabei. Lehne ihn in Textform ab.“).
  */
 const ZINSEN: Record<string, string> = {
-  "s-broker-direkt-depot": "Verrechnungskonto mit 0 %, KontoPlus nicht beantragen",
+  "s-broker-direkt-depot": "Verrechnungskonto mit 0 %, KontoPlus leer lassen",
   "smartbroker-plus-depot": "Zinsen nur auf eigenem Zinskonto, das nicht eröffnen",
   "flatex-depot": "Cash-Konto mit 0 %",
 };

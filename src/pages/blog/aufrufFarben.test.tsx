@@ -6,11 +6,15 @@ import { FLAECHE_JE_FORM } from "@/components/blog/bestenlisteBase44";
 import HalalEtf from "./HalalEtf";
 import HalalInvestieren from "./HalalInvestieren";
 import KtBankHalal from "./KtBankHalal";
+import RevolutHalal from "./RevolutHalal";
+import N26Halal from "./N26Halal";
 import SBrokerVsTradeRepublic from "./SBrokerVsTradeRepublic";
 import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
 import TradeRepublicHalal from "./TradeRepublicHalal";
+import VermoegenswirksameLeistungenHalal from "./VermoegenswirksameLeistungenHalal";
 import IslamischeBankDeutschland from "./IslamischeBankDeutschland";
 import NorisbankErfahrungen from "./NorisbankErfahrungen";
+import SBrokerErfahrungen from "./SBrokerErfahrungen";
 import TradersPlaceErfahrungen from "./TradersPlaceErfahrungen";
 import Goldsparplan from "./Goldsparplan";
 import HalalAktien from "./HalalAktien";
@@ -29,8 +33,14 @@ const SEITEN: [string, string, ComponentType][] = [
   // SEO106 B4a: Bank-Seite und KT-Bank-Seite statt Bestes Bankkonto und der vier Alternativen-Seiten (nie live, weggefallen).
   ["/blog/islamische-bank-deutschland", "Islamische Bank Deutschland", IslamischeBankDeutschland],
   ["/blog/kt-bank-erfahrungen", "KT Bank Erfahrungen", KtBankHalal],
+  ["/blog/revolut-halal", "Revolut halal", RevolutHalal],
+  ["/blog/n26-halal", "N26 halal", N26Halal],
   // SEO107 E3: vier neue Beiträge der Nacht mit den drei Blöcken (Zakat und Spenden haben keinen Depot-Aufruf).
   ["/blog/norisbank-erfahrungen", "Norisbank Erfahrungen", NorisbankErfahrungen],
+  // GS1 (13.12.2026): S Broker Erfahrungen.
+  ["/blog/s-broker-erfahrungen", "S Broker Erfahrungen", SBrokerErfahrungen],
+  // GS2 Nr. 7 (14.12.2026): Vermögenswirksame Leistungen halal (Selbsttest, Top 3, Schluss).
+  ["/blog/vermoegenswirksame-leistungen-halal", "Vermögenswirksame Leistungen halal", VermoegenswirksameLeistungenHalal],
   ["/blog/traders-place-erfahrungen", "Traders Place Erfahrungen", TradersPlaceErfahrungen],
   ["/blog/goldsparplan", "Goldsparplan", Goldsparplan],
   ["/blog/halal-aktien", "Halal Aktien", HalalAktien],

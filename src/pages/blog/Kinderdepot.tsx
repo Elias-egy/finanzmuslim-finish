@@ -7,6 +7,7 @@ import {
   Base44Inhalt,
   Base44Kopf,
   Base44Link,
+  Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
   Base44Titelbild,
@@ -34,7 +35,10 @@ const QUELLEN_LISTE = quellenVon("kinderdepot");
  * Nur Depots aus unserem Vergleich, deren Kinderdepot auf der Seite des Anbieters steht (gelesen per curl am 08.12.2026, Seitentext im Vault
  * data/seo/seo117/writer/belege/ und data/seo/seo117/r5/belege/): flatex, Scalable Capital, Traders Place. Platz und Halal ETFs kommen aus dem Depot-Vergleich
  * (Depot des Anbieters), alles zum Kinderdepot aus KINDERDEPOTS unten, jede Zeile mit Fundstelle. Nicht belegt und darum nicht auf der Seite: S Broker, DKB,
- * comdirect, Consorsbank, Trade Republic; die Frühstart-Rente (noch kein beschlossenes Gesetz); was der Broker mit 18 umstellt.
+ * comdirect, Consorsbank, Trade Republic (Seite zum Kinderdepot bei Trade Republic nicht auffindbar, 13.12.2026); was der Broker mit 18 umstellt.
+ * Umbau GS1 Nr. 9 (13.12.2026): Frühstart-Rente als eigener Abschnitt, Gesetz seit 16.10.2026 beschlossen (BMF-FAQ „Fragen und Antworten zur Frühstartrente“, Stand der Seite 22.10.2026,
+ * per curl gelesen 13.12.2026, Text im Vault data/seo/seo119/bau/kinder-bmf-fruehstartrente-2026-12-13.txt). Halal-Einordnung der Frühstart-Rente selbst: keine Gelehrten-Aussage gefunden, darum nur
+ * die Bausteine des Vertrags (BMF) und die IIFA zu Anleihen (Beschluss 60, iifa-aifi.org/en/32428.html), zugeschrieben.
  * Grundfreibetrag aus § 32a Abs. 1 Satz 2 Nr. 1 EStG (gesetze-im-internet.de, gelesen 08.12.2026: „bis 12 348 Euro (Grundfreibetrag): 0“, ab Veranlagungszeitraum 2026).
  * flatex (financeAds, 30.11.2026): Risikohinweis an jedem Knopf zu flatex, Fußnote bei „0 €“ Depot, Kostenhinweis beim Sparplan, kein „am besten für“.
  */
@@ -165,8 +169,9 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Kinderdepot" },
   was: { id: "was-ist-ein-kinderdepot", text: "Was ist ein Kinderdepot?" },
   muslim: { id: "kinderdepot-als-muslim", text: "Kinderdepot als Muslim: Worauf achtest du?" },
+  fruehstart: { id: "fruehstart-rente-halal", text: "Frühstart-Rente: Ist sie halal?" },
   eroeffnen: { id: "kinderdepot-eroeffnen", text: "Wie eröffnest du ein Kinderdepot?" },
-  etf: { id: "welche-etf-fuer-kinderdepot", text: "Welche ETFs für ein Kinderdepot?" },
+  etf: { id: "welche-etf-fuer-kinderdepot", text: "ETF Sparplan für Kinder: Welche Halal ETFs?" },
   oder: { id: "kinderdepot-oder-eigenes-depot", text: "Kinderdepot oder eigenes Depot?" },
   steuer: { id: "kinderdepot-steuer", text: "Welche Steuern gelten beim Kinderdepot?" },
   achtzehn: { id: "kinderdepot-mit-18", text: "Was passiert mit dem Kinderdepot, wenn dein Kind 18 wird?" },
@@ -184,6 +189,13 @@ const scalable = MIT_KINDERDEPOT.find((x) => x.a.id === "scalable-capital-free-b
 
 /** § 1642 BGB, gelesen per curl am 09.12.2026 (Vault data/seo/seo118/r11a/bgb-1642.html). */
 export const BGB_1642 = "https://www.gesetze-im-internet.de/bgb/__1642.html";
+/** § 1626 BGB, gelesen per curl am 09.12.2026. */
+export const BGB_1626 = "https://www.gesetze-im-internet.de/bgb/__1626.html";
+/** Fragen und Antworten des Bundesfinanzministeriums zur Frühstartrente (Stand der Seite 22.10.2026, gelesen am 13.12.2026). */
+export const BMF_FRUEHSTART = "https://www.bundesfinanzministerium.de/Content/DE/FAQ/fruehstart-rente.html";
+/** Internationale Islamische Fiqh-Akademie, Beschluss 60 (11/6) zu Anleihen. */
+export const IIFA_ANLEIHEN = "https://iifa-aifi.org/en/32428.html";
+const FRUEHSTART_PFAD = "/blog/altersvorsorge-halal";
 
 const FRAGEN: Frage[] = [
   /*
@@ -201,7 +213,13 @@ const FRAGEN: Frage[] = [
   {
     frage: "Wem gehört das Geld im Kinderdepot?",
     antwort: [
-      "Das Geld gehört deinem Kind, du verwaltest es als Elternteil bis zum 18. Geburtstag. Zur elterlichen Sorge gehört nach § 1626 BGB auch die Sorge für das Vermögen des Kindes.",
+      <>
+        Das Geld gehört deinem Kind, du verwaltest es als Elternteil bis zum 18. Geburtstag. Zur elterlichen Sorge gehört nach{" "}
+        <a href={BGB_1626} target="_blank" rel="noopener noreferrer">
+          § 1626 BGB
+        </a>{" "}
+        auch die Sorge für das Vermögen des Kindes.
+      </>,
       <>
         Geld, das nicht für Ausgaben bereitliegen muss, legen die Eltern nach den Grundsätzen einer wirtschaftlichen Vermögensverwaltung an, so steht es in{" "}
         <a href={BGB_1642} target="_blank" rel="noopener noreferrer">
@@ -225,6 +243,29 @@ const FRAGEN: Frage[] = [
     frage: "Wie viele Kinderdepots kann ich eröffnen?",
     antwort: ["Bei flatex eins je Kind. Hast du mehrere Kinder, eröffnest du für jedes ein eigenes, eins nach dem anderen."],
   },
+  {
+    frage: "Bekommt mein Kind die Frühstart-Rente im Kinderdepot?",
+    antwort: [
+      <>
+        Nein. Ein bestehendes Kinderdepot kann sie nicht aufnehmen, sie geht nur in einen neuen Standarddepot-Vertrag ab 2027. Das steht beim{" "}
+        <a href={BMF_FRUEHSTART} target="_blank" rel="noopener noreferrer">
+          Bundesfinanzministerium
+        </a>
+        .
+      </>,
+    ],
+  },
+  ...(scalable
+    ? [
+        {
+          frage: "Wie läuft das Kinderdepot bei Scalable Capital?",
+          antwort: [
+            `Zuerst eröffnen alle Sorgeberechtigten ein Konto bei ${scalable.a.name}, dann legst du das Kinderdepot an. Das Verrechnungskonto hat ${scalable.k.zinsen.split(".")[0].replace("Verrechnungskonto ", "")}, die Sparplanausführung kostet 0 €.`,
+            "Tagesgeld und Festgeld eröffnest du nicht mit.",
+          ],
+        } as Frage,
+      ]
+    : []),
   {
     frage: "Ist ein Kinderdepot halal?",
     antwort: [`Für das Kinderdepot gilt dasselbe wie für dein Depot. ${DEPOT_HALAL_SATZ}`, `Bei ${reihe(NAMEN)} hat das Verrechnungskonto 0 % Zinsen.`],
@@ -287,7 +328,8 @@ const graph = () => ({
  * Warum der Knopf zu diesem Depot führt (Elias SEO118-09: Platz 1 direkt nur mit Begründung). Der Knopf führt zum ersten Depot mit belegtem Kinderdepot (nicht zu Platz 1 des
  * Vergleichs, S Broker hat kein belegtes Kinderdepot), darum steht hier nicht PLATZ_EINS_GRUND_DEPOT, sondern der Grund aus den Daten dieser Seite.
  */
-export const SCHLUSS_GRUND = `Von den ${N} Kinderdepots ohne Zinsen in meinem Vergleich für Muslime liegt ${EINS.name} vorn. Das Verrechnungskonto zahlt 0 % Zinsen, und du kaufst ${etfPhrase(EINS)} Halal ETFs und Fonds.`;
+/* GS2 (14.12.2026): Prüfer-Fund, flatex untersagt „liegt vorn“ (financeAds 30.11.2026, flatex-compliance/LIESMICH.md Z. 11). */
+export const SCHLUSS_GRUND = `Unter den ${N} Kinderdepots ohne Zinsen in meinem Vergleich für Muslime steht ${EINS.name} im Depot-Vergleich auf Platz ${EINS_PLATZ} von ${depotAnzahl}. Das Verrechnungskonto zahlt 0 % Zinsen, und du kaufst ${etfPhrase(EINS)} Halal ETFs und Fonds.`;
 
 const SCHLUSS = {
   titel: `Kinderdepot ohne Zinsen: ${EINS.name}, Platz ${EINS_PLATZ} unter ${depotAnzahl} Depots`,
@@ -375,6 +417,9 @@ const Kinderdepot = () => (
             <li>
               <strong>Mit 18:</strong> Dann entscheidet dein Kind selbst über sein Depot.
             </li>
+            <li>
+              <strong>Frühstart-Rente:</strong> Die 10 € im Monat vom Staat gehen nicht ins Kinderdepot, sondern in einen eigenen Vertrag. <a href={`#${H.fruehstart.id}`}>So passt sie dazu</a>.
+            </li>
           </ul>
         </Fliesstext>
         <div className={TABELLE_KLASSE} data-liste="kinderdepot-vergleich">
@@ -391,6 +436,13 @@ const Kinderdepot = () => (
           />
         </div>
       </section>
+
+      <Base44SatzAufruf
+        frage={`Welches Kinderdepot ohne Zinsen passt zu deinem Kind? ${depotAnzahl} Depots im Vergleich:`}
+        linkText={ANKER_VERGLEICH[DEPOT]}
+        ziel={DEPOT}
+        stelle="text-vorn"
+      />
 
       <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
@@ -418,6 +470,45 @@ const Kinderdepot = () => (
           )}
           <p>
             Warum Zinsen für dich ein Thema sind, steht in <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.fruehstart.id}>{H.fruehstart.text}</H2>
+        <Fliesstext>
+          <p data-antwort-fruehstart="">
+            Die Frühstart-Rente zahlt der Staat ab 2027 für jedes Kind von 6 bis 18 Jahren: 10 € im Monat in einen Standarddepot-Vertrag. Ob sie für dich passt, hängt an den zwei
+            Fonds, die der Anbieter in diesen Vertrag legt.
+          </p>
+          <ul data-liste="fruehstart-rente">
+            <li>
+              <strong>Seit wann:</strong> Der Bundestag hat das Gesetz am 16. Oktober 2026 beschlossen. Es startet am 1. Januar 2027 mit den Jahrgängen 2020 und 2021.
+            </li>
+            <li>
+              <strong>Dein Kinderdepot reicht nicht:</strong> Du brauchst einen neuen Vertrag. Ein bestehendes Kinderdepot kann die Zahlung nicht aufnehmen.
+            </li>
+            <li>
+              <strong>Zwei Fonds:</strong> Einer legt vorsichtig an, einer mit mehr Risiko. Du darfst bis zu 100 % in den Fonds mit mehr Risiko legen.
+            </li>
+            <li>
+              <strong>Bis 65 gebunden:</strong> Die Förderung und ihre Erträge kommen nicht vor dem 65. Geburtstag heraus. Dein Kinderdepot bleibt jederzeit frei.
+            </li>
+          </ul>
+          <p>Welche Fonds es sind, legt der Anbieter fest. Das Bundesfinanzministerium nennt Aktien- oder Anleihenfonds und entsprechende ETFs, Einzelaktien gibt es nicht.</p>
+          <p>
+            Die Internationale Islamische Fiqh-Akademie nennt verzinste Anleihen in{" "}
+            <a href={IIFA_ANLEIHEN} target="_blank" rel="noopener noreferrer">
+              Beschluss 60
+            </a>{" "}
+            verboten. Frag den Anbieter vor dem Vertrag, was im vorsichtigen Fonds steckt, und besprich es mit deinem Gelehrten.
+          </p>
+          <p>
+            Die Zahlen des Staates stehen in den{" "}
+            <a href={BMF_FRUEHSTART} target="_blank" rel="noopener noreferrer">
+              Fragen und Antworten des Bundesfinanzministeriums
+            </a>
+            . Welche Depots 2027 einen Vertrag anbieten, steht in <TL to={FRUEHSTART_PFAD}>Altersvorsorge halal</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -8,9 +8,13 @@ import VergleichEdelmetalle from "./VergleichEdelmetalle";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
+import RevolutHalal from "./blog/RevolutHalal";
+import N26Halal from "./blog/N26Halal";
+import VermoegenswirksameLeistungenHalal from "./blog/VermoegenswirksameLeistungenHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
+import SBrokerErfahrungen from "./blog/SBrokerErfahrungen";
 import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
 import {
@@ -126,6 +130,30 @@ const FRAGE_SEITEN: Seite[] = [
     kern: ["KT Bank", "Zins"],
     fragen: ["Ist die KT Bank halal?"],
   },
+  // GS1 Nr. 4 (13.12.2026): Revolut halal, Antwort im ersten Absatz, Frage steht wörtlich als H3 der FAQ.
+  {
+    name: "Revolut halal",
+    Seite: RevolutHalal,
+    pfad: "/blog/revolut-halal",
+    kern: ["Revolut", "Zinsen"],
+    fragen: ["Ist Revolut halal?"],
+  },
+  // GS1 Nr. 5 (13.12.2026): N26 halal, Antwort im ersten Absatz, Frage steht wörtlich als H3 der FAQ.
+  {
+    name: "N26 halal",
+    Seite: N26Halal,
+    pfad: "/blog/n26-halal",
+    kern: ["N26", "Zinsen"],
+    fragen: ["Ist N26 halal?"],
+  },
+  // GS2 Nr. 7 (14.12.2026): Vermögenswirksame Leistungen halal, Frage steht wörtlich als H3 der FAQ.
+  {
+    name: "Vermögenswirksame Leistungen halal",
+    Seite: VermoegenswirksameLeistungenHalal,
+    pfad: "/blog/vermoegenswirksame-leistungen-halal",
+    kern: ["vermögenswirksame Leistungen halal sind", "Zinsen"],
+    fragen: ["Sind vermögenswirksame Leistungen halal?", "Wo kann ich vermögenswirksame Leistungen anlegen?"],
+  },
   // SEO107 E3: Erfahrungsseiten der Nacht (Bau-Helfer N1), Frage steht wörtlich als H2.
   {
     name: "Norisbank Erfahrungen",
@@ -133,6 +161,14 @@ const FRAGE_SEITEN: Seite[] = [
     pfad: "/blog/norisbank-erfahrungen",
     kern: ["Norisbank", "Zins"],
     fragen: ["Ist die Norisbank für Muslime geeignet?"],
+  },
+  // GS1 (13.12.2026): S Broker Erfahrungen.
+  {
+    name: "S Broker Erfahrungen",
+    Seite: SBrokerErfahrungen,
+    pfad: "/blog/s-broker-erfahrungen",
+    kern: ["S Broker", "Halal ETFs"],
+    fragen: ["Wo entstehen beim S Broker Zinsen und was wählst du ab?"],
   },
   {
     name: "Traders Place Erfahrungen",

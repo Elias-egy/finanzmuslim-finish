@@ -235,6 +235,8 @@ export const RUBRIK_JE_BEITRAG: Record<string, { rubrik: string; ziel?: string }
   "/blog/s-broker-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },
   "/blog/islamische-bank-deutschland": { rubrik: "Girokonto", ziel: "/vergleich/girokonto" },
   "/blog/kt-bank-erfahrungen": { rubrik: "Girokonto", ziel: "/vergleich/girokonto" },
+  "/blog/revolut-halal": { rubrik: "Girokonto", ziel: "/vergleich/girokonto" },
+  "/blog/n26-halal": { rubrik: "Girokonto", ziel: "/vergleich/girokonto" },
 };
 
 /**

@@ -94,10 +94,15 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // SEO106 B4a: Bank-Seite und KT-Bank-Seite führen wie die Konto-Beiträge in den Check Bankkonto.
   "/blog/islamische-bank-deutschland": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   "/blog/kt-bank-erfahrungen": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // GS1 Nr. 4: Revolut halal führt wie die Konto-Beiträge in den Check Bankkonto.
+  "/blog/revolut-halal": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // GS1 Nr. 5: N26 halal führt wie die Konto-Beiträge in den Check Bankkonto.
+  "/blog/n26-halal": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
   // VG23-09: Geschäftskonto-Beitrag öffnet die Geschäftskonto-Runde mit der Herkunft „blog“.
   [GESCHAEFT_BLOG_PFAD]: { ziel: geschaeftCheckLink("blog"), text: KOPF_AUFRUF, ohneZum: true },
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
+  "/blog/halal-sparen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
   "/blog/kreditkarte-halal": KOPF_KONTO,
 };

@@ -287,7 +287,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const zeile = (n: number) => [...abschnitt.querySelectorAll(`tbody tr:nth-child(${n}) td`)].map((td) => (td.textContent ?? "").replace(/\u00a0/g, " "));
     expect(zeile(1)).toEqual([`${rang(SB)} von 69`, `${rang(TR)} von 69`, `${rang(SM)} von 69`]);
     expect(zeile(2)).toEqual(["11 von 12 Halal ETFs, unsere Nr. 1", "nur, wenn du die App hast", `8 von 12 Halal ETFs, Platz ${rang(SM)}`]);
-    expect(zeile(3)).toEqual(["ja, KontoPlus nicht beantragen", "ja, Zinsfunktion aus lassen", "ja, Zinskonto nicht eröffnen"]);
+    expect(zeile(3)).toEqual(["ja, KontoPlus leer lassen", "ja, Zinsfunktion aus lassen", "ja, Zinskonto nicht eröffnen"]);
     expect(zeile(4)).toEqual([von(SB, "halalEtfsFonds"), von(TR, "halalEtfsFonds"), von(SM, "halalEtfsFonds")]);
     expect(zeile(5)).toEqual(["0,95 €", "1 €", "1 €, ab 500 €: 0 €"]);
     expect(zeile(6)).toEqual(["ab 5 €", "ab 1 €", "ab 1 €"]);
@@ -354,7 +354,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const t = (merkmale.textContent ?? "").replace(/ /g, " ");
     expect(t).toContain(ZINS_RIBA);
     expect(t).toContain("Smartbroker+: Zinsen gibt es nur auf dem Zinskonto, das du eigens eröffnen müsstest. Eröffne es nicht.");
-    expect(t).toContain("S Broker: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Das KontoPlus ist ein eigenes Konto: Beantrage es nicht.");
+    expect(t).toContain("S Broker: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Zinsen gibt es nur auf dem Tagesgeldkonto KontoPlus: Zahl dort nichts ein.");
     expect(t).toContain("S Broker: 11 der 12 Halal ETFs und Fonds, nur der Invesco MSCI ACWI Islamic fehlt.");
     expect(t).toContain("Smartbroker+: 8 der 12. Es fehlen die vier Halal ETFs von HSBC.");
     expect(t).toMatch(/Trade Republic: 6, darunter der iShares MSCI World Islamic\. Es fehlen die vier Halal ETFs von HSBC, Comgest Growth Europe und der Franklin Shariah Technology Fund/);

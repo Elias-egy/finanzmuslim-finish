@@ -78,11 +78,18 @@ const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAl
 // SEO117 R5: zwei neue Seiten (Hauptwörter „depot eröffnen“ 2.400 und „kinderdepot“ 3.600).
 const DepotEroeffnen = lazy(() => import("./pages/blog/DepotEroeffnen.tsx"));
 const Kinderdepot = lazy(() => import("./pages/blog/Kinderdepot.tsx"));
+// GS1 Nr. 6 (13.12.2026): neue Seite „altersvorsorge halal“ (Muslim-Variante, Google-Familie; „altersvorsorgedepot“ 33.100 nur Nebenwort).
+const AltersvorsorgeHalal = lazy(() => import("./pages/blog/AltersvorsorgeHalal.tsx"));
+// GS2 Nr. 7 (14.12.2026): neue Seite „vermögenswirksame leistungen halal“ (Muslim-Variante, Ahrefs 0 bis 10; „vermögenswirksame leistungen“ 37.000 nur Nebenwort).
+const VermoegenswirksameLeistungenHalal = lazy(() => import("./pages/blog/VermoegenswirksameLeistungenHalal.tsx"));
 // SEO118 Runde 14 (09.12.2026, Elias SEO118-07: Freigabe nach Umsetzung, S Broker als Erstes): die zwei Versus-Seiten wieder eingehängt (vorher SEO106 B7 zurückgestellt).
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
+const SBrokerErfahrungen = lazy(() => import("./pages/blog/SBrokerErfahrungen.tsx"));
 const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
 const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
+const RevolutHalal = lazy(() => import("./pages/blog/RevolutHalal.tsx"));
+const N26Halal = lazy(() => import("./pages/blog/N26Halal.tsx"));
 // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht (Bau-Helfer N1 bis N3).
 const NorisbankErfahrungen = lazy(() => import("./pages/blog/NorisbankErfahrungen.tsx"));
 const TradersPlaceErfahrungen = lazy(() => import("./pages/blog/TradersPlaceErfahrungen.tsx"));
@@ -103,6 +110,7 @@ const Budgetrechner = lazy(() => import("./pages/Budgetrechner.tsx"));
 const Sparzielrechner = lazy(() => import("./pages/Sparzielrechner.tsx"));
 const RatenzahlungHaram = lazy(() => import("./pages/wissen/RatenzahlungHaram.tsx"));
 const IstBitcoinHalal = lazy(() => import("./pages/wissen/IstBitcoinHalal.tsx"));
+const HalalSparen = lazy(() => import("./pages/wissen/HalalSparen.tsx"));
 const AutoKaufenOhneZinsen = lazy(() => import("./pages/wissen/AutoKaufenOhneZinsen.tsx"));
 const KreditkarteHalal = lazy(() => import("./pages/wissen/KreditkarteHalal.tsx"));
 const DispoUndSchulden = lazy(() => import("./pages/wissen/DispoUndSchulden.tsx"));
@@ -219,6 +227,10 @@ const App = () => (
             <Route path="/blog/islamische-bank-deutschland" element={<IslamischeBankDeutschland />} />
             <Route path="/blog/kt-bank-erfahrungen" element={<KtBankHalal />} />
             <Route path="/blog/norisbank-erfahrungen" element={<NorisbankErfahrungen />} />
+            {/* GS1 Nr. 4 (13.12.2026): „revolut halal“ zieht von der Karte revolut-alternative auf diese Seite um (D36). */}
+            <Route path="/blog/revolut-halal" element={<RevolutHalal />} />
+            {/* GS1 Nr. 5 (13.12.2026): „n26 halal“ zieht von der Karte n26-alternative auf diese Seite um (D36). */}
+            <Route path="/blog/n26-halal" element={<N26Halal />} />
             <Route path="/blog/traders-place-erfahrungen" element={<TradersPlaceErfahrungen />} />
             <Route path="/blog/zakat" element={<Zakat />} />
             <Route path="/blog/spenden-im-islam" element={<SpendenImIslam />} />
@@ -228,9 +240,12 @@ const App = () => (
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
             <Route path="/blog/depot-eroeffnen" element={<DepotEroeffnen />} />
             <Route path="/blog/kinderdepot" element={<Kinderdepot />} />
+            <Route path="/blog/altersvorsorge-halal" element={<AltersvorsorgeHalal />} />
+            <Route path="/blog/vermoegenswirksame-leistungen-halal" element={<VermoegenswirksameLeistungenHalal />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
+            <Route path="/blog/s-broker-erfahrungen" element={<SBrokerErfahrungen />} />
             <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
@@ -293,6 +308,7 @@ const App = () => (
             <Route path="/blog/halal-gold-kaufen" element={<HalalGoldKaufen />} />
             <Route path="/blog/ist-leasing-haram" element={<IstLeasingHaram />} />
             <Route path="/blog/girokonto-ohne-zinsen" element={<GirokontoOhneZinsen />} />
+            <Route path="/blog/halal-sparen" element={<HalalSparen />} />
             <Route path="/blog/sind-versicherungen-haram" element={<IstVersicherungHaram />} />
             <Route path="/blog/ist-versicherung-haram" element={<AlteAdresse />} />
             <Route path="/blog/sind-aktien-haram" element={<SindAktienHalal />} />
