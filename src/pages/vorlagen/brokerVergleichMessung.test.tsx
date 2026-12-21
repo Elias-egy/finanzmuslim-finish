@@ -47,7 +47,8 @@ describe("Broker-Freebie: Seite und Messung", () => {
 
   it("führt mit dem Vergleich ein und gibt am Ende die freie Wahl: die ersten drei Depots in der Reihenfolge des Depot-Vergleichs, mit oder ohne Partnerweg (GB1, VG23; seit 07.12.2026 nach Formel)", () => {
     const { container } = zeige();
-    expect(container.querySelector("[data-broker-versprechen] a")).toBeNull();
+    // VG27: Oben steht nur die Länderwahl (Elias VG26-01), kein Anbieter-Knopf.
+    expect([...container.querySelectorAll("[data-broker-versprechen] a")].filter((a) => !a.closest('nav[aria-label="Land wählen"]'))).toEqual([]);
     const wahl = container.querySelector("[data-broker-wahl]")!;
     const karten = [...wahl.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
     // Regel 20 (07.12.2026): Die Reihenfolge ist die der Formel, nicht fest, und der Partnerlink zählt nicht: Platz 1 bis 3 der Formel, auch ohne Partnerweg.

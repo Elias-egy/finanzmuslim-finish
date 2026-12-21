@@ -16,10 +16,10 @@ describe("Schlanke Freigabe gleich den Länderlisten (VG21)", () => {
       expect(landHatFreigegebenesSchlank(land)).toBe(landHatFreigegebenes(land));
     }
   });
-  it("freigegebeneLaender stimmt mit der Tabelle überein, die Schweiz ist nirgends dabei", () => {
+  it("freigegebeneLaender stimmt mit der Tabelle überein, die Schweiz nur bei Girokonto und Depot (VW6)", () => {
     for (const pfad of LAND_VERGLEICH_PFADE) {
       expect(LAND_LISTE.filter((l) => landFreigegebenSchlank(l, pfad))).toEqual(freigegebeneLaender(pfad));
-      expect(landFreigegebenSchlank("ch", pfad)).toBe(false);
+      expect(landFreigegebenSchlank("ch", pfad)).toBe(pfad === "/vergleich/girokonto" || pfad === "/vergleich/depot");
     }
   });
   it("hatLandVersionSchlank gleich hatLandVersion", () => {

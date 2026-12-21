@@ -7,6 +7,7 @@ import AnbieterLogo from "@/components/AnbieterLogo";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import eliasAutor from "@/assets/elias-autor.webp";
+import { LandWahl } from "@/components/land/LandWahl";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BONUS_KONTEN, BBBANK_PRAEMIE, GIRO_BONUS_FASSUNG, GIRO_BONUS_SRC, GIRO_BONUS_STAND, euro, type BonusKonto } from "@/data/girokontoBonus";
 import { findStartPartner } from "@/data/investmentStart";
@@ -146,15 +147,18 @@ const GirokontoBonus = () => {
       />
       <main className="bg-background" data-vorlage="girokonto-bonus" data-fassung={GIRO_BONUS_FASSUNG}>
         <div className="mx-auto w-full max-w-[640px] px-5 pb-20 pt-8 md:pt-12">
-          {/* 1. Vertrauen und Versprechen, noch kein Knopf */}
+          {/* 1. Vertrauen und Versprechen, noch kein Knopf; oben rechts die Länderwahl (VG27, Elias VG26-01: „oben rechts, wie auf meiner Hauptseite“) */}
           <header data-gb-versprechen>
-            <div className="flex items-center gap-3">
-              <img src={eliasAutor} alt="Elias El-Gendy" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
-              <p className="text-[15px] leading-tight text-foreground">
-                <b>Elias El-Gendy</b>
-                <br />
-                {KONTEN_VERGLICHEN} Konten verglichen
-              </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <img src={eliasAutor} alt="Elias El-Gendy" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+                <p className="text-[15px] leading-tight text-foreground">
+                  <b>Elias El-Gendy</b>
+                  <br />
+                  {KONTEN_VERGLICHEN} Konten verglichen
+                </p>
+              </div>
+              <LandWahl />
             </div>
             <h1 className="mt-6 text-[34px] font-extrabold leading-[1.1] tracking-tight text-foreground md:text-[42px]">
               Meine Top 3 Girokonten für Muslime

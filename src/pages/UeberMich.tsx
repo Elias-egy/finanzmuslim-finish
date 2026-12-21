@@ -186,7 +186,7 @@ const UeberMich = () => (
             "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
             "Abgeschlossen im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
           ],
-          ["Reichweite", "Über 22.000 Follower auf Instagram (@finanz.muslim)"],
+          ["Reichweite", "Über 24.000 Follower auf Instagram (@finanz.muslim)"],
           ["Verglichene Depots", String(ANZAHL_DEPOTS)],
           ["Verglichene Girokonten", String(ANZAHL_KONTEN)],
           ["Geprüfte Krypto-Börsen", String(ANZAHL_KRYPTO)],

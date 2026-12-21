@@ -150,8 +150,10 @@ describe("Alte Adresse /check/geschaeftskonto", () => {
     });
     expect(screen.getByTestId("ort").textContent).toBe(nach);
     expect(frage()).toBe("Was für ein Geschäft hast du?");
+    // VW6D: Bei „Bargeld ja“ ist das Match seit 16.12.2026 ein Konto ohne Partnerlink; die Kennung prüft der Weg zu einem Partnerkonto.
     await tippe("Gewerbe");
-    await tippe("Ja, regelmäßig");
+    await tippe("Selten oder nie");
+    await tippe("Im Monat nichts zahlen");
     await ladeFertig();
     expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`\\?src=${kennung}[a-z]{2}$`));
     if (kennung !== "fghp" && kennung !== "fgko" && kennung !== "fgme") {

@@ -69,6 +69,8 @@ export const START_LINKS = {
   "dkb-girokonto-at": "https://c.neqty.net/trck/eclick/feb975586e10c141da8e0aeeaa31d39b?subid={SUBID}",
   "n26-at": "https://c.neqty.net/trck/eclick/d7289e91a9dbd189e0a93aec40d8ebb5?subid={SUBID}",
   "n26-ch": "https://c.neqty.net/trck/eclick/d7289e91a9dbd189985686b44f975c49?subid={SUBID}",
+  // VG28: DEGIRO Schweiz, Partnervertrag (DE+CH, 50 € je Registrierung) noch nicht unterschrieben, darum noch kein Link; die Startseite bleibt über zurueckgestellt.ts aus. Link hier eintragen, dann die Zeile dort löschen.
+  "degiro-ch": "",
   "smartbroker-at": "https://www.financeads.net/tc.php?t=87591C296855636T",
   "easybank-depot-at": "https://www.financeads.net/tc.php?t=87591C338104034T",
   "easybank-girokonto-at": "https://www.financeads.net/tc.php?t=87591C338111906T",

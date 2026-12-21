@@ -19,6 +19,15 @@ describe("Weiche zum Land (VG21)", () => {
       expect(landZiel(p, "at"), p).toBeNull();
     }
   });
+  // VG27 (Elias VG26-01 „wenn du auf Österreich klickst, ein neues Freebie erscheint“, VG19-05 „Österreicher sofort erkennen“).
+  it("Österreich: die Freebies KONTO und BROKER gehen still in ihre Österreich-Fassung, die Schweiz nie, andere Freebies bleiben", () => {
+    expect(landZiel("/vorlagen/girokonto-bonus", "at")).toBe("/at/vorlagen/girokonto-bonus");
+    expect(landZiel("/vorlagen/broker-vergleich/", "at")).toBe("/at/vorlagen/broker-vergleich");
+    expect(landZiel("/vorlagen/girokonto-bonus", "ch")).toBeNull();
+    expect(landZiel("/vorlagen/girokonto-bonus", "de")).toBeNull();
+    expect(landZiel("/at/vorlagen/broker-vergleich", "at")).toBeNull();
+    expect(landZiel("/vorlagen/geschaeftskonto-vergleich", "at")).toBeNull();
+  });
   it("deutsche /out-Links der Vergleiche gehen in den Vergleich des Landes", () => {
     expect(landZiel("/out/norisbank", "at")).toBe("/at/vergleich/girokonto");
     expect(landZiel("/out/scalable", "at")).toBe("/at/vergleich/depot");
@@ -35,7 +44,11 @@ describe("Weiche zum Land (VG21)", () => {
     expect(landZiel("/out/bunq", "at", "/check/geschaeftskonto")).toBeNull();
     expect(landZiel("/out/bunq", "at", "/vergleich/girokonto")).toBe("/at/vergleich/girokonto");
   });
-  it("nie in die Schweiz, solange sie Entwurf ist", () => {
-    for (const p of ["/vergleich/depot", "/vergleich/girokonto", "/vergleiche", "/out/norisbank", "/out/kraken"]) expect(landZiel(p, "ch"), p).toBeNull();
+  it("Schweiz (VW6, Elias 16.12.2026): Depot, Girokonto und Übersicht gehen in die Schweiz-Fassung, alles ohne fertige Liste bleibt deutsch", () => {
+    expect(landZiel("/vergleich/depot", "ch")).toBe("/ch/vergleich/depot");
+    expect(landZiel("/vergleich/girokonto", "ch")).toBe("/ch/vergleich/girokonto");
+    expect(landZiel("/vergleiche", "ch")).toBe("/ch/vergleiche");
+    expect(landZiel("/out/norisbank", "ch")).toBe("/ch/vergleich/girokonto");
+    for (const p of ["/vergleich/krypto", "/vergleich/edelmetalle", "/vergleich/etf-sparplan", "/out/kraken", "/", "/links"]) expect(landZiel(p, "ch"), p).toBeNull();
   });
 });

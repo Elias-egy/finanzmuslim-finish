@@ -3086,6 +3086,63 @@ export const startPartner: StartPartner[] = [
       },
     ],
   },
+  /* VG28: DEGIRO Schweiz, vorbereitet und aus (Partnervertrag noch nicht unterschrieben, Kurzname in zurueckgestellt.ts, Link leer in startLinks.ts).
+     Texte nur aus den belegten Angaben von degiro-depot-ch in src/data/land/schweiz.ts: kein Zins auf nicht investiertes Bargeld und Konto-Typ Basic ohne Margin
+     (Mail von flatexDEGIRO Affiliates vom 02.12.2026), 9 von 10 Halal-ETFs bestätigt, iShares USD Sukuk, Depotgebühr 0 CHF, Order an der SIX 6 CHF.
+     Gold steht nicht drin: der Royal Mint Gold-ETC ist für Schweizer DEGIRO-Konten nicht verfügbar. Pflichthinweise des DEGIRO-Vertrags stehen im Text der Seite. */
+  {
+    kurzname: "degiro-ch",
+    anbieter: "DEGIRO",
+    kurz: "DEGIRO",
+    domain: "degiro.ch",
+    markenfarbe: "#0088CC",
+    art: "depot",
+    pfad: "/dein-investmentstart/degiro-ch",
+    link: START_LINKS["degiro-ch"],
+    pflichthinweis: "Anzeige. Anlegen birgt Verlustrisiken. Dies ist keine Anlageberatung.",
+    titel: ["In 10 Minuten steht", "dein Depot."],
+    knopf: "Bei DEGIRO eröffnen →",
+    videoHinweis: true,
+    chips: ["0 CHF Depotgebühr", "Börsen in CH, EU und USA", "Kein Kredit ab Start", "Halal-ETFs und Sukuk"],
+    fakten: [
+      {
+        titel: "Kein Zins auf dein Bargeld",
+        text: "DEGIRO zahlt keine Zinsen auf nicht investiertes Bargeld im Geldkonto. Das hat DEGIRO am 02.12.2026 auch schriftlich bestätigt.",
+      },
+      {
+        titel: "Kein Kredit ab Start",
+        text: "Neue Kunden eröffnen das Konto vom Typ Basic, das keinen Margin-Handel erlaubt. Einen Wertpapierkredit gibt es erst, wenn du ihn selbst aktivierst.",
+      },
+      {
+        titel: "Halal-Anlagen für die Schweiz",
+        text: "Von den 10 Halal-ETFs in unserem Vergleich sind 9 bei DEGIRO Schweiz bestätigt. Dazu kannst du den iShares USD Sukuk UCITS ETF kaufen.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein DEGIRO-Depot", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Keinen Wertpapierkredit aktivieren.",
+        text: "Du kannst ihn später in deinem Konto freischalten. Lass ihn aus, dein Depot funktioniert ohne.",
+      },
+      derivate,
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Was kostet das Depot?",
+        a: "Die Depotgebühr liegt bei 0 CHF. Eine Order an der SIX Swiss Exchange kostet 5 CHF Provision plus 1 CHF Bearbeitung, zusammen 6 CHF.",
+      },
+      {
+        q: "Gilt das auch für Konten in der Schweiz?",
+        a: "Ja. Diese Seite zeigt nur Angaben, die DEGIRO für Schweizer Konten bestätigt hat, die Halal-ETFs stehen dort in der Liste von degiro.ch.",
+      },
+      {
+        q: "Warum zeigt das Video Scalable Capital?",
+        a: "Das Video zeigt die Einrichtung am Beispiel Scalable. Kontoeröffnung, Ausweis bestätigen, Geld einzahlen und erste Anlage wählen laufen bei DEGIRO genauso ab, nur die Menüs heißen anders.",
+      },
+      boerseFaq,
+    ],
+  },
   {
     kurzname: "finst-at",
     anbieter: "Finst",

@@ -135,6 +135,11 @@ export const SiteFooter = () => (
           <Link to="/at/vergleiche" className="underline underline-offset-2 hover:text-foreground">
             Vergleiche für Österreich
           </Link>
+          {/* VW6 (16.12.2026, Elias: „Da, wo es bis jetzt bei Österreich ist, einfach noch bei Schweiz hin“): derselbe Textlink für die Schweiz (Depot und Girokonto sind frei). */}
+          {" · "}
+          <Link to="/ch/vergleiche" className="underline underline-offset-2 hover:text-foreground">
+            Vergleiche für die Schweiz
+          </Link>
           {messungAktiv() && (
             <>
               {" · "}

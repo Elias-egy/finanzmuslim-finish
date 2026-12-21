@@ -32,6 +32,7 @@ describe("Guide-Leiste oben (VW1)", () => {
     "/at/vorlagen/girokonto-bonus",
     "/girokonto-guide",
     "/danke/girokonto-guide",
+    "/links",
   ])("fehlt auf %s", (pfad) => {
     zeige(pfad);
     expect(leiste()).toHaveLength(0);

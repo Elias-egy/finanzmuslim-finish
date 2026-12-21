@@ -4,8 +4,7 @@
  * Weiche, Kopf), liest hier statt in `@/data/land`, damit das Hauptpaket klein bleibt.
  *
  * Die Tabelle muss mit den Listen übereinstimmen: `freigabe.test.ts` rechnet sie gegen `landFreigegeben` nach und schlägt an,
- * sobald eine Liste fertig wird oder zurück in den Entwurf geht. Die Schweiz steht hier mit Absicht leer (Entwurf, Elias
- * VG19-04: nirgends hinführen).
+ * sobald eine Liste fertig wird oder zurück in den Entwurf geht. Die Schweiz hat seit VW6 (16.12.2026) Girokonto und Depot.
  */
 import type { Land } from "@/lib/land";
 import { ohneLandPraefix } from "@/lib/land";
@@ -22,6 +21,17 @@ export const LAND_VERGLEICH_PFADE: readonly string[] = [
 /** Fertige, öffentliche Vergleiche je Land (deutsche Grundadressen). */
 export const FREIGEGEBEN: Record<Exclude<Land, "de">, readonly string[]> = {
   at: LAND_VERGLEICH_PFADE,
+  /* VW6 (16.12.2026, Elias: „Schweiz online: Girokonto, Depot, ETF-Sparplan mit den vorhandenen Belegen aus schweiz.ts“): Girokonto und Depot
+     sind fertig. Der ETF-Sparplan der Schweiz hat in `schweiz.ts` keine Liste (leer), Krypto und Edelmetalle bleiben Entwurf. */
+  ch: ["/vergleich/depot", "/vergleich/girokonto"],
+};
+
+/**
+ * Freebies mit eigener Länderfassung (VG26/VG27, Elias VG26-01: „wenn du auf Österreich klickst, ein neues Freebie erscheint“; VG19-05
+ * „Österreicher sofort erkennen“). Deutsche Grundadressen; die Länderfassung liegt unter `/<land>` davor.
+ */
+export const FREEBIE_LAND: Record<Exclude<Land, "de">, readonly string[]> = {
+  at: ["/vorlagen/girokonto-bonus", "/vorlagen/broker-vergleich"],
   ch: [],
 };
 

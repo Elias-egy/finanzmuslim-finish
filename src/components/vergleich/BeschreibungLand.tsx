@@ -619,7 +619,9 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
   const a = liste.anbieter;
   const n = a.length;
   const oz = anzahlOhneZinsen(a);
-  const ohneRahmen = a.filter((x) => x.werte.keinDispoAbStart === "gut").length;
+  /* VG27-01 (Elias 06.12.2026): Kein Rahmen ab Start gilt bei Grün und Gelb; Grün heißt zusätzlich, dass der Anbieter belegt, dass das Konto nicht ins Minus gehen kann. */
+  const ohneRahmen = a.filter((x) => x.werte.keinDispoAbStart === "gut" || x.werte.keinDispoAbStart === "teils").length;
+  const keinMinus = a.filter((x) => x.werte.keinDispoAbStart === "gut").length;
   const karte = a.filter((x) => x.werte.karteOhneKredit === "gut").length;
   const gratis = namenVon(a.filter((x) => nullEuro(x.werte.kontofuehrung)));
   const mitBedingung = namenVon(a.filter((x) => nullEuroVorn(x.werte.kontofuehrung) && !nullEuro(x.werte.kontofuehrung)));
@@ -666,6 +668,10 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
           <RText>
             Bei {beiAllen(ohneRahmen, n, "Konten")} bekommst du ab Start keinen Überziehungsrahmen.
             {ohneRahmen < n ? " Bei den übrigen beantragst du keinen und lehnst ihn ab, wenn die Bank ihn anbietet." : ""}
+          </RText>
+          <RText>
+            Bei {beiAllen(keinMinus, n, "Konten")} belegt die Bank, dass dein Konto gar nicht ins Minus gehen kann. Bei den anderen räumt sie dir
+            keinen Rahmen ein, ein ungeplantes Minus ist aber möglich.
           </RText>
           <RH3>Karte ohne Kredit</RH3>
           <RText>

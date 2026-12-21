@@ -121,18 +121,18 @@ describe("Länderwahl: Roboter bekommen keine Adresse mit ?land= (SEO106)", () =
   });
 
   it("Besucher: der Eintrag Deutschland trägt ?land=de wie bisher (stille Erkennung bleibt ausgeschaltet)", () => {
-    expect(hrefs("/at/vergleich/depot")).toEqual(["/vergleich/depot?land=de", "/at/vergleich/depot"]);
+    expect(hrefs("/at/vergleich/depot")).toEqual(["/vergleich/depot?land=de", "/at/vergleich/depot", "/ch/vergleich/depot"]);
   });
 
   it("Googlebot, Prerender (HeadlessChrome) und Automation: keine Adresse mit ?land= in den Links, auch nicht auf der ?land=de-Kopie", () => {
     for (const ua of ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "Mozilla/5.0 HeadlessChrome/120.0 Safari/537.36"]) {
       vi.stubGlobal("navigator", { ...navigator, userAgent: ua, webdriver: false, languages: ["de-DE"], language: "de-DE" });
-      expect(hrefs("/at/vergleich/depot")).toEqual(["/vergleich/depot", "/at/vergleich/depot"]);
+      expect(hrefs("/at/vergleich/depot")).toEqual(["/vergleich/depot", "/at/vergleich/depot", "/ch/vergleich/depot"]);
       cleanup();
-      expect(hrefs("/vergleich/depot?land=de")).toEqual(["/vergleich/depot", "/at/vergleich/depot"]);
+      expect(hrefs("/vergleich/depot?land=de")).toEqual(["/vergleich/depot", "/at/vergleich/depot", "/ch/vergleich/depot"]);
       cleanup();
     }
     vi.stubGlobal("navigator", { ...navigator, userAgent: "Mozilla/5.0 Safari/604.1", webdriver: true, languages: ["de-DE"], language: "de-DE" });
-    expect(hrefs("/at/vergleich/depot")).toEqual(["/vergleich/depot", "/at/vergleich/depot"]);
+    expect(hrefs("/at/vergleich/depot")).toEqual(["/vergleich/depot", "/at/vergleich/depot", "/ch/vergleich/depot"]);
   });
 });

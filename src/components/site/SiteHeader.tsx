@@ -42,11 +42,12 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
 /** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 /** VK1 (Elias 05.12.2026: „Das Freebie. Keine Ablenkung … Wir wollen den Fokus rein auf die Konten machen.“): auf dem Konto-Freebie keine Guide-Leiste und kein goldener Knopf oben. */
-const KONTO_FREEBIE_PFAD = /^\/vorlagen\/girokonto-bonus\/?$/;
+const KONTO_FREEBIE_PFAD = /^(\/at)?\/vorlagen\/girokonto-bonus\/?$/;
 /** VW1 (Elias 06.12.2026: „Neuer Halal-Starter-Guide kann aus allen Freebies raus … oben keine Ablenkung geben. Nur natürlich der Header mit Finanzmuslim.“):
- *  auf jeder Freebie-Seite (Vorlagen, Pläne, Listen, Opt-in und Danke, auch mit Länderkürzel) entfällt die Guide-Leiste, es bleibt der normale Kopf. */
+ *  auf jeder Freebie-Seite (Vorlagen, Pläne, Listen, Opt-in und Danke, auch mit Länderkürzel) entfällt die Guide-Leiste, es bleibt der normale Kopf.
+ *  VW6 (16.12.2026): dieselbe Ausnahme für die Link-Seite der Instagram-Bio `/links` (das Layout zeichnet dort ohnehin keinen Kopf). */
 const FREEBIE_PFAD =
-  /^(\/[a-z]{2})?\/(vorlagen|gratis|danke|dein-plan|dein-portfolioplan|deine-boykottliste|dein-gold|dein-etf|dein-sukuk|girokonto-guide)(\/|$)/;
+  /^(\/[a-z]{2})?\/(vorlagen|gratis|danke|dein-plan|dein-portfolioplan|deine-boykottliste|dein-gold|dein-etf|dein-sukuk|girokonto-guide|links)(\/|$)/;
 
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
@@ -116,7 +117,7 @@ export const SiteHeader = () => {
   const beitragsKopf = pathname.startsWith("/blog/");
   const kopfZiel = KOPF_ZIEL[pathname] ?? KOPF_STANDARD;
   /* DACH1 Prüfung 2 (S-7): Der Check empfiehlt deutsche Angebote, darum fehlte der Knopf auf Länderseiten. VG21 (01.12.2026): Der Check kennt
-     jetzt Österreich (src/data/landCheck.ts, nur Anbieter für Wohnsitz in Österreich), der Knopf steht auf /at wieder; nur /ch (Entwurf) bleibt ohne. */
+     jetzt Österreich (src/data/landCheck.ts, nur Anbieter für Wohnsitz in Österreich), der Knopf steht auf /at wieder; seit VW6 (16.12.2026, Schweiz online) bleibt /ch ohne, der Check kennt die Schweiz nicht. */
   const landSeite = /^\/ch(\/|$)/.test(pathname);
   /* SEO89 (Elias SEO89-01: „die Leute, die Geschäftskonten wollen, nur das bekommen. Nur diesen Funnel.“): auf Geschäftskonto-Seiten
      führt „Match finden“ in den Geschäftskonto-Check, nie in den allgemeinen Check. */

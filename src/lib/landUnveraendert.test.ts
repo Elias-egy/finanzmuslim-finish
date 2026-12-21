@@ -10,6 +10,9 @@ import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ
  * `vergleicheLiveLaender.json` ist die Ausgabe von `rangfolge()` auf dem Stand origin/main (93cbf8ab, vor Methodik 2 und Release 2):
  * je Anbieter [id, Platz, Note, Halal-Teil, Kosten-Teil]. Österreich rechnet seit SEO117-02 (Elias, 08.12.2026) nach der Methodik Dezember wie Deutschland (Regel 23
  * aufgehoben, `opt.land = "at"`), ohne Trading 212; die Österreich-Werte der Datei sind der Stand live davor und stehen unten als Gegenüberstellung.
+ * Die drei Schweizer Einträge der Datei sind mit VG27 (Zweig vg26-at-freebies) bewusst neu aufgenommen: flatex ohne automatischen Kredit (03.12.2026), DEGIRO-Antworten (02.12.2026),
+ * Privatkonten nach Anbieterbeleg neu eingestuft (Kriterium „Kein Überzug möglich“), Zak, CIC und Bank Linth rot dazu, Cornèrtrader raus.
+ * VW6F (17.12.2026): Yuh zurück in Schweizer Girokonto und Depot, Zins auf dem Hauptkonto schriftlich belegt („Guthaben werden nicht verzinst.“); Aufnahme für ch depot und ch girokonto neu.
  */
 type Bild = Array<[string, number, number, number, number | null]>;
 type Aufnahme = Record<string, { gerankt: Bild; nichtBewertet: string[]; abgeraten: string[] }>;
@@ -46,8 +49,17 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
     expect(Object.keys(neu)).toEqual(Object.keys(alt));
   });
   for (const name of Object.keys(alt).filter((n) => n.startsWith("ch "))) {
-    it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live`, () => {
-      expect(neu[name]).toEqual(alt[name]);
+    it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02)`, () => {
+      /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“): Trading 212 ist auch in der Schweiz aus Depot und Edelmetallen raus. Die übrigen Anbieter behalten
+         Note, Halal-Teil und Kosten-Teil, nur die Plätze rücken nach (Reihenfolge gleich, Platz neu gezählt). */
+      // VW6-05 (Elias 16.12.2026): neon invest ist aus dem Schweizer Depot raus, belegt ohne Halal-ETF.
+      const raus = (id: string) => id.startsWith("trading-212") || id === "neon-invest-depot-ch";
+      const ohne = (a: Aufnahme[string]) => a.gerankt.filter((g) => !raus(g[0]));
+      const alter = ohne(alt[name]);
+      expect(neu[name].gerankt.map((g) => [g[0], g[2], g[3], g[4]])).toEqual(alter.map((g) => [g[0], g[2], g[3], g[4]]));
+      expect(neu[name].gerankt.map((g) => g[1])).toEqual(alter.length === alt[name].gerankt.length ? alter.map((g) => g[1]) : alter.map((_, i) => i + 1));
+      expect(neu[name].nichtBewertet).toEqual(alt[name].nichtBewertet.filter((i) => !raus(i)));
+      expect(neu[name].abgeraten).toEqual(alt[name].abgeraten.filter((i) => !raus(i)));
     });
   }
   it("Österreich Depot live (vor SEO117): Smartbroker+ 4,63 auf 1, Traders Place 4,39 auf 2", () => {
@@ -62,9 +74,9 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
 describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-02), ohne Trading 212", () => {
   const neu = jetzt();
   const ids = (name: string) => neu[name].gerankt.map((g) => g[0]);
-  it("Trading 212 steht in Depot, ETF-Sparplan und Edelmetalle Österreich nicht mehr, in der Schweiz bleibt es", () => {
+  it("Trading 212 steht in Depot, ETF-Sparplan und Edelmetalle Österreich nicht mehr und seit VW6-02 (Elias 16.12.2026) auch in der Schweiz nicht", () => {
     for (const p of ["depot", "etf-sparplan", "edelmetalle"]) expect(ids(`at /vergleich/${p}`).some((i) => i.startsWith("trading-212")), p).toBe(false);
-    expect(ids("ch /vergleich/depot").some((i) => i.startsWith("trading-212"))).toBe(true);
+    for (const p of ["depot", "edelmetalle"]) expect(ids(`ch /vergleich/${p}`).some((i) => i.startsWith("trading-212")), `ch ${p}`).toBe(false);
   });
   it("Depot Österreich: Reihenfolge ist Stufe, dann genaue Note, dann Name; Smartbroker+ vorn", () => {
     const g = neu["at /vergleich/depot"].gerankt;

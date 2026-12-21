@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { partnerLinks } from "@/data/partnerLinks";
 import { START_LINKS } from "@/data/startLinks";
 import { startPartner } from "@/data/investmentStart";
-import { kurznameZurueckgestellt } from "./zurueckgestellt";
+import { kurznameZurueckgestellt, idZurueckgestellt } from "./zurueckgestellt";
 import { landFreigegeben, landHatFreigegebenes, landVergleich, landSchluessel, hatLandVersion } from "./index";
 import { LAND_VERGLEICHE, landVonKurzname } from "./typen";
 import { OESTERREICH } from "./oesterreich";
@@ -177,21 +177,23 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     ...NEU_CH_DEPOT.map((id) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)),
   ];
 
-  it("zählt Einträge; Schweiz: seit VG20 ganz draußen (Elias 01.12.2026), alle Listen Entwurf", () => {
+  it("zählt Einträge; Schweiz: seit VW6 (Elias 16.12.2026) Girokonto und Depot öffentlich, der Rest Entwurf", () => {
     // VG21-03 (02.12.2026): 15 neue Konten (7 österreichische Banken, bunq, Revolut, Vivid), ohne Link.
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(25);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
-    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(20);
+    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(46);
     expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
     expect(SCHWEIZ.edelmetalle.anbieter).toHaveLength(2);
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
     expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
     expect(SCHWEIZ["etf-sparplan"].anbieter).toHaveLength(0);
-    expect(SCHWEIZ.girokonto.entwurf, "VG20: Schweiz ganz draußen (Elias 01.12.2026: „Schweiz an sich mal draußen lassen“)").toBe(true);
-    expect(landHatFreigegebenes("ch")).toBe(false);
-    expect(SCHWEIZ.depot.entwurf).toBe(true);
-    expect(OESTERREICH.girokonto.stand).toBe("02.12.2026");
-    for (const l of [SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
+    expect(SCHWEIZ.girokonto.entwurf, "VW6: Schweiz online (Elias 16.12.2026)").toBe(false);
+    expect(landHatFreigegebenes("ch")).toBe(true);
+    expect(SCHWEIZ.depot.entwurf).toBe(false);
+    expect(OESTERREICH.girokonto.stand).toBe("06.12.2026");
+    // VW6-05 (16.12.2026): Schweizer Girokonto um zehn Banken ergänzt, Stand 16.12.
+    expect(SCHWEIZ.girokonto.stand).toBe("17.12.2026");
+    expect(SCHWEIZ.depot.stand).toBe("17.12.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
   });
 
@@ -200,8 +202,11 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
       expect([...(l.reihenfolge ?? [])].sort()).toEqual(l.anbieter.map((a) => a.id).sort());
     }
     // VG17: Reihenfolge = Ergebnis von rangfolge() (Stufe, Note), Beweis im Test „Schweiz: feste Reihenfolge“ in landRangfolge.test.ts.
-    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["n26-standard-ch", "ubs-privatkonto-easy-ch", "neon-free-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch"]);
-    expect(SCHWEIZ.girokonto.reihenfolge!.at(-1)).toBe("yuh-konto-ch");
+    // VG27-01 (06.12.2026): „Überzug“ zählt nur grün, wenn die Bank belegt, dass das Konto nicht ins Minus gehen kann; N26 und UBS sind gelb, neon führt.
+    // VW6F (17.12.2026): Yuh belegt schriftlich „Guthaben werden nicht verzinst.“ und führt nach Note (data/vergleiche-ausbau/vw6f/yuh-antwort-zins.md im Vault).
+    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["yuh-konto-ch", "neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch"]);
+    // Ganz unten die drei roten (Zins läuft automatisch).
+    expect(SCHWEIZ.girokonto.reihenfolge!.slice(-3)).toEqual(["zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"]);
     expect(SCHWEIZ.depot.reihenfolge!.slice(0, 3)).toEqual(["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch"]);
     expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
     // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
@@ -276,8 +281,12 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(abs.finanzPunkte?.sepa).toBe(0);
     const degiro = SCHWEIZ.depot.anbieter.find((a) => a.id === "degiro-depot-ch")!;
     // VG17: HSBC USA Islamic ist laut HSBC-Factsheet in der Schweiz zum Vertrieb zugelassen, DEGIRO führt sechs von zehn.
-    expect(degiro.werte.halalEtfsFonds).toBe("6 von 10 bestätigt");
-    expect(degiro.halalAnlagenPunkte?.halalEtfsFonds).toBe(6);
+    // VG27-01 (06.12.2026): DEGIRO bestätigt schriftlich (02.12.2026) drei weitere für Schweizer Konten, Royal Mint nicht.
+    expect(degiro.werte.halalEtfsFonds).toBe("9 von 10 bestätigt");
+    expect(degiro.halalAnlagenPunkte?.halalEtfsFonds).toBe(9);
+    expect(degiro.werte.halalEdelmetalle).toBe("0 von 1");
+    expect(degiro.quellen?.halalEdelmetalle?.hinweis).toMatch(/not available for Swiss DEGIRO accounts/);
+    expect(degiro.quellen?.kreditAbStart?.hinweis).toMatch(/Basic/);
   });
 });
 
@@ -285,11 +294,33 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
 describe("Schweiz VG17: Beschlüsse und Belege", () => {
   const alle = () => [SCHWEIZ.depot, SCHWEIZ.girokonto, SCHWEIZ.edelmetalle].flatMap((l) => l.anbieter);
 
-  it("keine automatisch verzinsende Bank, kein Cornèrtrader, kein Anbieter mit CFD", () => {
+  it("kein Cornèrtrader, kein Anbieter mit CFD; Bank Linth, Bank CIC und Zak stehen rot und sichtbar (Elias VG27-01, 06.12.2026)", () => {
     for (const a of alle()) {
-      expect(a.id, a.id).not.toMatch(/linth|cic|zak|cler|cornertrader|etoro|xtb/);
-      expect(a.werte.zinsfreiAbStart, a.id).not.toBe("schlecht");
+      expect(a.id, a.id).not.toMatch(/cornertrader|etoro|xtb/);
+      // Rot ist nur, wer automatisch verzinst: genau diese drei.
+      const rot = /^(bank-linth|cic|zak)-/.test(a.id);
+      expect(a.werte.zinsfreiAbStart === "schlecht", a.id).toBe(rot);
     }
+    for (const id of ["bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"]) {
+      const a = SCHWEIZ.girokonto.anbieter.find((x) => x.id === id)!;
+      expect(a, id).toBeTruthy();
+      expect(a.quellen?.zinsfreiAbStart?.url, id).toMatch(/^https:\/\//);
+      expect(a.quellen?.zinsfreiAbStart?.hinweis, id).toMatch(/[„"]/);
+      expect(landVergleich("ch", "/vergleich/girokonto")!.anbieter.some((x) => x.id === id), `${id} steht in der Liste`).toBe(true);
+    }
+    expect(idZurueckgestellt("cornertrader-depot-ch")).toBe(true);
+  });
+
+  it("A1: UBS und Migros Bank zählen mit 0,000 % als ohne Zinsen, Elias' Wort steht im Beleg", () => {
+    for (const id of ["ubs-privatkonto-easy-ch", "migros-bank-privatkonto-ch"]) {
+      const a = SCHWEIZ.girokonto.anbieter.find((x) => x.id === id)!;
+      expect(a.werte.zinsfreiAbStart, id).toBe("gut");
+      expect(a.quellen?.zinsfreiAbStart?.hinweis, id).toContain("Elias 06.12.2026 (VG27-01): 0,000 % zählt als ohne Zinsen.");
+    }
+  });
+
+  it("Trade Republic steht nicht in der Schweizer Liste, solange der Beleg zum Wohnsitz Schweiz fehlt", () => {
+    for (const a of alle()) expect(a.id, a.id).not.toMatch(/trade-republic/);
   });
 
   it("kein Text spricht von Tabellenwert, Vorbehalt oder Widerspruch (nur das Endergebnis)", () => {
@@ -323,18 +354,20 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
     }
   });
 
-  it("Saxo steht nicht im Depot: Zins läuft laut eigener Seite automatisch", () => {
+  it("Saxo steht nicht im Depot: Saxo nennt den CHF-Zins nicht", () => {
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "saxo-depot-ch")).toBe(false);
   });
 
-  it("ein Dispo-Maßstab: gut nur mit Ausschluss oder Vereinbarung, gelb bei Überzugszins ohne Bindung, sonst offen", () => {
+  it("ein Überzug-Maßstab (VG27-01): grün nur mit Beleg „kein Minus möglich“, gelb ohne Rahmen aber mit möglichem Minus, sonst offen", () => {
     const w = (id: string) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)!;
-    for (const id of ["yuh-konto-ch", "postfinance-privatkonto-ch", "ubs-privatkonto-easy-ch", "bcv-privatkonto-ch", "bekb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
-    for (const id of ["migros-bank-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "lukb-privatkonto-ch", "bkb-privatkonto-ch"]) {
+    for (const id of ["neon-free-ch", "revolut-standard-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "appkb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
+    for (const id of ["n26-standard-ch", "ubs-privatkonto-easy-ch", "bekb-privatkonto-ch", "bcv-privatkonto-ch", "bps-suisse-privatkonto-ch", "migros-bank-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "lukb-privatkonto-ch", "bkb-privatkonto-ch", "bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"]) {
       expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
-      expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/Überzug nicht ausgeschlossen|ohne Antrag nicht ausgeschlossen/);
+      expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/ungeplantes Minus ist aber möglich|ein Minus wird aber nicht ausgeschlossen/);
     }
-    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
+    // VW6-05 (16.12.2026): SGKB, Valiant, BLKB und AKB sind belegt (teils); Überzug offen bleibt bei BCN und Bank Avera (kein Beleg gefunden).
+    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
+    for (const id of ["bcn-compte-prive-ch", "bank-avera-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
     // Jede gesetzte Ampel hat Adresse und Zitat.
     for (const a of SCHWEIZ.girokonto.anbieter) {
       if (a.werte.keinDispoAbStart == null) continue;
@@ -428,29 +461,54 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     }
   });
 
-  it("Girokonto: Überziehung wie Deutschland, sechs Banken grün mit dem Zusatz zur Überschreitung, Bank Direkt gelb, DADAT offen", () => {
+  it("Girokonto (VG27-01, 06.12.2026): „Keine Überziehung möglich“ ist nur grün, wenn der Anbieter belegt, dass kein Minus geht; Überschreitung als Preisposition ist gelb, DADAT offen", () => {
     const g = OESTERREICH.girokonto;
-    for (const id of ["dkb-girokonto-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at"]) {
+    for (const id of ["dkb-girokonto-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bunq-core-at", "bunq-pro-at", "bunq-elite-at"]) {
       expect(at(g, id).werte.keinDispoAbStart, id).toBe("gut");
     }
-    for (const id of ["easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at"]) {
-      expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("Überschreitung nur als Preisposition, keine eingeräumte Überziehung");
+    for (const id of ["n26-standard-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "hypo-tirol-konto-pur-at", "bank-burgenland-active-at", "vkb-kontopaket-smart-at", "hypo-ooe-konto-smart-at", "rlb-kaernten-smart-konto-at"]) {
+      expect(at(g, id).werte.keinDispoAbStart, id).toBe("teils");
+      expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("ein ungeplantes Minus ist aber möglich");
     }
     expect(at(g, "dkb-girokonto-at").quellen!.keinDispoAbStart.url).toBe("https://www.dkb.de/privatkunden/girokonto");
     expect(at(g, "bank-direkt-gehaltskonto-at").werte.keinDispoAbStart).toBe("teils");
     expect(at(g, "dadat-girokonto-at").werte.keinDispoAbStart).toBeNull();
     expect(g.reihenfolge).toEqual([
-      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bank-austria-online-konto-at",
-      "raiffeisen-girokonto-smart-at", "rlb-kaernten-smart-konto-at", "easybank-easy-gratis-at", "bunq-core-at", "bunq-pro-at", "bank-burgenland-active-at",
-      "bunq-elite-at", "bank-direkt-gehaltskonto-at", "vkb-kontopaket-smart-at", "bank99-smartkonto99-at", "hypo-ooe-konto-smart-at", "bawag-kontobox-small-at",
-      "hypo-tirol-konto-pur-at", "btv-btvkonto-at", "vivid-plus-at", "vivid-prime-at", "schelhammer-kontopaket-basis-at", "dadat-girokonto-at", "vivid-standard-at",
+      "dkb-girokonto-at",
+      "n26-standard-at",
+      "trade-republic-girokonto-at",
+      "revolut-standard-at",
+      "bunq-free-at",
+      "bank-austria-online-konto-at",
+      "raiffeisen-girokonto-smart-at",
+      "bunq-core-at",
+      "bunq-pro-at",
+      "bunq-elite-at",
+      "rlb-kaernten-smart-konto-at",
+      "easybank-easy-gratis-at",
+      "bank-direkt-gehaltskonto-at",
+      "bank-burgenland-active-at",
+      "vkb-kontopaket-smart-at",
+      "bank99-smartkonto99-at",
+      "bawag-kontobox-small-at",
+      "hypo-ooe-konto-smart-at",
+      "hypo-tirol-konto-pur-at",
+      "btv-btvkonto-at",
+      "vivid-plus-at",
+      "vivid-prime-at",
+      "schelhammer-kontopaket-basis-at",
+      "dadat-girokonto-at",
+      "vivid-standard-at",
     ]);
   });
 
-  it("Schweiz ist ganz draußen: kein Vergleich freigegeben, keine Länderwahl, keine Sitemap", () => {
-    for (const pfad of Object.keys(LAND_VERGLEICHE)) expect(landFreigegeben("ch", pfad), pfad).toBe(false);
-    expect(landHatFreigegebenes("ch")).toBe(false);
-    for (const liste of Object.values(SCHWEIZ)) expect(liste.entwurf).toBe(true);
+  it("Schweiz online (VW6, Elias 16.12.2026): Girokonto und Depot freigegeben, Krypto, Edelmetalle und ETF-Sparplan bleiben Entwurf", () => {
+    const offen = ["/vergleich/girokonto", "/vergleich/depot"];
+    for (const pfad of Object.keys(LAND_VERGLEICHE)) expect(landFreigegeben("ch", pfad), pfad).toBe(offen.includes(pfad));
+    expect(landHatFreigegebenes("ch")).toBe(true);
+    expect(SCHWEIZ.girokonto.entwurf).toBe(false);
+    expect(SCHWEIZ.depot.entwurf).toBe(false);
+    for (const k of ["krypto", "edelmetalle", "etf-sparplan"] as const) expect(SCHWEIZ[k].entwurf, k).toBe(true);
   });
 
   it("Traders Place: Kosten ETF-Sparplan in Kurzform wie in Deutschland", () => {
@@ -459,13 +517,29 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     }
   });
 
-  it("Gelb bei der Überziehung heißt in Österreich und der Schweiz „Überschreitung möglich“, in Deutschland bleibt „abschaltbar“", () => {
+  it("A5 (Elias VG27-01): keine eigene Royal-Mint-Zeile und kein Royal-Mint-Filter für die Schweiz, Österreich behält sie", () => {
+    const z = (key: string) => ({ key, label: key, art: "ampel" }) as Parameters<typeof zeilenFuerLand>[0][number];
+    expect(zeilenFuerLand([z("royalMint")], "ch")).toHaveLength(0);
+    expect(zeilenFuerLand([z("royalMint")], "at")).toHaveLength(1);
+    expect(zeilenFuerLand([z("halalEdelmetalle")], "ch")).toHaveLength(1);
+  });
+
+  it("Gelb bei der Überziehung heißt in Österreich und der Schweiz „ungeplantes Minus möglich“, das Kriterium ist positiv benannt, in Deutschland bleibt „abschaltbar“", () => {
     const zeile = { key: "keinDispoAbStart", label: "Kein Dispo ab Start", art: "ampel" } as Parameters<typeof zeilenFuerLand>[0][number];
-    expect(zeilenFuerLand([zeile], "at")[0].teilsText).toBe("Überschreitung möglich");
-    expect(zeilenFuerLand([zeile], "ch")[0].teilsText).toBe("Überschreitung möglich");
+    expect(zeilenFuerLand([zeile], "at")[0].teilsText).toBe("ungeplantes Minus möglich");
+    expect(zeilenFuerLand([zeile], "ch")[0].teilsText).toBe("ungeplantes Minus möglich");
     expect(zeilenFuerLand([zeile], "de")[0].teilsText).toBeUndefined();
-    expect(zinsDispoZeile("gut", "teils", "Überziehung", true).text).toBe("Ohne Zinsen, Überschreitung möglich");
-    expect(zinsDispoZeile("gut", "teils", "Dispo").text).toBe("Ohne Zinsen, Dispo abschaltbar");
+    expect(zeilenFuerLand([zeile], "at")[0].label).toBe("Keine Überziehung möglich");
+    expect(zeilenFuerLand([zeile], "ch")[0].label).toBe("Kein Überzug möglich");
+    expect(zeilenFuerLand([zeile], "de")[0].label).toBe("Kein Dispo ab Start");
+    expect(zeilenFuerLand([zeile], "ch")[0].hinweis ?? "").not.toMatch(/Dispo/);
+    expect(zinsDispoZeile("gut", "gut", "at").text).toBe("Ohne Zinsen, keine Überziehung möglich");
+    expect(zinsDispoZeile("gut", "gut", "ch").text).toBe("Ohne Zinsen, kein Überzug möglich");
+    expect(zinsDispoZeile("gut", "teils", "at").text).toBe("Ohne Zinsen, ungeplantes Minus möglich");
+    expect(zinsDispoZeile("gut", "teils", "ch").text).toBe("Ohne Zinsen, ungeplantes Minus möglich");
+    expect(zinsDispoZeile("gut", "teils", "de").text).toBe("Ohne Zinsen, Dispo abschaltbar");
+    expect(zinsDispoZeile("gut", "gut", "de").text).toBe("Ohne Zinsen, ohne Dispo");
+    expect(zinsDispoZeile(undefined, undefined, "ch").text).toBe("Zinsen und Überzug: nicht geprüft");
   });
 });
 

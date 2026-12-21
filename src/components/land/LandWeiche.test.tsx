@@ -67,11 +67,13 @@ describe("Stille Ländererkennung (VG21)", () => {
     expect(getByTestId("ort").textContent).toBe("/out/norisbank");
   });
 
-  it("Zürich: nie in die Schweiz, die Schweiz ist Entwurf", () => {
+  it("Zürich (VW6, Elias 16.12.2026: Schweiz online): Depot und Girokonto gehen in die Schweiz-Fassung, Krypto bleibt deutsch (Entwurf)", () => {
     setzeBrowser("Europe/Zurich", ["de-CH"]);
     const { getByTestId } = sitzung("/vergleich/depot");
-    expect(getByTestId("ort").textContent).toBe("/vergleich/depot");
-    expect(gezeichnet.some((p) => p.startsWith("/ch"))).toBe(false);
+    expect(getByTestId("ort").textContent).toBe("/ch/vergleich/depot");
+    expect(gezeichnet).not.toContain("/vergleich/depot");
+    act(() => geheZu("/vergleich/krypto"));
+    expect(getByTestId("ort").textContent).toBe("/vergleich/krypto");
   });
 
   it("jeder weitere Vergleich derselben Sitzung ist ebenfalls Österreich, auch ohne Merkzettel", () => {

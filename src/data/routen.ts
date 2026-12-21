@@ -240,7 +240,11 @@ export const FREEBIES_AUS: string[] = [
   // "/vorlagen" (die alte Übersicht) ist seit VG24-02 eine Weiterleitung auf die Startseite, siehe weiterleitungen.
   // VG24-05: Vertrags-Ampel, Rizq, Baraka-Blocker, Gold-Check und Auto-Abo-Check (offene Seiten) sind weg, siehe entfernteFreebies.ts.
   "/vorlagen/girokonto-bonus",
+  // VG26: Österreich-Fassung des KONTO-Freebies.
+  "/at/vorlagen/girokonto-bonus",
   "/vorlagen/broker-vergleich",
+  // VG27: Österreich-Fassung des BROKER-Freebies.
+  "/at/vorlagen/broker-vergleich",
   "/vorlagen/geschaeftskonto-vergleich",
 ];
 
@@ -285,6 +289,8 @@ export const nichtIndexiert: string[] = [
   "/norisbank",
   // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
   "/girokonto-guide",
+  // VW6 (16.12.2026, Elias): schlanke Link-Seite für die Instagram-Bio, noindex, nicht in der Sitemap.
+  "/links",
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
   // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf, noindex und nicht in der Sitemap.
@@ -409,6 +415,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/dein-investmentstart/:partner", grund: "Startseite je Partner, setzt noindex" },
   ...FREEBIES_AUS.map((pfad) => ({ pfad, grund: "Freebie bei Google aus, setzt noindex, follow (SEO92)" })),
   { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
+  { pfad: "/links", grund: "Link-Seite für die Instagram-Bio (VW6, Elias 16.12.2026), setzt noindex" },
   ...ERFAHRUNG_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Erfahrungsseite geht nicht live (Elias SEO108-01: erst mit eigenem Test; Traders Place nie), setzt noindex" })),
   ...RATGEBER_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Guide geht mit dem ersten Release nicht live (Elias, Rückmeldung 06.12.2026), setzt noindex" })),
   { pfad: "/halal-guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },

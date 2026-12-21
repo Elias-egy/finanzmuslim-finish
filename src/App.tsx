@@ -20,6 +20,8 @@ const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx")
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const GirokontoGuide = lazy(() => import("./pages/GirokontoGuide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
+// VW6 (16.12.2026): schlanke Link-Seite für die Instagram-Bio, noindex.
+const Links = lazy(() => import("./pages/Links.tsx"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Tools = lazy(() => import("./pages/Tools.tsx"));
@@ -114,6 +116,9 @@ const Dokumente = lazy(() => import("./pages/Dokumente.tsx"));
 const VorlageBoykottfreiVoll = lazy(() => import("./pages/vorlagen/BoykottfreieAktienVoll.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
+// VG26: Österreich-Fassung des KONTO-Freebies (Elias 06.12.2026).
+const VorlageGirokontoBonusAt = lazy(() => import("./pages/vorlagen/at/GirokontoBonusAt.tsx"));
+const VorlageBrokerVergleichAt = lazy(() => import("./pages/vorlagen/at/BrokerVergleichAt.tsx"));
 const VorlageGeschaeftskontoVergleich = lazy(() => import("./pages/vorlagen/GeschaeftskontoVergleich.tsx"));
 const SparkassenBroker = lazy(() => import("./pages/SparkassenBroker.tsx"));
 const Newsletter = lazy(() => import("./pages/Newsletter.tsx"));
@@ -241,6 +246,8 @@ const App = () => (
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
             {/* GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), nirgends verlinkt, noindex wie /guide. */}
             <Route path="/girokonto-guide" element={<GirokontoGuide />} />
+            {/* VW6 (16.12.2026): Link-Seite für die Instagram-Bio (Vergleich Deutschland, Österreich, Schweiz, Impressum), noindex, nicht in der Sitemap. */}
+            <Route path="/links" element={<Links />} />
             <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />
@@ -319,6 +326,8 @@ const App = () => (
             ))}
             <Route path={BF_VOLL_PFAD} element={<VorlageBoykottfreiVoll />} />
             <Route path="/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonus />} />
+            <Route path="/at/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonusAt />} />
+            <Route path="/at/vorlagen/broker-vergleich" element={<VorlageBrokerVergleichAt />} />
             <Route path="/vorlagen/broker-vergleich" element={<VorlageBrokerVergleich />} />
             <Route path="/vorlagen/geschaeftskonto-vergleich" element={<VorlageGeschaeftskontoVergleich />} />
             {/* Nicht verlinkt, noindex, nicht in der Sitemap: Opt-in, Danke, volle Fassung. */}

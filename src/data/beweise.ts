@@ -15,7 +15,9 @@ import { steuerAnzeige } from "@/data/anzeige/steuer";
  * mittlerweile über 22.000 Follower … also ich habe jetzt 22.700“, Vault raw/2026-12-07-elias-seo115-08-sachkunde-follower-linkedin-erst-zeigen.md).
  * Auf der Seite steht überall „über 22.000“ (Danke, Kooperationen, Autorkasten).
  */
-export const instagramFollower = "22.000";
+// VW6G (Elias VW6-10, 17.12.2026: „Ich bin jetzt bei 24.200 Followern“): gemessen 17.12.2026 Instagram 24.288 (Server agentos-vps,
+// content-analyse/data/ig-account-history.csv, Graph API), Vault raw/2026-12-17-elias-vw6-10-stats-financeads-financequality-24200-follower.md.
+export const instagramFollower = "24.000";
 
 /**
  * Follower auf Instagram und TikTok zusammen, abgerundet. Quelle: Instagram 16.671 (Vault
@@ -27,7 +29,9 @@ export const instagramFollower = "22.000";
 // VG24-02 (Elias 03.12.: „ich habe viel mehr als 26.000 Follower“): Stand 03.12.2026 gemessen, Instagram 20.903 (Server agentos-vps,
 // content-analyse/data/ig-account-history.csv, Graph API), TikTok 6.143 (Vault data/tiktok.json, Display API), YouTube 998 (yt-account-history.csv),
 // Facebook 2.832 (fb-account-history.csv), zusammen 30.876, auf volle Tausend abgerundet.
-export const followerGesamt = "30.000";
+// VW6G (Elias VW6-10, 17.12.2026): gemessen 17.12.2026 Instagram 24.288, TikTok 6.186 (data/tiktok.json), Facebook 3.734 (fb-account-history.csv),
+// YouTube 1.230 (yt-account-history.csv), zusammen 35.438, auf volle Tausend abgerundet.
+export const followerGesamt = "35.000";
 
 /**
  * Alle Anbieter, die die Vergleiche zeigen, jedes Haus einmal (gleiche Domain, gleiches Haus).

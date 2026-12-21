@@ -507,6 +507,15 @@ export const partnerLinks: PartnerLink[] = [
     notiz: "FinanceQuality, Kampagne 1782, Gruppe N26 (CH), Werbemittel 24747, Ziel n26.com/de-ch.",
     land: "ch",
   },
+  {
+    kurzname: "degiro-ch",
+    anbieter: "DEGIRO",
+    ziel: "/dein-investmentstart/degiro-ch",
+    /* VW6 (16.12.2026): aus, bis der DEGIRO-Partnervertrag (DE+CH) unterschrieben ist und der Link in startLinks.ts steht (zurueckgestellt.ts). */
+    aktiv: !kurznameZurueckgestellt("degiro-ch"),
+    notiz: "DEGIRO direkt, Media Partner Agreement (CPL, DE und CH), 50 € je Registrierung mit bestätigter Mail und Telefon, Deckel 5.000 € im Monat (Mail Thomas Meier, affiliates@flatexdegiro.com, 08.12.2026). Link kommt nach Unterschrift.",
+    land: "ch",
+  },
 ];
 
 /** Namen aller Anbieter mit aktivem Partnerlink, jeder einmal, nach Alphabet.
