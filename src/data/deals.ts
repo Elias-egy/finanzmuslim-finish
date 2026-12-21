@@ -60,6 +60,9 @@ export const deals: Deal[] = [
   // ausgeblendet, bis die Anbieterseite gelesen ist. Commerzbank hat seit 09.11.2026 einen Partnerlink, aber noch keinen belegten Bonus (Seiten widersprechen sich: 50 € gegen 100 €).
   // VG21-03, 02.12.2026: Finst neu (Code FINST20, Banner auf der Zielseite des Links, Vault data/vergleiche-ausbau/vg21/boni-dezember-2.md). Consorsbank und BBBank
   // am 02.12.2026 neu gelesen, Betrag und Frist unverändert.
+  // LG3, 21.12.2026: Postbank (222 €) entfernt. Auf giro-pur, giro-plus, giro-extra-plus, giro-start-direkt und der Startseite der Postbank steht
+  // keine Prämie mehr (nur ein ungenutzter Teilnahmetext in der Girokonten-Übersicht), die financeAds-Rundmail nennt das Ende am 14.12.2026.
+  // Deutsche Bank bleibt, bis zwei Quellen das Ende sagen: Die Seite „Konten im Vergleich“ der Bank zeigt am 21.12.2026 noch „200 € sichern“.
   // Neu lesen spätestens am 14.12.2026, sonst fallen die Stände vom 01.12. ab 22.12. heraus.
   {
     anbieter: "Consorsbank Girokonto",
@@ -126,19 +129,6 @@ export const deals: Deal[] = [
     anbieterIds: ["bbbank-bettersmart"],
     bereich: "girokonto",
     quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "02.12.2026" },
-  },
-  {
-    anbieter: "Postbank Giro pur",
-    titel: "222 € Prämie",
-    vorteil: "Eröffne dein erstes Postbank Privat-Girokonto: Du bekommst 222 € Prämie.",
-    bedingungen:
-      "Laut Postbank: „Bis zum 30.12.2026 222 € sichern“, Aktionszeitraum 09.11. bis 30.12.2026. Neukunde ist, wer in den letzten 6 Monaten kein Girokonto bei der Postbank hatte, das Konto muss mindestens zwölf Monate bestehen, die Prämie kommt bis Ende Februar 2027. Der Antrag muss über postbank.de, die Postbank App oder das Online-Banking gestellt werden. Die Aktion hat ein begrenztes Budget und kann vorzeitig enden. Bei Schließung vor 12 Monaten kann die Prämie zurückgefordert werden.",
-    betrag: 222,
-    gueltigBis: "2026-12-30",
-    partnerKurzname: "postbank",
-    anbieterIds: ["postbank-giro-pur"],
-    bereich: "girokonto",
-    quelle: { url: "https://www.postbank.de/privatkunden/produkte/konten-karten/girokonten/giro-pur.html", stand: "01.12.2026" },
   },
   {
     anbieter: "Deutsche Bank AktivKonto",
