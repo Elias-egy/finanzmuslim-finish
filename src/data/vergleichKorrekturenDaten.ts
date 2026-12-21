@@ -68,6 +68,14 @@ const preisseite = (anzeige: string, url: string, hinweis: string): Quelle => ({
   hinweis,
 });
 
+/** Wie `preisseite`, gelesen am 21.12.2026. */
+const preisseite2112 = (anzeige: string, url: string, hinweis: string): Quelle => ({
+  url,
+  stand: "21.12.2026",
+  anzeige,
+  hinweis,
+});
+
 /** Wie `preisseite`, gelesen am 07.10.2026. */
 const preisseite0710 = (anzeige: string, url: string, hinweis: string): Quelle => ({
   ...preisseite(anzeige, url, hinweis),
@@ -140,7 +148,7 @@ export const DEPOT_WERTE: Werte = {
   "maxblue-wertpapier-sparplan": {
     zinsfreiAbStart: "gut",
     orderkosten: "1,25% vom Kurswert je Kauf",
-    etfSparplanKosten: "1,25%. iShares MSCI World Islamic bis 250€ je Rate: 0€ bis 31.12.2026",
+    etfSparplanKosten: "1,25%. iShares MSCI World Islamic bis 250€ je Rate: 0€ bis 31.12.2027",
   },
   "maxblue-depot": {
     zinsfreiAbStart: "gut",
@@ -275,7 +283,7 @@ export const DEPOT_WERTE: Werte = {
 };
 
 export const DEPOT_QUELLEN: Quellen = {
-  "maxblue-wertpapier-sparplan": { zinsfreiAbStart: { url: "https://www.maxblue.de/", stand: "23.09.2026", hinweis: "Schriftlich bestätigt vom Online-Service der Deutschen Bank am 23.09.2026: 'Das maxblue Depotkonto besitzt momentan keine Verzinsung.' Für eine dauerhafte Zusage verweist die Bank an eine Filiale." }, etfSparplanKosten: preisseite("maxblue", "https://www.maxblue.de/geldanlage/geld-anlegen/wertpapiersparplan.html", "„1,25% vom Kurswert je Kauf (regulär)“. Aktion: „0 Euro Kaufgebühren für Anlagebeträge bis zu 250 Euro je ETF“, „Aktion gültig vom 1. Juni 2021 bis 31. Dezember 2026.“ Die Produktliste von maxblue führt den iShares MSCI World Islamic UCITS ETF (WKN A0NA46) mit „100% bis 250€ Rate“ als Aktionsprodukt."), orderkosten: { url: "https://www.maxblue.de/geldanlage/geld-anlegen/wertpapiersparplan.html", stand: "08.11.2026", hinweis: "maxblue Wertpapier Sparplan, Preise: „Aktien / ETFs / ETCs 1,25% vom Kurswert je Kauf (regulär)“. Einmalbeträge laufen über das Sparplankonto: „Einmalbetrag anlegen? Kein Problem.“" } },
+  "maxblue-wertpapier-sparplan": { zinsfreiAbStart: { url: "https://www.maxblue.de/", stand: "23.09.2026", hinweis: "Schriftlich bestätigt vom Online-Service der Deutschen Bank am 23.09.2026: 'Das maxblue Depotkonto besitzt momentan keine Verzinsung.' Für eine dauerhafte Zusage verweist die Bank an eine Filiale." }, etfSparplanKosten: preisseite2112("maxblue", "https://www.maxblue.de/geldanlage/geld-anlegen/wertpapiersparplan.html", "„1,25% vom Kurswert je Kauf (regulär)“. Aktion: „0 Euro Kaufgebühren für Anlagebeträge bis zu 250 Euro je ETF“, „Aktion gültig vom 1. Juni 2021 bis 31. Dezember 2027.“ Die Produktliste von maxblue führt den iShares MSCI World Islamic UCITS ETF (WKN A0NA46) mit „100% bis 250€ Rate“ als Aktionsprodukt."), orderkosten: { url: "https://www.maxblue.de/geldanlage/geld-anlegen/wertpapiersparplan.html", stand: "08.11.2026", hinweis: "maxblue Wertpapier Sparplan, Preise: „Aktien / ETFs / ETCs 1,25% vom Kurswert je Kauf (regulär)“. Einmalbeträge laufen über das Sparplankonto: „Einmalbetrag anlegen? Kein Problem.“" } },
   "geno-broker-genobasis-depot": { zinsfreiAbStart: { url: "https://www.genobroker.de/", stand: "25.09.2026", hinweis: "Schriftlich vom GENO Broker Serviceteam am 25.09.2026 (Ticket DP02-107847): „Eine Guthabenverzinsung wird durch den GENO Broker nicht automatisch vorgenommen.“ Das Preis- und Leistungsverzeichnis „enthält keine gesonderte Guthabenverzinsung für die Depotmodelle GENObasis und GENOprofi“. Das Verrechnungskonto führt deine Volksbank oder Raiffeisenbank, deren Konditionen gelten." }, depotgebuehr: preisseite("GENO Broker", "https://atruvia.scene7.com/is/content/atruvia/10000013_PLVpdf", "Preis- und Leistungsverzeichnis, gültig ab 01.07.2026, Depotführung im GENObasis Depot: „kostenfrei (bei mindestens einer kostenpflichtigen Börsentransaktion (Wertpapierkauf oder -verkauf; kein Sparplan) pro Quartal; ansonsten 0,05 % vom Durchschnittsvolumen (mind. 9,95 EUR, max 24,95 EUR) pro Quartal)“.") },
   "geno-broker-genoprofi": { zinsfreiAbStart: { url: "https://www.genobroker.de/", stand: "25.09.2026", hinweis: "Schriftlich vom GENO Broker Serviceteam am 25.09.2026 (Ticket DP02-107847): „Eine Guthabenverzinsung wird durch den GENO Broker nicht automatisch vorgenommen.“ Das Preis- und Leistungsverzeichnis „enthält keine gesonderte Guthabenverzinsung für die Depotmodelle GENObasis und GENOprofi“. Das Verrechnungskonto führt deine Volksbank oder Raiffeisenbank, deren Konditionen gelten." }, orderkosten: preisseite("GENO Broker", "https://atruvia.scene7.com/is/content/atruvia/10000013_PLVpdf", "Preis- und Leistungsverzeichnis, Orderentgelte im Onlinegeschäft, Spalte GENOprofi Depot: „0,19 %“, mindestens „9,95 EUR“, höchstens „49,95 EUR“. Bedingung für GENOprofi: „mindestens 12 börsliche Orders p.a.“ „Für alle Neukunden gilt zunächst das Depotmodell GENObasis.“") },
   "maxblue-depot": { zinsfreiAbStart: { url: "https://www.maxblue.de/", stand: "23.09.2026", hinweis: "Schriftlich bestätigt vom Online-Service der Deutschen Bank am 23.09.2026: 'Das maxblue Depotkonto besitzt momentan keine Verzinsung.' Für eine dauerhafte Zusage verweist die Bank an eine Filiale." }, orderkosten: preisseite("maxblue", "https://www.maxblue.de/wertpapierhandel/handeln/depot.html", "„Die Provision einer Order beträgt 0,25 % vom Kurswert. Die Mindestprovision liegt bei 8,90 Euro, die Maximalprovision bei 58,90 Euro.“ Über maxblue Direct Trade: „Börsengebühren entfallen“. Preis- und Leistungsverzeichnis, Stand 01.10.2026, an der Börse zusätzlich: „Elektronische Handelsplattform Xetra (Inland)“ „2,00 EUR“."), etfSparplanKosten: preisseite("maxblue", "https://www.maxblue.de/wertpapierhandel/handeln/depot.html", "„Für Einmalanlagen können Sie das maxblue Depot nutzen. Für die regelmäßige Geldanlage bietet sich der maxblue Wertpapier Sparplan an.“ Preis- und Leistungsverzeichnis, Stand 01.10.2026, Spalte maxblue Wertpapier Sparplan: „Bei Kauf: 1,25 % vom Kurswert“."), aktienSparplanKosten: preisseite("maxblue", "https://www.maxblue.de/wertpapierhandel/handeln/depot.html", "„Für Einmalanlagen können Sie das maxblue Depot nutzen. Für die regelmäßige Geldanlage bietet sich der maxblue Wertpapier Sparplan an.“ Preis- und Leistungsverzeichnis, Stand 01.10.2026, Spalte maxblue Wertpapier Sparplan: „Bei Kauf: 1,25 % vom Kurswert“.") },
