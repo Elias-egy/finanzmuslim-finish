@@ -160,10 +160,6 @@ export const BONUS_KONTEN: BonusKonto[] = [
   },
 ];
 
-/** LG3, 21.12.2026: Consorsbank bonus, same offer as in deals.ts (consorsbank.de/web/Girokonto: application until 31.01.2027). Hidden after the deadline. */
-export const CONSORSBANK_PRAEMIE = { betrag: 200, bis: "2027-01-31" };
-export const consorsbankPraemieGilt = (heute: Date = new Date()) => heute.toISOString().slice(0, 10) <= CONSORSBANK_PRAEMIE.bis;
-
 /** Die Startprämie der BBBank. Beleg am 05.11.2026 auf der Seite der BBBank gelesen. */
 export const BBBANK_PRAEMIE = {
   betrag: 50,
