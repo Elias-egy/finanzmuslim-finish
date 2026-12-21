@@ -9,7 +9,7 @@ import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import eliasAutor from "@/assets/elias-autor.webp";
 import { LandWahl } from "@/components/land/LandWahl";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
-import { BONUS_KONTEN, BBBANK_PRAEMIE, GIRO_BONUS_FASSUNG, GIRO_BONUS_SRC, GIRO_BONUS_STAND, euro, type BonusKonto } from "@/data/girokontoBonus";
+import { BONUS_KONTEN, BBBANK_PRAEMIE, CONSORSBANK_PRAEMIE, consorsbankPraemieGilt, GIRO_BONUS_FASSUNG, GIRO_BONUS_SRC, GIRO_BONUS_STAND, euro, type BonusKonto } from "@/data/girokontoBonus";
 import { findStartPartner } from "@/data/investmentStart";
 import { blockerFest, direktLink } from "@/lib/direktLink";
 import { ereignis } from "@/lib/messung";
@@ -105,7 +105,7 @@ const ZEILEN: [string, (k: BonusKonto) => ReactNode][] = [
   ["Keine Zinsen", () => <Ja />],
   ["Kostenlos unter", (k) => (k.ohneBedingung ? "Keine Grenze" : `${k.gratisUnter} Jahren`)],
   ["Sonst kostenlos ab", (k) => (k.ohneBedingung ? "Kein Eingang nötig" : `${euro(k.gratisAb)} Eingang`)],
-  ["Startprämie", (k) => (k.id === "bbbank-bettersmart" ? <b className="text-primary">{euro(BBBANK_PRAEMIE.betrag)}</b> : "keine")],
+  ["Startprämie", (k) => (k.id === "bbbank-bettersmart" ? <b className="text-primary">{euro(BBBANK_PRAEMIE.betrag)}</b> : k.id === "consorsbank-girokonto" && consorsbankPraemieGilt() ? <b className="text-primary">{euro(CONSORSBANK_PRAEMIE.betrag)}</b> : "keine")],
   ["Bargeld einzahlen", (k) => k.bargeld],
 ];
 
