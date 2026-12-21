@@ -162,6 +162,19 @@ describe("Länderlisten: nur im Land zugelassene Papiere zählen (DACH1, Korrekt
   });
 });
 
+/* LG3c (Elias 21.12.2026, raw/2026-12-21-elias-lg3-02 im Vault): In der Schweiz steht niemand mit einer offenen wichtigen Angabe. */
+describe("Schweiz: keine offene wichtige Angabe (LG3c)", () => {
+  it("jede Halal-Angabe und die Kontoführung sind belegt", () => {
+    const wichtig = {
+      "/vergleich/depot": ["zinsfreiAbStart", "kreditAbStart", "halalEtfsFonds", "halalSukuk", "halalEdelmetalle"],
+      "/vergleich/girokonto": ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit", "kontofuehrung"],
+    };
+    for (const [pfad, felder] of Object.entries(wichtig))
+      for (const a of landVergleich("ch", pfad)!.anbieter) for (const f of felder) expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
+    expect(landVergleich("ch", "/vergleich/depot")!.anbieter.map((a) => a.id).sort()).toEqual(["degiro-depot-ch", "flatex-depot-ch"]);
+  });
+});
+
 /* VG16 (30.11.2026): vier Girokonten Österreich, fünfzehn Privatkonten und sechs Depots Schweiz aus den geprüften Helferdaten. */
 describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
   const NEU_AT = ["dadat-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "bank-direkt-gehaltskonto-at"];
@@ -306,7 +319,8 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
       expect(a, id).toBeTruthy();
       expect(a.quellen?.zinsfreiAbStart?.url, id).toMatch(/^https:\/\//);
       expect(a.quellen?.zinsfreiAbStart?.hinweis, id).toMatch(/[„"]/);
-      expect(landVergleich("ch", "/vergleich/girokonto")!.anbieter.some((x) => x.id === id), `${id} steht in der Liste`).toBe(true);
+      // LG3c (Elias 21.12.2026: „Die können alle raus“): Offenes steht nicht mehr in der Liste, die Daten bleiben.
+      expect(landVergleich("ch", "/vergleich/girokonto")!.anbieter.some((x) => x.id === id), `${id} steht nicht in der Liste`).toBe(false);
     }
     expect(idZurueckgestellt("cornertrader-depot-ch")).toBe(true);
   });

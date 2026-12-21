@@ -75,7 +75,7 @@ export const deals: Deal[] = [
     partnerKurzname: "consorsbank-girokonto",
     anbieterIds: ["consorsbank-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "02.12.2026" },
+    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "21.12.2026" },
   },
   {
     anbieter: "Finst",
@@ -90,7 +90,7 @@ export const deals: Deal[] = [
     partnerKurzname: "finst",
     anbieterIds: ["finst-standard"],
     bereich: "krypto",
-    quelle: { url: "https://finst.com/de/promotion", stand: "02.12.2026" },
+    quelle: { url: "https://finst.com/de/promotion", stand: "21.12.2026" },
   },
   {
     anbieter: "comdirect Depot",
@@ -116,7 +116,7 @@ export const deals: Deal[] = [
     partnerKurzname: "umweltbank",
     anbieterIds: ["umweltbank-umweltgiro"],
     bereich: "girokonto",
-    quelle: { url: "https://www.umweltbank.de/konto-karte/praemie/", stand: "01.12.2026" },
+    quelle: { url: "https://www.umweltbank.de/konto-karte/praemie/", stand: "21.12.2026" },
   },
   {
     anbieter: "BBBank BetterSmart",
@@ -128,7 +128,7 @@ export const deals: Deal[] = [
     partnerKurzname: "bbbank-bettersmart",
     anbieterIds: ["bbbank-bettersmart"],
     bereich: "girokonto",
-    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "02.12.2026" },
+    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "21.12.2026" },
   },
   {
     anbieter: "Deutsche Bank AktivKonto",
