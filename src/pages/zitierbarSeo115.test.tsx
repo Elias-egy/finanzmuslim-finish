@@ -67,7 +67,9 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
       // SEO117 Runde 8: Depot und ETF-Sparplan bekamen am 9. Dezember 2026 neue Karten unter „Mehr dazu im Blog“.
       // SEO117 Runde 9: Krypto bekam Nebenwörter aus dem Semrush-Checker (MiCA-Verordnung, Limit-Order, Hardware-Wallet).
       // SEO118 Runde 10 (Paket A): Edelmetalle, Girokonto und Geschäftskonto bekamen neue Fragen und Sätze, Screening bleibt beim 8. Dezember.
-      const soll = pfad === "/vergleich/screening-apps" ? "8. Dezember 2026" : "9. Dezember 2026";
+      // LG3: the newest evidence counts (juengsterStand); maxblue was read again on 21.12.2026 and is part of depot and edelmetalle.
+      const soll =
+        pfad === "/vergleich/screening-apps" ? "8. Dezember 2026" : ["/vergleich/depot", "/vergleich/edelmetalle"].includes(pfad) ? "21. Dezember 2026" : "9. Dezember 2026";
       for (const x of d) expect(x, pfad).toBe(soll);
     }
     for (const [pfad, Seite] of [["/vergleich/steuersoftware", VergleichSteuersoftware]] as const) {

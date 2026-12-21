@@ -73,7 +73,7 @@ describe("Verkaufsseite", () => {
     // Kein Foto von Elias im Kopf (RN10-05); sein Bild steht nur in „Aus der Community“ (Elias RN15-00) und klein im Chat-Ausschnitt von Schritt 01.
     const hero = container.querySelector(".hc-hero")!;
     expect([...hero.querySelectorAll("img")].map((i) => i.getAttribute("src") ?? "").filter((s) => /elias|pult|einrichtung-flatex-poster/i.test(s))).toEqual([]);
-    expect(container.querySelector(".hc-haken-zeile")!.textContent).toBe("Über 30.000 Menschen informieren sich bei Finanzmuslim");
+    expect(container.querySelector(".hc-haken-zeile")!.textContent).toBe("Über 35.000 Menschen informieren sich bei Finanzmuslim");
     expect(container.textContent).not.toMatch(/Nur wenige Fragen|Unter 2 Minuten/);
   });
 
@@ -577,7 +577,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     const gg = container.querySelector(".hc-gg")!;
     expect(gg.querySelectorAll(".hc-gg-label")).toHaveLength(3);
     // Community: 30.000, zwei Stimmen der Art Konto, beide bestätigt (RN18-02, RN18-08).
-    expect(container.textContent).toContain("Über 30.000 Menschen informieren sich bei Finanzmuslim");
+    expect(container.textContent).toContain("Über 35.000 Menschen informieren sich bei Finanzmuslim");
     expect(container.textContent).not.toMatch(/folgen mir/);
     const stimmen = container.querySelectorAll(".hc-erg-community [data-stimme]");
     expect([...stimmen].map((st) => st.getAttribute("data-stimme"))).toEqual(["matin", "bilal"]);
