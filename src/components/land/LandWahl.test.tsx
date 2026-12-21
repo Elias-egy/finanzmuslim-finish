@@ -277,7 +277,7 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
   it("VG17/VG20/VW6: Edelmetalle, Krypto und ETF-Sparplan der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“", () => {
     expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(1);
     expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(46); // VW6F: Yuh back with evidence
-    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(6); // VW6-05: neon invest raus (kein Halal-ETF)
+    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(7); // VW6-05: neon invest out; VW6F: Yuh back
     for (const [pfad, Seite] of [
       ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
     ] as const) {
