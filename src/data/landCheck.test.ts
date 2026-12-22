@@ -30,11 +30,11 @@ describe("Österreich-Match (VG21)", () => {
       expect(e, pfad).not.toBeNull();
       const liste = landVergleich("at", pfad)!;
       const fest = festeOrdnung(liste.anbieter, kat, rangfolge(liste.anbieter, kat, { anteilN: liste.anteilN, land: "at" }));
-      // Der Check nennt den ersten Eintrag der Reihenfolge der Seite (Formel, Regel 20), mit oder ohne Partnerlink; Platz 1 der Seite geht vor, wenn er geeignet ist
-      // (Zins belegt, nicht abgeraten). Ohne aktiven Partnerlink (Smartbroker+ in Österreich) führt der Knopf als normaler Link auf die Website.
+      // Der Check nennt den ersten Eintrag der Reihenfolge der Seite (Formel, Regel 20), der einen aktiven Partnerlink hat (LG3e, Elias 22.12.2026:
+      // „alles wo wir keinen Partnerlink haben, auch nicht dahinführen“); Platz 1 der Seite geht vor, wenn er geeignet ist.
       const geeignet = [...liste.anbieter]
         .sort((x, y) => fest.platz.get(x.id)! - fest.platz.get(y.id)!)
-        .filter((a) => !a.abgeraten && a.werte.zinsfreiAbStart === "gut" && a.domain);
+        .filter((a) => !a.abgeraten && a.werte.zinsfreiAbStart === "gut" && landKandidaten("at", { pfad, kategorie: kat, wort: "", vergleichText: "", knopf: "" } as never).some((k) => k.a.id === a.id));
       const erwartet = geeignet.find((a) => a.id === fest.siegerId) ?? geeignet[0];
       expect(e.anbieter.id).toBe(erwartet.id);
       expect(e.anbieter.id).toMatch(/-at$/);
@@ -53,18 +53,15 @@ describe("Österreich-Match (VG21)", () => {
     }
   });
 
-  it("Kandidaten haben aktive Partnerlinks oder keinen (dann normaler Link, Regel 20); zurückgestellte Partner (Smartbroker+) führen nie über /out/; Scalable AT ist seit VW5 (15.12.2026) freigegeben, keine Prozent-Felder", () => {
+  it("Kandidaten haben aktive Partnerlinks (LG3e: ohne Partnerlink kein Knopf); zurückgestellte Partner (Smartbroker+) führen nie über /out/; Scalable AT ist seit VW5 (15.12.2026) freigegeben, keine Prozent-Felder", () => {
     for (const k of ["/vergleich/girokonto", "/vergleich/depot", "/vergleich/edelmetalle"]) {
       const art = k.includes("giro") ? konto : k.includes("edel") ? gold : depot;
       const w = landKandidaten("at", { pfad: k, kategorie: k.includes("giro") ? "girokonto" : k.includes("edel") ? "edelmetall" : "depot", wort: "", vergleichText: "", knopf: "" } as never);
       expect(w.length).toBeGreaterThan(0);
-      for (const { a, out } of w) {
-        if (out) expect(out).toMatch(/-at$/);
+      for (const { out } of w) {
+        expect(out).toMatch(/-at$/);
         expect(/smartbroker/.test(out)).toBe(false);
-        if (!out) expect(a.domain, a.id).toBeTruthy();
       }
-      // Wer keinen aktiven Partnerlink hat, bleibt Kandidat: der Partnerlink ist kein Filter.
-      expect(w.some((x) => !x.out) || k !== "/vergleich/depot").toBe(true);
       expect(Object.keys(landErgebnis(art, "homepage", "a", "at")!)).not.toContain("passung");
     }
   });

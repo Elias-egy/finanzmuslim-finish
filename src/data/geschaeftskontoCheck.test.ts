@@ -72,18 +72,17 @@ describe("Fragen und Weg", () => {
 });
 
 describe("Match aus den Daten des Vergleichs", () => {
-  it("Kandidaten sind nur Konten mit allen drei Halal-Merkmalen grün und einem Knopf (Partnerlink oder normaler Link, Regel 20), in der Reihenfolge des Vergleichs", () => {
+  // LG3e (Elias 22.12.2026, raw/2026-12-22-elias-lg3-07-oesterreich-zweifel-grau-statt-note.md Z. 7 im Vault: „alles wo wir keinen Partnerlink haben, auch nicht dahinführen“):
+  // Der Check führt nur noch über einen aktiven Partnerlink. Die Reihenfolge bleibt die der Formel (Regel 20), der Link hebt niemanden.
+  it("Kandidaten sind nur Konten mit allen drei Halal-Merkmalen grün und einem Partnerlink, in der Reihenfolge des Vergleichs", () => {
     const k = gKandidaten();
     expect(k.length).toBeGreaterThan(0);
     for (const a of k) {
       expect(a.werte.zinsfreiAbStart).toBe("gut");
       expect(a.werte.keinDispoAbStart).toBe("gut");
       expect(a.werte.karteOhneKredit).toBe("gut");
-      // Der Partnerlink ist kein Filter: Ein Konto ohne ihn bleibt Kandidat, wenn es eine Website für den normalen Link hat.
-      if (a.link) expect(a.link).toMatch(/^\/out\//);
-      else expect(a.domain).toBeTruthy();
+      expect(a.link).toMatch(/^\/out\//);
     }
-    expect(k.some((a) => !a.link)).toBe(true);
     const plaetze = k.map((a) => geschaeftsReihe.indexOf(a));
     expect([...plaetze].sort((x, y) => x - y)).toEqual(plaetze);
   });
@@ -93,7 +92,7 @@ describe("Match aus den Daten des Vergleichs", () => {
       const m = gMatch(a)!;
       expect(m, JSON.stringify(a)).toBeTruthy();
       expect(passtRechtsform(m, a.rechtsform!)).toBe(true);
-      expect(m.link || m.domain).toBeTruthy();
+      expect(m.link).toMatch(/^\/out\//);
       expect(m.haus).not.toBe("kt-bank");
     }
   });
@@ -107,10 +106,15 @@ describe("Match aus den Daten des Vergleichs", () => {
       [{ rechtsform: "gewerbe", bargeld: "ja" }, "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst"],
       [{ rechtsform: "gesellschaft", bargeld: "ja" }, "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst"],
     ];
+    const kandidaten = new Set(gKandidaten().map((a) => a.id));
     for (const [a, wenn] of erwartet) {
       if (!tabelle.has(wenn)) continue;
-      // Die Tabelle nennt das beste Konto der Rangfolge; der Check nimmt nach den eigenen Antworten das erste Konto der Reihenfolge, mit oder ohne Partnerlink (Regel 20).
-      expect(gMatch(a)?.id, wenn).toBe(tabelle.get(wenn));
+      // Die Tabelle nennt das beste Konto der Rangfolge. Hat es einen Partnerlink, ist es auch das Match; ohne Partnerlink führt der Check nicht hin (LG3e)
+      // und nimmt nach den Antworten ein Konto mit Partnerlink.
+      const id = tabelle.get(wenn)!;
+      const m = gMatch(a)!;
+      if (kandidaten.has(id)) expect(m.id, wenn).toBe(id);
+      else expect(kandidaten.has(m.id), wenn).toBe(true);
     }
   });
 
@@ -125,8 +129,9 @@ describe("Match aus den Daten des Vergleichs", () => {
       );
       expect(billiger.map((a) => a.id), rechtsform).toEqual([]);
     }
-    expect(gMatch({ rechtsform: "freiberufler", bargeld: "ja" })!.werte.kontofuehrung).toBe("0 €");
-    expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "kosten" })!.werte.kontofuehrung).toBe("0 €");
+    // „Im Monat nichts zahlen“ nimmt ein Konto mit 0 €, wenn eins mit Partnerlink da ist (LG3e: nur Konten mit Partnerlink sind Kandidaten).
+    const nullEuro = gKandidaten().some((a) => passtRechtsform(a, "freiberufler") && a.werte.kontofuehrung === "0 €");
+    if (nullEuro) expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "kosten" })!.werte.kontofuehrung).toBe("0 €");
     expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" })!.werte.unterkonten).not.toBe("Keine");
   });
 
@@ -137,17 +142,15 @@ describe("Match aus den Daten des Vergleichs", () => {
     expect(passtRechtsform(m, "gesellschaft")).toBe(true);
   });
 
-  it("Regel 20: Der Partnerlink ist kein Filter. Ohne Link bleibt das Match dasselbe Konto und bekommt einen normalen Link zur Website", () => {
+  it("Regel 20 und LG3e: Der Partnerlink hebt kein Konto, aber ohne Partnerlink führt der Check nicht hin", () => {
     for (const a of ALLE_WEGE) {
       const m = gMatch(a)!;
       const ohneLink = geschaeftsReihe.map((x) => (x.id === m.id ? { ...x, link: undefined } : x));
-      expect(gMatch(a, ohneLink)!.id, JSON.stringify(a)).toBe(m.id);
-      const mitAlleLinks = geschaeftsReihe.map((x) => ({ ...x, link: x.link ?? `/out/${x.id}` }));
-      expect(gMatch(a, mitAlleLinks)!.id, JSON.stringify(a)).toBe(m.id);
-      const e = gErgebnisAus(a, "kopf", ohneLink)!;
-      expect(e.partner).toBe(false);
-      expect(e.link).toBe(`https://${m.domain}`);
-      expect(e.link).not.toMatch(/\/out\//);
+      const ersatz = gMatch(a, ohneLink);
+      if (ersatz) expect(ersatz.id, JSON.stringify(a)).not.toBe(m.id);
+      const e = gErgebnisAus(a, "kopf")!;
+      expect(e.partner).toBe(true);
+      expect(e.link).toMatch(/^\/out\//);
     }
   });
 
