@@ -27,7 +27,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { rangfolge } from "@/lib/rangfolge";
 import { nachHaus } from "@/lib/hausGruppen";
 import { geschaeftCheckLink } from "@/data/geschaeftskontoCheckPfad";
-import { geschaeftsBargeldFrei, geschaeftsWasPasst } from "@/data/geschaeftsRatgeber";
+import { fuerWenSatz, geschaeftsBargeldFrei, geschaeftsWasPasst, vividBestFuer } from "@/data/geschaeftsRatgeber";
 import { TITLE_TAG as TITEL_GIRO_OHNE_ZINSEN } from "@/pages/wissen/GirokontoOhneZinsen";
 import { TITLE_TAG as TITEL_ZINSEN_IM_ISLAM } from "@/pages/wissen/ZinsenImIslam";
 
@@ -113,12 +113,12 @@ const unterkonten = (a: RohAnbieter) => {
 /** „Am besten für“ je Haus (höchstens sechs Wörter), aus Rechtsform und Kosten der Daten. */
 const BEST_FUER: Record<string, (a: RohAnbieter) => string> = {
   n26: () => "Freiberufler mit Unterkonten",
-  vivid: () => "GmbH und UG ohne Grundgebühr",
+  vivid: (a) => vividBestFuer(a),
   accountable: () => "Freiberufler, Gewerbe und GbR",
   bunq: () => "Bargeld einzahlen ohne Gebühr",
   ing: () => "OHG und KG mit Bargeld",
 };
-const bestFuer = (a: RohAnbieter) => BEST_FUER[a.haus ?? ""]?.(a) ?? fuerWen(a);
+const bestFuer = (a: RohAnbieter) => BEST_FUER[a.haus ?? ""]?.(a) ?? fuerWenSatz(a);
 
 /** Punkte je Konto, nur Werte aus der Tabelle des Vergleichs. */
 const punkte = (a: RohAnbieter): string[] => [
@@ -176,7 +176,7 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   { lead: "Kein Dispo ab Start.", text: "Ein Dispo ist ein Kredit mit Zinsen. Bei den Konten vorn gibt es keinen." },
   {
     lead: `Platz 1 ist ${name(NR_EINS)}.`,
-    text: `${kontofuehrung(NR_EINS)}, ${unterkonten(NR_EINS)} Unterkonten, für ${fuerWen(NR_EINS)}.`,
+    text: `${kontofuehrung(NR_EINS)}, ${unterkonten(NR_EINS)} Unterkonten, für ${fuerWenSatz(NR_EINS)}.`,
   },
   {
     lead: "Die KT Bank hat ein Geschäftskonto ohne Zinsen.",
@@ -207,7 +207,7 @@ const FRAGEN: Frage[] = [
     frage: "Welches Geschäftskonto ist für Muslime geeignet?",
     antwort: [
       `Geeignet sind Konten, die ohne Zinsen auf dem Guthaben und ohne Dispo ab Start laufen. In unserem Vergleich sind das ${OHNE_ZINSEN} von ${ANZAHL} Konten.`,
-      `Platz 1 hat ${name(NR_EINS)}, am besten für ${fuerWen(NR_EINS)}. Für eine GbR, UG oder GmbH steht ${GBR_KONTO ? name(GBR_KONTO) : "ein anderes Konto"} am weitesten vorn.`,
+      `Platz 1 hat ${name(NR_EINS)}, am besten für ${fuerWenSatz(NR_EINS)}. Für eine GbR, UG oder GmbH steht ${GBR_KONTO ? name(GBR_KONTO) : "ein anderes Konto"} am weitesten vorn.`,
     ],
   },
   {

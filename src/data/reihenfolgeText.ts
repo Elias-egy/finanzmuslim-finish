@@ -59,7 +59,7 @@ export const reihenfolgeAntwortGeschaeft = (): string =>
   [
     "Die Note entsteht aus Punkten für Kosten und Leistungen: Kontoführung bis 80 Punkte, Unterkonten bis 33, dazu Buchungen, Bargeld, Debitkarte, Buchhaltung, Einlagensicherung, Kundenservice und App, zusammen höchstens 268 Punkte.",
     "Die Note ist 5 × Punkte ÷ 258 + 0,5, abzüglich eines Tausendstels der Kontoführung im Monat, höchstens 5.",
-    "Zahlt der Anbieter laut eigener Aussage Zinsen auf das Guthaben, verliert das Konto 1,5 Punkte. Gibt es nur eine Kreditkarte, verliert es 0,25.",
+    "Zahlt der Anbieter Zinsen auf das Guthaben, verliert das Konto 1,5 Punkte. Gibt es nur eine Kreditkarte, verliert es 0,25.",
     HALAL_EXTRA_SATZ,
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil, ein Tagesgeld zählt nicht.",
     "Jeder Tarif steht auf einem eigenen Platz, auch mehrere Tarife desselben Anbieters.",

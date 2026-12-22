@@ -7,7 +7,7 @@ import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatzGeschaeft } from "@/data/reihenfolgeText";
 import { GESCHAEFT_FAQ } from "@/data/geschaeftskontoFaq";
 import { GeschaeftsRatgeber } from "@/components/vergleich/GeschaeftsRatgeber";
-import { fuerWen, geschaeftsFragen, geschaeftsName, geschaeftsTop } from "@/data/geschaeftsRatgeber";
+import { fuerWenSatz, geschaeftsFragen, geschaeftsName, geschaeftsTop } from "@/data/geschaeftsRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
 import { vornGeschaeftskonto, einleitungAbsaetze } from "@/data/antwortZuerst";
@@ -107,7 +107,7 @@ const alternativenFrage = () => {
     frage: "Welche Alternativen gibt es zu Kontist und Qonto?",
     // SEO117 Runde 6 (Semrush On Page SEO Checker, vergleich-geschaeftskonto: „qonto alternative“ und „kontist alternative“ fehlten wortgleich im Text):
     // beide Wörter im ersten Satz der Antwort, Zahlen weiter aus den Daten.
-    antwort: `Als Kontist Alternative oder Qonto Alternative liegen in unserem Vergleich ${geschaeftsName(eins)} und ${geschaeftsName(zwei)} vorn${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWen(eins)}, ${geschaeftsName(zwei)} für ${fuerWen(zwei)}. Daneben stehen ${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto im Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}.`,
+    antwort: `Als Kontist Alternative oder Qonto Alternative liegen in unserem Vergleich ${geschaeftsName(eins)} und ${geschaeftsName(zwei)} vorn${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWenSatz(eins)}, ${geschaeftsName(zwei)} für ${fuerWenSatz(zwei)}. Daneben stehen ${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto im Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}.`,
   };
 };
 
