@@ -152,8 +152,15 @@ const Extern = ({ href, children }: { href: string; children: React.ReactNode })
   </a>
 );
 
+/**
+ * Depots, die hier ohne Partnerlink stehen. comdirect (financeAds, Janneke Aslander, 16.12.2026): „keine Empfehlung konkreter Fonds, ETFs oder
+ * Einzeltitel in Content mit comdirect-Link oder comdirect-Bezug“. Dieser Beitrag nennt den Comgest Growth Europe S, also kein vergüteter
+ * comdirect-Link hier (LG3g, 22.12.2026). Die Zeile bleibt, sie führt wie jedes Depot ohne Link auf den Depot-Vergleich.
+ */
+export const OHNE_PARTNERLINK = new Set(["comdirect"]);
+
 const NameLink = ({ a }: { a: RohAnbieter }) =>
-  a.link ? (
+  a.link && !OHNE_PARTNERLINK.has(a.haus ?? "") ? (
     <Base44Link href={a.link} partner>
       {a.name}*
     </Base44Link>

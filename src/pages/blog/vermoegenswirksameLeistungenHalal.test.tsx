@@ -168,6 +168,11 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     for (const href of [SMARTBROKER_FAQ, SCALABLE_VL, CONSORS_VL, BBBANK_VL, COMDIRECT_VL, FINVESTO_VL, COMMERZBANK_VL, FNZ_COMGEST]) {
       expect(tab.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     }
+    // comdirect-Auflage (financeAds 16.12.2026): kein vergüteter comdirect-Link in einem Beitrag, der einen Fonds nennt
+    const comdirectZeile = zeilen.find((z) => nameDe(z) === "comdirect")!;
+    expect(comdirectZeile.querySelector('a[href^="/out/"]'), "comdirect ohne Partnerlink").toBeNull();
+    expect(c.querySelector('a[href^="/out/comdirect"]'), "nirgends ein comdirect-Partnerlink im Beitrag").toBeNull();
+    expect(nbsp(comdirectZeile.querySelector("th")!.textContent)).toBe("comdirect");
     const nr1 = topDrei()[0].anbieter;
     expect(zeilen.map(nameDe), "Platz 1 steht nicht als Anbieter mit VL in der Tabelle").not.toContain(nr1.name);
     const ohne = nbsp([...c.querySelectorAll("p")].find((p) => /nennen die gelesenen Seiten keine VL/.test(p.textContent ?? ""))!.textContent);
