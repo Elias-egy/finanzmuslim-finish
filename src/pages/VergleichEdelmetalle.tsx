@@ -499,8 +499,8 @@ const KRITERIEN = [
     text: "Kannst du dort unsere Nummer 1 bei Gold kaufen? Diese Depots stehen in der Liste vorn.",
   },
   {
-    titel: "Gold, Silber und alles andere",
-    text: `Wie viele der ${METALLE} weiteren Gold- und Silber-ETCs aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Das zählt die Hälfte. Die andere Hälfte: Bekommst du im selben Depot auch Halal-ETFs und Sukuk? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot.`,
+    titel: "Gold und Silber",
+    text: `Wie viele der ${METALLE} weiteren Gold- und Silber-ETCs aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Das ist der ganze Halal-Teil der Note, andere Anlagen im Depot zählen hier nicht.`,
   },
   {
     titel: "Kosten pro Kauf",
@@ -513,7 +513,7 @@ const FAQ = [
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      `Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold- und Silber-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${UNABHAENGIG_SATZ}`,
+      `Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus den Gold- und Silber-ETCs und aus den Kosten pro Kauf. Im Halal-Teil zählt, wie viele der Gold- und Silber-ETCs wir beim Anbieter einzeln belegt haben, andere Halal-Anlagen im Depot zählen hier nicht. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${UNABHAENGIG_SATZ}`,
   },
   {
     frage: "Welcher Gold-ETC ist eure Nummer 1?",
@@ -599,7 +599,7 @@ const VergleichEdelmetalle = () => (
     ansichtAlle={edelmetallVergleich}
     tabelleWieDepot
     depot={KACHELN}
-    sortiertNach={`Depots, bei denen du den Royal Mint Gold-ETC kaufen kannst, stehen vorn. Danach zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt.`}
+    sortiertNach={`Depots, bei denen du den Royal Mint Gold-ETC kaufen kannst, stehen vorn. Danach zählen Gold- und Silber-ETCs und Kosten pro Kauf je zur Hälfte. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt.`}
     kategorie="edelmetall"
     finanzMax={EDELMETALL_FINANZ_MAX}
     filter={EDELMETALL_FILTER}

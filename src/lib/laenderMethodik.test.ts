@@ -56,14 +56,14 @@ describe("Methodik der Länderlisten (Regel 25)", () => {
     expect(tp.anbieter.halalAnlagenPunkte?.halalEtfsFonds).toBe(5.5);
   });
 
-  it("Gold Österreich: Smartbroker+ 4,71, flatex 4,67, Traders Place 4,60, Scalable 4,44, Trade Republic 4,39", () => {
+  it("Gold Österreich: Scalable 4,82, flatex 4,79, Smartbroker+ 4,71, Traders Place 4,66, Bitpanda 4,64 (Halal-Teil nur die Metalle, Regel 26)", () => {
     const g = lauf("at", "/vergleich/edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX).gerankt;
     expect(g.slice(0, 5).map((b) => [b.anbieter.id, b.note])).toEqual([
+      ["scalable-capital-depot-gold-at", 4.82],
+      ["flatex-depot-gold-at", 4.79],
       ["smartbroker-plus-depot-gold-at", 4.71],
-      ["flatex-depot-gold-at", 4.67],
-      ["traders-place-depot-gold-at", 4.6],
-      ["scalable-capital-depot-gold-at", 4.44],
-      ["trade-republic-depot-gold-at", 4.39],
+      ["traders-place-depot-gold-at", 4.66],
+      ["bitpanda-depot-gold-at", 4.64],
     ]);
   });
 

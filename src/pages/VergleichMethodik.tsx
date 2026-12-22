@@ -50,8 +50,7 @@ const kategorien = [
     titel: "Edelmetalle",
     to: "/vergleich/edelmetalle",
     halal: [
-      "Gold und Silber: wie viele der 7 Gold- und Silber-ETCs aus unserem Halal-Anlagen-Vergleich kaufbar sind, 50 %",
-      "Alle Halal-Anlagen im selben Depot: wie viele der 22 Anlagen kaufbar sind, wie im Depot-Vergleich, 50 %",
+      "Gold und Silber: wie viele der 7 Gold- und Silber-ETCs aus unserem Halal-Anlagen-Vergleich kaufbar sind, dazu der Royal Mint Gold-ETC, 100 %",
     ],
     finanz: `Depotgebühr 16, Orderkosten 9 (feste Gebühr 6, Prozent 3, kleine Orders wie im Depot), Steuer wird abgeführt 9, Handelsplätze ${ZUSATZ_GEWICHT.handelsplaetze}, Kundenservice-Wege ${ZUSATZ_GEWICHT.kundenservice}, Sitz der depotführenden Bank in Deutschland ${ZUSATZ_GEWICHT.sitz}`,
     max: KOSTEN_MAX_EDELMETALL,

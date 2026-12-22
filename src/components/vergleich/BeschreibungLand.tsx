@@ -1339,7 +1339,7 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Als Deutscher findest du deine Depots für Gold im deutschen Edelmetall-Vergleich, mit derselben Nummer 1: dem Gold-ETC der Royal Mint. Die Depots auf dieser Seite haben wir für einen Wohnsitz in Österreich geprüft.",
     },
-    reihenfolgeFrageAt(`Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${AT_RECHNUNG_SATZ} ${UNABHAENGIG_SATZ}`),
+    reihenfolgeFrageAt(`Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note aus den Gold-ETCs und aus den Kosten pro Kauf. Im Halal-Teil zählt, wie viele der Gold-ETCs wir beim Anbieter einzeln belegt haben, andere Halal-Anlagen im Depot zählen hier nicht. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${AT_RECHNUNG_SATZ} ${UNABHAENGIG_SATZ}`),
   ];
 
   return {
