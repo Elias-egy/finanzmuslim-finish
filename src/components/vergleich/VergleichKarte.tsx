@@ -34,8 +34,8 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, zeil
       TINTE,
     )}
   >
-    <span className="block pr-11 lg:pr-14">
-      <span className="block text-[18px] font-bold leading-[1.15] tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4 lg:text-[26px]">
+    <span className="block">
+      <span className="block pr-11 text-[18px] font-bold leading-[1.15] tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4 lg:pr-14 lg:text-[26px]">
         {titel}
         {ankerZusatz && <span className="sr-only"> {ankerZusatz}</span>}
       </span>
