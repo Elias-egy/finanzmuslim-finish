@@ -168,6 +168,10 @@ export const VALID_SRC = [
   "nr1noris2",
   "nr1noris3",
   "nr1noris2nd",
+  // LGA-04: Seite /bbbank („Warum die BBBank meine Nummer 2 ist“), drei Knöpfe (src/data/bbbankNummerZwei.ts BB_SRC).
+  "lgabb1",
+  "lgabb2",
+  "lgabb3",
   // GG1 (20.12.2026): Knöpfe im Girokonto Guide (PDF), je Bank einer.
   "ggnoris",
   "ggbb",

@@ -17,6 +17,7 @@ const Index = lazy(() => import("./pages/Index.tsx"));
 const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
+const BbbankNummerZwei = lazy(() => import("./pages/BbbankNummerZwei.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const GirokontoGuide = lazy(() => import("./pages/GirokontoGuide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
@@ -259,6 +260,8 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            {/* LGA-04 (22.12.2026): „Warum die BBBank meine Nummer 2 ist“, Seite für die DMs statt der Top 3, noindex. */}
+            <Route path="/bbbank" element={<BbbankNummerZwei />} />
             {/* GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), nirgends verlinkt, noindex wie /guide. */}
             <Route path="/girokonto-guide" element={<GirokontoGuide />} />
             {/* VW6 (16.12.2026): Link-Seite für die Instagram-Bio (Vergleich Deutschland, Österreich, Schweiz, Impressum), noindex, nicht in der Sitemap. */}
