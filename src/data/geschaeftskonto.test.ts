@@ -103,8 +103,8 @@ describe("Geschäftskonto: Daten", () => {
   it("wertet bei den 29 ersten Tarifen Zinsen und Dispo grün und die Karte grün, nur Grenke Business (ohne Girocard, nur Kreditkarte) rot", () => {
     for (const a of geschaeftskontoVergleich.filter((x) => HAEUSER.includes(x.haus!))) {
       expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
-      // VW6D (Elias VW6-04, 16.12.2026): N26 Business teils wie N26 in der Schweiz (Dispokredit im Preisverzeichnis, AGB 2.3)
-      expect(a.werte.keinDispoAbStart, a.id).toBe(a.haus === "n26" ? "teils" : "gut");
+      // DR33 (Elias DR33-02, 22.12.2026): Dispo nur auf Antrag zählt bei allen gleich, auch bei N26 Business (VW6D zurückgenommen).
+      expect(a.werte.keinDispoAbStart, a.id).toBe("gut");
       expect(a.werte.karteOhneKredit, a.id).toBe(a.id === "grenke-business" ? "schlecht" : "gut");
     }
   });

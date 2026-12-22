@@ -85,5 +85,5 @@ export const geschaeftFinanzPunkte = (k: KostenEingabe, m: GeschaeftMerkmale, ma
 /** Teiler der Note wie bei Finanzfluss (dort 230 Punkte, geteilt durch 220): unsere 206 Punkte, geteilt durch 196. */
 export const GESCHAEFT_TEILER = 196;
 
-/** Abzüge auf die Note (DR31-Bauplan, Elias DR30-02): Zins offen, Dispo auf Antrag (N26, Elias VW6-04), nur Kreditkarte je 0,25; laut Anbieter verzinst 1,5. */
+/** Abzüge auf die Note (DR31-Bauplan, Elias DR30-02): Zins offen, Dispo „teils“ (seit DR33 bei keinem Tarif; Dispo nur auf Antrag zählt als gut, Elias DR33-02), nur Kreditkarte je 0,25; laut Anbieter verzinst 1,5. */
 export const GESCHAEFT_ABZUG = { zinsOffen: 0.25, dispoAufAntrag: 0.25, nurKreditkarte: 0.25, verzinst: 1.5 } as const;
