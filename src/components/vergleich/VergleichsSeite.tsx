@@ -1,3 +1,4 @@
+import { NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, ChevronDown, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -399,7 +400,7 @@ export const VergleichsSeite = ({
   /* Ist jeder Anbieter ohne rotes Zins-Merkmal gerankt, steht die Liste in der Reihenfolge der
      Rangfolge und jede Spalte trägt ihren Platz. Sonst bleibt es alphabetisch. */
   const rang =
-    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe, ...(eigeneListe && !beispiel && land === "at" ? { land: "at" as const } : {}) }) : null;
+    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe, ...(eigeneListe && !beispiel && land === "at" ? { land: "at" as const } : {}), reife: Boolean(eigeneListe && !beispiel) }) : null;
   /* Länderlisten (Österreich, Schweiz): Platz und Nummer 1 kommen aus `festeOrdnung`, das seit 07.12.2026 die Reihenfolge der Formel nimmt
      (Regel 20, kein Wert von Hand, kein Partnerlink), die Note nur, wenn sie in dieser Reihenfolge absteigt. `reihenfolge` in src/data/land/ wird nicht mehr gelesen. */
   const fest = !beispiel && eigeneListe && kategorie ? festeOrdnung(anbieter, kategorie, rang) : null;
@@ -473,6 +474,10 @@ export const VergleichsSeite = ({
   /* Ein Platz je Haus: Häuser in der Reihenfolge ihres besten Tarifs, die Plätze zählen die Häuser. */
   const gruppen = einPlatzJeHaus ? nachHaus(sortiert) : null;
   const hauptListe = gruppen ? gruppen.map((g) => g.haupt) : sortiert;
+  /* LG3e: Länderlisten zeigen, wem ein großer Punkt fehlt, grau ohne Note und ohne Platz (`src/lib/bewertungsreife.ts`). */
+  const ohneBewertungIds = new Set(
+    fest && rang ? rang.nichtBewertet.filter((n) => n.grund === NOCH_KEINE_BEWERTUNG).map((n) => n.anbieter.id) : [],
+  );
   const platzJe = (a: RohAnbieter, i: number): number | undefined =>
     gruppen ? i + 1 : (platz?.get(a.id) ?? (a.id === sieger?.id ? 1 : undefined));
   const weitereJe = new Map(
@@ -501,7 +506,7 @@ export const VergleichsSeite = ({
     }),
     zeilen,
     kategorie,
-  ).map((sp) => ({ ...sp, weitere: weitereJe.get(sp.id) ?? [] }));
+  ).map((sp) => ({ ...sp, weitere: weitereJe.get(sp.id) ?? [], ...(ohneBewertungIds.has(sp.id) ? { grau: true, ohneBewertung: true } : {}) }));
 
   /* Ansicht A3: alle Angebote der Datendatei, versteckte grau an ihrer Stelle, oben die Zerlegung der Note. */
   const ansicht =

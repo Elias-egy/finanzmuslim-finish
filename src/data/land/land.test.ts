@@ -435,15 +435,10 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "saxo-depot-ch")).toBe(false);
   });
 
-  it("ein Überzug-Maßstab (VG27-01): grün nur mit Beleg „kein Minus möglich“, gelb ohne Rahmen aber mit möglichem Minus, sonst offen", () => {
+  it("ein Überzug-Maßstab (LG3e, wie DE und AT: Elias VG20-01 und DR33-02): ohne Rahmen ab Start grün, auch mit Sollzins für ungeplantes Minus, sonst offen", () => {
     const w = (id: string) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)!;
-    for (const id of ["neon-free-ch", "revolut-standard-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "appkb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
-    for (const id of ["n26-standard-ch", "ubs-privatkonto-easy-ch", "bekb-privatkonto-ch", "bcv-privatkonto-ch", "bps-suisse-privatkonto-ch", "migros-bank-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "lukb-privatkonto-ch", "bkb-privatkonto-ch", "bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"]) {
-      expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
-      expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/ungeplantes Minus ist aber möglich|ein Minus wird aber nicht ausgeschlossen/);
-    }
-    // VW6-05 (16.12.2026): SGKB, Valiant, BLKB und AKB sind belegt (teils); Überzug offen bleibt bei BCN und Bank Avera (kein Beleg gefunden).
-    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
+    for (const id of ["neon-free-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "appkb-privatkonto-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "sgkb-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
+    for (const a of SCHWEIZ.girokonto.anbieter) expect(a.werte.keinDispoAbStart, a.id).not.toBe("teils");
     for (const id of ["bcn-compte-prive-ch", "bank-avera-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
     // Jede gesetzte Ampel hat Adresse und Zitat.
     for (const a of SCHWEIZ.girokonto.anbieter) {
@@ -538,15 +533,12 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     }
   });
 
-  it("Girokonto (VG27-01, 06.12.2026): „Keine Überziehung möglich“ ist nur grün, wenn der Anbieter belegt, dass kein Minus geht; Überschreitung als Preisposition ist gelb, DADAT offen", () => {
+  it("Girokonto (LG3e, Elias VG20-01 und DR33-02): ohne Rahmen ab Start grün, auch mit Zins für die Überschreitung; Bank Direkt (Kontorahmen ausgewählt) gelb, DADAT offen", () => {
     const g = OESTERREICH.girokonto;
-    for (const id of ["dkb-girokonto-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bunq-core-at", "bunq-pro-at", "bunq-elite-at"]) {
+    for (const id of ["dkb-girokonto-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "n26-standard-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at"]) {
       expect(at(g, id).werte.keinDispoAbStart, id).toBe("gut");
     }
-    for (const id of ["n26-standard-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "hypo-tirol-konto-pur-at", "bank-burgenland-active-at", "vkb-kontopaket-smart-at", "hypo-ooe-konto-smart-at", "rlb-kaernten-smart-konto-at"]) {
-      expect(at(g, id).werte.keinDispoAbStart, id).toBe("teils");
-      expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("ein ungeplantes Minus ist aber möglich");
-    }
+    for (const id of ["n26-standard-at", "easybank-easy-gratis-at"]) expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("VG20-01");
     expect(at(g, "dkb-girokonto-at").quellen!.keinDispoAbStart.url).toBe("https://www.dkb.de/privatkunden/girokonto");
     expect(at(g, "bank-direkt-gehaltskonto-at").werte.keinDispoAbStart).toBe("teils");
     expect(at(g, "dadat-girokonto-at").werte.keinDispoAbStart).toBeNull();

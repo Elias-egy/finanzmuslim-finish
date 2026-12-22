@@ -12,10 +12,11 @@
  * drin: Der Beleg, dass Kunden mit Wohnsitz Schweiz ein Konto eröffnen können, fehlt. 0,000 % im Preisblatt gilt als ohne Zinsen (Elias 06.12.2026).
  * Zählung: zehn Halal-ETFs (HSBC USA laut HSBC-Factsheet Art. 120 KAG, die übrigen neun mit Schweizer Vertreter laut justETF), der
  * iShares USD Sukuk (BlackRock Schweiz) und der Royal Mint Gold-ETC (HANetf: Schweiz zugelassen).
- * Überzug-Maßstab (VG27-01, Elias 06.12.2026: „Du willst ja, dass Überschreitung nicht möglich ist“): „gut“ nur, wenn die Bank belegt, dass das
- * Konto nicht ins Minus gehen kann (Guthabenbasis, Überzüge nicht möglich oder nicht erlaubt, keine Überziehungsmöglichkeit); „teils“, wenn kein
- * Rahmen eingeräumt wird, ein Minus aber nicht ausgeschlossen ist (Sollzins als Preisposition, Überzug nur mit Einverständnis, nichts bei der
- * Eröffnung); „schlecht“, wenn bei der Eröffnung ein Rahmen eingeräumt wird; sonst offen (null).
+ * Überzug-Maßstab seit LG3e (22.12.2026, wie Deutschland und Österreich: Elias VG20-01 vom 01.12.2026 „ein Zins für die Überschreitung allein macht nicht
+ * gelb“, DR33-02 vom 22.12.2026 „Dispo nur auf Antrag zählt bei allen Banken gleich“): „gut“, wenn bei der Eröffnung kein Rahmen eingeräumt wird, auch wenn
+ * ein Sollzins für ein ungeplantes Minus als Preisposition steht oder ein Überzug nur auf Antrag geht; „teils“, wenn ab Start ein Rahmen eingeräumt wird,
+ * der sich abschalten lässt; „schlecht“, wenn bei der Eröffnung ein Rahmen eingeräumt wird; sonst offen (null). Vorher (VG27-01, 06.12.2026) stand der
+ * Sollzins-Fall auf „teils“.
  * Krypto und ETF-Sparplan bleiben „in Vorbereitung“, bis mehr als ein Anbieter belegt ist.
  * VW6-05 (16.12.2026): Girokonten um zehn Banken ergänzt, Überzug bei SGKB, Valiant, BLKB, AKB belegt (data/vergleiche-ausbau/vw6d/schweiz-girokonten-ergaenzung.md).
  */
@@ -1035,7 +1036,7 @@ export const SCHWEIZ: LandDaten = {
         "link": "/out/n26-ch",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 € (Konto in Euro)",
           "debitkarte": "Mastercard, 0 €",
@@ -1064,7 +1065,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://docs.n26.com/legal/06+EU/01+Account/en/03account-terms-and-conditions-en.pdf",
             "stand": "23.11.2026",
-            "hinweis": "AGB N26 current account, 2.3: „The account is managed as credit account.“ und „an overdraft credit contract subject to your credit rating can also be concluded with us separately.“ Ziffer 11.2 derselben AGB (Version 3.0, 19.06.2026, gelesen 06.12.2026): „If no overdraft credit contract has been concluded, we have agreed upon a variable borrowing rate (“account overdraft borrowing rate”) for the overdrawn amount“, und Ziffer 2.3: „Please note the overdraft facility on the basis of staggered synchronisation processes (Clause 11).“ Ein Rahmen wird nur mit eigenem Vertrag eingeräumt, ein Minus schließt N26 aber nicht aus. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "AGB N26 current account, 2.3: „The account is managed as credit account.“ und „an overdraft credit contract subject to your credit rating can also be concluded with us separately.“ Ziffer 11.2 derselben AGB (Version 3.0, 19.06.2026, gelesen 06.12.2026): „If no overdraft credit contract has been concluded, we have agreed upon a variable borrowing rate (“account overdraft borrowing rate”) for the overdrawn amount“, und Ziffer 2.3: „Please note the overdraft facility on the basis of staggered synchronisation processes (Clause 11).“ Ein Rahmen wird nur mit eigenem Vertrag eingeräumt, ein Minus schließt N26 aber nicht aus. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://docs.n26.com/legal/06+EU/01+Account/en/03account-terms-and-conditions-en.pdf",
@@ -1271,7 +1272,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "migros-bank",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF ab 25 Jahren",
           "debitkarte": "Visa Debit",
@@ -1355,7 +1356,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.migrosbank.ch/de/dam/downloads/de/broschuere/preis-broschuere.pdf",
             "stand": "30.11.2026",
-            "hinweis": "Migros Bank, Preise für Dienstleistungen, gültig ab 1. Januar 2026: „Überzug und Verzug (wenn nicht separat vereinbart) Konto, Limite, Darlehen oder Leasing in CHF, jährlich 8,000%“. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Migros Bank, Preise für Dienstleistungen, gültig ab 1. Januar 2026: „Überzug und Verzug (wenn nicht separat vereinbart) Konto, Limite, Darlehen oder Leasing in CHF, jährlich 8,000%“. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           }
         },
         "finanzPunkte": {
@@ -1384,7 +1385,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "ubs",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF (Eröffnung nur in der App)",
           "debitkarte": "UBS Debitkarte, 0 CHF",
@@ -1413,7 +1414,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.ubs.com/content/dam/ubs/ch/swissbank/private/zahlen-und-sparen/konten/dienstleistungen-und-preise.pdf",
             "stand": "23.11.2026",
-            "hinweis": "UBS Dienstleistungen und Preise, gültig ab 23.09.2026: „Kontoüberziehung: mit Einverständnis der Bank möglich“. Ein Überzug wird also nicht von selbst eingeräumt, die Bank schließt ihn aber nicht aus. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "UBS Dienstleistungen und Preise, gültig ab 23.09.2026: „Kontoüberziehung: mit Einverständnis der Bank möglich“. Ein Überzug wird also nicht von selbst eingeräumt, die Bank schließt ihn aber nicht aus. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.ubs.com/content/dam/ubs/ch/swissbank/private/zahlen-und-sparen/konten/dienstleistungen-und-preise.pdf",
@@ -1806,7 +1807,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "raiffeisen",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "60 CHF im Jahr (5 CHF im Monat)",
           "debitkarte": "Visa Debit Card, 48 CHF im Jahr",
@@ -1880,7 +1881,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/konto-zinsen-pk-2026-ab-01-01-2026-de.pdf",
             "stand": "30.11.2026",
-            "hinweis": "Raiffeisenbank Zürich, Konten und Zinssätze Privatkunden: „Bei kurzfristigen Kontoüberzügen belastet die Bank einen Sollzins, der sich nach dem Markt richtet und derzeit und bis auf weiteres 10% beträgt“. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Raiffeisenbank Zürich, Konten und Zinssätze Privatkunden: „Bei kurzfristigen Kontoüberzügen belastet die Bank einen Sollzins, der sich nach dem Markt richtet und derzeit und bis auf weiteres 10% beträgt“. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           }
         },
         "finanzPunkte": {
@@ -1909,7 +1910,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "zkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF (bis zu 3 Privatkonten)",
           "debitkarte": "ZKB Visa Debit Card, bis zu 2 Karten 0 CHF",
@@ -1958,7 +1959,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.zkb.ch/de/private/zinsen-preise.html",
             "stand": "30.11.2026",
-            "hinweis": "ZKB, Zinsen und Preise für Privatkunden (gelesen 30.11.2026): „Bei kurzfristigen Kontoüberziehungen wird ein Sollzins verrechnet, der sich nach dem Markt richtet.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "ZKB, Zinsen und Preise für Privatkunden (gelesen 30.11.2026): „Bei kurzfristigen Kontoüberziehungen wird ein Sollzins verrechnet, der sich nach dem Markt richtet.“ Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "abhebungen": {
             "url": "https://www.zkb.ch/media/zkb/dokumente/legal/preisuebersichten/preisuebersicht-konditionen-privatkunden.pdf",
@@ -2017,7 +2018,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bekb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "30 CHF im Jahr (2,50 CHF im Monat)",
           "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
@@ -2041,7 +2042,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bekb.ch/privatkunden/konten-und-karten/zahlungskonten/privatkonto",
             "stand": "30.11.2026",
-            "hinweis": "BEKB, Privatkonto: „Kreditmöglichkeiten Nicht vorgesehen, Kontoüberziehungszinssatz 9%“. Der Überziehungszinssatz steht als Preisposition, ein Minus wird nicht ausgeschlossen. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "BEKB, Privatkonto: „Kreditmöglichkeiten Nicht vorgesehen, Kontoüberziehungszinssatz 9%“. Der Überziehungszinssatz steht als Preisposition, ein Minus wird nicht ausgeschlossen. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bekb.ch/de/privatkunden/konten-und-karten/bankkarten-und-kreditkarten/debit-mastercard",
@@ -2105,7 +2106,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "lukb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "3 CHF im Monat (ab 26 Jahren)",
           "debitkarte": "Visa Debit",
@@ -2159,7 +2160,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.lukb.ch/.dam/c1efa61d-26cb-4e7d-9055-710245fc51dc/LUKB-Zinssaetze-im-Ueberblick-passiv.pdf",
             "stand": "30.11.2026",
-            "hinweis": "LUKB, Zinssätze im Überblick (gelesen 30.11.2026): „Allgemeiner Überzugszinssatz für Konten in CHF 9.750 %“. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "LUKB, Zinssätze im Überblick (gelesen 30.11.2026): „Allgemeiner Überzugszinssatz für Konten in CHF 9.750 %“. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           }
         },
         "finanzPunkte": {
@@ -2188,7 +2189,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "sgkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "Debitkarte, 50 CHF im Jahr",
@@ -2207,7 +2208,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.sgkb.ch/.dam/4ac8c467-63d1-438a-8c21-972c64fa81b4/Debit_Mastercard_Bedingungen_2023.pdf",
             "stand": "16.12.2026",
-            "hinweis": "SGKB, Bedingungen Debit Mastercard („Version 2024“), Ziff. 7 Deckungspflicht: „Die Debit Mastercard darf nur verwendet werden, wenn auf dem Konto die erforderliche Deckung (Guthaben oder zugesprochene Kreditlimite) vorhanden ist.“ Ziff. 8: „Trotz der Überprüfung des aktuellen Kontosaldos zum Zeitpunkt der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo im Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "SGKB, Bedingungen Debit Mastercard („Version 2024“), Ziff. 7 Deckungspflicht: „Die Debit Mastercard darf nur verwendet werden, wenn auf dem Konto die erforderliche Deckung (Guthaben oder zugesprochene Kreditlimite) vorhanden ist.“ Ziff. 8: „Trotz der Überprüfung des aktuellen Kontosaldos zum Zeitpunkt der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo im Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://www.sgkb.ch/.dam/3fbaecf1-9e90-4be5-8c3a-9671a5cbdf26/sgkb-factsheet-privatkonto.pdf",
@@ -2301,7 +2302,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bcv",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "3,50 CHF im Monat",
           "debitkarte": "Visa Debit, im Monatspreis enthalten",
@@ -2325,7 +2326,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/40-710-Affiche-Taux-Comptes-web.pdf",
             "stand": "30.11.2026",
-            "hinweis": "BCV, Taux des comptes, Fußnote: „Les dépassements autorisés par la Banque sont soumis à conditions et ils doivent faire l’objet d’un accord écrit particulier.“ (Übersetzung: Von der Bank bewilligte Überschreitungen unterliegen Bedingungen und brauchen eine besondere schriftliche Vereinbarung.) Dazu: „Tout découvert enregistré sur un compte de la gamme entraîne la perception d’un intérêt débiteur, calculé selon les taux du marché mais au maximum de 12%“. Bewilligte Überschreitungen und ein Sollzins stehen im Preisplan, ein Minus wird nicht ausgeschlossen. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "BCV, Taux des comptes, Fußnote: „Les dépassements autorisés par la Banque sont soumis à conditions et ils doivent faire l’objet d’un accord écrit particulier.“ (Übersetzung: Von der Bank bewilligte Überschreitungen unterliegen Bedingungen und brauchen eine besondere schriftliche Vereinbarung.) Dazu: „Tout découvert enregistré sur un compte de la gamme entraîne la perception d’un intérêt débiteur, calculé selon les taux du marché mais au maximum de 12%“. Bewilligte Überschreitungen und ein Sollzins stehen im Preisplan, ein Minus wird nicht ausgeschlossen. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/42-558_Brochure-Tarifs-web.pdf",
@@ -2379,7 +2380,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "valiant",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat (0 CHF im Lila Set), ab 28 Jahren gratis nur im Set",
           "debitkarte": "Debit Mastercard",
@@ -2398,7 +2399,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.valiant.ch/zinssatz-barometer",
             "stand": "16.12.2026",
-            "hinweis": "Valiant, Zinssatz-Barometer: „Der Sollzins beträgt 12% (Ausnahme Kontokorrent: 11% + ¼% Kommission pro Quartal). Änderungen der Bedingungen und Preise sind jederzeit möglich.“ Kein Rahmen bei Eröffnung belegt, Sollzins als Preisposition. Teils (Elias VG27-01)."
+            "hinweis": "Valiant, Zinssatz-Barometer: „Der Sollzins beträgt 12% (Ausnahme Kontokorrent: 11% + ¼% Kommission pro Quartal). Änderungen der Bedingungen und Preise sind jederzeit möglich.“ Kein Rahmen bei Eröffnung belegt, Sollzins als Preisposition. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://www.valiant.ch/en/privatkunden/zahlen-konten-privatkonto",
@@ -2452,7 +2453,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF (ein Konto je Kundenbeziehung)",
           "debitkarte": "Visa Debit, 0 CHF (eine Karte je Kundenbeziehung)",
@@ -2516,7 +2517,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/konditionen-und-zinssaetze",
             "stand": "30.11.2026",
-            "hinweis": "BKB, Konditionen und Zinssätze (gelesen 30.11.2026): „Sollzins bei Überzügen auf CHF- und Euro-Konti: 12 % p.a.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "BKB, Konditionen und Zinssätze (gelesen 30.11.2026): „Sollzins bei Überzügen auf CHF- und Euro-Konti: 12 % p.a.“ Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           }
         },
         "finanzPunkte": {
@@ -2545,7 +2546,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "blkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat (0 CHF ab 10.000 CHF Vermögen, mit Hypothek oder bis 25 Jahre)",
           "debitkarte": "Visa Debit, 40 CHF im Jahr",
@@ -2564,7 +2565,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.blkb.ch/zinssaetze",
             "stand": "16.12.2026",
-            "hinweis": "BLKB, Konten: Zinsen, Sollzinsen: „Privatkonto & Sparkonto CHF 10.000%“, „Kontokorrent CHF 8.000% zzgl. Kreditkommission von 0.250% p. Q. auf dem höchsten Sollsaldo“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "BLKB, Konten: Zinsen, Sollzinsen: „Privatkonto & Sparkonto CHF 10.000%“, „Kontokorrent CHF 8.000% zzgl. Kreditkommission von 0.250% p. Q. auf dem höchsten Sollsaldo“. Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://www.blkb.ch/dam/pdf/konto/Zinssaetze_Privatpersonen.pdf",
@@ -2844,7 +2845,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bps-suisse",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat",
           "debitkarte": "Debit Mastercard, 5 CHF im Monat",
@@ -2868,7 +2869,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bps-suisse.ch/",
             "stand": "25.11.2026",
-            "hinweis": "Schriftliche Antwort der BPS (Suisse), Call Center, vom 25.11.2026 auf die Frage, ob bei der Eröffnung automatisch ein Überzug, eine Überziehung oder ein Kredit eingeräumt wird: „Nein, es gibt keine Überziehung bei der Eröffnung eine Konto“. Die Antwort sagt nur, dass bei der Eröffnung nichts eingeräumt wird, nicht dass ein Minus unmöglich ist. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Schriftliche Antwort der BPS (Suisse), Call Center, vom 25.11.2026 auf die Frage, ob bei der Eröffnung automatisch ein Überzug, eine Überziehung oder ein Kredit eingeräumt wird: „Nein, es gibt keine Überziehung bei der Eröffnung eine Konto“. Die Antwort sagt nur, dass bei der Eröffnung nichts eingeräumt wird, nicht dass ein Minus unmöglich ist. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
@@ -3050,7 +3051,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bank-linth",
         "werte": {
           "zinsfreiAbStart": "schlecht",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": null,
           "kontofuehrung": null,
           "debitkarte": null,
@@ -3074,7 +3075,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.banklinth.ch/",
             "stand": "26.11.2026",
-            "hinweis": "Schriftliche Antwort von Service Direkt LLB (Schweiz) AG (Bank Linth) vom 26.11.2026: „Grundsätzlich werden mit der Konto- oder Depoteröffnung keine Kreditlimiten oder Überziehungsmöglichkeiten automatisch eingeräumt. Bei Vorliegen bestimmter Voraussetzungen kann jedoch im Zusammenhang mit einer Debitkarte eine Überziehungslimite von CHF 1'500.– gewährt werden.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen automatisch eingeräumt, ein Minus wird aber nicht ausgeschlossen."
+            "hinweis": "Schriftliche Antwort von Service Direkt LLB (Schweiz) AG (Bank Linth) vom 26.11.2026: „Grundsätzlich werden mit der Konto- oder Depoteröffnung keine Kreditlimiten oder Überziehungsmöglichkeiten automatisch eingeräumt. Bei Vorliegen bestimmter Voraussetzungen kann jedoch im Zusammenhang mit einer Debitkarte eine Überziehungslimite von CHF 1'500.– gewährt werden.“ Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           }
         },
         "finanzPunkte": {
@@ -3103,7 +3104,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "cic-ch",
         "werte": {
           "zinsfreiAbStart": "schlecht",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": null,
           "kontofuehrung": null,
           "debitkarte": null,
@@ -3127,7 +3128,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.cic.ch/dam/jcr:e7ef6f9f-103b-44f3-8988-ff3186b52e21/Kontosortiment_Privatpersonen.pdf",
             "stand": "23.11.2026",
-            "hinweis": "Bank CIC (Schweiz), Kontosortiment Privatpersonen: „Kontoüberzüge: Nicht vorgesehen. Individuell freigegebene Überzüge werden mit einem Verzugszins verzinst.“ Fußnote: „Sollzins bei Kontoüberschreitungen p. a.: CHF 9,00%, EUR 8,50%, GBP und USD 8,00%.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen automatisch eingeräumt, ein Minus wird aber nicht ausgeschlossen."
+            "hinweis": "Bank CIC (Schweiz), Kontosortiment Privatpersonen: „Kontoüberzüge: Nicht vorgesehen. Individuell freigegebene Überzüge werden mit einem Verzugszins verzinst.“ Fußnote: „Sollzins bei Kontoüberschreitungen p. a.: CHF 9,00%, EUR 8,50%, GBP und USD 8,00%.“ Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           }
         },
         "finanzPunkte": {
@@ -3156,7 +3157,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bank-cler",
         "werte": {
           "zinsfreiAbStart": "schlecht",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": null,
           "kontofuehrung": "0 CHF im Monat",
           "debitkarte": "Visa Debit, 0 CHF",
@@ -3180,7 +3181,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.cler.ch/de/info/zinssatze-fur-privatkunden",
             "stand": "23.11.2026",
-            "hinweis": "Bank Cler, Zinssätze für Privatkunden, Fußnote Privatkonto Zak: „Bei Überzügen auf dem Konto kommt ein Sollzins von 11,5% pro Jahr zur Anwendung.“ Ob ein Überzug ab Start eingeräumt wird, steht dort nicht. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen automatisch eingeräumt, ein Minus wird aber nicht ausgeschlossen."
+            "hinweis": "Bank Cler, Zinssätze für Privatkunden, Fußnote Privatkonto Zak: „Bei Überzügen auf dem Konto kommt ein Sollzins von 11,5% pro Jahr zur Anwendung.“ Ob ein Überzug ab Start eingeräumt wird, steht dort nicht. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "kontofuehrung": {
             "url": "https://www.cler.ch/de/info/zak/preis",
@@ -3219,7 +3220,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "tkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "Debit Mastercard, ab 1 CHF im Monat",
@@ -3243,7 +3244,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.tkb.ch/.dam/f6e83511-d1af-4faf-8ef0-4ce7d9578d5a/Konditionen_Konti_Sparen.pdf",
             "stand": "16.12.2026",
-            "hinweis": "TKB, Konditionen Konti/Sparen, „Stand: 01.01.2026“: „Unsere Konti werden grundsätzlich auf der Basis von Guthaben geführt. Überzüge sind weder vorgesehen noch erwünscht. In besonderen Fällen setzt die Bank schriftlich vereinbarte Kreditlimiten aus.“ „Zinssätze für Schuldsaldi: … für Kontoüberzüge und Überschreitungen von Kreditlimiten 10,00 % pro Jahr (effektiver Jahreszins)“. Teils (Elias VG27-01): kein Rahmen bei Eröffnung, ein Minus ist aber nicht ausgeschlossen (Sollzins als Preisposition)."
+            "hinweis": "TKB, Konditionen Konti/Sparen, „Stand: 01.01.2026“: „Unsere Konti werden grundsätzlich auf der Basis von Guthaben geführt. Überzüge sind weder vorgesehen noch erwünscht. In besonderen Fällen setzt die Bank schriftlich vereinbarte Kreditlimiten aus.“ „Zinssätze für Schuldsaldi: … für Kontoüberzüge und Überschreitungen von Kreditlimiten 10,00 % pro Jahr (effektiver Jahreszins)“. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.tkb.ch/private/produkte/konten-und-karten/konten-zum-zahlen/privatkonto",
@@ -3292,7 +3293,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "akb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "AKB Debit Mastercard, 0 CHF",
@@ -3311,7 +3312,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.akb.ch/documents/30573/89695/basisdokumente.pdf",
             "stand": "16.12.2026",
-            "hinweis": "AKB, Basisdokumente, Bedingungen AKB Debit Mastercard, Ziff. 7: „Die Karte darf nur verwendet werden, wenn auf dem Konto die erforderliche Deckung (Guthaben oder zugesprochene Kreditlimite) vorhanden ist.“ Ziff. 8: „Trotz der Überprüfung des aktuellen Kontosaldos zum Zeitpunkt bzw. bei der Reservierung der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo zum Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "AKB, Basisdokumente, Bedingungen AKB Debit Mastercard, Ziff. 7: „Die Karte darf nur verwendet werden, wenn auf dem Konto die erforderliche Deckung (Guthaben oder zugesprochene Kreditlimite) vorhanden ist.“ Ziff. 8: „Trotz der Überprüfung des aktuellen Kontosaldos zum Zeitpunkt bzw. bei der Reservierung der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo zum Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://www.akb.ch/documents/30573/89699/zinssaetze-private.pdf",
@@ -3380,7 +3381,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "zugerkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF (Konto-Set fix., komplett digital)",
           "debitkarte": "Debitkarte (virtuell), 0 CHF",
@@ -3404,7 +3405,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.zugerkb.ch/private/zahlen-und-sparen/konten/privatkonto-fix",
             "stand": "16.12.2026",
-            "hinweis": "Zuger Kantonalbank, Privatkonto fix., Zinsen & Preise: „Überzugszins 10,00 %“. Fußnote Guthabenverzinsung: „Der Überzugszins beträgt 10 %.“ Es steht kein Rahmen bei Eröffnung da. Teils (Elias VG27-01): Sollzins als Preisposition, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "Zuger Kantonalbank, Privatkonto fix., Zinsen & Preise: „Überzugszins 10,00 %“. Fußnote Guthabenverzinsung: „Der Überzugszins beträgt 10 %.“ Es steht kein Rahmen bei Eröffnung da. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.zugerkb.ch/docs/default-source/broschueren/factsheet-konto-set-fix.pdf",
@@ -3468,7 +3469,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bcge",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "4 CHF im Monat",
           "debitkarte": "Debit Mastercard BCGE, 50 CHF im Jahr",
@@ -3492,7 +3493,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bcge.ch/documents/395713/396740/BCGE_brochure_taux_comptes.pdf",
             "stand": "16.12.2026",
-            "hinweis": "BCGE, Brochure des taux des comptes (01.11.2026), Fußnote 3 zu „BCGE Privé CHF“: „Taux découvert: 11.5%“. Tarifbroschüre (https://www.bcge.ch/documents/395713/396740/BCGE_brochure_tarif_conditions_paiement.pdf, ab 01.01.2026): „Frais de régularisation CHF 20/incident“. Ein Rahmen bei Eröffnung steht nicht da. Teils (Elias VG27-01): Sollzins als Preisposition, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "BCGE, Brochure des taux des comptes (01.11.2026), Fußnote 3 zu „BCGE Privé CHF“: „Taux découvert: 11.5%“. Tarifbroschüre (https://www.bcge.ch/documents/395713/396740/BCGE_brochure_tarif_conditions_paiement.pdf, ab 01.01.2026): „Frais de régularisation CHF 20/incident“. Ein Rahmen bei Eröffnung steht nicht da. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bcge.ch/documents/395713/396740/BCGE_brochure_tarif_conditions_paiement.pdf",
@@ -3556,7 +3557,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bcvs",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "4 CHF im Monat",
           "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
@@ -3580,7 +3581,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bcvs.ch/fileadmin/user_upload/site/publications/brochures-bcvs/prives/comptes/FR/Brochure_BCVs_Gamme_de_Comptes.pdf",
             "stand": "16.12.2026",
-            "hinweis": "BCVs, Brochure Gamme de Comptes (PDF vom 14.08.2026): „Pour toute position débitrice sur le compte, des intérêts débiteurs et commissions sont perçus.“ Tarif des frais (PDF vom 05.06.2026): Zeile „Frais de dépassement (solde débiteur)“. AGB: „un découvert sur le compte, même momentané, n'est pas autorisé“ (Zuordnung im zweispaltigen PDF nicht eindeutig, deshalb nicht allein verwendet). Kein Rahmen bei Eröffnung. Teils (Elias VG27-01)."
+            "hinweis": "BCVs, Brochure Gamme de Comptes (PDF vom 14.08.2026): „Pour toute position débitrice sur le compte, des intérêts débiteurs et commissions sont perçus.“ Tarif des frais (PDF vom 05.06.2026): Zeile „Frais de dépassement (solde débiteur)“. AGB: „un découvert sur le compte, même momentané, n'est pas autorisé“ (Zuordnung im zweispaltigen PDF nicht eindeutig, deshalb nicht allein verwendet). Kein Rahmen bei Eröffnung. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bcvs.ch/prives/comptes-cartes/comptes-prives/compte-prive-des-26-ans",
@@ -3639,7 +3640,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "wir",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF (nur mit Bedingung, siehe Hinweis)",
           "debitkarte": "Debit Mastercard, 0 CHF",
@@ -3663,7 +3664,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://wir.ch/fileadmin/user_upload/Dokumente/Informationen/allgemeine-bedingungen-bank-wir-de.pdf",
             "stand": "16.12.2026",
-            "hinweis": "Bank WIR, AGB vom 1. Januar 2026, B. 18 Abs. 3: „Der Kunde hat keinen Anspruch auf Kontoüberzüge.“ Konditionen (gültig ab 26.11.2026): „Sollzins auf CHF/CHW-Kontosaldi 10,00 %“ beim CHF-Konto. Teils (Elias VG27-01): kein Rahmen, ein Minus ist nicht ausgeschlossen (Sollzins als Preisposition)."
+            "hinweis": "Bank WIR, AGB vom 1. Januar 2026, B. 18 Abs. 3: „Der Kunde hat keinen Anspruch auf Kontoüberzüge.“ Konditionen (gültig ab 26.11.2026): „Sollzins auf CHF/CHW-Kontosaldi 10,00 %“ beim CHF-Konto. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.wir.ch/fileadmin/downloads/Informationen/zinsen-konditionen-bank-wir-de.pdf",
@@ -3722,7 +3723,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "baloise",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat (0 CHF mit Hypothek oder Anlageprodukt der Baloise Bank)",
           "debitkarte": "Baloise Visa Debit, im Paket enthalten (2 Karten)",
@@ -3746,7 +3747,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.baloise.ch/dam/baloise-ch/privatkunden/documents/de/service/600_1200.pdf",
             "stand": "16.12.2026",
-            "hinweis": "Baloise Bank, Preisübersicht Basisdienstleistungen (Januar 2026), Bankpaket Easy: „Kontoüberziehung: nur nach Rücksprache mit der Bank“. Beim Paket younGo steht dagegen „Kontoüberziehung: nicht möglich“. Teils (Elias VG27-01): kein Rahmen bei Eröffnung, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "Baloise Bank, Preisübersicht Basisdienstleistungen (Januar 2026), Bankpaket Easy: „Kontoüberziehung: nur nach Rücksprache mit der Bank“. Beim Paket younGo steht dagegen „Kontoüberziehung: nicht möglich“. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.baloise.ch/dam/baloise-ch/privatkunden/documents/de/service/600_1200.pdf",
@@ -3810,7 +3811,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "hbl",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "3 CHF im Monat",
           "debitkarte": "Debitkarte, 30 CHF im Jahr",
@@ -3834,7 +3835,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.hbl.ch/media/meoakt2o/dienstleistungspreise-kontofuehrung_zahlungsverkehr.pdf",
             "stand": "16.12.2026",
-            "hinweis": "HBL, Dienstleistungspreise (Stand 1. April 2026), Privatkonto: „Für Überschreitungen gelten folgende Zinssätze: 12 % p.a. und eine Kreditkommission von 0,25 % p.Q.“ Kein Rahmen bei Eröffnung. Teils (Elias VG27-01): Sollzins als Preisposition, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "HBL, Dienstleistungspreise (Stand 1. April 2026), Privatkonto: „Für Überschreitungen gelten folgende Zinssätze: 12 % p.a. und eine Kreditkommission von 0,25 % p.Q.“ Kein Rahmen bei Eröffnung. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.hbl.ch/de/private/zahlen/konto/privatkonto/",
@@ -3893,7 +3894,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bancastato",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "4 CHF im Monat (gratis mit Paket oder ab 50.000 CHF Vermögen, Konto nur mit Paket eröffnet)",
           "debitkarte": "Debit Mastercard, 50 CHF im Jahr (im Paket enthalten)",
@@ -3917,7 +3918,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bancastato.ch/DMS/prodottieservizi/prima/PUBLIC-PRIMA_Factsheet.pdf",
             "stand": "16.12.2026",
-            "hinweis": "BancaStato, Factsheet Conto PRIMA (01.2026), Prezzi e condizioni: „Utilizzo del conto per una linea di credito: Non possibile“. Eine Aussage, dass kein Minus möglich ist, steht nicht da. Teils (Elias VG27-01): kein Rahmen, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "BancaStato, Factsheet Conto PRIMA (01.2026), Prezzi e condizioni: „Utilizzo del conto per una linea di credito: Non possibile“. Eine Aussage, dass kein Minus möglich ist, steht nicht da. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bancastato.ch/DMS/prodottieservizi/PUBLIC-ServiziPrezziBancaStato.pdf",
@@ -3961,7 +3962,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "fkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": null,
           "debitkarte": "Debit Mastercard, 40 CHF im Jahr",
@@ -3985,7 +3986,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bcf.ch/sites/default/files/medias/documents/fkb-preisliste.pdf",
             "stand": "16.12.2026",
-            "hinweis": "FKB, Preisliste für Dienstleistungen, „Gültig ab 01.07.2026“: „Sollzinsen: Konto ohne Kreditlimite 10 %“. Der Satz „Überzüge sind nicht gestattet, ausser bei ausdrücklicher Zustimmung der Bank oder vertraglicher Zustimmung“ steht in den AGB (Reglement für Spargelder, Ausgabe 2021), nicht beim Privatkonto, deshalb nicht verwendet. Teils (Elias VG27-01): Sollzins als Preisposition, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "FKB, Preisliste für Dienstleistungen, „Gültig ab 01.07.2026“: „Sollzinsen: Konto ohne Kreditlimite 10 %“. Der Satz „Überzüge sind nicht gestattet, ausser bei ausdrücklicher Zustimmung der Bank oder vertraglicher Zustimmung“ steht in den AGB (Reglement für Spargelder, Ausgabe 2021), nicht beim Privatkonto, deshalb nicht verwendet. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bcf.ch/de/privatkunden/konti-und-karten/karten/debit-mastercard",
@@ -4049,7 +4050,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "sparkasse-schwyz",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "Debit Mastercard, im 1. Jahr 0 CHF, danach 30 CHF im Jahr",
@@ -4073,7 +4074,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://sparkasse.ch/bankangaben/zinssaetze",
             "stand": "16.12.2026",
-            "hinweis": "Sparkasse Schwyz, Zinssätze (Stand per 1. August 2026), Konto-Überzugszins: „Bei Kontoüberzügen wird ein Sollzins belastet, der sich nach dem Markt richtet und derzeit 9.5% p.a. zzgl. Kreditkommission (0.25% p.Q. auf den höchstbenützten Betrag) beträgt.“ Kein Rahmen bei Eröffnung. Teils (Elias VG27-01)."
+            "hinweis": "Sparkasse Schwyz, Zinssätze (Stand per 1. August 2026), Konto-Überzugszins: „Bei Kontoüberzügen wird ein Sollzins belastet, der sich nach dem Markt richtet und derzeit 9.5% p.a. zzgl. Kreditkommission (0.25% p.Q. auf den höchstbenützten Betrag) beträgt.“ Kein Rahmen bei Eröffnung. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.sparkasse.ch/privatkonto",
@@ -4122,7 +4123,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "szkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "2 CHF im Monat (0 CHF ab 25.000 CHF Haushaltsvermögen)",
           "debitkarte": "Visa Debit, 40 CHF im Jahr",
@@ -4146,7 +4147,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.szkb.ch/docs/default-source/private---manuell/factsheet-privatkonto.pdf",
             "stand": "16.12.2026",
-            "hinweis": "SZKB, Factsheet Privatkonto (25.09.2026), Konditionen: „Sollzins 10% p.a.“ Kein Rahmen bei Eröffnung. Teils (Elias VG27-01): Sollzins als Preisposition, ein Minus ist nicht ausgeschlossen."
+            "hinweis": "SZKB, Factsheet Privatkonto (25.09.2026), Konditionen: „Sollzins 10% p.a.“ Kein Rahmen bei Eröffnung. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.szkb.ch/docs/default-source/private---manuell/preise-basisdienstleistungen-und-zahlungsverkehr-privatkunden.pdf",
@@ -4220,7 +4221,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "ca-next-bank",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "12 CHF im Monat (Paket CA Extra)",
           "debitkarte": "Mastercard Debitkarte, im Paket enthalten",
@@ -4244,7 +4245,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://assets-us-01.kc-usercontent.com/8d43a6b2-248d-00aa-7cd0-55e59c68fb86/73e4ad2d-df00-4624-bfd6-02330d6a27d8/Guide%20des%20tarifs%2006-2026_En.pdf",
             "stand": "16.12.2026",
-            "hinweis": "CA next bank, Preisguide (Stand 06/2026), „Overdraft: Debit interest rate on authorised overdraft / unauthorised overdraft: Without pack, CA Start, CA Extra: Not authorised; CA First: 8%/year und 11.5%/year“. Das Zinsblatt (08/2026) führt dagegen für das Privatkonto „Nichtgenehmigte Überziehung 11.5 %“ allgemein auf. Wegen dieser abweichenden Angaben teils (Elias VG27-01) statt gut; die Bank bestätigt „Not authorised“ bei CA Extra, einen Ausschluss des Minus nennt sie nicht. CA First: „Authorised overdraft CHF 1,000“ (Einzelkonto) wäre schlecht."
+            "hinweis": "CA next bank, Preisguide (Stand 06/2026), „Overdraft: Debit interest rate on authorised overdraft / unauthorised overdraft: Without pack, CA Start, CA Extra: Not authorised; CA First: 8%/year und 11.5%/year“. Das Zinsblatt (08/2026) führt dagegen für das Privatkonto „Nichtgenehmigte Überziehung 11.5 %“ allgemein auf. Die Bank bestätigt „Not authorised“ bei CA Extra. CA First: „Authorised overdraft CHF 1,000“ (Einzelkonto) wäre schlecht. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://assets-us-01.kc-usercontent.com/8d43a6b2-248d-00aa-7cd0-55e59c68fb86/73e4ad2d-df00-4624-bfd6-02330d6a27d8/Guide%20des%20tarifs%2006-2026_En.pdf",
@@ -4303,7 +4304,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "ukb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "4 CHF im Monat (2,75 CHF mit Rabatt)",
           "debitkarte": "Debit Mastercard, im Kontopaket enthalten",
@@ -4327,7 +4328,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.ukb.ch/dam/jcr:bf564765-bfc7-4a89-bcc8-e6d5271a9b46/Basisdokumente.pdf",
             "stand": "16.12.2026",
-            "hinweis": "UKB, Unsere Basisdokumente (PDF, ohne Datum), Bedingungen Debit Mastercard, Abschnitt Belastungsrecht: „Trotz Überprüfung des aktuellen Kontosaldos zum Zeitpunkt bzw. zur Reservierung der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo zum Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ „Bei Überschreitung des Guthabens kann die Bank den geschuldeten Betrag sofort einfordern.“ Kein Rahmen bei Eröffnung belegt, ein Minus ist nicht ausgeschlossen, ein Sollzins steht nirgends. Teils (Elias VG27-01)."
+            "hinweis": "UKB, Unsere Basisdokumente (PDF, ohne Datum), Bedingungen Debit Mastercard, Abschnitt Belastungsrecht: „Trotz Überprüfung des aktuellen Kontosaldos zum Zeitpunkt bzw. zur Reservierung der Zahlung kann es je nach Wechselkurs bei der definitiven Buchung dazu führen, dass der Kontosaldo ins Minus fällt. Ebenso kann bei einer Sammelbuchung der resultierende Gesamtbetrag den Kontosaldo zum Zeitpunkt der Buchung des Gesamtbetrags übersteigen, sodass auf dem Konto ein Minussaldo resultiert.“ „Bei Überschreitung des Guthabens kann die Bank den geschuldeten Betrag sofort einfordern.“ Kein Rahmen bei Eröffnung belegt, ein Minus ist nicht ausgeschlossen, ein Sollzins steht nirgends. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.ukb.ch/private/konten-und-karten/konten/kontopaket-klassik",
@@ -4386,7 +4387,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "okb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "3,75 CHF im Monat (3 CHF mit OKB-Rabatt)",
           "debitkarte": "Debit Mastercard, im Service-Set enthalten",
@@ -4410,7 +4411,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.okb.ch/private/konten-und-karten/zahlen-und-fakten/zinssaetze",
             "stand": "16.12.2026",
-            "hinweis": "OKB, Zinssätze, Konto-Überzugszins: „Der generelle Sollzins bei einem allfälligen Überzug des Kontos beträgt 9,5 Prozent. Dieser Zins gilt für alle Kontoarten, mit Ausnahme von Konten mit einer vertraglich geregelten Kreditlimite.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "OKB, Zinssätze, Konto-Überzugszins: „Der generelle Sollzins bei einem allfälligen Überzug des Kontos beträgt 9,5 Prozent. Dieser Zins gilt für alle Kontoarten, mit Ausnahme von Konten mit einer vertraglich geregelten Kreditlimite.“ Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.okb.ch/.dam/01d39e05-351f-4923-94d0-4fb81d40b6f4/OKB-Preisliste.pdf",
@@ -4469,7 +4470,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "nkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "4,50 CHF im Monat (3,40 CHF ermässigt)",
           "debitkarte": "Visa Debit, im Paket enthalten",
@@ -4493,7 +4494,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.nkb.ch/services/zinsen",
             "stand": "16.12.2026",
-            "hinweis": "NKB, Zinsen (Seitenfuß „Alle Angaben ohne Gewähr, 14. Dezember 2026“): „Bei kurzfristigen Kontoüberzügen belastet die Nidwaldner Kantonalbank einen Sollzins, welcher sich nach dem Markt richtet. Dieser Sollzins beträgt derzeit und bis auf Weiteres 9,0 %.“ Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "NKB, Zinsen (Seitenfuß „Alle Angaben ohne Gewähr, 14. Dezember 2026“): „Bei kurzfristigen Kontoüberzügen belastet die Nidwaldner Kantonalbank einen Sollzins, welcher sich nach dem Markt richtet. Dieser Sollzins beträgt derzeit und bis auf Weiteres 9,0 %.“ Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.nkb.ch/private/ihre-beduerfnisse/zahlen-privat",
@@ -4542,7 +4543,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "glkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "1 CHF im Monat (4 CHF im Glarner Set mit Debit Mastercard)",
           "debitkarte": "Glarner Debit Mastercard, 3 CHF im Monat (nur im Glarner Set)",
@@ -4566,7 +4567,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://glkb.ch/die-glkb/zinsen",
             "stand": "16.12.2026",
-            "hinweis": "GLKB, Zinsen, Guthabenzinsen: „Sofern nicht anders vereinbart, gelten für Kontoüberzüge ab dem 01.04.2023 folgende Sollzinssätze: CHF-Konten 9.500%, Fremdwährungskonten 10.500%“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "GLKB, Zinsen, Guthabenzinsen: „Sofern nicht anders vereinbart, gelten für Kontoüberzüge ab dem 01.04.2023 folgende Sollzinssätze: CHF-Konten 9.500%, Fremdwährungskonten 10.500%“. Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://glkb.ch/.dam/3f96c8cc-498e-4124-a5c6-0214c062840a/glkb-basisleistungen-pk-gebuehrenuebersicht.pdf",
@@ -4693,7 +4694,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bcj",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "2 CHF im Monat (0 CHF im ePACK)",
           "debitkarte": "Debit Mastercard, 50 CHF im Jahr (0 CHF im ePACK)",
@@ -4717,7 +4718,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bcj.ch/Htdocs/Files/v/f4f2ba3b6263c05933427d7769346345f4dc95d03a9f516f1056f9ab57d1d9d6.pdf/Taux_20260109.pdf",
             "stand": "16.12.2026",
-            "hinweis": "BCJ, Taux des comptes („Valables dès le 1er septembre 2026“): „Intérêts débiteurs sur comptes : 9.5 %“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "BCJ, Taux des comptes („Valables dès le 1er septembre 2026“): „Intérêts débiteurs sur comptes : 9.5 %“. Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bcj.ch/Htdocs/Files/v/5dbc2db0925140c215eaaa55f2fd8823a3bfd22e637ec804647d4314668856fb.pdf/Tarif-des-prestations-01.11.2026.pdf",
@@ -4849,7 +4850,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bank-eki",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "3 CHF im Monat (0 CHF ab 10.000 CHF Gesamtguthaben)",
           "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
@@ -4873,7 +4874,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
             "stand": "16.12.2026",
-            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“), Kontoführung und Versand: „Überzugszins 8%“. Produktseite: „Rückzüge im Rahmen des Guthabens unbeschränkt möglich“, „Überzugszins 8%“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "Bank EKI, Gebührentarif („gültig ab 1.1.2026“), Kontoführung und Versand: „Überzugszins 8%“. Produktseite: „Rückzüge im Rahmen des Guthabens unbeschränkt möglich“, „Überzugszins 8%“. Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bankeki.ch/fileadmin/Website_2020/Dokumente/Prospekte/Gebuehrentarif.pdf",
@@ -4922,7 +4923,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "clientis-sparcassa-1816",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "Debit Mastercard, 0 CHF",
@@ -4946,7 +4947,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://spc.clientis.ch/de/privatkunden/konten/zahlkonten/privatkonto",
             "stand": "16.12.2026",
-            "hinweis": "Clientis Sparcassa 1816, Privatkonto, Produktprofil: „Kontoüberziehung Nur nach vorgängiger Vereinbarung“, „Sollzins 8% p.a. netto“. Kein Rahmen bei Eröffnung. Teils (Elias VG27-01: Überzug nur mit Einverständnis)."
+            "hinweis": "Clientis Sparcassa 1816, Privatkonto, Produktprofil: „Kontoüberziehung Nur nach vorgängiger Vereinbarung“, „Sollzins 8% p.a. netto“. Kein Rahmen bei Eröffnung. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://spc.clientis.ch/documents/2138086/4723592/SPC_Preise_und_Gebuehren.pdf",
@@ -5000,7 +5001,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bank-cler",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "1 CHF im Monat (0 CHF ab 25.000 CHF Vermögen oder mit Hypothek)",
           "debitkarte": "Visa Debit, 50 CHF im Jahr (0 CHF ab 25.000 CHF Vermögen oder mit Hypothek)",
@@ -5024,7 +5025,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010051_zinssaetze-pk_de.pdf",
             "stand": "16.12.2026",
-            "hinweis": "Bank Cler, Zinssätze für Privatkunden („901 0051 VP72 1.26“): „Sollzins bei Überzügen auf CHF-Konto: 11,5 % pro Jahr“. Kein Rahmen bei Eröffnung belegt. Teils (Elias VG27-01)."
+            "hinweis": "Bank Cler, Zinssätze für Privatkunden („901 0051 VP72 1.26“): „Sollzins bei Überzügen auf CHF-Konto: 11,5 % pro Jahr“. Kein Rahmen bei Eröffnung belegt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.cler.ch/-/media/files/bc/privatkunden/konten-und-karten/9010015_kartengebuehren_de.pdf",

@@ -1,3 +1,4 @@
+import { bewertungsreife, finanzMaxOhne, NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
 import type { RohAnbieter, RohWert } from "@/data/vergleichHelfer";
 import { halalExtraFuer } from "@/data/halalExtra";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
@@ -175,7 +176,7 @@ export type Bewertet = {
   /** Regel 22: Die Note ungerundet und ungekappt (mit Halal-Extra und VL). Danach ordnet die Liste im Depot-Vergleich Deutschland. */
   noteExakt: number;
 };
-export type NichtBewertet = { anbieter: RohAnbieter; grund: "noch nicht geprüft" | "Anfrage läuft"; fehlt: string[] };
+export type NichtBewertet = { anbieter: RohAnbieter; grund: "noch nicht geprüft" | "Anfrage läuft" | typeof NOCH_KEINE_BEWERTUNG; fehlt: string[] };
 export type Abgeraten = { anbieter: RohAnbieter; grund: string };
 export type Rangliste = { gerankt: Bewertet[]; nichtBewertet: NichtBewertet[]; abgeraten: Abgeraten[] };
 
@@ -202,6 +203,11 @@ export type RangOptionen = {
    * Die Schweiz setzt das nicht und rechnet weiter wie live (Regel 23).
    */
   land?: "at";
+  /**
+   * LG3e (Elias 22.12.2026): Bewertungsreife der Länderlisten, `src/lib/bewertungsreife.ts`. Fehlt ein großer Punkt oder ist zu viel offen, steht der Anbieter
+   * unter `nichtBewertet` mit „Noch keine endgültige Bewertung“ statt mit einer Note; offene Kleinigkeiten fallen aus Punkten und Höchstwert.
+   */
+  reife?: boolean;
 };
 
 /** Faktor auf den Halal-Teil, wenn Zinsen ab Start laufen und erst abgeschaltet werden müssen. */
@@ -790,7 +796,12 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const liveKern = Boolean(opt.anteilN) && opt.land !== "at" && !opt.alterKern;
   for (const anbieter of liste) {
     const land: LandOptionen | undefined = opt.land === "at" ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id), at: true } : undefined;
-    const u = urteil(anbieter, kategorie, finanzMax, anteilN, nachGenauerNote, liveKern, land);
+    const reife = opt.reife ? bewertungsreife(anbieter, kategorie, finanzMax, Object.keys(anteilN)) : null;
+    if (reife?.grau) {
+      nichtBewertet.push({ anbieter, grund: NOCH_KEINE_BEWERTUNG, fehlt: reife.fehlt });
+      continue;
+    }
+    const u = urteil(anbieter, kategorie, reife ? finanzMaxOhne(finanzMax, reife.ohne) : finanzMax, anteilN, nachGenauerNote, liveKern, land);
     if (u.art === "abgeraten") abgeraten.push({ anbieter, grund: u.grund });
     else if (u.art === "offen") {
       const angefragt = opt.offeneAnfragen?.has(anbieter.haus ?? anbieter.id) ?? false;

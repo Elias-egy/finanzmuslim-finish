@@ -53,7 +53,9 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
      und die Zürcher Kantonalbank (Kredit ab Start ohne Beleg). */
   const RAUS_GIRO = ["revolut-standard-ch", "bcn-compte-prive-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"];
   const RAUS_DEPOT = ["yuh-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch", "interactive-brokers-depot-ch"];
-  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch ") && n !== "ch /vergleich/depot")) {
+  /* LG3e (22.12.2026): Das Schweizer Girokonto rechnet den Überzug wie Deutschland und Österreich (ohne Rahmen ab Start grün, Elias VG20-01 und DR33-02);
+     es weicht darum bewusst von der Aufnahme ab und steht in data/vergleiche-ausbau/lg3e/ im Vault. */
+  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch ") && n !== "ch /vergleich/depot" && n !== "ch /vergleich/girokonto")) {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02, und ohne die zurückgestellten, LG3c)`, () => {
       /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“): Trading 212 ist auch in der Schweiz aus Depot und Edelmetallen raus. Die übrigen Anbieter behalten
          Note, Halal-Teil und Kosten-Teil, nur die Plätze rücken nach (Reihenfolge gleich, Platz neu gezählt). */
