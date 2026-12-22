@@ -17,6 +17,7 @@ const Index = lazy(() => import("./pages/Index.tsx"));
 const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
+const VividNummerEins = lazy(() => import("./pages/VividNummerEins.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const GirokontoGuide = lazy(() => import("./pages/GirokontoGuide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
@@ -259,6 +260,8 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            {/* LGA-04 (22.12.2026): „Warum Vivid meine Nummer 1 ist“ mit zwei Knöpfen (GmbH und UG, Freelancer), Seite für die DMs, noindex. */}
+            <Route path="/vivid" element={<VividNummerEins />} />
             {/* GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), nirgends verlinkt, noindex wie /guide. */}
             <Route path="/girokonto-guide" element={<GirokontoGuide />} />
             {/* VW6 (16.12.2026): Link-Seite für die Instagram-Bio (Vergleich Deutschland, Österreich, Schweiz, Impressum), noindex, nicht in der Sitemap. */}

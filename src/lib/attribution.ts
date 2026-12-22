@@ -168,6 +168,11 @@ export const VALID_SRC = [
   "nr1noris2",
   "nr1noris3",
   "nr1noris2nd",
+  // LGA-04: Seite /vivid („Warum Vivid meine Nummer 1 ist“), vier Knöpfe (src/data/vividNummerEins.ts VIVID_SRC).
+  "lgavgmbh1",
+  "lgavfree1",
+  "lgavgmbh2",
+  "lgavfree2",
   // GG1 (20.12.2026): Knöpfe im Girokonto Guide (PDF), je Bank einer.
   "ggnoris",
   "ggbb",
