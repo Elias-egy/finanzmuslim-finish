@@ -347,7 +347,7 @@ const geschaeftTabelle = (a: RohAnbieter, platz: number, stand: string, note: nu
   const zeilen: TabellenZeile[] = [];
   const abzuege = geschaeftAbzuege(a);
   const abzugJe: Record<string, number> = {
-    zinsfreiAbStart: abzuege.filter((x) => x.grund === "laut Anbieter verzinst").reduce((s, x) => s + x.abzug, 0),
+    zinsfreiAbStart: abzuege.filter((x) => x.grund === "Zinsen auf das Guthaben").reduce((s, x) => s + x.abzug, 0),
     keinDispoAbStart: abzuege.filter((x) => x.grund === "Dispo auf Antrag").reduce((s, x) => s + x.abzug, 0),
     karteOhneKredit: abzuege.filter((x) => x.grund === "nur Kreditkarte").reduce((s, x) => s + x.abzug, 0),
   };
@@ -386,7 +386,7 @@ const geschaeftTabelle = (a: RohAnbieter, platz: number, stand: string, note: nu
     `Punkte für Kosten und Leistungen: ${de(summe, 0)} (höchstens ${de(hoechst, 0)})`,
     `Grundnote = 5 × ${de(summe, 0)} ÷ ${GESCHAEFT_TEILER} + 0,5 = ${de(grund)}`,
     ...(preis > 0 ? [`Kontoführung ${de(preis)} € im Monat: − ${de(preis / 1000, 3)}`] : []),
-    ...abzuege.map((x) => `${x.grund === "laut Anbieter verzinst" ? "Zinsen auf das Guthaben" : x.grund}: − ${de(x.abzug)}`),
+    ...abzuege.map((x) => `${x.grund}: − ${de(x.abzug)}`),
     ...(extra > 0 ? [`Halal-Extra: + ${de(extra, 1)}`] : []),
     `Note = ${de(note)}${grund - preis / 1000 - abzug + extra > 5 ? " (höchstens 5)" : ""}`,
   ];
