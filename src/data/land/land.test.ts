@@ -171,7 +171,7 @@ describe("Schweiz: keine offene wichtige Angabe (LG3c)", () => {
     };
     for (const [pfad, felder] of Object.entries(wichtig))
       for (const a of landVergleich("ch", pfad)!.anbieter) for (const f of felder) expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
-    expect(landVergleich("ch", "/vergleich/depot")!.anbieter.map((a) => a.id).sort()).toEqual(["degiro-depot-ch", "flatex-depot-ch", "interactive-brokers-depot-ch"]);
+    expect(landVergleich("ch", "/vergleich/depot")!.anbieter.map((a) => a.id).sort()).toEqual(["degiro-depot-ch", "flatex-depot-ch"]); // LG3d 22.12.: Interactive Brokers zurückgestellt (Elias: kein niedriger Stern wegen fehlender Infos)
   });
 });
 
@@ -220,9 +220,9 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["yuh-konto-ch", "neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch"]);
     // Ganz unten die drei roten (Zins läuft automatisch).
     expect(SCHWEIZ.girokonto.reihenfolge!.slice(-3)).toEqual(["zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"]);
-    // LG3d (21.12.2026): flatex mit dem belegten Stand (5 von 10 ETFs), ZKB mit allen Halal-Angaben (Kredit offen, zurückgestellt), Interactive Brokers neu: Reihenfolge der Formel über alle Einträge.
+    // LG3d (22.12.2026): flatex mit dem Stand des deutschen Vergleichs (10 von 10, Sukuk), ZKB und Interactive Brokers im Eintrag, aber zurückgestellt: Reihenfolge der Formel über alle Einträge.
     expect(SCHWEIZ.depot.reihenfolge).toEqual([
-      "trading-212-depot-ch", "degiro-depot-ch", "zkb-depot-ch", "flatex-depot-ch", "interactive-brokers-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch",
+      "trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "zkb-depot-ch", "interactive-brokers-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch",
       "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch",
     ]);
     // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
@@ -311,19 +311,16 @@ describe("Schweiz LG3d: Depot aufgestockt, nur mit belegtem Stand", () => {
   const depot = (id: string) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)!;
   const PFLICHT = ["zinsfreiAbStart", "kreditAbStart", "halalEtfsFonds", "halalSukuk", "halalEdelmetalle"];
 
-  it("flatex trägt nur, was belegt ist: fünf von zehn ETFs, Sukuk nicht belegt, Royal Mint Gold von der flatex-Seite", () => {
+  it("flatex trägt den Stand des deutschen Vergleichs (dasselbe Depot): zehn von zehn ETFs und Sukuk, Royal Mint Gold von der flatex-Seite (Elias 22.12.2026: kein niedriger Stern wegen fehlender Infos)", () => {
     const f = depot("flatex-depot-ch");
-    expect(f.werte.halalEtfsFonds).toBe("5 von 10");
-    expect(f.halalAnlagenPunkte?.halalEtfsFonds).toBe(5);
-    expect(f.werte.halalSukuk).toBe("0 von 1");
-    expect(f.halalAnlagenPunkte?.halalSukuk).toBe(0);
+    expect(f.werte.halalEtfsFonds).toBe("10 von 10");
+    expect(f.halalAnlagenPunkte?.halalEtfsFonds).toBe(10);
+    expect(f.werte.halalSukuk).toBe("1 von 1");
+    expect(f.halalAnlagenPunkte?.halalSukuk).toBe(1);
     expect(f.werte.halalEdelmetalle).toBe("1 von 1");
     expect(f.quellen?.halalEdelmetalle?.url).toBe("https://www.flatex.de/produkte-handel/produkte/edelmetalle/");
     expect(f.quellen?.halalEdelmetalle?.stand).toBe("21.12.2026");
-    expect(f.quellen?.halalEtfsFonds?.hinweis).toMatch(/fünf der zehn/);
-    expect(f.quellen?.halalEtfsFonds?.hinweis).toMatch(/IE00BMYMHS24/);
-    // Der deutsche Vergleich behält seinen Stand: Das Schweizer Depot ändert nur den Schweizer Block.
-    expect(JSON.stringify(f.quellen)).not.toMatch(/alle zehn Halal-ETFs der Liste kaufbar/);
+    expect(f.quellen?.halalEtfsFonds?.hinweis).toMatch(/alle zehn Halal-ETFs der Liste kaufbar/);
   });
 
   it("Interactive Brokers: alle fünf wichtigen Angaben mit Adresse, Zitat und Datum 21.12.2026; Zins gelb (per Ticket abschaltbar), Kredit grün (Cash-Konto)", () => {
@@ -348,6 +345,7 @@ describe("Schweiz LG3d: Depot aufgestockt, nur mit belegtem Stand", () => {
     expect(i.quellen?.halalSukuk?.hinweis).toContain("IE000929U2U9");
     expect(i.quellen?.halalEdelmetalle?.hinweis).toMatch(/Kaufbar: Royal Mint/);
     expect(i.link).toBeUndefined();
+    expect(idZurueckgestellt("interactive-brokers-depot-ch")).toBe(true);
   });
 
   it("Zürcher Kantonalbank: Halal-Angaben belegt, aber der Kredit ab Start fehlt, darum zurückgestellt und nicht in der Liste", () => {
@@ -360,11 +358,10 @@ describe("Schweiz LG3d: Depot aufgestockt, nur mit belegtem Stand", () => {
     expect(landVergleich("ch", "/vergleich/depot")!.anbieter.some((a) => a.id === "zkb-depot-ch")).toBe(false);
   });
 
-  it("die Liste: flatex, DEGIRO und Interactive Brokers; jeder hat alle fünf wichtigen Angaben, die Zählung zeigt nichts Unbelegtes als nicht kaufbar", () => {
+  it("die Liste: flatex und DEGIRO; jeder hat alle fünf wichtigen Angaben, die Zählung zeigt nichts Unbelegtes als nicht kaufbar", () => {
     const l = landVergleich("ch", "/vergleich/depot")!;
     expect(l.stand).toBe("21.12.2026");
     expect(l.anzeige?.halalSukuk?.["0 von 1"]).toBe("nicht belegt");
-    expect(l.quellenHinweis).toMatch(/Interactive Brokers/);
     for (const a of l.anbieter) for (const f of PFLICHT) expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
   });
 });

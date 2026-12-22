@@ -1,4 +1,5 @@
 import { Check, Minus, TriangleAlert } from "lucide-react";
+import { istHaken } from "./VergleichsBausteine";
 import { Kachel, Wert, euro } from "./GiroKarten";
 import { FussnoteZeile } from "./VergleichsBausteine";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
@@ -42,7 +43,9 @@ export const depotZinsZeile = (zinsfrei: string | undefined): { text: string; ze
 
 /** Lange Werte („0,99€, ETF-Kauf ab 250€: 0€“) bekommen kleinere Schrift, damit die Kachel nicht in die Höhe wächst. */
 const WertText = ({ text }: { text: string | null | undefined }) =>
-  text ? (
+  text && istHaken(text) ? (
+    <Check className="h-5 w-5 text-success" aria-label="ja, kaufbar" />
+  ) : text ? (
     <span className={`font-bold leading-tight text-foreground ${text.length > 14 ? "text-[14px]" : "text-[16px]"}`}>{euro(text)}</span>
   ) : (
     <Wert leise>–</Wert>

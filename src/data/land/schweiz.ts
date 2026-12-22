@@ -27,14 +27,14 @@ export const SCHWEIZ: LandDaten = {
     /* VW6 (16.12.2026, Elias: „Schweiz online“): Depot ist öffentlich. */
     entwurf: false,
     stand: "21.12.2026",
-    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen, gelesen am 21.12.2026. flatex: Zins, Kredit und Preise wie im deutschen Vergleich, dasselbe Depot; die Halal-ETFs nach der ISIN-Suche auf flatex.de (fünf von zehn gefunden), das Royal Mint Gold von der flatex.de-Seite Edelmetalle. DEGIRO: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und der Preisliste, Zins, Kredit und Papiere aus Seiten und einer Mail des Anbieters, gelesen am 30.11. und 02.12.2026. Interactive Brokers: Papiere aus der öffentlichen Produktsuche des Anbieters, Zins aus der Zinsseite und dem FAQ, Kontotyp aus dem FAQ, Provisionen aus der Preisseite von Interactive Brokers U.K. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Wer eine dieser Angaben nicht belegt, steht nicht in der Liste.",
+    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen, gelesen am 21.12.2026. flatex: Zins, Kredit und Preise wie im deutschen Vergleich, dasselbe Depot; Halal-ETFs und Sukuk wie im deutschen Vergleich (flatex.de, ETF-Ergebnisse), das Royal Mint Gold von der flatex.de-Seite Edelmetalle. DEGIRO: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und der Preisliste, Zins, Kredit und Papiere aus Seiten und einer Mail des Anbieters, gelesen am 30.11. und 02.12.2026. Interactive Brokers: Papiere aus der öffentlichen Produktsuche des Anbieters, Zins aus der Zinsseite und dem FAQ, Kontotyp aus dem FAQ, Provisionen aus der Preisseite von Interactive Brokers U.K. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Wer eine dieser Angaben nicht belegt, steht nicht in der Liste.",
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in der Schweiz eröffnen kannst. Die Preise stehen in CHF, wo der Anbieter sie so nennt.", "Für Muslime entscheiden zwei Punkte: Liegt dein Geld ohne Zinsen, und welche Halal-ETFs und welches Gold kannst du dort kaufen?"],
     /* LG3d (21.12.2026): Die Beschreibung für Suchmaschinen kommt aus der Schweizer Liste, nicht aus dem deutschen Text: richtige Zahl, CHF, keine deutschen Kennzahlen. */
     seoText: "Halal Depot Vergleich 2026 für die Schweiz: {anzahl} Depots geprüft, mit Halal-ETFs, Sukuk und Gold, Zinsen und Kredit je Anbieter belegt. Alle Kosten in CHF.",
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters."}, {"titel": "Halal-Anlagen für die Schweiz", "text": "Kannst du dort die zehn Halal-ETFs kaufen, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in der Schweiz zugelassen ist."}],
-    reihenfolge: ["trading-212-depot-ch", "degiro-depot-ch", "zkb-depot-ch", "flatex-depot-ch", "interactive-brokers-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch"],
+    reihenfolge: ["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "zkb-depot-ch", "interactive-brokers-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch"],
     anteilN: {"halalEtfsFonds": 10, "halalSukuk": 1, "halalEdelmetalle": 1},
-    anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "USD Sukuk", "0 von 1": "nicht belegt"}, "halalEdelmetalle": {"1 von 1": "Royal Mint Gold", "0 von 1": "nicht kaufbar"}},
+    anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "✓", "0 von 1": "nicht belegt"}, "halalEdelmetalle": {"1 von 1": "✓", "0 von 1": "nicht kaufbar"}},
     anbieter: [
       {
         "id": "flatex-depot-ch",
@@ -44,8 +44,8 @@ export const SCHWEIZ: LandDaten = {
         "haus": "flatex",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "5 von 10",
-          "halalSukuk": "0 von 1",
+          "halalEtfsFonds": "10 von 10",
+          "halalSukuk": "1 von 1",
           "kreditAbStart": "gut",
           "depotgebuehr": "0 CHF",
           "orderkosten": "5,90 CHF an der SIX",
@@ -65,13 +65,13 @@ export const SCHWEIZ: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.flatex.de/produkte-handel/produkte/etfs/ergebnisse/",
-            "stand": "17.12.2026",
-            "hinweis": "flatex.de, ETF-Suche mit der ISIN (gelesen 17.12.2026), fünf der zehn Halal-ETFs gefunden: IE00B27YCN58 „ISHARES MSCI WORLD ISLAMIC ETF … ETF: Ja … Sparplanfähig: Ja“, IE00B296QM64 „ISHARES MSCI USA ISLAMIC ETF … ETF: Ja … Sparplanfähig: Ja“, IE00B27YCP72 „ISHARES MSCI EMERGING MKTS ISLAMIC ETF … Sparplanfähig: Ja“, IE000UOXRAM8 „INVESCO DOW JONES ISLMC GLB DEV MKTS ETF … Sparplanfähig: Ja“ und IE00BMYMHS24 „SATURNA AL-KAWTHAR GLBL FCS EQ ETF … Sparplanfähig: Ja“. Für die HSBC-Reihe (IE000X9FTI22, IE000I5NV504, IE000AGFZM58, IE0009BC6K22) und den Invesco MSCI ACWI Islamic (IE000LFC57H7) liefert dieselbe Suche keinen Treffer; sie zählen nicht. Die Kontrollsuche nach dem Vanguard FTSE All-World (IE00B3RBWM25) findet ihn. Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle."
+            "stand": "07.10.2026",
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Depot: alle zehn Halal-ETFs der Liste kaufbar (flatex.de ETF-Suche). Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle: iShares MSCI World Islamic (IE00B27YCN58), iShares MSCI USA Islamic (IE00B296QM64), iShares MSCI EM Islamic (IE00B27YCP72), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), HSBC MSCI World Islamic (IE000X9FTI22), HSBC MSCI Europe Islamic (IE000AGFZM58), HSBC MSCI Emerging Markets Islamic (IE0009BC6K22) und Saturna Al-Kawthar (IE00BMYMHS24). Comgest und Franklin sind Fonds und zählen hier nicht."
           },
           "halalSukuk": {
-            "url": "https://www.flatex.de/produkte-handel/produkte/etfs/ergebnisse/",
-            "stand": "17.12.2026",
-            "hinweis": "flatex.de, ETF-Suche mit der ISIN (gelesen 17.12.2026): für den iShares USD Sukuk (IE000929U2U9) kein Treffer, ein Kaufbeleg liegt nicht vor, er zählt nicht. iShares USD Sukuk (IE000929U2U9): In der Schweiz zugelassen laut BlackRock, Produktseite (ishares.com/ch/individual/en/products/333903, gelesen 30.11.2026): „BlackRock Asset Management Schweiz AG, Bahnhofstrasse 39, CH-8001 Zurich, is the Swiss Representative“, SIX-Notierung SKUK seit 30.04.2024."
+            "url": "https://www.flatex.de/",
+            "stand": "07.10.2026",
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Depot: iShares USD Sukuk (IE000929U2U9) kaufbar. iShares USD Sukuk (IE000929U2U9): In der Schweiz zugelassen laut BlackRock, Produktseite (ishares.com/ch/individual/en/products/333903, gelesen 30.11.2026): „BlackRock Asset Management Schweiz AG, Bahnhofstrasse 39, CH-8001 Zurich, is the Swiss Representative“, SIX-Notierung SKUK seit 30.04.2024."
           },
           "kreditAbStart": {
             "url": "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/",
@@ -140,8 +140,8 @@ export const SCHWEIZ: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 5,
-          "halalSukuk": 0,
+          "halalEtfsFonds": 10,
+          "halalSukuk": 1,
           "halalEdelmetalle": 1
         }
       },
@@ -5087,7 +5087,7 @@ export const SCHWEIZ: LandDaten = {
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur solche Depots stehen in diesem Vergleich."}, {"titel": "Royal Mint kaufbar", "text": "Kannst du dort den Royal Mint Gold-ETC kaufen? Er ist in der Schweiz zugelassen, nur Depots mit Beleg stehen hier."}, {"titel": "Halal-Anlagen im selben Depot", "text": "Bekommst du im selben Depot auch Halal-ETFs, die in der Schweiz zugelassen sind? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot."}, {"titel": "Kosten pro Kauf", "text": "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Handelsplätze, Service und App."}],
     reihenfolge: ["trading-212-depot-gold-ch", "flatex-depot-gold-ch"],
     anteilN: {"halalEtfsFonds": 10, "halalSukuk": 1, "halalEdelmetalle": 1},
-    anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "USD Sukuk", "0 von 1": "nicht kaufbar"}, "halalEdelmetalle": {"1 von 1": "Royal Mint Gold", "0 von 1": "nicht kaufbar"}},
+    anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "✓", "0 von 1": "nicht kaufbar"}, "halalEdelmetalle": {"1 von 1": "✓", "0 von 1": "nicht kaufbar"}},
     seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für die Schweiz im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf.",
     anbieter: [
       {

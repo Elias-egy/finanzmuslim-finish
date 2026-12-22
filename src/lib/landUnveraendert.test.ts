@@ -52,7 +52,7 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
      „live“ kennt sie noch; sie fallen hier heraus. Girokonto: Revolut, BCN, Bank Avera, FKB, Bank Linth, Bank CIC und Zak. Depot: Yuh, Swissquote, PostFinance, Migros Bank
      und die Zürcher Kantonalbank (Kredit ab Start ohne Beleg). */
   const RAUS_GIRO = ["revolut-standard-ch", "bcn-compte-prive-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"];
-  const RAUS_DEPOT = ["yuh-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"];
+  const RAUS_DEPOT = ["yuh-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch", "interactive-brokers-depot-ch"];
   for (const name of Object.keys(alt).filter((n) => n.startsWith("ch ") && n !== "ch /vergleich/depot")) {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02, und ohne die zurückgestellten, LG3c)`, () => {
       /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“): Trading 212 ist auch in der Schweiz aus Depot und Edelmetallen raus. Die übrigen Anbieter behalten
@@ -69,15 +69,14 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
       expect(neu[name].abgeraten).toEqual(alt[name].abgeraten.filter((i) => !raus(i)));
     });
   }
-  it("ch /vergleich/depot: DEGIRO wie live, flatex mit dem belegten Stand (5 von 10 ETFs, Sukuk nicht belegt), Interactive Brokers neu (LG3d, 21.12.2026)", () => {
+  it("ch /vergleich/depot: flatex und DEGIRO wie live (LG3d, 22.12.2026: Interactive Brokers und ZKB zurückgestellt)", () => {
     const live = alt["ch /vergleich/depot"].gerankt.find((g) => g[0] === "degiro-depot-ch")!;
     const g = neu["ch /vergleich/depot"].gerankt;
     expect(g.find((x) => x[0] === "degiro-depot-ch")!.slice(2)).toEqual(live.slice(2));
     // Zins-Stufe zuerst (alle drei grün oder gelb abschaltbar), dann die Note absteigend.
     expect(g.map((x) => [x[0], x[1], x[2], x[3], x[4]])).toEqual([
-      ["degiro-depot-ch", 1, 3.51, 4.32, 2.71],
-      ["flatex-depot-ch", 2, 3.21, 2.5, 3.93],
-      ["interactive-brokers-depot-ch", 3, 2.86, 2.5, 3.22],
+      ["flatex-depot-ch", 1, 4.46, 5, 3.93],
+      ["degiro-depot-ch", 2, 3.51, 4.32, 2.71],
     ]);
     for (const id of RAUS_DEPOT) expect(g.some((x) => x[0] === id), id).toBe(false);
     expect(neu["ch /vergleich/depot"].nichtBewertet).toEqual([]);
