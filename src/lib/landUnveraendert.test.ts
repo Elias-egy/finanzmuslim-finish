@@ -129,13 +129,13 @@ describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-0
   it("kein Quellenhinweis einer Österreich-Liste nennt Trading 212", () => {
     for (const p of ["/vergleich/depot", "/vergleich/etf-sparplan", "/vergleich/edelmetalle"]) expect(landVergleich("at", p)!.quellenHinweis, p).not.toMatch(/trading[ -]?212/i);
   });
-  it("Edelmetalle Österreich: Kosten wie Regel 24, Methodik der Länderlisten (Regel 25)", () => {
+  it("Edelmetalle Österreich: Kosten wie Regel 24, Methodik der Länderlisten (Regel 25), Halal-Teil nur die Metalle (Regel 26)", () => {
     expect(ids("at /vergleich/edelmetalle").slice(0, 5)).toEqual([
-      "smartbroker-plus-depot-gold-at",
-      "flatex-depot-gold-at",
-      "traders-place-depot-gold-at",
       "scalable-capital-depot-gold-at",
-      "trade-republic-depot-gold-at",
+      "flatex-depot-gold-at",
+      "smartbroker-plus-depot-gold-at",
+      "traders-place-depot-gold-at",
+      "bitpanda-depot-gold-at",
     ]);
   });
 });

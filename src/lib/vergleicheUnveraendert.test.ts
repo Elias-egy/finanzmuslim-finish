@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { writeFileSync } from "node:fs";
 import vorher from "@/lib/fixtures/vergleicheVorRelease2.json";
-import { rangfolge, type RangKategorie } from "@/lib/rangfolge";
+import { ANTEIL_N, depotHalal, rangfolge, type RangKategorie } from "@/lib/rangfolge";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
@@ -82,13 +82,17 @@ describe("Release 2: alle Vergleiche außer Depot Deutschland und ETF-Sparplan D
       expect(jetzt[name]).toEqual(alt[name]);
     });
   }
-  it("DE Edelmetall: ohne Trading 212 (vorher Platz 1), gleicher Halal-Teil je Anbieter; den Kosten-Teil ändert Regel 24 (Handelsplätze, Service und Sitz mit Anbieter-Beleg, SEO117-05)", () => {
+  it("DE Edelmetall: ohne Trading 212 (vorher Platz 1), Halal-Teil je Anbieter nur aus den Metallen (Regel 26, SN2-01); den Kosten-Teil ändert Regel 24 (Handelsplätze, Service und Sitz mit Anbieter-Beleg, SEO117-05)", () => {
     const vorn = alt["DE Edelmetall"].gerankt;
     expect(vorn[0][0]).toBe("trading-212-depot");
     expect(vorn[0][1]).toBe(1);
     const jetztIds = jetzt["DE Edelmetall"].gerankt.map((g) => g[0]).sort();
     expect(jetztIds).toEqual(vorn.slice(1).map((g) => g[0]).sort());
-    for (const g of jetzt["DE Edelmetall"].gerankt) expect(g[3], `${g[0]} Halal-Teil`).toBe(vorn.find((v) => v[0] === g[0])![3]);
+    // Regel 26 (22.12.2026): Der Halal-Teil zählt nur noch die Metalle, nicht mehr zur Hälfte alle Halal-Anlagen des Depots. Er ist so hoch, wie die Metalle allein ihn ergeben.
+    for (const g of jetzt["DE Edelmetall"].gerankt) {
+      const a = edelmetallAnzeige.find((x) => x.id === g[0])!;
+      expect(g[3], `${g[0]} Halal-Teil`).toBe(Math.round(depotHalal(a, { halalEdelmetalle: ANTEIL_N.halalEdelmetalle }, false, true).halal * 100) / 100);
+    }
     expect(jetzt["DE Edelmetall"].nichtBewertet).toEqual(alt["DE Edelmetall"].nichtBewertet);
     expect(jetzt["DE Edelmetall"].abgeraten).toEqual(alt["DE Edelmetall"].abgeraten);
   });

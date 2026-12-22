@@ -567,34 +567,34 @@ describe("rangfolge: Screener", () => {
 /* --------------------------------------------------------------- Edelmetalle */
 
 describe("rangfolge: Edelmetalle", () => {
-  // Dieselben Depots wie im Depot-Vergleich (Elias, 06.10.2026). Seit 23.11.2026 (VG1) zählt der Halal-Teil zur Hälfte die
-  // 7 Gold- und Silber-ETCs und zur Hälfte alle 22 Halal-Anlagen des Depots („Gold gehört zum Anlegen“). Das Kriterium
+  // Dieselben Depots wie im Depot-Vergleich (Elias, 06.10.2026). Seit 22.12.2026 (Regel 26, SN2-01) zählt der Halal-Teil nur noch die 7 Gold- und
+  // Silber-ETCs mit dem Royal Mint Gold-ETC; ETFs und Sukuk des Depots zählen dort nicht mehr (vorher zur Hälfte, VG1, 23.11.2026).
   const r = (liste: RohAnbieter[]) => rangfolge(liste, "edelmetall", { finanzMax: MAX_DEPOT });
 
-  it("zählt im Halal-Teil halb Gold und Silber, halb alle Halal-Anlagen des Depots", () => {
-    // Regel 12: Metalle (7 + Royal Mint 2) von 9 = 5, alle 5 × (7 + 2) / 36 = 1,25, Halal 3,125; Regel 24: Kosten 5 × 20 ÷ (20 + 9) = 3,448 (Zusatzkriterien ohne Beleg 0 Punkte), Note 3,2865
+  it("zählt im Halal-Teil nur Gold und Silber, ETFs und Sukuk des Depots ändern nichts", () => {
+    // Regel 12: Metalle (7 + Royal Mint 2) von 9 = 5; Regel 24: Kosten 5 × 20 ÷ (20 + 9) = 3,448 (Zusatzkriterien ohne Beleg 0 Punkte), Note (5 + 3,448) ÷ 2 = 4,224
     const ohneRest = depot("metall", { halalEtfsFonds: "0 von 12", halalSukuk: "0 von 3" }, { halalAnlagenPunkte: { halalEtfsFonds: 0, halalSukuk: 0, halalEdelmetalle: 7 } });
-    expect(einzig(r([ohneRest]))).toMatchObject({ note: 3.29, halal: 3.13, kosten: 3.45, uneingeschraenkt: true });
+    expect(einzig(r([ohneRest]))).toMatchObject({ note: 4.22, halal: 5, kosten: 3.45, uneingeschraenkt: true });
     const voll = depot("voll", {}, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 7 } });
     // Regel 20 (07.12.2026): Es gibt keinen Deckel mehr, die angezeigte Note ist die gerechnete.
     expect(einzig(r([voll]))).toMatchObject({ note: 4.22, halal: 5, kosten: 3.45 });
   });
 
-  it("rechnet den Anteil der belegten Papiere und teilt mit den Kosten", () => {
-    // Metalle 5 × (5 + 2) / 9 = 3,8888…, alle 5 × (24 + 3 + 5 + 2) / 36 = 4,7222…, Halal 4,3055…, Kosten (Regel 24) 5 × 10 ÷ (20 + 9) = 1,7241, Note 3,0148…
+  it("rechnet den Anteil der belegten Metalle und teilt mit den Kosten", () => {
+    // Metalle 5 × (5 + 2) / 9 = 3,8888…, Kosten (Regel 24) 5 × 10 ÷ (20 + 9) = 1,7241, Note (3,8888 + 1,7241) ÷ 2 = 2,8065
     const a = depot("teil", { halalEdelmetalle: "5 von 7" }, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 5 }, finanzPunkte: { depotgebuehr: 10, orderPauschal: 0 } });
-    expect(einzig(r([a]))).toMatchObject({ halal: 4.31, kosten: 1.72, note: 3.01 });
+    expect(einzig(r([a]))).toMatchObject({ halal: 3.89, kosten: 1.72, note: 2.81 });
   });
 
   it("zählt bei „mind. x von 7“ nur die belegten Papiere und Unbelegtes als 0", () => {
-    // Metalle 5 × (6 + 2) / 9 = 4,4444…, alle 5 × 35/36 = 4,8611…, Halal 4,6527…; leer: Metalle 5 × 2/9, alle 5 × 29/36, Halal 2,5694…
+    // Metalle 5 × (6 + 2) / 9 = 4,4444…; leer: Metalle 5 × 2/9 = 1,1111… (nur der Royal Mint Gold-ETC)
     const mind = depot("mind", { halalEdelmetalle: "mind. 6 von 7" }, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 6 } });
     const leer = depot("leer", { halalEdelmetalle: null }, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3 } });
     const e = r([mind, leer]);
     expect(e.nichtBewertet).toEqual([]);
     expect(e.gerankt.map((x) => [x.anbieter.id, x.halal])).toEqual([
-      ["mind", 4.65],
-      ["leer", 2.57],
+      ["mind", 4.44],
+      ["leer", 1.11],
     ]);
   });
 
@@ -608,6 +608,38 @@ describe("rangfolge: Edelmetalle", () => {
   it("rechnet die Kosten ohne Sparplan-Kriterien", () => {
     expect(Object.keys(EDELMETALL_FINANZ_MAX).filter((k) => /spar/i.test(k))).toEqual([]);
     for (const [k, m] of Object.entries(EDELMETALL_FINANZ_MAX)) expect(m, k).toBe(DEPOT_FINANZ_MAX[k]);
+  });
+
+  // Regel 26 (Elias, 22.12.2026, SN2-01): „alle anderen haben die gleichen Anlagen und hier sind die Kosten viel zu hoch. Bei Flatex sollte da eigentlich nicht in den Top 3 sein.“
+  it("Regel 26: Zwei Depots mit gleichen Metall-Werten unterscheiden sich nur über die Kosten, auch wenn eines alle ETFs und Sukuk hat", () => {
+    const vieleEtfs = depot("viele-etfs", {}, { finanzPunkte: { depotgebuehr: 0, orderPauschal: 5 } });
+    const keineEtfs = depot("keine-etfs", { halalEtfsFonds: "0 von 12", halalSukuk: "0 von 3" }, { halalAnlagenPunkte: { halalEtfsFonds: 0, halalSukuk: 0, halalEdelmetalle: 7 }, finanzPunkte: { depotgebuehr: 10, orderPauschal: 10 } });
+    const e = r([vieleEtfs, keineEtfs]);
+    expect(e.gerankt.map((x) => x.anbieter.id)).toEqual(["keine-etfs", "viele-etfs"]);
+    const [vorn, hinten] = e.gerankt;
+    expect(vorn.halal).toBe(hinten.halal);
+    expect(vorn.kosten!).toBeGreaterThan(hinten.kosten!);
+    expect(vorn.note).toBeGreaterThan(hinten.note);
+    // Die Note ist (Halal-Teil + Kosten) ÷ 2, der Unterschied der Noten ist der halbe Unterschied der Kosten.
+    expect(vorn.noteExakt - hinten.noteExakt).toBeCloseTo((vorn.kosten! - hinten.kosten!) / 2, 1);
+  });
+
+  it("Regel 26: Im Edelmetall-Vergleich Deutschland steht flatex nicht unter den ersten drei", () => {
+    const g = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt;
+    const flatex = g.find((x) => x.anbieter.id === "flatex-depot");
+    expect(flatex).toBeDefined();
+    expect(g.slice(0, 3).map((x) => x.anbieter.id)).not.toContain("flatex-depot");
+    expect(flatex!.platz).toBeGreaterThan(3);
+  });
+
+  it("Regel 26: Die Liste Deutschland ändert sich nicht, wenn man bei jedem Depot die ETFs und Sukuk streicht", () => {
+    const ohneEtfs = edelmetallAnzeige.map((a) => ({
+      ...a,
+      werte: { ...a.werte, halalEtfsFonds: "0 von 12", halalSukuk: "0 von 3" },
+      halalAnlagenPunkte: { ...a.halalAnlagenPunkte, halalEtfsFonds: 0, halalSukuk: 0 },
+    }));
+    const bild = (l: readonly RohAnbieter[]) => rangfolge(l, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt.map((x) => [x.anbieter.id, x.platz, x.note, x.halal, x.kosten]);
+    expect(bild(ohneEtfs)).toEqual(bild(edelmetallAnzeige));
   });
 });
 

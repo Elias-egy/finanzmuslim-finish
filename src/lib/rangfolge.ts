@@ -6,7 +6,7 @@ import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FIN
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
-import { belegIdFuerOesterreich, depotRechenweg, LAENDER_HALAL_GEWICHT, LAENDER_METHODIK, zusatzZeilen, type LandOptionen } from "@/lib/depotMethodik";
+import { belegIdFuerOesterreich, depotRechenweg, LAENDER_METHODIK, zusatzZeilen, type LandOptionen } from "@/lib/depotMethodik";
 import { ANBIETER_BELEGE } from "@/data/anbieterBelege";
 import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
 
@@ -149,6 +149,13 @@ import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
  *    ohne Einschränkung) bleibt. Die Schweiz hat damit keinen eigenen alten Kern mehr (Regel 23 gilt nur noch für Listen ohne `opt.land`, das sind die Tests des alten Kerns).
  * 24. Edelmetall (Elias, 08.12.2026, SEO117-05, „Irgendwelche Kriterien ziehst du da nicht ein“): Der Kosten-Teil zählt zu den Kosten eines Kaufs dieselben Zusatzkriterien wie
  *    der Depot-Vergleich, Handelsplätze, Kundenservice-Wege und Sitz, nur mit Anbieter-Beleg, sonst 0 Punkte (`edelmetallKosten`). Die App-Bewertung zählt nicht.
+ * 26. Edelmetall, Halal-Teil nur die Metalle (Elias, 22.12.2026, SN2-01, wörtlich: „Ich verstehe nicht, warum im Edelvergleich Flatex so weit oben ist. Das macht
+ *    keinen Sinn, weil alle anderen haben die gleichen Anlagen und hier sind die Kosten viel zu hoch. Also Flatex, guck auch nochmal, was du da falsch gemacht
+ *    hast. Bei Flatex sollte da eigentlich nicht in den Top 3 sein.“, Vault raw/2026-12-22-elias-sn2-01-startseite-urteil-too-much-titel-top3-beige.md; Regelbuch
+ *    vergleiche-und-rangfolge.md, Gold und Edelmetalle: „Bei Gold zählen die Anbieter, die besser bei Edelmetallen sind“, 06.10.): Der Halal-Teil im Edelmetall-
+ *    Vergleich zählt nur noch die Gold- und Silber-ETCs mit dem Royal Mint Gold-ETC (Gewichte nach Regel 12), nicht mehr zur Hälfte alle Halal-Anlagen des Depots
+ *    (ETFs und Sukuk). Das gilt in Deutschland und in den Länderlisten gleich. Kosten (Regel 24) und Gewichtung (Regel 25) bleiben. Ersetzt den Halal-Teil seit
+ *    23.11.2026 (VG1, „zur Hälfte Metalle, zur Hälfte alle Halal-Anlagen“).
  */
 
 /**
@@ -628,11 +635,10 @@ const depotUrteil = (
 };
 
 /**
- * Edelmetall seit 23.11.2026 (Elias, VG1: „Edelmetall, weiß ich nicht, ob das Ranking so gut ist.“, raw/2026-11-23-elias-vg1-01-
- * rankings-acht-vergleiche-naeher-am-sale.md im Vault): Gold kauft man im selben Depot, in dem man anlegt („Gold gehört zum
- * Anlegen und ist kein eigenes Ziel“, Regelbuch vergleiche-und-rangfolge.md). Der Halal-Teil zählt deshalb zur Hälfte die
- * Gold- und Silber-ETCs und zur Hälfte alle Halal-Anlagen des Depots, wie im Depot-Vergleich. Kosten bleiben die Kosten
- * eines Kaufs (`EDELMETALL_FINANZ_MAX`). Fast alle Depots haben jedes Metall, so entschied vorher allein der Orderpreis.
+ * Edelmetall, Halal-Teil seit 22.12.2026 (Regel 26): Er zählt allein die Gold- und Silber-ETCs und den Royal Mint Gold-ETC (`NUR_METALLE`,
+ * Regel 12), in Deutschland und in den Länderlisten gleich. Seit 23.11.2026 (VG1) zählte er zur Hälfte die Metalle und zur Hälfte alle Halal-Anlagen
+ * des Depots, ETFs und Sukuk. Damit zog flatex mit 12 von 12 ETFs und 3 von 3 Sukuk auf Platz 3, obwohl es bei den Metallen dieselben Anlagen hat wie die
+ * anderen und bei den Kosten deutlich teurer ist. Kosten bleiben die Kosten eines Kaufs (`EDELMETALL_FINANZ_MAX`, Regel 24).
  */
 const edelmetallUrteil = (
   a: RohAnbieter,
@@ -644,18 +650,14 @@ const edelmetallUrteil = (
   const metalle = anteilN === ANTEIL_N ? NUR_METALLE : { halalEdelmetalle: anteilN.halalEdelmetalle ?? 0 };
   const u = depotUrteil(a, finanzMax, "edelmetall", metalle, false, liveKern);
   if (u.art !== "bewertet") return u;
-  const alle = depotHalal(a, anteilN, false, undefined, land?.laender ? LAENDER_HALAL_GEWICHT : HALAL_GEWICHT);
-  const halal = (u.halal + alle.halal) / 2;
   // Regel 24: Der Kosten-Teil im Edelmetall-Vergleich Deutschland (und Österreich) zählt auch Handelsplätze, Kundenservice-Wege und Sitz mit Anbieter-Beleg wie im Depot.
   const kosten = liveKern ? (u.kosten ?? 0) : (edelmetallKosten(a, finanzMax, land)?.teil ?? 0);
   // Regel 25: In den Länderlisten zählt der Halal-Teil 60 %, die Kosten 40 %.
   const halalAnteil = land?.laender ? LAENDER_METHODIK.halalAnteil : 0.5;
   return {
     ...u,
-    halal,
     kosten,
-    halalVorKredit: ((u.halalVorKredit ?? u.halal) + alle.halalVorKredit) / 2,
-    note: halalAnteil * halal + (1 - halalAnteil) * kosten,
+    note: halalAnteil * u.halal + (1 - halalAnteil) * kosten,
   };
 };
 
@@ -787,8 +789,8 @@ export const unbelegteWerte = (a: RohAnbieter, kategorie: RangKategorie, opt: Ra
   const anteilN = opt.anteilN ? Object.fromEntries(Object.entries(opt.anteilN).filter(([, n]) => n > 0)) : ANTEIL_N;
   if (kategorie === "depot" || kategorie === "edelmetall") {
     const tuer = a.werte[TOR];
-    // Edelmetall rechnet seit 23.11.2026 alle Halal-Anlagen mit (`edelmetallUrteil`). Eine unbelegte ETF- oder Sukuk-Zeile
-    // zählt dort 0 Punkte wie im Depot-Vergleich, nimmt das Depot aber nicht aus der Gold-Liste: Gefordert sind nur die Metalle.
+    // Edelmetall rechnet seit 22.12.2026 nur die Metalle im Halal-Teil (Regel 26, `edelmetallUrteil`). Eine ETF- oder Sukuk-Zeile des Depots
+    // spielt dort keine Rolle: Gefordert sind nur die Metalle.
     const zeilen = kategorie === "depot" ? anteilN : opt.anteilN ? { halalEdelmetalle: anteilN.halalEdelmetalle ?? 0 } : NUR_METALLE;
     return [
       ...(tuer === "gut" || tuer === "teils" || tuer === "schlecht" ? [] : [TOR]),

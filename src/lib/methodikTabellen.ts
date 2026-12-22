@@ -126,12 +126,6 @@ const depotTabelle = (a: RohAnbieter, platz: number): AnbieterTabelle => {
 
 /* ------------------------------------------------------------------------- Edelmetall (Kern wie bisher) */
 
-const EDEL_HALAL = [
-  { key: "halalEtfsFonds", label: "Halal-ETF oder Halal-Fonds", n: 12 },
-  { key: "halalSukuk", label: "Sukuk-ETF", n: 3 },
-  { key: "halalEdelmetalle", label: "Gold- oder Silber-ETC", n: 7 },
-] as const;
-
 const KOSTEN_LABEL: Record<string, string> = {
   depotgebuehr: "Depotgebühr",
   orderPauschal: "Order, feste Gebühr",
@@ -158,24 +152,14 @@ const edelmetallTabelle = (a: RohAnbieter, platz: number, stand: string, note: n
   const zeilen: TabellenZeile[] = [];
   const faktor = zinsFaktorAlt(a) * (a.werte.kreditAbStart === "teils" ? FAKTOR_KREDIT : 1);
   const metalle = depotHalal(a, { halalEdelmetalle: ANTEIL_N.halalEdelmetalle }, false, true);
-  const alle = depotHalal(a, ANTEIL_N);
   const mp = halalPunkte(a, { halalEdelmetalle: ANTEIL_N.halalEdelmetalle }, true);
-  const ap = halalPunkte(a, ANTEIL_N);
   zeilen.push({
     gruppe: "halal",
-    kriterium: "Gold- und Silber-ETC, zählt zur Hälfte",
+    kriterium: "Gold- und Silber-ETC",
     wert: `${text(a.werte.halalEdelmetalle)}, Royal Mint ${String(a.werte.royalMint ?? "").startsWith("ja") ? "kaufbar" : "nicht belegt"}`,
     punkte: metalle.halal,
     max: 5,
     quelle: quelleAus(a, ["halalEdelmetalle", "royalMint"], "depot", stand),
-  });
-  zeilen.push({
-    gruppe: "halal",
-    kriterium: "Alle Halal-Anlagen im selben Depot, zählt zur Hälfte",
-    wert: EDEL_HALAL.map((h) => `${h.label} ${text(a.werte[h.key])}`).join(", "),
-    punkte: alle.halal,
-    max: 5,
-    quelle: quelleAus(a, ["halalEtfsFonds", "halalSukuk", "halalEdelmetalle"], "depot", stand),
   });
   const kp = kostenPunkteDepot(a) ?? {};
   const max = nurKosten(EDELMETALL_FINANZ_MAX);
@@ -198,7 +182,7 @@ const edelmetallTabelle = (a: RohAnbieter, platz: number, stand: string, note: n
   summe += zusatz.punkte;
   hoechst += zusatz.max;
   const schritte = [
-    `Halal-Teil = (${de(metalle.halal)} + ${de(alle.halal)}) ÷ 2 = ${de(halalTeil)}; Gold und Silber: 5 × ${de(mp.punkte)} ÷ ${de(mp.max)}, alle Anlagen: 5 × ${de(ap.punkte)} ÷ ${de(ap.max)}${faktor !== 1 ? `, jeweils × ${de(faktor)} (Zins-Check und Kredit)` : ""}`,
+    `Halal-Teil = 5 × ${de(mp.punkte)} ÷ ${de(mp.max)}${faktor !== 1 ? ` × ${de(faktor)} (Zins-Check und Kredit)` : ""} = ${de(halalTeil)}`,
     `Kosten-Teil = 5 × ${de(summe)} ÷ ${de(hoechst)} = ${de(kostenTeil)}`,
     `Note = (${de(halalTeil)} + ${de(kostenTeil)}) ÷ 2 = ${de(note)}`,
   ];
