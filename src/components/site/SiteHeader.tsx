@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { MIT_OS } from "@/config/phase";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { Wordmark } from "@/components/Wordmark";
+import { FMark } from "@/components/site/FMark";
 import { KopfLand } from "@/components/land/KopfLand";
 import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
@@ -185,7 +185,8 @@ export const SiteHeader = () => {
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
       {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
           ist es auch nicht.“): auf allen Vergleichsseiten (/vergleiche, /vergleich/…, auch mit Länderkürzel) entfällt sie. */}
-      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && (
+      {/* SN1: auf der neuen Startseite keine Guide-Leiste, der Guide steht direkt unter dem ersten Schirm. */}
+      {pathname !== "/guide" && pathname !== "/" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && (
         <Link
           to="/guide"
           className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
@@ -233,7 +234,8 @@ export const SiteHeader = () => {
           )}
         >
           <Link to="/" aria-label="finanzmuslim, zur Startseite" className="flex items-center">
-            <Wordmark inverted className={cn(beitragsKopf ? "beitragskopf-marke text-[20px] sm:text-[23px] md:text-2xl" : "text-[23px] md:text-2xl")} />
+            {/* SN1 (Elias 22.12.2026: „oben da ein F anstatt Finanzmuslim“): das F-Zeichen wie auf financemuslim.com, auf jeder Seite gleich. */}
+            <FMark className={cn("h-10 w-10 md:h-11 md:w-11", beitragsKopf && "beitragskopf-marke")} />
           </Link>
 
           {/* SEO85 (Elias SEO84-03: „dieses Blog, Halal-Check, Rechner, Vergleiche, Dokumente erstmal weglassen und nur das
@@ -431,7 +433,7 @@ export const SiteHeader = () => {
           <div className="absolute inset-0 bg-foreground/40 dark:bg-black/60" onClick={() => setMobileOpen(false)} />
           <div className="absolute right-0 top-0 h-full w-[86%] max-w-sm bg-card overflow-y-auto">
             <div className="flex items-center justify-between h-[68px] px-4 border-b border-border">
-              <Wordmark className="text-xl" />
+              <FMark ton="blau" className="h-10 w-10" />
               <button
                 type="button"
                 aria-pressed={dunkel}

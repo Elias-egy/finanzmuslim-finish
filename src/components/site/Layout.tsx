@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import { Wordmark } from "@/components/Wordmark";
+import { FMark } from "@/components/site/FMark";
 import { useThema } from "@/lib/thema";
 
 /**
@@ -24,7 +24,7 @@ const Schlicht = ({
     {!eigenerKopf && (
       <header className="container flex h-16 items-center">
         <Link to="/" aria-label="finanzmuslim Startseite">
-          <Wordmark className="text-xl" />
+          <FMark ton="blau" className="h-10 w-10" />
         </Link>
       </header>
     )}

@@ -13,7 +13,8 @@ import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 
 // Lazy: haelt recharts (Renditerechner) aus dem Homepage-Bundle heraus.
 // A10 (08.11.2026): auch die Startseite, sonst laden die Kursreihen aus kurse.json (rund 350 KB) auf jeder Seite mit.
-const Index = lazy(() => import("./pages/Index.tsx"));
+const Index = lazy(() => import("./pages/StartNeu.tsx"));
+const IndexAlt = lazy(() => import("./pages/Index.tsx"));
 const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
@@ -195,6 +196,8 @@ const App = () => (
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
             <Route path="/" element={<Index />} />
+            {/* SN1: die bisherige Startseite zum Vergleich, nur im Entwurf. */}
+            <Route path="/start-alt" element={<IndexAlt />} />
             <Route path="/dein-investmentstart" element={<InvestmentStart />} />
             <Route path="/dein-investmentstart/:partner" element={<InvestmentStart />} />
             <Route path="/dein-investment-start" element={<InvestmentStart />} key="is-alias" />
