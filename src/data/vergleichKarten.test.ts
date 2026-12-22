@@ -7,7 +7,12 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { kryptoAnzeige } from "@/data/anzeige/krypto";
-import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
+import { EDELMETALL_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
+import { DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
+import { GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
+import { landFreigegeben, landVergleich } from "@/data/land";
+import { finanzMaxFuerLand } from "@/data/land/landTexte";
+import { aktiverLandPartner } from "@/data/land/partnerAktiv";
 
 /**
  * SN2 (Elias 22.12.2026: „Außerdem die Logos von immer von den Top 3“): Die Logos jeder Karte sind die ersten drei Häuser der
@@ -49,3 +54,52 @@ describe("Vergleichskarten: Logos sind die Top 3 der Rangfolge", () => {
     }
   });
 });
+
+/**
+ * SN3 (Prüfer SN2: „/at/vergleiche: keine Logos“): Die Länderkarten zeigen die ersten drei der Länderliste, mit genau den Optionen, mit denen
+ * `VergleichsSeite.tsx` die Länderseite rechnet (finanzMax des Landes, anteilN, Liste, land, partnerAktiv, reife). Fertige Länderlisten ohne
+ * Logos in den Daten fallen hier auf.
+ */
+const LAND_QUELLE: Record<string, { kategorie: RangKategorie; finanzMax: Record<string, number>; liste?: RangOptionen["liste"] }> = {
+  depot: { kategorie: "depot", finanzMax: DEPOT_FINANZ_MAX },
+  girokonto: { kategorie: "girokonto", finanzMax: GIRO_FINANZ_MAX },
+  edelmetalle: { kategorie: "edelmetall", finanzMax: EDELMETALL_FINANZ_MAX },
+  "etf-sparplan": { kategorie: "depot", finanzMax: DEPOT_FINANZ_MAX, liste: "etf-sparplan" },
+  krypto: { kategorie: "krypto", finanzMax: KRYPTO_FINANZ_MAX },
+};
+
+const topDreiLand = (id: string, to: string, land: "at" | "ch"): string[] | null => {
+  const q = LAND_QUELLE[id];
+  const l = landVergleich(land, to);
+  if (!q || !l || !landFreigegeben(land, to)) return null;
+  const r = rangfolge(l.anbieter, q.kategorie, {
+    finanzMax: finanzMaxFuerLand(q.finanzMax, land),
+    anteilN: l.anteilN,
+    liste: q.liste,
+    land,
+    partnerAktiv: aktiverLandPartner(land),
+    reife: true,
+  });
+  const namen: string[] = [];
+  for (const b of r.gerankt) {
+    if (!namen.includes(b.anbieter.name)) namen.push(b.anbieter.name);
+    if (namen.length === 3) break;
+  }
+  return namen;
+};
+
+describe("Vergleichskarten in Österreich und der Schweiz: Logos sind die Top 3 der Länderliste", () => {
+  for (const land of ["at", "ch"] as const) {
+    it.each(VERGLEICH_KARTEN.map((k) => [k.id, k] as const))(`${land} %s`, (_id, karte) => {
+      const erwartet = topDreiLand(karte.id, karte.to, land);
+      const daten = karte.logosLand?.[land]?.map((l) => l.name.toLowerCase());
+      if (erwartet === null) expect(daten).toBeUndefined();
+      else expect(daten).toEqual(erwartet.map((n) => n.toLowerCase()));
+    });
+  }
+
+  it("jeder Ländersatz ist ein Satz", () => {
+    for (const k of VERGLEICH_KARTEN) for (const z of Object.values(k.zeileLand ?? {})) expect(z.split(/[.!?]\s/).length).toBe(1);
+  });
+});
+

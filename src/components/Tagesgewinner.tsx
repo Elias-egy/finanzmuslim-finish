@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import AnlageZeile from "@/components/AnlageZeile";
@@ -17,8 +18,16 @@ const tagesgewinner = [...mitTagesveraenderung]
   .sort((x, y) => y.veraenderung - x.veraenderung)
   .slice(0, 4);
 
-const Tagesgewinner = () => {
+/**
+ * `fussnoteIn` (SN3, neue Startseite): Kursvermerk und „Alle Anlagen ansehen“ stehen nicht im Kasten; der Vermerk geht als Fußnote in das
+ * Element mit dieser Id (Regelbuch Nie: keine grauen Kleinzeilen, Pflichthinweise in die Fußnote), den Knopf setzt die Seite selbst.
+ */
+const Tagesgewinner = ({ fussnoteIn }: { fussnoteIn?: string } = {}) => {
   const [suche, setSuche] = useState("");
+  const [fussnote, setFussnote] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    if (fussnoteIn) setFussnote(document.getElementById(fussnoteIn));
+  }, [fussnoteIn]);
 
   const treffer = useMemo(() => {
     const q = suche.trim().toLowerCase();
@@ -58,13 +67,20 @@ const Tagesgewinner = () => {
         )}
       </ul>
 
-      <p className="mt-3 text-[13px] text-muted-foreground">
-        Seit dem vorherigen Schlusskurs · keine Echtzeitkurse · Stand {kursStand}
-      </p>
+      {fussnoteIn ? (
+        fussnote &&
+        createPortal(<>Tagesgewinner seit dem vorherigen Schlusskurs, keine Echtzeitkurse, Stand {kursStand}.</>, fussnote)
+      ) : (
+        <>
+          <p className="mt-3 text-[13px] text-muted-foreground">
+            Seit dem vorherigen Schlusskurs · keine Echtzeitkurse · Stand {kursStand}
+          </p>
 
-      <Link to="/halal-anlagen" className="mt-3 block text-[15px] font-semibold text-primary hover:underline">
-        Alle {halalAnlagen.length} Anlagen ansehen
-      </Link>
+          <Link to="/halal-anlagen" className="mt-3 block text-[15px] font-semibold text-primary hover:underline">
+            Alle {halalAnlagen.length} Anlagen ansehen
+          </Link>
+        </>
+      )}
     </div>
   );
 };

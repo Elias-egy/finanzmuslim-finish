@@ -17,7 +17,7 @@ const Huelle = ({ children }: { children?: React.ReactNode }) => (
   </div>
 );
 
-const TagesgewinnerSpaeter = () => {
+const TagesgewinnerSpaeter = ({ fussnoteIn }: { fussnoteIn?: string }) => {
   const [laden, setLaden] = useState(
     () => typeof window === "undefined" || typeof IntersectionObserver === "undefined" || navigator.webdriver === true,
   );
@@ -49,7 +49,7 @@ const TagesgewinnerSpaeter = () => {
   }
   return (
     <Suspense fallback={<Huelle />}>
-      <Tagesgewinner />
+      <Tagesgewinner fussnoteIn={fussnoteIn} />
     </Suspense>
   );
 };

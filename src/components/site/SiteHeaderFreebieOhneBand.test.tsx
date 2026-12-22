@@ -39,8 +39,13 @@ describe("Guide-Leiste oben (VW1)", () => {
     expect(screen.getAllByRole("link", { name: /finanzmuslim/i }).length).toBeGreaterThan(0);
   });
 
-  it.each(["/", "/check", "/dokumente", "/newsletter"])("bleibt auf %s", (pfad) => {
+  it.each(["/check", "/dokumente", "/newsletter"])("bleibt auf %s", (pfad) => {
     zeige(pfad);
     expect(leiste().length).toBeGreaterThan(0);
+  });
+
+  it("fehlt auf / seit der neuen Startseite (SN1, 22.12.2026): der Guide steht dort als eigener Block unter dem ersten Schirm", () => {
+    zeige("/");
+    expect(leiste().length).toBe(0);
   });
 });

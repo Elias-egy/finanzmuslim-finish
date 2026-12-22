@@ -7,10 +7,22 @@ import { cn } from "@/lib/utils";
 /**
  * Eine Vergleichskarte im Cremeton, wie auf financemuslim.com (SN1), dieselbe auf Startseite und /vergleiche (SN2: ein Ton für
  * alle Flächen neben Blau und Weiß, „Dieses Beige ist gut, aber dann … auch das Beige“). Titel, ein Satz, drei Logos ohne Namen,
- * runder Pfeil oben rechts. Ohne Logos (Länderübersicht) steht der Satz allein.
+ * runder Pfeil oben rechts. Ohne Logos steht der Satz allein.
+ *
+ * SN3 (Prüfer SN2): Der Satz steht auch am Handy (14 px auf der Startseite). `gross` ist die Übersicht /vergleiche: am Handy eine
+ * Spalte, Titel 22 px, Satz 16 px, wie die Karten auf financemuslim.com.
  */
 export const CREME = "bg-[#F1ECE6] dark:bg-card";
 export const TINTE = "text-[#13233A] dark:text-foreground";
+
+/**
+ * Eigene Kachelzeichen, wo das Logo von Logo.dev als Kachel nicht trägt (Prüfer SN2): S Broker zeigt sonst den abgeschnittenen Schriftzug,
+ * Consorsbank den Zusatz „by BNP Paribas“. Beide aus den Logo-Dateien in public/logos geschnitten, nichts nachgezeichnet.
+ */
+const KACHEL_ZEICHEN: Record<string, string> = {
+  "sbroker.de": "/logos/kachel/sbroker.de.svg",
+  "consorsbank.de": "/logos/kachel/consorsbank.de.svg",
+};
 
 type Props = {
   titel: string;
@@ -18,28 +30,55 @@ type Props = {
   to: string;
   logos?: readonly KartenLogo[];
   ankerZusatz?: string;
-  /** Am Handy den Satz zeigen (Übersicht); auf der Startseite steht er erst ab Laptop, damit vier Karten in den ersten Schirm passen. */
-  zeileAmHandy?: boolean;
+  /** Übersicht /vergleiche: größer, am Handy eine Spalte. */
+  gross?: boolean;
   /** Fokusring weiß auf blauem Grund (Startseite), sonst blau. */
   aufBlau?: boolean;
 };
 
-export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, zeileAmHandy = false, aufBlau = false }: Props) => (
+const Zeichen = ({ logo, gross }: { logo: KartenLogo; gross: boolean }) => {
+  const kachel = KACHEL_ZEICHEN[logo.domain];
+  const mass = gross ? "h-11 w-11 lg:h-14 lg:w-14" : "h-10 w-10 lg:h-14 lg:w-14";
+  return (
+    <span
+      title={logo.name}
+      className={cn(
+        "block overflow-hidden rounded-[10px] bg-white lg:rounded-[14px] [&>span]:rounded-none [&>span]:bg-white lg:[&>span]:h-14 lg:[&>span]:w-14",
+        gross && "[&>span]:h-11 [&>span]:w-11",
+        kachel && mass,
+      )}
+    >
+      {kachel ? (
+        <img src={kachel} alt={`${logo.name} Logo`} width={56} height={56} loading="lazy" className="h-full w-full object-contain" />
+      ) : (
+        <AnbieterLogo name={logo.name} domain={logo.domain} />
+      )}
+    </span>
+  );
+};
+
+export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gross = false, aufBlau = false }: Props) => (
   <Link
     to={to}
     className={cn(
-      "group relative flex min-h-[128px] flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none lg:min-h-[208px] lg:rounded-[28px] lg:p-6",
+      "group relative flex flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none lg:min-h-[208px] lg:rounded-[28px] lg:p-6",
+      gross ? "min-h-[156px] p-5" : "min-h-[128px]",
       aufBlau ? "focus-visible:outline-white" : "focus-visible:outline-primary",
       CREME,
       TINTE,
     )}
   >
     <span className="block">
-      <span className="block pr-11 text-[18px] font-bold leading-[1.15] tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4 lg:pr-14 lg:text-[26px]">
+      <span
+        className={cn(
+          "block font-bold leading-[1.15] tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4 lg:pr-14 lg:text-[26px]",
+          gross ? "pr-12 text-[22px]" : "pr-11 text-[18px]",
+        )}
+      >
         {titel}
         {ankerZusatz && <span className="sr-only"> {ankerZusatz}</span>}
       </span>
-      <span className={cn("mt-1.5 text-[15px] leading-[22px] opacity-80 lg:text-[17px] lg:leading-[26px]", zeileAmHandy ? "block" : "hidden lg:block")}>
+      <span className={cn("mt-1.5 block opacity-80 lg:text-[17px] lg:leading-[26px]", gross ? "text-[16px] leading-[23px]" : "text-[14px] leading-[19px]")}>
         {zeile}
       </span>
     </span>
@@ -47,19 +86,16 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, zeil
       /* Logos wie die App-Kacheln auf financemuslim.com: runde Quadrate, ohne Namen (SN2). */
       <span aria-hidden className="flex items-center gap-1.5 lg:gap-3">
         {logos.map((l) => (
-          <span
-            key={l.domain}
-            title={l.name}
-            className="block overflow-hidden rounded-[10px] bg-white lg:rounded-[14px] [&>span]:rounded-none [&>span]:bg-white lg:[&>span]:h-14 lg:[&>span]:w-14"
-          >
-            <AnbieterLogo name={l.name} domain={l.domain} />
-          </span>
+          <Zeichen key={l.domain} logo={l} gross={gross} />
         ))}
       </span>
     )}
     <span
       aria-hidden
-      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#13233A] text-white transition-colors group-hover:bg-primary lg:right-5 lg:top-5 lg:h-11 lg:w-11 dark:bg-primary"
+      className={cn(
+        "absolute flex items-center justify-center rounded-full bg-[#13233A] text-white transition-colors group-hover:bg-primary lg:right-5 lg:top-5 lg:h-11 lg:w-11 dark:bg-primary",
+        gross ? "right-4 top-4 h-10 w-10" : "right-3 top-3 h-9 w-9",
+      )}
     >
       <ArrowRight className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
     </span>

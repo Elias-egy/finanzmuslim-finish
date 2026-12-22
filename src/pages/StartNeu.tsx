@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Calculator, Globe, PiggyBank, Sparkles, Target, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowRight, Calculator, Globe, HandCoins, PiggyBank, Target, TrendingDown, TrendingUp } from "lucide-react";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import Aufruf from "@/components/Aufruf";
 import Seo, { startseiteJsonLd } from "@/components/Seo";
 import VergleichKarte, { CREME, TINTE } from "@/components/vergleich/VergleichKarte";
 import { START_KARTEN } from "@/data/vergleichKarten";
 import eliasFoto from "@/assets/elias-freigestellt.webp";
-import WissenSlider, { type WissenKarte } from "@/components/WissenSlider";
 import Tagesgewinner from "@/components/TagesgewinnerSpaeter";
 import GuideBlaettern from "@/components/optin/GuideBlaettern";
 import { STARTER_GUIDE_SEITEN } from "@/components/optin/starterGuideSeiten";
@@ -118,13 +117,48 @@ const BESTE_BEITRAEGE = [
   "halal-investieren",
 ];
 const NEU = new Set(["islamische-bank-deutschland", "trade-republic-halal"]);
-const wissenKarten: WissenKarte[] = [
-  ...BESTE_BEITRAEGE.flatMap((slug) => {
-    const b = beitragBySlug(slug);
-    return b && !b.bald ? [{ thema: b.thema, titel: b.name, text: b.desc, to: beitragPfad(b), neu: NEU.has(slug) }] : [];
-  }),
-  { titel: "Alle Beiträge ansehen", to: "/blog", schlicht: true },
-];
+const beitraege = BESTE_BEITRAEGE.flatMap((slug) => {
+  const b = beitragBySlug(slug);
+  return b && !b.bald ? [{ thema: b.thema, titel: b.name, to: beitragPfad(b), neu: NEU.has(slug) }] : [];
+});
+
+/**
+ * Beiträge als beige Karten ohne Bild (SN3, Prüfer SN2 MUSS 2: Platzhalter-Bild, Weiß und 6-px-Ecken brachen die Familie): Rubrik, Titel,
+ * Pfeil, 20 px Ecken wie die Vergleichskarten. Am Handy vier und „Alle Beiträge“, ab sm alle acht. Nur hier; der Blog behält seine Kacheln.
+ */
+const Beitraege = () => (
+  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+    {beitraege.map((b, i) => (
+      <li key={b.to} className={cn(i >= 4 && "max-sm:hidden")}>
+        <Link
+          to={b.to}
+          className={cn(
+            "group flex h-full min-h-[96px] flex-col justify-between gap-3 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[176px] lg:rounded-[24px] lg:p-6",
+            CREME,
+            TINTE,
+          )}
+        >
+          <span className="text-[13px] font-semibold opacity-70 lg:text-[14px]">
+            {b.thema}
+            {b.neu && <span className="ml-2 text-primary opacity-100">Neu</span>}
+          </span>
+          <span className="flex items-end justify-between gap-3">
+            <span className="text-[17px] font-bold leading-[1.25] group-hover:underline group-hover:underline-offset-4 lg:text-[18px]">{b.titel}</span>
+            <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#13233A] text-white transition-colors group-hover:bg-primary dark:bg-primary">
+              <ArrowRight className="h-[18px] w-[18px]" />
+            </span>
+          </span>
+        </Link>
+      </li>
+    ))}
+    <li className="sm:col-span-2 lg:col-span-4">
+      <Link to="/blog" className="inline-flex min-h-[44px] items-center gap-1.5 text-[16px] font-bold text-primary hover:underline lg:mt-2">
+        Alle Beiträge ansehen
+        <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
+    </li>
+  </ul>
+);
 
 /**
  * Rechner als Kacheln im Cremeton (SN2, Elias: „Die Rechner, die sind ein bisschen zu klein geworden. Was kann man da machen, damit es ein
@@ -133,7 +167,7 @@ const wissenKarten: WissenKarte[] = [
 const RECHNER = [
   { titel: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator },
   { titel: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
-  { titel: "Bereinigungs\u00ADrechner", to: "/bereinigungsrechner", icon: Sparkles },
+  { titel: "Bereinigungs\u00ADrechner", to: "/bereinigungsrechner", icon: HandCoins },
   { titel: "Sparzielrechner", to: "/sparzielrechner", icon: Target },
   { titel: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank },
   { titel: "Auswanderungs\u00ADrechner", to: "/auswanderungsrechner", icon: Globe },
@@ -156,7 +190,8 @@ const StartNeu = () => (
     <div className="mt-4 space-y-4 lg:mt-8 lg:space-y-8">
       {/* Guide: derselbe blätternde Guide und derselbe Knopf wie bisher (AG4-06, GG2-07), jetzt im Beige statt Grau. */}
       <Block className={cn("relative overflow-hidden pt-16 text-center lg:pt-20", CREME, TINTE)}>
-        <span className="absolute right-0 top-0 rounded-bl-2xl bg-spark px-5 py-2.5 text-[15px] font-extrabold uppercase italic tracking-wide text-spark-foreground sm:text-[17px]">
+        {/* SN3 (Prüfer SN2 MUSS 1, Elias SN2: „zu viele verschiedene Töne“): Etikett blau statt gelb. */}
+        <span className="absolute right-0 top-0 rounded-bl-2xl bg-primary px-5 py-2.5 text-[15px] font-extrabold uppercase italic tracking-wide text-white sm:text-[17px]">
           Ganz neu
         </span>
         <GuideBlaettern seiten={STARTER_GUIDE_SEITEN} alt="Der Halal Starter Guide von finanzmuslim" erstWennSichtbar />
@@ -166,34 +201,23 @@ const StartNeu = () => (
         </Aufruf>
       </Block>
 
-      {/* Anlagen: dieselbe Liste wie bisher, auf Weiß zwischen zwei beigen Blöcken. */}
+      {/* Anlagen auf Weiß zwischen zwei beigen Blöcken. SN3 (Prüfer SN2 SOLLTE): ohne Untersatz, ein Knopf, der Kursvermerk steht als Fußnote unten. */}
       <Block>
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:gap-14 [&>*]:min-w-0">
-          <div>
-            <Titel>Geprüfte Halal-Anlagen</Titel>
-            <p className="mt-3 max-w-[460px] text-[17px] leading-[26px] text-muted-foreground lg:text-[19px] lg:leading-[30px]">
-              {ANZAHL_HALAL_ANLAGEN} Anlagen an einem Ort: Aktien-ETFs, Fonds, Sukuk, Gold, Silber, Platin und Krypto.
-            </p>
-            <Aufruf to="/halal-anlagen" className="mt-6 hidden lg:inline-block">
-              Zu den Anlagen
-            </Aufruf>
+        {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf. */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-6 [&>*]:min-w-0">
+          <Titel className="lg:col-start-1 lg:row-start-2">Geprüfte Halal-Anlagen</Titel>
+          <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1">
+            <Tagesgewinner fussnoteIn="kurs-fussnote" />
           </div>
-          <Tagesgewinner />
-          <Aufruf to="/halal-anlagen" className="block lg:hidden">
-            Zu den Anlagen
+          <Aufruf to="/halal-anlagen" className="block lg:col-start-1 lg:row-start-3 lg:justify-self-start">
+            Alle {ANZAHL_HALAL_ANLAGEN} Anlagen ansehen
           </Aufruf>
         </div>
       </Block>
 
       {/* Rechner vor den Beiträgen (SN2: „Unsere besten Beiträge auf jeden Fall unter den Rechner“). */}
       <Block className="py-2 lg:py-4">
-        <div className="flex items-end justify-between gap-4">
-          <Titel>Rechner</Titel>
-          <Link to="/rechner" className="hidden min-h-[44px] items-center gap-1 text-[16px] font-bold text-primary hover:underline sm:inline-flex">
-            Alle Rechner
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
+        <Titel>Rechner</Titel>
         <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-8 lg:grid-cols-4 lg:gap-4">
           {RECHNER.map(({ titel, to, icon: Icon }, i) => (
             <li key={to} className={cn(i >= 5 && "max-sm:hidden")}>
@@ -229,8 +253,8 @@ const StartNeu = () => (
       {/* Beiträge unter den Rechnern (SN2: „Die Blogs aber da drunter“). */}
       <Block className="py-2 lg:py-4">
         <Titel>Unsere besten Beiträge</Titel>
-        <div className="mt-6 lg:mt-10">
-          <WissenSlider karten={wissenKarten} />
+        <div className="mt-5 lg:mt-8">
+          <Beitraege />
         </div>
       </Block>
 
@@ -298,6 +322,9 @@ const StartNeu = () => (
         </div>
       </Block>
     </div>
+    {/* Fußnote zum Anlagen-Block (SN3, Regelbuch Nie: keine grauen Kleinzeilen oben, Pflichthinweise in die Fußnote). Den Text setzt
+        `Tagesgewinner` hinein, sobald er geladen ist; so bleiben die Kursdaten aus dem ersten Paket der Startseite (TagesgewinnerSpaeter). */}
+    <p id="kurs-fussnote" className="mx-auto mt-6 w-full max-w-[1200px] px-4 text-[13px] leading-5 text-muted-foreground empty:hidden sm:px-6 lg:mt-8" />
   </main>
 );
 

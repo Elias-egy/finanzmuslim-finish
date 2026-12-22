@@ -18,8 +18,15 @@ export type VergleichKarteDaten = {
   zeile: string;
   to: string;
   ankerZusatz?: string;
-  /** Die ersten drei der deutschen Rangfolge. Länderübersichten zeigen die Karte ohne Logos. */
+  /** Die ersten drei der deutschen Rangfolge. */
   logos: readonly KartenLogo[];
+  /**
+   * SN3 (Prüfer SN2, /at/vergleiche ohne Logos): die ersten drei der Länderliste, gerechnet wie auf der Länderseite (`rangfolge` mit `land`,
+   * `partnerAktiv` und `reife`, siehe `VergleichsSeite.tsx`). Fehlt ein Land, zeigt die Karte dort keine Logos. Geprüft in `vergleichKarten.test.ts`.
+   */
+  logosLand?: Partial<Record<"at" | "ch", readonly KartenLogo[]>>;
+  /** Satz im Land, wo er anders lautet (Österreich: Suchwörter aus SEO117 Runde 8, Schweiz: ohne „Dispo“). */
+  zeileLand?: Partial<Record<"at" | "ch", string>>;
 };
 
 export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
@@ -34,6 +41,19 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       { name: "flatex", domain: "flatex.de" },
       { name: "Smartbroker+", domain: "smartbrokerplus.de" },
     ],
+    logosLand: {
+      at: [
+        { name: "Smartbroker+", domain: "smartbrokerplus.de" },
+        { name: "Traders Place", domain: "tradersplace.de" },
+        { name: "flatex", domain: "flatex.de" },
+      ],
+      ch: [
+        { name: "flatex", domain: "flatex.de" },
+        { name: "DEGIRO", domain: "degiro.ch" },
+      ],
+    },
+    /* SEO117 Runde 8: „broker vergleich österreich“ (Semrush AT 590). */
+    zeileLand: { at: "Broker-Vergleich für Österreich: islamkonform investieren." },
   },
   {
     id: "girokonto",
@@ -46,6 +66,20 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       { name: "BBBank", domain: "bbbank.de" },
       { name: "Consorsbank", domain: "consorsbank.de" },
     ],
+    logosLand: {
+      at: [
+        { name: "DKB", domain: "dkb.de" },
+        { name: "N26", domain: "n26.com" },
+        { name: "Trade Republic", domain: "traderepublic.com" },
+      ],
+      ch: [
+        { name: "Yuh", domain: "yuh.com" },
+        { name: "Zürcher Kantonalbank", domain: "zkb.ch" },
+        { name: "N26", domain: "n26.com" },
+      ],
+    },
+    /* „girokonto österreich“ (Semrush AT 140); in Österreich heißt Dispo Überziehung (DACH1 S-9), in der Schweiz ohne „Dispo“ (VG26). */
+    zeileLand: { at: "Girokonto in Österreich ohne Zinsen und Überziehung.", ch: "Ein Konto ohne Zinsen und ohne Überziehung." },
   },
   {
     id: "edelmetalle",
@@ -58,6 +92,15 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       { name: "Smartbroker+", domain: "smartbrokerplus.de" },
       { name: "Scalable Capital", domain: "scalable.capital" },
     ],
+    logosLand: {
+      at: [
+        { name: "Scalable Capital", domain: "scalable.capital" },
+        { name: "flatex", domain: "flatex.de" },
+        { name: "Smartbroker+", domain: "smartbrokerplus.de" },
+      ],
+    },
+    /* „gold kaufen österreich“ (Semrush AT 2.900); in Österreich zählt nur Gold (DACH1 S-8). */
+    zeileLand: { at: "Gold kaufen in Österreich, physisch hinterlegt." },
   },
   {
     id: "geschaeftskonto",
@@ -82,6 +125,15 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       { name: "flatex", domain: "flatex.de" },
       { name: "Smartbroker+", domain: "smartbrokerplus.de" },
     ],
+    logosLand: {
+      at: [
+        { name: "Smartbroker+", domain: "smartbrokerplus.de" },
+        { name: "Traders Place", domain: "tradersplace.de" },
+        { name: "Trade Republic", domain: "traderepublic.com" },
+      ],
+    },
+    /* „etf sparplan österreich“ (Semrush AT 170). */
+    zeileLand: { at: "ETF-Sparplan in Österreich, jeden Monat in Halal-ETFs." },
   },
   {
     id: "krypto",
@@ -94,6 +146,12 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       { name: "Bitvavo", domain: "bitvavo.com" },
       { name: "Kraken", domain: "kraken.com" },
     ],
+    logosLand: {
+      at: [
+        { name: "Finst", domain: "finst.com" },
+        { name: "Bitvavo", domain: "bitvavo.com" },
+      ],
+    },
   },
 ];
 

@@ -120,6 +120,9 @@ export const SiteHeader = () => {
   // und „Dein Geld halal vermehren“ (vorher „Finde, was zu dir passt“; Elias CV4 04.11.2026: „das klickt glaube ich keiner“); beim Scrollen zieht sich die Leiste zur schwebenden Leiste zusammen wie bei frontal.
   // Seit SEO48 auf jedem Beitrag (Elias 04.11.2026 zu Halal Gold: „dieser Depot-Vergleich-Knopf ist hier nicht drin gewesen“).
   const beitragsKopf = pathname.startsWith("/blog/");
+  /* SN3 (aus SN1 offen, wie financemuslim.com): Auf den Seiten im neuen Look (Startseite, Übersicht der Vergleiche) steht der Kopf am Laptop
+     in derselben 1200er-Spalte wie der Inhalt, am Handy mit demselben Rand von 16 px. Die übrigen Seiten folgen mit ihrem Umbau. */
+  const spalte1200 = pathname === "/" || /^\/(at\/|ch\/)?vergleiche\/?$/.test(pathname);
   const kopfZiel = KOPF_ZIEL[pathname] ?? KOPF_STANDARD;
   /* DACH1 Prüfung 2 (S-7): Der Check empfiehlt deutsche Angebote, darum fehlte der Knopf auf Länderseiten. VG21 (01.12.2026): Der Check kennt
      jetzt Österreich (src/data/landCheck.ts, nur Anbieter für Wohnsitz in Österreich), der Knopf steht auf /at wieder; seit VW6 (16.12.2026, Schweiz online) bleibt /ch ohne, der Check kennt die Schweiz nicht. */
@@ -228,7 +231,7 @@ export const SiteHeader = () => {
 
         <div
           className={cn(
-            "container flex h-[60px] items-center md:h-[68px]",
+            spalte1200 ? "mx-auto flex h-[60px] w-full max-w-[1200px] items-center px-4 sm:px-6 md:h-[68px]" : "container flex h-[60px] items-center md:h-[68px]",
             // Am Handy enger (SEO33 gemessen: bei 390 brauchten Logo, Knopf und Menü 405 px, die Seite lief seitlich)
             beitragsKopf ? "beitragskopf-innen gap-3 sm:gap-6" : "gap-6",
           )}
