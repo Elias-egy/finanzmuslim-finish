@@ -1,108 +1,28 @@
 import { Link } from "react-router-dom";
-import {
-  Banknote,
-  Briefcase,
-  Bitcoin,
-  ChevronRight,
-  Coins,
-  FileText,
-  LineChart,
-  Repeat,
-  ScanSearch,
-  ShieldCheck,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
+import VergleichKarte, { CREME, TINTE } from "@/components/vergleich/VergleichKarte";
 import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
 import { vergleicheMeta } from "@/data/dienstleistung";
+import { VERGLEICH_KARTEN, type VergleichKarteDaten } from "@/data/vergleichKarten";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
-import { ANZAHL_APPS, ANZAHL_HALAL_ANLAGEN, ANZAHL_STEUERPROGRAMME, zahlwort } from "@/data/anzahlen";
+import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
 import StartAnker from "@/components/StartAnker";
+import { cn } from "@/lib/utils";
 
-type Vergleich = { name: string; desc: string; icon: LucideIcon; to?: string };
-type Gruppe = { titel: string; eintraege: Vergleich[] };
-
-/* VG1 (Elias 23.11.2026: „Also 8 immer draußen haben“, raw/2026-11-23-elias-vg1-01-rankings-acht-vergleiche-naeher-am-sale.md
-   im Vault): acht Vergleiche oben, sortiert nach Nähe zur Eröffnung. Halal-Aktien-Apps und Steuersoftware brachten keinen
-   Abschluss und stehen klein unter „Weitere Vergleiche“ („Dann kommt das halt später erst“). */
-/* VG2 (Elias 23.11.2026: „Geschäftskonto könnte aber noch ganz oben sein.“): Geschäftskonto ganz oben. */
-/* SEO106 (Linkplan, Zeilen „Übersicht“): Kachelnamen mit dem Zielwort der Zielseite. Der Name ist auch der Schlüssel in DESC_LAND. */
-const gruppen: Gruppe[] = [
-  {
-    titel: "Für Selbstständige",
-    eintraege: [
-      {
-        name: "Geschäftskonto Vergleich",
-        desc: "Finde das Geschäftskonto ohne Zins, ohne Dispo und mit Karte ohne Kredit.",
-        icon: Briefcase,
-        to: "/vergleich/geschaeftskonto",
-      },
-    ],
-  },
-  {
-    titel: "Investieren",
-    eintraege: [
-      {
-        name: "Halal Depot Vergleich",
-        desc: "Finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
-        icon: LineChart,
-        to: "/vergleich/depot",
-      },
-      {
-        name: "ETF Sparplan Vergleich",
-        desc: "Jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
-        icon: Repeat,
-        to: "/vergleich/etf-sparplan",
-      },
-      {
-        name: "Edelmetalle kaufen im Depot",
-        desc: "Finde das Depot, in dem du Gold und Silber zinsfrei kaufst.",
-        icon: Coins,
-        to: "/vergleich/edelmetalle",
-      },
-      {
-        name: "Halal-Anlagen finden",
-        desc: `${ANZAHL_HALAL_ANLAGEN} Anlagen: ETFs, Sukuk, Gold, Silber, Platin und Krypto, mit dem Nachweis dazu.`,
-        icon: ShieldCheck,
-        to: "/halal-anlagen",
-      },
-      {
-        name: "Krypto-Vergleich",
-        desc: "Finde die Börse, bei der du echte Coins zinsfrei kaufst.",
-        icon: Bitcoin,
-        to: "/vergleich/krypto",
-      },
-    ],
-  },
-  {
-    titel: "Konto",
-    eintraege: [
-      {
-        name: "Halal Girokonto Vergleich",
-        desc: "Finde das Konto ohne Zins, ohne Dispo und mit Karte ohne Kredit.",
-        icon: Banknote,
-        to: "/vergleich/girokonto",
-      },
-    ],
-  },
-];
-
-/** Hinten, ohne Kachel (VG1, 23.11.2026). */
-const weitere: Vergleich[] = [
-  {
-    name: "Halal-Aktien-Apps",
-    desc: `Vergleiche ${zahlwort(ANZAHL_APPS)} Apps, die einzelne Aktien auf Halal prüfen.`,
-    icon: ScanSearch,
-    to: "/vergleich/screening-apps",
-  },
-  {
-    name: "Steuersoftware",
-    desc: `Vergleiche ${ANZAHL_STEUERPROGRAMME} Programme für die Steuererklärung.`,
-    icon: FileText,
-    to: "/vergleich/steuersoftware",
-  },
+/*
+ * SN2 (Elias 22.12.2026, raw/2026-12-22-elias-sn2-01-startseite-urteil-too-much-titel-top3-beige.md im Vault: „diese Anbieter, wo du dir
+ * jeden Vergleich angucken kannst. Die sehen irgendwie nicht so gut aus … geh mal all out … clean und easy“): die Übersicht im Look der
+ * neuen Startseite. Blauer erster Schirm mit Länderwahl, darunter dieselben Karten wie auf der Startseite (`VergleichKarte`, Top 3 als
+ * Logos), wenig Text. Reihenfolge wie die Startseite (Regelbuch 25.11.), nicht mehr in Gruppen. Halal-Aktien-Apps und Steuersoftware
+ * stehen weiter klein dahinter (VG1, 23.11.2026: „Dann kommt das halt später erst“).
+ */
+/** Hinten, ohne Karte (VG1, 23.11.2026). */
+const WEITERE = [
+  { name: "Halal-Aktien-Apps", to: "/vergleich/screening-apps" },
+  { name: "Steuersoftware", to: "/vergleich/steuersoftware" },
 ];
 
 const bewertung = [
@@ -119,13 +39,15 @@ const bewertung = [
  */
 /* SEO117 Runde 8: Nebenwörter der österreichischen Suche im Kacheltext (Semrush AT, sichtbarkeit-landkarte 1d): „broker vergleich österreich“ 590,
    „etf sparplan österreich“ 170, „gold kaufen österreich“ 2.900, „girokonto österreich“ 140. Kachelname bleibt (Linkplan SEO106). */
-const DESC_LAND: Partial<Record<Land, Record<string, string>>> = {
+const DESC_LAND: Partial<Record<Land, Partial<Record<VergleichKarteDaten["id"], string>>>> = {
   at: {
-    "Halal Depot Vergleich": "Broker-Vergleich für Österreich: finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
-    "ETF Sparplan Vergleich": "ETF-Sparplan in Österreich: jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
-    "Edelmetalle kaufen im Depot": "Finde das Depot, in dem du in Österreich Gold zinsfrei kaufst.",
-    "Halal Girokonto Vergleich": "Finde das Girokonto in Österreich ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
+    depot: "Broker-Vergleich für Österreich: finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
+    "etf-sparplan": "ETF-Sparplan in Österreich: jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
+    edelmetalle: "Finde das Depot, in dem du in Österreich Gold zinsfrei kaufst.",
+    girokonto: "Finde das Girokonto in Österreich ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
   },
+  /* neon CH 04.12.2026: in der Schweiz das Wort „Dispo“ meiden (data/stand/rebrand.md, VG26). */
+  ch: { girokonto: "Ein Konto ohne Zinsen und ohne Überziehung." },
 };
 
 /** Was unter „Wie wir bewerten“ im Land anders lautet. Österreich: Lücken stehen als Strich, nicht alles ist geprüft. */
@@ -133,52 +55,27 @@ const BEWERTUNG_LAND: Partial<Record<Land, Record<string, string>>> = {
   at: { "Jede Angabe ist mit Stand geprüft.": "Jede Angabe hat einen Beleg mit Stand. Fehlt einer, steht ein Strich." },
 };
 
-const Kachel = ({ name, desc: descDe, icon: Icon, to: toDe, land = "de" }: Vergleich & { land?: Land }) => {
-  const desc = DESC_LAND[land]?.[name] ?? descDe;
-  /* DACH1: In Österreich und der Schweiz führt die Kachel in die Länderversion, wenn es sie gibt und sie fertig ist.
-     Ohne Länderversion bleibt die Kachel bei Deutschland (Halal-Anlagen, Check), eine unfertige steht grau mit „bald“. */
-  const hatVersion = toDe ? hatLandVersion(toDe) : false;
-  const to = toDe && land !== "de" && hatVersion && landFreigegeben(land, toDe) ? landPfad(toDe, land) : toDe && land !== "de" && hatVersion ? undefined : toDe;
-  const inhalt = (
-    <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-        <Icon className={`h-5 w-5 ${to ? "text-primary" : "text-muted-foreground"}`} aria-hidden />
-      </span>
-      <span className="min-w-0">
-        <span className="block text-[15px] font-semibold text-foreground">{name}</span>
-        <span className="mt-1 block text-[14px] text-muted-foreground">{desc}</span>
-      </span>
-    </>
-  );
+/** Ziel einer Karte im Land (DACH1): die fertige Länderversion, sonst keins (Karte grau mit „bald“). Deutschland nimmt die deutsche Seite. */
+const zielImLand = (toDe: string, land: Land): string | undefined =>
+  land === "de" ? toDe : hatLandVersion(toDe) && landFreigegeben(land, toDe) ? landPfad(toDe, land) : undefined;
 
-  if (to) {
-    return (
-      <Link
-        to={to}
-        className="flex min-h-[88px] items-start gap-3 card-surface p-4 transition-colors hover:border-primary"
-      >
-        {inhalt}
-      </Link>
-    );
-  }
-
-  return (
-    <div
-      aria-disabled="true"
-      className="relative flex min-h-[88px] items-start gap-3 rounded-lg border border-border bg-muted p-4 opacity-70"
-    >
-      <span className="badge-soon absolute right-2 top-2">bald</span>
-      {inhalt}
-    </div>
-  );
-};
+/** Eine Karte, deren Länderversion noch nicht fertig ist: grau, ohne Link. */
+const BaldKarte = ({ titel, zeile }: { titel: string; zeile: string }) => (
+  <div aria-disabled="true" className={cn("relative flex min-h-[128px] flex-col gap-1.5 rounded-[20px] p-4 opacity-60 lg:min-h-[208px] lg:rounded-[28px] lg:p-6", CREME, TINTE)}>
+    <span className="badge-soon absolute right-3 top-3">bald</span>
+    <span className="block pr-12 text-[18px] font-bold leading-[1.15] lg:text-[26px]">{titel}</span>
+    <span className="block text-[15px] leading-[22px] opacity-80 lg:text-[17px] lg:leading-[26px]">{zeile}</span>
+  </div>
+);
 
 const Vergleiche = () => {
   const land = useLand();
   /* Eine Länderübersicht ohne einen einzigen fertigen Vergleich bleibt aus dem Index (noindex, nicht in der Sitemap). */
   const leer = land !== "de" && !landHatFreigegebenes(land);
+  /* DACH1 Prüfung S-4: Die Länderübersicht zeigt nur Ländervergleiche (kein Geschäftskonto, keine Halal-Anlagen, keine Steuersoftware). */
+  const karten = VERGLEICH_KARTEN.filter((k) => land === "de" || hatLandVersion(k.to));
   return (
-  <main className="bg-background">
+  <main className="bg-background pb-6 lg:pb-10">
     <Seo
       /* SEO115 M9 und Soll 8 (80-20-upgrades.md): kein „Halal Depot“ vorn, das Wort gehört /vergleich/depot; Länder unter 60 Zeichen. */
       title={land === "de" ? "Alle Vergleiche: Depot, Girokonto, Gold | finanzmuslim" : `Alle Vergleiche für ${LAENDER[land].mitArtikel} | finanzmuslim`}
@@ -200,82 +97,98 @@ const Vergleiche = () => {
       locale={LAENDER[land].hreflang.replace("-", "_")}
       brotkrumen={[{ name: "Vergleiche", path: landPfad("/vergleiche", land) }]}
     />
-    <div className="container py-10 md:py-14">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
-        <Link to="/" className="hidden hover:text-primary sm:inline">
-          <StartAnker />
-        </Link>
-        <ChevronRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden />
-        <span className="text-foreground">Vergleiche</span>
-      </nav>
-      <LandWahl />
-      </div>
 
-      <header className="mt-6 max-w-3xl">
-        <h1 className="text-3xl font-bold leading-tight text-foreground md:text-4xl">Anbieter im Vergleich</h1>
-        <p className="mt-3 text-[17px] text-muted-foreground">
-          Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen. Was zählt, ist nicht
-          nur der Preis, sondern ob das Produkt zu deinem Glauben passt.
+    {/* Erster Schirm wie auf der Startseite: blau, runde Ecken unten, Brotkrumen leise oben (P7 bleibt: Link „finanzmuslim Startseite“). */}
+    <section aria-labelledby="vergleiche-titel" className="rounded-b-[32px] bg-primary text-white lg:rounded-b-[40px]">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-8 pt-4 sm:px-6 lg:pb-14 lg:pt-6">
+        <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-white/75">
+          <Link to="/" className="hover:text-white hover:underline">
+            <StartAnker />
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+          <span className="text-white">Vergleiche</span>
+        </nav>
+        <h1 id="vergleiche-titel" className="mt-5 text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] sm:text-[52px] lg:mt-8 lg:text-[64px]">
+          Alle Vergleiche
+        </h1>
+        <p className="mt-3 max-w-[520px] text-[17px] leading-[26px] text-white/90 lg:mt-5 lg:text-[19px] lg:leading-[30px]">
+          Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen.
         </p>
         {/* SEO117 Runde 9 (Semrush On Page SEO Checker /at/vergleiche: „konto österreich eröffnen“, „konto eröffnen“, „online eröffnen“): Aussage wie in den
             Vergleichen für Österreich („die du mit Wohnsitz in Österreich eröffnen kannst“, „mit einem gültigen Ausweis und einer Adresse in Österreich“). */}
         {land === "at" && (
-          <p className="mt-3 text-[17px] text-muted-foreground">
+          <p className="mt-3 max-w-[620px] text-[16px] leading-[25px] text-white/80">
             Ein Konto in Österreich eröffnen: Jedes Girokonto und Depot hier kannst du mit Wohnsitz in Österreich eröffnen. Du brauchst einen gültigen
             Ausweis, die Bestätigung läuft meist online über die Kamera deines Smartphones.
           </p>
         )}
-        {land === "de" && (
-        <Link
-          to="/check?quelle=quiz"
-          className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary px-8 text-[17px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto"
-        >
-          Selbsttest starten
-        </Link>
-        )}
-        {land === "de" && <p className="mt-2 text-[14px] text-muted-foreground">Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.</p>}
-      </header>
+        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between lg:mt-8">
+          <LandWahl aufBlau />
+          {land === "de" && (
+            <Link
+              to="/check?quelle=quiz"
+              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto"
+            >
+              Selbsttest starten
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
 
-      <div className="mt-12 space-y-12">
-        {gruppen.map((gruppe) => (
-          <section key={gruppe.titel}>
-            <h2 className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
-              {gruppe.titel}
-            </h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {gruppe.eintraege.filter((v) => v.to && (land === "de" || hatLandVersion(v.to))).map((v) => (
-                <Kachel key={v.name} {...v} land={land} />
-              ))}
-            </div>
-          </section>
-        ))}
+    <div className="mx-auto mt-4 w-full max-w-[1200px] px-4 sm:px-6 lg:mt-8">
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-3 lg:gap-4">
+        {karten.map((k) => {
+          const to = zielImLand(k.to, land);
+          const zeile = DESC_LAND[land]?.[k.id] ?? k.zeile;
+          return to ? (
+            <VergleichKarte key={k.id} titel={k.titel} zeile={zeile} to={to} ankerZusatz={k.ankerZusatz} logos={land === "de" ? k.logos : []} zeileAmHandy />
+          ) : (
+            <BaldKarte key={k.id} titel={k.titel} zeile={zeile} />
+          );
+        })}
       </div>
 
-      {/* DACH1 Prüfung S-4: Die Länderübersicht zeigt nur Ländervergleiche. Steuersoftware, der
-          Check und die Halal-Anlagen sind deutsche Seiten und stehen dort nicht. */}
       {land === "de" && (
-      <section className="mt-12">
-        <h2 className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">Weitere Vergleiche</h2>
-        <ul className="mt-3 space-y-2">
-          {weitere.map((v) => (
-            <li key={v.name}>
-              <Link to={v.to!} className="text-[15px] font-semibold text-primary hover:underline">
-                {v.name}
-              </Link>
-              <span className="text-[15px] text-muted-foreground">: {v.desc}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <Link
+          to="/halal-anlagen"
+          className={cn(
+            "group mt-2 flex min-h-[88px] items-center justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:mt-4 lg:rounded-[28px] lg:px-6",
+            CREME,
+            TINTE,
+          )}
+        >
+          <span>
+            <span className="block text-[18px] font-bold leading-[1.15] group-hover:underline group-hover:underline-offset-4 lg:text-[26px]">
+              Halal-Anlagen<span className="sr-only"> finden</span>
+            </span>
+            <span className="mt-1 block text-[15px] leading-[22px] opacity-80 lg:text-[17px]">{ANZAHL_HALAL_ANLAGEN} geprüfte ETFs, Sukuk, Gold und Krypto.</span>
+          </span>
+          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#13233A] text-white group-hover:bg-primary lg:h-11 lg:w-11 dark:bg-primary">
+            <ArrowRight className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
+          </span>
+        </Link>
       )}
 
-      <section className="card-surface mt-14 p-6 md:p-8">
-        <h2 className="text-xl font-bold text-foreground">Wie wir bewerten</h2>
-        <ul className="mt-4 space-y-3">
+      {land === "de" && (
+        <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] lg:mt-6">
+          <span className="text-muted-foreground">Auch im Vergleich:</span>
+          {WEITERE.map((w) => (
+            <Link key={w.to} to={w.to} className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary hover:underline">
+              {w.name}
+              <ChevronRight className="h-4 w-4" aria-hidden />
+            </Link>
+          ))}
+        </p>
+      )}
+
+      <section className="mt-10 border-t border-border pt-8 lg:mt-14 lg:pt-12">
+        <h2 className="text-[24px] font-bold tracking-[-0.02em] lg:text-[30px]">Wie wir bewerten</h2>
+        <ul className="mt-5 grid gap-x-10 gap-y-3 lg:grid-cols-2">
           {bewertung.map((p) => BEWERTUNG_LAND[land]?.[p] ?? p).map((punkt) => (
-            <li key={punkt} className="flex gap-3 text-[15px] text-foreground">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+            <li key={punkt} className="flex gap-3 text-[15px] leading-[23px] text-foreground lg:text-[16px] lg:leading-[25px]">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
               <span>{punkt}</span>
             </li>
           ))}
