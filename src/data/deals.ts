@@ -63,7 +63,10 @@ export const deals: Deal[] = [
   // LG3, 21.12.2026: Postbank (222 €) entfernt. Auf giro-pur, giro-plus, giro-extra-plus, giro-start-direkt und der Startseite der Postbank steht
   // keine Prämie mehr (nur ein ungenutzter Teilnahmetext in der Girokonten-Übersicht), die financeAds-Rundmail nennt das Ende am 14.12.2026.
   // Deutsche Bank bleibt, bis zwei Quellen das Ende sagen: Die Seite „Konten im Vergleich“ der Bank zeigt am 21.12.2026 noch „200 € sichern“.
-  // Neu lesen spätestens am 14.12.2026, sonst fallen die Stände vom 01.12. ab 22.12. heraus.
+  // LG3d, 21.12.2026 (Helfer H, Vault data/pruefrunden/finanzmuslim/lg3/H-boni-neu-gelesen.md): Berliner Volksbank neu mit 200 € (17.12.2026 bis 28.01.2027; die alte Aktion mit
+  // 300 € für unter 30 endete am 16.12.). maxblue (Aktion endete 18.12., Seite 404) und ING (keine Aktion mehr auf der Seite) gelöscht. Deutsche Bank: Die Seite „Konten im Vergleich“
+  // wirbt am 21.12.2026 noch mit „Jetzt Konto eröffnen und 200 € sichern“ (raw HTML gelesen), Teilnahmebedingungen vom Anbieter bis 31.12.2026 mit Budgetbegrenzung; am 22.12.
+  // nachsehen, ob die Banner noch stehen. Die 200 € der Consorsbank stehen hier, aber nicht auf der Top-3-Seite (Test girokontoBonusKopf).
   {
     anbieter: "Consorsbank Girokonto",
     titel: "200 € Prämie",
@@ -75,7 +78,7 @@ export const deals: Deal[] = [
     partnerKurzname: "consorsbank-girokonto",
     anbieterIds: ["consorsbank-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "02.12.2026" },
+    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "21.12.2026" },
   },
   {
     anbieter: "Finst",
@@ -90,7 +93,7 @@ export const deals: Deal[] = [
     partnerKurzname: "finst",
     anbieterIds: ["finst-standard"],
     bereich: "krypto",
-    quelle: { url: "https://finst.com/de/promotion", stand: "02.12.2026" },
+    quelle: { url: "https://finst.com/de/promotion", stand: "21.12.2026" },
   },
   {
     anbieter: "comdirect Depot",
@@ -116,7 +119,7 @@ export const deals: Deal[] = [
     partnerKurzname: "umweltbank",
     anbieterIds: ["umweltbank-umweltgiro"],
     bereich: "girokonto",
-    quelle: { url: "https://www.umweltbank.de/konto-karte/praemie/", stand: "01.12.2026" },
+    quelle: { url: "https://www.umweltbank.de/konto-karte/praemie/", stand: "21.12.2026" },
   },
   {
     anbieter: "BBBank BetterSmart",
@@ -128,58 +131,33 @@ export const deals: Deal[] = [
     partnerKurzname: "bbbank-bettersmart",
     anbieterIds: ["bbbank-bettersmart"],
     bereich: "girokonto",
-    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "02.12.2026" },
+    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "21.12.2026" },
   },
   {
     anbieter: "Deutsche Bank AktivKonto",
     titel: "200 € Gutschrift",
     vorteil: "Schließe das AktivKonto bei der Deutschen Bank online ab: Du bekommst einmalig 200 € Gutschrift.",
     bedingungen:
-      "Laut Deutscher Bank: Online-Neuabschluss vom 02.11. bis 31.12.2026, in den letzten 6 Monaten kein Girokonto bei der Deutschen Bank, das Konto muss 12 Monate bestehen, die Gutschrift kommt bis spätestens Ende Februar 2027. Die Aktion endet bei Ausschöpfung des Budgets.",
+      "Laut Deutscher Bank: Antrag vom 02.11. bis 31.12.2026 für AktivKonto, BestKonto oder Das Junge Konto, in den letzten 6 Monaten kein Girokonto der Marke Deutsche Bank, das Konto muss 12 Monate bestehen, die Gutschrift kommt spätestens im Februar 2027. Die Aktion hat ein begrenztes Budget und kann vorzeitig enden.",
     betrag: 200,
     gueltigBis: "2026-12-31",
     partnerKurzname: "deutsche-bank-aktivkonto",
     anbieterIds: ["deutsche-bank-aktivkonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.deutsche-bank.de/pk/topangebote.html", stand: "01.12.2026" },
-  },
-  {
-    anbieter: "maxblue Depot",
-    titel: "50 € Gutschrift",
-    vorteil: "Eröffne ein maxblue Depot online: Du bekommst 50 € Gutschrift.",
-    bedingungen:
-      "Laut Deutscher Bank: „Vom 16.11. bis 18.12.2026 online eröffnen und bei Hinterlegung einer Werbeeinwilligung 50 Euro Gutschrift erhalten.“",
-    betrag: 50,
-    gueltigBis: "2026-12-18",
-    partnerKurzname: "maxblue-depot",
-    anbieterIds: ["maxblue-depot"],
-    bereich: "depot",
-    quelle: { url: "https://www.deutsche-bank.de/pk/lp/blue-deal-weeks.html", stand: "01.12.2026" },
+    quelle: { url: "https://www.deutsche-bank.de/pk/konto-und-karte/konten-im-ueberblick/konten-im-vergleich.html", stand: "21.12.2026" },
   },
   {
     anbieter: "Berliner Volksbank Girokonto blauorange",
-    titel: "Bis 300 € für unter 30",
-    vorteil: "Für Neukunden unter 30 gibt es beim Girokonto blauorange der Berliner Volksbank bis zu 300 €.",
+    titel: "200 € Neukundenbonus",
+    vorteil: "Eröffne das Girokonto blauorange der Berliner Volksbank online: Du bekommst 200 € Neukundenbonus.",
     bedingungen:
-      "Laut Berliner Volksbank: Aktionszeitraum 02.11. bis 16.12.2026, 300 € für das Girokonto blauorange (18 bis 29 Jahre), Neukunde (24 Monate keine Kundenverbindung), ab dem 2. Monat fünf Monate lang je mindestens 400 € Geldeingang in einer Zahlung, Einwilligung zu Telefon und E-Mail innerhalb von vier Wochen. Auszahlung spätestens im achten Monat. Kein Partnerlink von uns.",
-    betrag: 300,
+      "Laut Berliner Volksbank: Aktionszeitraum 17.12.2026 bis 28.01.2027, 200 € für die Online-Eröffnung des Girokontos blauorange, Neukunde (24 Monate keine Kundenverbindung), ab dem 2. Monat fünf Monate lang je mindestens 400 € Geldeingang in einer Zahlung, Einwilligung zu Telefon und E-Mail innerhalb von vier Wochen. Auszahlung spätestens im achten Monat. Kein Partnerlink von uns.",
+    betrag: 200,
     bisZu: false,
-    gueltigBis: "2026-12-16",
+    gueltigBis: "2027-01-28",
     anbieterIds: ["berliner-volksbank-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.berliner-volksbank.de/privatkunden/girokonto-karten/kostenloses-girokonto.html", stand: "01.12.2026" },
-  },
-  {
-    anbieter: "ING Girokonto Future",
-    titel: "200 € Gutschrift",
-    vorteil: "Eröffne das Girokonto bei der ING bis 15.12.2026: Du bekommst 200 € Gutschrift.",
-    bedingungen:
-      "Laut ING: Konto bis 15.12.2026 eröffnen, zwei aufeinanderfolgende monatliche Geldeingänge, Login in der ING App und Einwilligung zu „Tipps für Sie persönlich“. Kein Partnerlink von uns.",
-    betrag: 200,
-    gueltigBis: "2026-12-15",
-    anbieterIds: ["ing-girokonto-future", "ing-girokonto"],
-    bereich: "girokonto",
-    quelle: { url: "https://www.ing.de/girokonto", stand: "01.12.2026" },
+    quelle: { url: "https://www.berliner-volksbank.de/privatkunden/girokonto-karten/kostenloses-girokonto.html", stand: "21.12.2026" },
   },
 ];
 

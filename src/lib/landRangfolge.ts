@@ -32,20 +32,20 @@ const ohneEinschraenkung = (a: RohAnbieter, kategorie: RangKategorie, rang: Rang
 };
 
 /**
- * Die Ordnung einer Länderliste aus der Formel: erst alle Gerankten in der Reihenfolge von `rangfolge()`, dahinter, wer noch keine Note hat
- * (nicht bewertet, abgeraten) in der Reihenfolge der Liste.
+ * Die Ordnung einer Länderliste aus der Formel: Platz nur für die Gerankten in der Reihenfolge von `rangfolge()`. Wer noch keine Note hat (nicht bewertet,
+ * abgeraten), bekommt keinen Platz und steht dahinter (LG3e, Elias 22.12.2026: grau am Rand „Noch keine endgültige Bewertung“). Die Note steht, wenn
+ * jeder Gerankte eine hat und sie in der Reihenfolge nie steigt; Unbewertete kippen sie nicht.
  */
 export const festeOrdnung = (anbieter: readonly RohAnbieter[], kategorie: RangKategorie, rang: Rangliste | null): FesteOrdnung => {
   const nachId = new Map(anbieter.map((a) => [a.id, a]));
   const vorn = (rang?.gerankt ?? []).map((b) => nachId.get(b.anbieter.id)).filter((a): a is RohAnbieter => a !== undefined);
-  const vornIds = new Set(vorn.map((a) => a.id));
-  const liste = [...vorn, ...anbieter.filter((a) => !vornIds.has(a.id))];
+  const liste = rang ? vorn : [...anbieter];
 
   const platz = new Map(liste.map((a, i) => [a.id, i + 1]));
   const siegerId = liste.length > 0 && ohneEinschraenkung(liste[0], kategorie, rang) ? liste[0].id : null;
 
   const note = new Map(rang?.gerankt.map((b) => [b.anbieter.id, anzeigeNote(b.note)]) ?? []);
   const noten = liste.map((a) => note.get(a.id));
-  const noteZeigen = noten.every((n) => n !== undefined) && noten.every((n, i) => i === 0 || n! <= noten[i - 1]!);
+  const noteZeigen = noten.length > 0 && noten.every((n) => n !== undefined) && noten.every((n, i) => i === 0 || n! <= noten[i - 1]!);
   return { platz, siegerId, noteZeigen };
 };

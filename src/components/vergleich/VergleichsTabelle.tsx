@@ -1,3 +1,4 @@
+import { NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
@@ -335,7 +336,7 @@ export const VergleichsTabelle = ({
               const klickbar = Boolean(s.tarif) || hatEinzelheiten(s, zeilen);
               return (
                 <div key={`note-${s.id}`} className={klassen("fm-vz flex-col gap-1", grund(s))}>
-                  {mitNote && (s.note !== null ? <NotenBlock note={s.note} mittig /> : <span className="text-muted-foreground">–</span>)}
+                  {mitNote && (s.note !== null ? <NotenBlock note={s.note} mittig /> : s.ohneBewertung ? <span className="text-center text-[13px] font-semibold leading-snug text-muted-foreground" data-ohne-bewertung>{NOCH_KEINE_BEWERTUNG}</span> : <span className="text-muted-foreground">–</span>)}
                   {/* PH5-01: Der Hinweis zu Prämie und Kredit (norisbank, flatex) steht am Laptop nur in den Produktdetails. */}
                   {s.tarif && (
                     /* Nur die Marke: Der Satz dazu steht im Dialog, sonst wächst die Zeile aller Spalten mit. */

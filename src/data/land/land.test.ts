@@ -162,6 +162,19 @@ describe("Länderlisten: nur im Land zugelassene Papiere zählen (DACH1, Korrekt
   });
 });
 
+/* LG3c (Elias 21.12.2026, raw/2026-12-21-elias-lg3-02 im Vault): In der Schweiz steht niemand mit einer offenen wichtigen Angabe. */
+describe("Schweiz: keine offene wichtige Angabe (LG3c)", () => {
+  it("jede Halal-Angabe und die Kontoführung sind belegt", () => {
+    const wichtig = {
+      "/vergleich/depot": ["zinsfreiAbStart", "kreditAbStart", "halalEtfsFonds", "halalSukuk", "halalEdelmetalle"],
+      "/vergleich/girokonto": ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit", "kontofuehrung"],
+    };
+    for (const [pfad, felder] of Object.entries(wichtig))
+      for (const a of landVergleich("ch", pfad)!.anbieter) for (const f of felder) expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
+    expect(landVergleich("ch", "/vergleich/depot")!.anbieter.map((a) => a.id).sort()).toEqual(["degiro-depot-ch", "flatex-depot-ch"]); // LG3d 22.12.: Interactive Brokers zurückgestellt (Elias: kein niedriger Stern wegen fehlender Infos)
+  });
+});
+
 /* VG16 (30.11.2026): vier Girokonten Österreich, fünfzehn Privatkonten und sechs Depots Schweiz aus den geprüften Helferdaten. */
 describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
   const NEU_AT = ["dadat-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "bank-direkt-gehaltskonto-at"];
@@ -182,7 +195,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(25);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
     expect(SCHWEIZ.girokonto.anbieter).toHaveLength(46);
-    expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
+    expect(SCHWEIZ.depot.anbieter).toHaveLength(10); // LG3d: Interactive Brokers neu
     expect(SCHWEIZ.edelmetalle.anbieter).toHaveLength(2);
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
     expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
@@ -193,7 +206,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(OESTERREICH.girokonto.stand).toBe("06.12.2026");
     // VW6-05 (16.12.2026): Schweizer Girokonto um zehn Banken ergänzt, Stand 16.12.
     expect(SCHWEIZ.girokonto.stand).toBe("17.12.2026");
-    expect(SCHWEIZ.depot.stand).toBe("17.12.2026");
+    expect(SCHWEIZ.depot.stand).toBe("21.12.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
   });
 
@@ -207,8 +220,11 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["yuh-konto-ch", "neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch"]);
     // Ganz unten die drei roten (Zins läuft automatisch).
     expect(SCHWEIZ.girokonto.reihenfolge!.slice(-3)).toEqual(["zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"]);
-    expect(SCHWEIZ.depot.reihenfolge!.slice(0, 3)).toEqual(["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch"]);
-    expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
+    // LG3d (22.12.2026): flatex mit dem Stand des deutschen Vergleichs (10 von 10, Sukuk), ZKB und Interactive Brokers im Eintrag, aber zurückgestellt: Reihenfolge der Formel über alle Einträge.
+    expect(SCHWEIZ.depot.reihenfolge).toEqual([
+      "trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "zkb-depot-ch", "interactive-brokers-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch",
+      "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch",
+    ]);
     // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
     for (const id of NEU_AT) expect(OESTERREICH.girokonto.reihenfolge, id).toContain(id);
     // VG21-03: Die Reihenfolge folgt der angezeigten Note (nach dem Füllen aller Notenzeilen), Vivid Standard (2,0) steht am Ende, DADAT (2,2) davor.
@@ -290,6 +306,66 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
   });
 });
 
+/* LG3d (21.12.2026, Elias: „Das ist kein anständiger Vergleich“, aufstocken, aber nur mit Belegen): Schweizer Depot nach dem belegten Stand. */
+describe("Schweiz LG3d: Depot aufgestockt, nur mit belegtem Stand", () => {
+  const depot = (id: string) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)!;
+  const PFLICHT = ["zinsfreiAbStart", "kreditAbStart", "halalEtfsFonds", "halalSukuk", "halalEdelmetalle"];
+
+  it("flatex trägt den Stand des deutschen Vergleichs (dasselbe Depot): zehn von zehn ETFs und Sukuk, Royal Mint Gold von der flatex-Seite (Elias 22.12.2026: kein niedriger Stern wegen fehlender Infos)", () => {
+    const f = depot("flatex-depot-ch");
+    expect(f.werte.halalEtfsFonds).toBe("10 von 10");
+    expect(f.halalAnlagenPunkte?.halalEtfsFonds).toBe(10);
+    expect(f.werte.halalSukuk).toBe("1 von 1");
+    expect(f.halalAnlagenPunkte?.halalSukuk).toBe(1);
+    expect(f.werte.halalEdelmetalle).toBe("1 von 1");
+    expect(f.quellen?.halalEdelmetalle?.url).toBe("https://www.flatex.de/produkte-handel/produkte/edelmetalle/");
+    expect(f.quellen?.halalEdelmetalle?.stand).toBe("21.12.2026");
+    expect(f.quellen?.halalEtfsFonds?.hinweis).toMatch(/alle zehn Halal-ETFs der Liste kaufbar/);
+  });
+
+  it("Interactive Brokers: alle fünf wichtigen Angaben mit Adresse, Zitat und Datum 21.12.2026; Zins gelb (per Ticket abschaltbar), Kredit grün (Cash-Konto)", () => {
+    const i = depot("interactive-brokers-depot-ch");
+    expect(i.werte.zinsfreiAbStart).toBe("teils");
+    expect(i.werte.kreditAbStart).toBe("gut");
+    expect(i.werte.halalEtfsFonds).toBe("10 von 10");
+    expect(i.werte.halalSukuk).toBe("1 von 1");
+    expect(i.werte.halalEdelmetalle).toBe("1 von 1");
+    for (const f of PFLICHT) {
+      expect(i.quellen?.[f]?.url, f).toMatch(/^https:\/\/www\.interactivebrokers\./);
+      expect(i.quellen?.[f]?.stand, f).toBe("21.12.2026");
+      expect(i.quellen?.[f]?.hinweis ?? "", f).toMatch(/[„"]/);
+    }
+    expect(i.quellen?.zinsfreiAbStart?.hinweis).toMatch(/disable interest earnings/);
+    expect(i.quellen?.zinsfreiAbStart?.hinweis).toMatch(/CHF „0 ≤ 100,000 0%“/);
+    expect(i.quellen?.kreditAbStart?.hinweis).toMatch(/a cash account cannot borrow money/);
+    expect(i.quellen?.halalEtfsFonds?.hinweis).toMatch(/alle zehn Halal-ETFs/);
+    for (const isin of ["IE00B27YCN58", "IE00B296QM64", "IE00B27YCP72", "IE000X9FTI22", "IE000LFC57H7", "IE000UOXRAM8", "IE00BMYMHS24", "IE000I5NV504", "IE000AGFZM58", "IE0009BC6K22"]) {
+      expect(i.quellen?.halalEtfsFonds?.hinweis, isin).toContain(isin);
+    }
+    expect(i.quellen?.halalSukuk?.hinweis).toContain("IE000929U2U9");
+    expect(i.quellen?.halalEdelmetalle?.hinweis).toMatch(/Kaufbar: Royal Mint/);
+    expect(i.link).toBeUndefined();
+    expect(idZurueckgestellt("interactive-brokers-depot-ch")).toBe(true);
+  });
+
+  it("Zürcher Kantonalbank: Halal-Angaben belegt, aber der Kredit ab Start fehlt, darum zurückgestellt und nicht in der Liste", () => {
+    const z = depot("zkb-depot-ch");
+    expect(z.werte.halalEtfsFonds).toBe("10 von 10");
+    expect(z.werte.halalSukuk).toBe("1 von 1");
+    expect(z.werte.halalEdelmetalle).toBe("1 von 1");
+    expect(z.werte.kreditAbStart ?? null).toBeNull();
+    expect(idZurueckgestellt("zkb-depot-ch")).toBe(true);
+    expect(landVergleich("ch", "/vergleich/depot")!.anbieter.some((a) => a.id === "zkb-depot-ch")).toBe(false);
+  });
+
+  it("die Liste: flatex und DEGIRO; jeder hat alle fünf wichtigen Angaben, die Zählung zeigt nichts Unbelegtes als nicht kaufbar", () => {
+    const l = landVergleich("ch", "/vergleich/depot")!;
+    expect(l.stand).toBe("21.12.2026");
+    expect(l.anzeige?.halalSukuk?.["0 von 1"]).toBe("nicht belegt");
+    for (const a of l.anbieter) for (const f of PFLICHT) expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
+  });
+});
+
 /* VG17 (30.11.2026): Schweiz, Reihenfolge und Beschlüsse von Elias vom 30.11.2026. */
 describe("Schweiz VG17: Beschlüsse und Belege", () => {
   const alle = () => [SCHWEIZ.depot, SCHWEIZ.girokonto, SCHWEIZ.edelmetalle].flatMap((l) => l.anbieter);
@@ -306,7 +382,8 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
       expect(a, id).toBeTruthy();
       expect(a.quellen?.zinsfreiAbStart?.url, id).toMatch(/^https:\/\//);
       expect(a.quellen?.zinsfreiAbStart?.hinweis, id).toMatch(/[„"]/);
-      expect(landVergleich("ch", "/vergleich/girokonto")!.anbieter.some((x) => x.id === id), `${id} steht in der Liste`).toBe(true);
+      // LG3c (Elias 21.12.2026: „Die können alle raus“): Offenes steht nicht mehr in der Liste, die Daten bleiben.
+      expect(landVergleich("ch", "/vergleich/girokonto")!.anbieter.some((x) => x.id === id), `${id} steht nicht in der Liste`).toBe(false);
     }
     expect(idZurueckgestellt("cornertrader-depot-ch")).toBe(true);
   });
@@ -358,15 +435,10 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "saxo-depot-ch")).toBe(false);
   });
 
-  it("ein Überzug-Maßstab (VG27-01): grün nur mit Beleg „kein Minus möglich“, gelb ohne Rahmen aber mit möglichem Minus, sonst offen", () => {
+  it("ein Überzug-Maßstab (LG3e, wie DE und AT: Elias VG20-01 und DR33-02): ohne Rahmen ab Start grün, auch mit Sollzins für ungeplantes Minus, sonst offen", () => {
     const w = (id: string) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)!;
-    for (const id of ["neon-free-ch", "revolut-standard-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "appkb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
-    for (const id of ["n26-standard-ch", "ubs-privatkonto-easy-ch", "bekb-privatkonto-ch", "bcv-privatkonto-ch", "bps-suisse-privatkonto-ch", "migros-bank-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "lukb-privatkonto-ch", "bkb-privatkonto-ch", "bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"]) {
-      expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
-      expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/ungeplantes Minus ist aber möglich|ein Minus wird aber nicht ausgeschlossen/);
-    }
-    // VW6-05 (16.12.2026): SGKB, Valiant, BLKB und AKB sind belegt (teils); Überzug offen bleibt bei BCN und Bank Avera (kein Beleg gefunden).
-    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
+    for (const id of ["neon-free-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "appkb-privatkonto-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "sgkb-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
+    for (const a of SCHWEIZ.girokonto.anbieter) expect(a.werte.keinDispoAbStart, a.id).not.toBe("teils");
     for (const id of ["bcn-compte-prive-ch", "bank-avera-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
     // Jede gesetzte Ampel hat Adresse und Zitat.
     for (const a of SCHWEIZ.girokonto.anbieter) {
@@ -461,15 +533,12 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     }
   });
 
-  it("Girokonto (VG27-01, 06.12.2026): „Keine Überziehung möglich“ ist nur grün, wenn der Anbieter belegt, dass kein Minus geht; Überschreitung als Preisposition ist gelb, DADAT offen", () => {
+  it("Girokonto (LG3e, Elias VG20-01 und DR33-02): ohne Rahmen ab Start grün, auch mit Zins für die Überschreitung; Bank Direkt (Kontorahmen ausgewählt) gelb, DADAT offen", () => {
     const g = OESTERREICH.girokonto;
-    for (const id of ["dkb-girokonto-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bunq-core-at", "bunq-pro-at", "bunq-elite-at"]) {
+    for (const id of ["dkb-girokonto-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "n26-standard-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at"]) {
       expect(at(g, id).werte.keinDispoAbStart, id).toBe("gut");
     }
-    for (const id of ["n26-standard-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "hypo-tirol-konto-pur-at", "bank-burgenland-active-at", "vkb-kontopaket-smart-at", "hypo-ooe-konto-smart-at", "rlb-kaernten-smart-konto-at"]) {
-      expect(at(g, id).werte.keinDispoAbStart, id).toBe("teils");
-      expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("ein ungeplantes Minus ist aber möglich");
-    }
+    for (const id of ["n26-standard-at", "easybank-easy-gratis-at"]) expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("VG20-01");
     expect(at(g, "dkb-girokonto-at").quellen!.keinDispoAbStart.url).toBe("https://www.dkb.de/privatkunden/girokonto");
     expect(at(g, "bank-direkt-gehaltskonto-at").werte.keinDispoAbStart).toBe("teils");
     expect(at(g, "dadat-girokonto-at").werte.keinDispoAbStart).toBeNull();

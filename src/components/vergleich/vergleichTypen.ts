@@ -94,8 +94,10 @@ export type VergleichsSpalte = {
   werte: Record<string, Zellwert>;
   /** Ein Platz je Haus (`src/lib/hausGruppen.ts`): die weiteren Tarife desselben Hauses mit ihrem Preis, ohne eigenen Platz. */
   weitere?: Array<{ id: string; produkt: string; preis: string }>;
-  /** Nur Ansicht A3 (lokal): Angebot steht heute nicht auf der Seite. */
+  /** Grau: Ansicht A3 (lokal, Angebot steht heute nicht auf der Seite) oder Länderliste ohne endgültige Bewertung (`ohneBewertung`). */
   grau?: boolean;
+  /** LG3e (Elias 22.12.2026): Länderliste, ein großer Punkt fehlt oder zu viel ist offen. Keine Note, kein Platz, Satz „Noch keine endgültige Bewertung“. */
+  ohneBewertung?: boolean;
   /** Nur Ansicht A3 (lokal): Zellen der Zeilen „So entsteht der Platz“. */
   zerlegung?: Record<string, { text: string; ton?: "verlust" | "voll" | "abzug" | "leer" }>;
 };

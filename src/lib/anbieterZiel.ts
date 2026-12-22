@@ -13,8 +13,13 @@ export const websiteAdresse = (domain: string | undefined | null): string | null
 };
 
 /** Der normale Link zu einem Anbieter ohne Partnerlink, sonst null (mit Partnerlink gilt immer der Partnerlink, nie ein zweiter Weg). */
+/* LG3d (Elias 22.12.2026: „alles wo wir keinen Partnerlink haben, auch nicht dahinführen. Das machen wir nicht“,
+   raw/2026-12-22-elias-lg3-07-oesterreich-zweifel-grau-statt-note.md Z. 7 im Vault): Kein Knopf und kein Link führt mehr auf die Seite
+   eines Anbieters ohne Partnerlink. Die Reihenfolge bleibt nach Formel (Regel 20); der Knopf zeigt „Beim Anbieter direkt abschließbar“. */
+export const NORMALER_LINK_AKTIV = false;
+
 export const normalerLink = (a: { name: string; domain?: string | null; link?: string | null }): NormalerLink | null => {
-  if (a.link) return null;
+  if (a.link || !NORMALER_LINK_AKTIV) return null;
   const href = websiteAdresse(a.domain);
   return href ? { href, name: a.name } : null;
 };

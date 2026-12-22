@@ -208,7 +208,9 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
     const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]')!.textContent!;
     const sieger = siegerAt("/vergleich/depot", "depot");
     expect(kasten).toContain(`Halal-ETFs und Fonds${sieger.werte.halalEtfsFonds}`);
-    expect(kasten).toContain(`Sukuk${sieger.werte.halalSukuk}`);
+    // LG3d (Elias 22.12.2026): ein einzelnes belegtes Papier zeigt einen grünen Haken statt „1 von 1“.
+    if (sieger.werte.halalSukuk === "1 von 1") expect(container.querySelector('[aria-label="ja, kaufbar"]')).not.toBeNull();
+    else expect(kasten).toContain(`Sukuk${sieger.werte.halalSukuk}`);
     expect(kasten).toContain("Depotgebühr (Jahr)");
     expect(kasten).toMatch(/Kosten pro Order(ab )?\d/);
     expect(container.textContent).toContain("8 von 8");
@@ -216,8 +218,9 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
     expect(container.textContent).not.toMatch(/von 4(?!\d)|bestätigt|mind\./);
     // Offene Zellen zeigen wie in Deutschland „Offen“ (easybank, Bank Direkt, Börse Live: nichts belegt).
     expect(container.textContent).toContain("Offen");
-    // „1 von 13 Angeboten“ (Seitenzähler) enthält „1 von 1“: der Sukuk-Zähler „1 von 1“ steht trotzdem in der Tabelle.
-    expect(container.textContent).toMatch(/Sukuk1 von 1/);
+    // LG3d (Elias 22.12.2026): Der Sukuk-Zähler „1 von 1“ steht als grüner Haken in der Tabelle, nicht als Text.
+    expect(container.textContent).not.toMatch(/Sukuk1 von 1/);
+    expect(container.querySelectorAll('[aria-label="ja, kaufbar"]').length).toBeGreaterThan(1);
   });
 
   it("Kosten pro Order und Depotgebühr stehen als eine kurze Zahl je Depot, der ganze Satz bleibt in den Daten (VG19)", () => {
@@ -263,7 +266,7 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
 
 describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
   it("die Schweizer Depot- und Privatkonto-Seite sind seit VW6 (Elias 16.12.2026: „Schweiz online“) öffentlich, ohne Trading 212 (VW6-02)", () => {
-    for (const [pfad, Seite, name] of [["/ch/vergleich/depot", <VergleichDepot key="d" />, "Swissquote"], ["/ch/vergleich/girokonto", <VergleichGirokonto key="g" />, "neon"]] as const) {
+    for (const [pfad, Seite, name] of [["/ch/vergleich/depot", <VergleichDepot key="d" />, "DEGIRO"], ["/ch/vergleich/girokonto", <VergleichGirokonto key="g" />, "neon"]] as const) {
       const { container, unmount } = zeige(pfad, Seite);
       expect(container.textContent, pfad).not.toContain("In Vorbereitung");
       expect(container.textContent, pfad).toContain(name);
@@ -276,8 +279,8 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
 
   it("VG17/VG20/VW6: Edelmetalle, Krypto und ETF-Sparplan der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“", () => {
     expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(1);
-    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(46); // VW6F: Yuh back with evidence
-    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(7); // VW6-05: neon invest out; VW6F: Yuh back
+    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(39); // LG3c: sieben Konten mit offener Angabe raus (46 in den Daten)
+    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(2); // LG3c: nur flatex, DEGIRO; LG3d 22.12.: Interactive Brokers zurückgestellt
     for (const [pfad, Seite] of [
       ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
     ] as const) {
@@ -294,12 +297,31 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
     expect(landFreigegeben("ch", "/vergleich/etf-sparplan")).toBe(false);
   });
 
+  /* LG3d (21.12.2026): Die Beschreibung (Google-Vorschau) der Schweizer Seiten kommt aus der Schweizer Liste: richtige Zahl, „Überzug“ statt „Dispo“
+     (neon, Mail 04.12.2026), CHF statt Euro. Vorher stand der deutsche Text mit deutschen Kennzahlen („46 Konten geprüft, 51 ohne Zinsen nutzbar, 55 ohne Dispo ab Start … Kosten in Euro“). */
+  it("die Beschreibung der Schweizer Depot- und Privatkonto-Seite zählt die Schweizer Liste, sagt Überzug und CHF, nie Dispo oder Euro", () => {
+    for (const [pfad, Seite, schluessel, wort] of [
+      ["/ch/vergleich/girokonto", <VergleichGirokonto key="g" />, "girokonto", "Privatkonten"],
+      ["/ch/vergleich/depot", <VergleichDepot key="d" />, "depot", "Depots"],
+    ] as const) {
+      const { unmount } = zeige(pfad, Seite);
+      const meta = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
+      const anzahl = landVergleich("ch", `/vergleich/${schluessel}`)!.anbieter.length;
+      expect(meta, pfad).toContain(`für die Schweiz: ${anzahl} ${wort} geprüft`);
+      expect(meta, pfad).toContain("CHF");
+      expect(meta, pfad).not.toMatch(/Dispo|Euro|ohne Zinsen nutzbar|ohne Dispo ab Start/);
+      for (const deutsch of ["46", "51", "55", "12 "]) expect(meta, `${pfad} ${deutsch}`).not.toContain(deutsch);
+      expect(meta.length, pfad).toBeLessThanOrEqual(160);
+      unmount();
+    }
+  });
+
   /* VG27-01 (06.12.2026): neon hat die Partnerschaft an die Bedingung geknüpft, dass die Schweizer Fassung das Wort „Dispo“ nicht enthält
      („Den Begriff «Dispo» kennt man in der Schweiz zum Beispiel kaum“, Mail 04.12.2026). Der Entwurf (`?entwurf=1`, nur im Entwicklungsserver) zeigt die Listen. */
   it("die Schweizer Entwürfe zeigen ihre Anbieter und sagen nie „Dispo“, sondern „Überzug“", () => {
     for (const [pfad, Seite, mindestens] of [
       ["/ch/vergleich/girokonto?entwurf=1", <VergleichGirokonto key="g" />, 8],
-      ["/ch/vergleich/depot?entwurf=1", <VergleichDepot key="d" />, 6],
+      ["/ch/vergleich/depot?entwurf=1", <VergleichDepot key="d" />, 2],
       ["/ch/vergleich/edelmetalle?entwurf=1", <VergleichEdelmetalle key="e" />, 1],
     ] as const) {
       const { container, unmount } = zeige(pfad, Seite);

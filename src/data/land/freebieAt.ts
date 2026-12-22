@@ -40,9 +40,10 @@ const ordne = (pfad: string, kategorie: "girokonto" | "depot", finanzMax: typeof
   const liste = landVergleich("at", pfad.replace(/^\/at/, ""));
   if (!liste || liste.entwurf || liste.anbieter.length === 0) return { geordnet: [], stand: null, anzahl: 0 };
   const anbieter = liste.anbieter;
-  const rang = rangfolge(anbieter, kategorie, { finanzMax, anteilN: liste.anteilN });
+  const rang = rangfolge(anbieter, kategorie, { finanzMax, anteilN: liste.anteilN, land: "at", reife: true });
   const fest = festeOrdnung(anbieter, kategorie, rang);
-  const geordnet = [...anbieter].sort((p, q) => (fest.platz.get(p.id) ?? 999) - (fest.platz.get(q.id) ?? 999));
+  // LG3e: nur Bewertete, in der Reihenfolge der Seite (Grau ohne Platz bleibt draußen).
+  const geordnet = anbieter.filter((a) => fest.platz.has(a.id)).sort((p, q) => fest.platz.get(p.id)! - fest.platz.get(q.id)!);
   return { geordnet, stand: liste.stand, anzahl: anbieter.length };
 };
 

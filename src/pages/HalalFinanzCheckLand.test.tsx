@@ -97,27 +97,18 @@ describe("Check in Österreich (VG21)", () => {
     await tippeText("Möglichst niedrige Kosten");
     await lade();
     expect(titel()).toMatch(/^Dein Ergebnis: ein Depot bei /);
-    // Regel 20 (Variante A): Smartbroker+ ist in Österreich Nummer 1 der Formel, hat dort aber keinen Partnerlink. Es bleibt Match und bekommt den normalen Link
-    // zur Website (kein /out/, kein Stern).
+    // LG3e (Elias 22.12.2026: „alles wo wir keinen Partnerlink haben, auch nicht dahinführen“): Match und „Passt auch gut“ führen nur über einen aktiven
+    // österreichischen Partnerlink. Smartbroker+ und Trade Republic haben in Österreich keinen, darum stehen sie nicht im Check, kein normaler Link.
     const alle = screen.getAllByRole("link");
     const out = alle.map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
-    // SEO117 (Österreich nach der Methodik Dezember, ohne Trading 212): Platz 1 Smartbroker+ und Platz 2 Trade Republic haben in Österreich beide keinen aktiven Partnerlink,
-    // darum stehen beide mit normalem Link; ein /out/-Link kommt nur vor, wenn der zweite Eintrag einen aktiven hat.
+    expect(out.length).toBeGreaterThanOrEqual(1);
     for (const h of out) expect(h).toMatch(/^\/out\/[a-z0-9-]+-at\?src=fchpat(z)?a$/);
-    const normal = alle.filter((a) => a.hasAttribute("data-normaler-link"));
-    expect(normal.length).toBeGreaterThanOrEqual(2);
-    for (const a of normal) {
-      expect(a.getAttribute("href")).toMatch(/^https:\/\/[a-z0-9.-]+$/);
-      expect(a.getAttribute("rel")).toBe("nofollow noopener");
-      expect(a.textContent).toMatch(/^Zu /);
-      expect(a.textContent).not.toContain("*");
-    }
-    expect(container.querySelector("h1")?.textContent).toMatch(/Smartbroker\+/);
+    expect(alle.filter((a) => a.hasAttribute("data-normaler-link"))).toHaveLength(0);
+    expect(container.querySelector("h1")?.textContent).not.toMatch(/Smartbroker\+|Trade Republic/);
     expect(container.querySelector(".hc-auch-h")?.textContent).toBe("Passt auch gut");
     expect(container.querySelector(".hc-auch-fit")).toBeNull();
     expect(container.textContent).not.toMatch(/%|Prozent/);
-    // Kein Partnerknopf mit Stern für Smartbroker+ (dort kein Partnerlink): sein Knopf ist der normale Link.
-    expect(screen.queryByRole("link", { name: /Smartbroker\+ eröffnen\*/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Smartbroker\+/ })).toBeNull();
   });
 
   it("Deutschland wählen (?land=de) zeigt wieder den deutschen Check mit der Bank-Frage", async () => {

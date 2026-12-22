@@ -1534,7 +1534,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/n26-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 €",
           "debitkarte": "Mastercard, 0 €",
@@ -1558,7 +1558,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://n26.com/de-at/ueberziehungsrahmen",
             "stand": "23.11.2026",
-            "hinweis": "N26 Österreich, Überziehungsrahmen: „Akzeptiere die AGB – nach einer kurzen Überprüfung kannst du deinen Überziehungsrahmen aktivieren.“ Er wird also erst auf eigenen Wunsch eingeräumt. Dazu N26 Allgemeine Geschäftsbedingungen Girokonto, Version 3.0 vom 19.06.2026, Ziffer 11.2 (docs.n26.com/legal/06+EU/01+Account/en/03account-terms-and-conditions-en.pdf, gelesen 06.12.2026): „If no overdraft credit contract has been concluded, we have agreed upon a variable borrowing rate (“account overdraft borrowing rate”) for the overdrawn amount“, und Ziffer 2.3: „Please note the overdraft facility on the basis of staggered synchronisation processes (Clause 11).“ Ein Rahmen wird nicht eingeräumt, ein Minus schließt N26 aber nicht aus. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "N26 Österreich, Überziehungsrahmen: „Akzeptiere die AGB – nach einer kurzen Überprüfung kannst du deinen Überziehungsrahmen aktivieren.“ Er wird also erst auf eigenen Wunsch eingeräumt. Dazu N26 Allgemeine Geschäftsbedingungen Girokonto, Version 3.0 vom 19.06.2026, Ziffer 11.2 (docs.n26.com/legal/06+EU/01+Account/en/03account-terms-and-conditions-en.pdf, gelesen 06.12.2026): „If no overdraft credit contract has been concluded, we have agreed upon a variable borrowing rate (“account overdraft borrowing rate”) for the overdrawn amount“, und Ziffer 2.3: „Please note the overdraft facility on the basis of staggered synchronisation processes (Clause 11).“ Ein Rahmen wird nicht eingeräumt, ein Minus schließt N26 aber nicht aus. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://n26.com/de-at/konten-vergleichen",
@@ -1653,7 +1653,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/easybank-girokonto-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 € ab 400 € Gehaltseingang oder unter 27, sonst 14,70 € im Quartal",
           "debitkarte": "easy karte, 0 €",
@@ -1672,7 +1672,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.easybank.at/resource/blob/49910/fb63393bb3e31ba9322dd3a9f9a11377/rechtliche-bedingungen-konditionen-und-informationen-easy-gratis-data.pdf",
             "stand": "23.11.2026",
-            "hinweis": "easybank, Preisblatt easy gratis, Stand 14. Oktober 2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Zinsen bei Überschreitung 12,50% p.a.“ Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "easybank, Preisblatt easy gratis, Stand 14. Oktober 2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Zinsen bei Überschreitung 12,50% p.a.“ Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://www.easybank.at/resource/blob/49330/58e8bb9ab6f54f0bcdc2bd68ba7df2ca/easy-gratis-data.pdf",
@@ -1953,7 +1953,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "bank99",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "1,99 €",
           "debitkarte": "Debitkarte, 0 €",
@@ -1972,7 +1972,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://assets.bank99.at/documents/b99-entgeltinfo/w214_entgeltinfo_smartkonto99.pdf",
             "stand": "23.11.2026",
-            "hinweis": "bank99, Entgeltinformation smartkonto99, Stand 1.2.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Überschreitung 9,99% p.a. (fix)“ und „Überschreitung des Überziehungsrahmens 4,5% p.a. (fix)“. Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "bank99, Entgeltinformation smartkonto99, Stand 1.2.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Überschreitung 9,99% p.a. (fix)“ und „Überschreitung des Überziehungsrahmens 4,5% p.a. (fix)“. Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://assets.bank99.at/documents/w225-konditionen_konto99.pdf",
@@ -2047,7 +2047,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/bawag-kontobox-small-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "6,08 €, die ersten 6 Monate 0 €",
           "debitkarte": "Kontokarte (Debitkarte), inkludiert",
@@ -2066,7 +2066,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bawag.at/resource/blob/82726/cd91c392da56dc2f8335da4c2e9e3023/for-kontobox-small-data.pdf",
             "stand": "23.11.2026",
-            "hinweis": "BAWAG, Entgeltinformation KontoBox Small, Stand 01.07.2025: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“. Konditionenübersicht, Stand 23.9.2026: Sollzinssatz 12,50 %. Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "BAWAG, Entgeltinformation KontoBox Small, Stand 01.07.2025: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“. Konditionenübersicht, Stand 23.9.2026: Sollzinssatz 12,50 %. Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "zinsfreiAbStart": {
             "url": "https://www.bawag.at/resource/blob/17844/fc3015a250213d6d43c8e3e32ce4f36a/giro-preisblatt-kontoboxen-neukunden-data.pdf",
@@ -2263,7 +2263,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "bank-austria",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "2,73 €",
           "debitkarte": "Mastercard, 0 €",
@@ -2287,7 +2287,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
             "stand": "01.09.2026",
-            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Überschreitung des Überziehungsrahmens Sollzinssatz 11,625 % p.a. (variabel)“. Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Überschreitung des Überziehungsrahmens Sollzinssatz 11,625 % p.a. (variabel)“. Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
@@ -2381,7 +2381,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "raiffeisen-noe-wien",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "2,99 €",
           "debitkarte": "Debitkarte, 0 €",
@@ -2405,7 +2405,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
             "stand": "10.11.2025",
-            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Sollzinssatz p.a. fix, wenn ein Überziehungsrahmen ausdrücklich vereinbart wird, aktuell 9,990 %“ und „Es besteht kein Anspruch auf Überschreitungen.“ Zusatzblatt: „Der Kontoinhaber hat keinen Anspruch darauf, dass die Raiffeisenbank eine Überschreitung zulässt.“ Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Sollzinssatz p.a. fix, wenn ein Überziehungsrahmen ausdrücklich vereinbart wird, aktuell 9,990 %“ und „Es besteht kein Anspruch auf Überschreitungen.“ Zusatzblatt: „Der Kontoinhaber hat keinen Anspruch darauf, dass die Raiffeisenbank eine Überschreitung zulässt.“ Die Überschreitung steht mit Sollzins als Preisposition im Preisblatt. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.raiffeisen.at/noew/rlb/de/privatkunden/konto-karten/girokonto/smart.html",
@@ -2612,7 +2612,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "hypo-tirol",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5,20 € im Monat",
           "debitkarte": "Mastercard Debitkarte, inklusive",
@@ -2635,7 +2635,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
             "stand": "02.12.2026",
-            "hinweis": "Hypo Tirol, Entgeltinformation Pur, Datum 01.04.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“; Die Überschreitung steht mit Überziehungszinsen von 3,80 % als Preisposition in der Entgeltinformation. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Hypo Tirol, Entgeltinformation Pur, Datum 01.04.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“; Die Überschreitung steht mit Überziehungszinsen von 3,80 % als Preisposition in der Entgeltinformation. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
@@ -2734,7 +2734,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "bank-burgenland",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "6,89 € im Monat",
           "debitkarte": "Debit Mastercard, 1 Karte inklusive",
@@ -2757,7 +2757,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bank-bgld.at/uploads/documents/Active%20-%20Entgeltinformation%20nach%20dem%20VZKG.pdf",
             "stand": "02.12.2026",
-            "hinweis": "HYPO-BANK BURGENLAND AG, Entgeltinformation Active, Datum 23.04.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“; Die Überschreitung steht mit Mahnspesen und Zinsen als Preisposition in der Entgeltinformation. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "HYPO-BANK BURGENLAND AG, Entgeltinformation Active, Datum 23.04.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“; Die Überschreitung steht mit Mahnspesen und Zinsen als Preisposition in der Entgeltinformation. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
@@ -2851,7 +2851,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "vkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "26,82 € im Quartal (8,94 € im Monat)",
           "debitkarte": "Debitkarte, 1 Karte 0,00 €",
@@ -2874,7 +2874,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Entgeltinfo_SMART_2026_10_01_BF.pdf",
             "stand": "02.12.2026",
-            "hinweis": "VKB (Volkskreditbank AG), Entgeltinformation Kontopaket VKB-SMART, 1. Oktober 2026: „Eingeräumte Kontoüberziehung (wenn vereinbart) Sollzinsen p.a. 12,125 %“ und „Überschreitung des Überziehungsrahmens (ohne Anspruch)“. Der Rahmen besteht nur, wenn er vereinbart wird, eine Überschreitung ist als Preisposition vorgesehen. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "VKB (Volkskreditbank AG), Entgeltinformation Kontopaket VKB-SMART, 1. Oktober 2026: „Eingeräumte Kontoüberziehung (wenn vereinbart) Sollzinsen p.a. 12,125 %“ und „Überschreitung des Überziehungsrahmens (ohne Anspruch)“. Der Rahmen besteht nur, wenn er vereinbart wird, eine Überschreitung ist als Preisposition vorgesehen. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
@@ -2968,7 +2968,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "hypo-ooe",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5,55 € im Monat",
           "debitkarte": "Debitkarte, inklusive",
@@ -2991,7 +2991,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
             "stand": "02.12.2026",
-            "hinweis": "HYPO Oberösterreich, Seite Girokonto: „Individuell einen Überziehungsrahmen vereinbaren“. Konditionen 01.10.2026: „Sollzinssatz (eingeräumte Kontoüberziehung) 9,125 %“, „Überschreitungszinssatz 12,925 %“. Ein Rahmen besteht nur nach Vereinbarung, eine Überschreitung hat einen eigenen Zinssatz. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "HYPO Oberösterreich, Seite Girokonto: „Individuell einen Überziehungsrahmen vereinbaren“. Konditionen 01.10.2026: „Sollzinssatz (eingeräumte Kontoüberziehung) 9,125 %“, „Überschreitungszinssatz 12,925 %“. Ein Rahmen besteht nur nach Vereinbarung, eine Überschreitung hat einen eigenen Zinssatz. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
@@ -3309,7 +3309,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "raiffeisen-kaernten",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "23,97 € im Quartal (7,99 € im Monat)",
           "debitkarte": "Debitkarte, 0 € im Jahr",
@@ -3332,7 +3332,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
             "stand": "02.12.2026",
-            "hinweis": "Raiffeisen Landesbank Kärnten, Girokonto-FAQ: „Wie viel Sie mit Ihrem Girokonto ins Minus können, hängt von Ihrem Kontorahmen ab … Kontaktieren Sie Ihre:n Berater:in bezüglich eines möglichen Kontorahmens.“ Rahmen also nur auf Vereinbarung. Mittlere Sicherheit. Preisblatt „Smart Gehaltekonto“ der Bank (02.12.2026): „Eingeräumte Kontoüberziehung (Überziehungsrahmen) … gesondert zu vereinbaren (mittels Kreditvertrag)“. Ein Minus ist über einen Kontorahmen möglich und wird von der Bank nicht ausgeschlossen. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
+            "hinweis": "Raiffeisen Landesbank Kärnten, Girokonto-FAQ: „Wie viel Sie mit Ihrem Girokonto ins Minus können, hängt von Ihrem Kontorahmen ab … Kontaktieren Sie Ihre:n Berater:in bezüglich eines möglichen Kontorahmens.“ Rahmen also nur auf Vereinbarung. Mittlere Sicherheit. Preisblatt „Smart Gehaltekonto“ der Bank (02.12.2026): „Eingeräumte Kontoüberziehung (Überziehungsrahmen) … gesondert zu vereinbaren (mittels Kreditvertrag)“. Ein Minus ist über einen Kontorahmen möglich und wird von der Bank nicht ausgeschlossen. Grün (Elias VG20-01, 01.12.2026, und DR33-02, 22.12.2026; LG3e): Ab Start wird kein Rahmen eingeräumt, ein Dispo nur auf Antrag oder ein Zins für ein ungeplantes Minus allein macht nicht gelb, wie bei Trade Republic."
           },
           "karteOhneKredit": {
             "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",

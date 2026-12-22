@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Info, Minus, TriangleAlert, X } from "lucide-react";
+
+/** Einzelnes belegtes Papier: grüner Haken statt Text (LG3d, Elias 22.12.2026). */
+export const istHaken = (text: string): boolean => text === "✓" || text === "1 von 1";
 import { dealFuer, schildText } from "@/data/deals";
 import { FLATEX_VERZICHT, WECHSEL_UNTERLAGEN } from "@/data/wechselUnterlagen";
 import { flatexWertHinweis, istFlatexLink, FLATEX_RISIKO } from "@/data/flatexHinweise";
@@ -380,6 +383,12 @@ export const ZellInhalt = ({
     return (
       <Minus className="mx-auto h-5 w-5 text-muted-foreground/50" aria-label="ohne Angabe" />
     );
+  }
+
+  /* LG3d (Elias 22.12.2026: „bei sowas wie Sukuk lieber einen kleinen grünen Haken machen … dass es auch bisschen visuell ansprechend ist“):
+     Ein einzelnes belegtes Papier („1 von 1“ oder in der Länder-Anzeige „✓“) zeigt einen grünen Haken statt Text. */
+  if (wert?.text && istHaken(wert.text)) {
+    return <Check className="h-5 w-5 text-success" aria-label="ja, kaufbar" />;
   }
 
   if (mitQuelle && wert?.text && wert.quelle?.anzeige) {

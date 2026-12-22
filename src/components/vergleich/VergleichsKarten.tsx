@@ -1,3 +1,4 @@
+import { NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
 import { useState } from "react";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import { Check, ChevronDown, Minus, X } from "lucide-react";
@@ -199,13 +200,18 @@ const Karte = ({
 
       <div className="flex flex-1 flex-col px-4 pb-1 pt-2">
         {/* Logo und Note in zwei Kästchen nebeneinander wie Finanzfluss. Ohne Note nur das Logo. */}
-        <div className={`grid gap-2 ${spalte.note !== null ? "grid-cols-2" : "grid-cols-1"}`}>
+        <div className={`grid gap-2 ${spalte.note !== null || spalte.ohneBewertung ? "grid-cols-2" : "grid-cols-1"}`}>
           <div className="flex min-h-[68px] items-center justify-center rounded-lg border border-border bg-card p-2">
             <AnbieterLogo name={spalte.anbieter} domain={spalte.domain} gross />
           </div>
           {spalte.note !== null && (
             <div className="flex items-center justify-center rounded-lg border border-border bg-card p-2">
               <NotenBlock note={spalte.note} mittig />
+            </div>
+          )}
+          {spalte.note === null && spalte.ohneBewertung && (
+            <div className="flex items-center justify-center rounded-lg border border-border bg-card p-2 text-center text-[13px] font-semibold leading-snug text-muted-foreground" data-ohne-bewertung>
+              {NOCH_KEINE_BEWERTUNG}
             </div>
           )}
         </div>

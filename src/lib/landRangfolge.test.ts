@@ -64,12 +64,12 @@ describe("Rangfolge der Länderlisten nach Formel (Regel 20)", () => {
     expect(festeOrdnung([schwach, gut], "depot", r).platz.get("a")).toBe(1);
   });
 
-  it("nicht bewertete Einträge stehen hinter den gerankten, in der Reihenfolge der Liste", () => {
+  it("nicht bewertete Einträge bekommen keinen Platz (LG3e: grau, „Noch keine endgültige Bewertung“)", () => {
     const offen: RohAnbieter = { id: "offen", name: "offen", produkt: "Konto", werte: { zinsfreiAbStart: "gut" } };
     const liste = [offen, depot("a", false)];
     const r = rangfolge(liste, "depot");
     const o = festeOrdnung(liste, "depot", { ...r, gerankt: r.gerankt.filter((b) => b.anbieter.id === "a") });
-    expect([...o.platz.entries()]).toEqual([["a", 1], ["offen", 2]]);
+    expect([...o.platz.entries()]).toEqual([["a", 1]]);
   });
 
   /* Gleiche Reihenfolge wie die Rangliste: jede Liste Österreichs und der Schweiz, auch die Entwürfe. */
