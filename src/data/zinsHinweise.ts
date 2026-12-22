@@ -240,8 +240,9 @@ const HAUS: Record<string, Eintrag> = {
     geschaeftskonto: gut(`Kontist zahlt keine Zinsen auf dein Guthaben. ${NICHTS}`),
   },
   finom: {
-    // VG12 (25.11.2026): Finom Support schriftlich, keine Zinsen auf dem normalen Geschäftskonto.
-    geschaeftskonto: gut("Finom verzinst dein Geschäftskonto nicht. Zinsen gibt es nur im Interest Wallet, wenn du selbst Geld dorthin schiebst: Lass es leer."),
+    // VG12 (25.11.2026): Finom Support schriftlich, keine Zinsen auf dem normalen Geschäftskonto. DR35 (Halal-Prüfer 22.12.): auf die Tarife im Vergleich begrenzt
+    // (für Core nennt das Hilfe-Center einen Zins), und „Eröffne es nicht“ statt „Lass es leer“ wie bei Vivid (ein eröffnetes Zinskonto ist nicht belegt in Ordnung).
+    geschaeftskonto: gut("Finom Solo, Basic und Smart verzinsen das Geschäftskonto nicht. Zinsen gibt es nur im Interest Wallet, einem eigenen Konto: Eröffne es nicht."),
   },
   tomorrow: gut(
     "Dein Guthaben auf dem Girokonto wird nicht verzinst. Zinsen gibt es nur auf dem Tagesgeldkonto: Eröffne es nicht.",
