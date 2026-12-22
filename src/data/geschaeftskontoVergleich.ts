@@ -733,7 +733,9 @@ const buchungFrei = (a: "unbegrenzt" | number, k: number): Pick<KostenEingabe, "
   kostenBuchung: a === "unbegrenzt" ? 0 : k,
 });
 
-const VIVID_ANBINDUNG = ["DATEV", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"];
+/** DR33 (22.12.2026): HBCI laut Vivid Hilfe-Center vom 20.11.2026 (VIVID_FINTS), vorher fehlte es auf unserer Seite. */
+const VIVID_ANBINDUNG = ["HBCI", "DATEV", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"];
+const VIVID_FINTS = "https://help-business.vivid.money/de/articles/17744258-wie-verbinde-ich-meine-buchhaltungssoftware-uber-fints-hbci-mit-vivid-business";
 /** VW6D (16.12.2026): Preise und Bargeld laut Vivid selbst statt Finanzfluss (11.11.). Preis im Monat bei monatlicher Zahlung. */
 const VIVID_PREISE = "https://help-business.vivid.money/en/articles/8757219-what-are-the-different-plans-available";
 const VIVID_ABHEBEN = "https://help-business.vivid.money/en/articles/16761076-what-fees-apply-when-i-withdraw-cash-from-an-atm";
@@ -756,6 +758,12 @@ const vividBelege = (tarif: string, preis: number, abheben?: { text: string; zit
           },
         }
       : {}),
+    buchhaltung: {
+      url: VIVID_FINTS,
+      stand: "20.11.2026",
+      anzeige: "Vivid Hilfe-Center, FinTS (HBCI)",
+      hinweis: "Vivid Hilfe-Center „Wie verbinde ich meine Buchhaltungssoftware über FinTS (HBCI) mit Vivid Business?“ (20.11.2026, gelesen 22.12.2026): „kannst du dein Vivid Business Konto direkt mit FinTS-kompatibler Software verbinden“; „FinTS ist für Unternehmen mit Sitz in Deutschland verfügbar.“",
+    },
   },
 });
 const vividKosten = (kontofuehrung: number, abheben: Gebuehr): KostenEingabe => ({
