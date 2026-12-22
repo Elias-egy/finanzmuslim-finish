@@ -17,8 +17,9 @@ export const GIRO_FINANZ_MAX: Record<string, number> = {"kontofuehrung": 15, "ba
  * DR33 (22.12.2026, Elias DR33-03: Unterkonten sind wichtig, Vivid kostet nichts, N26 kostet; DR29-01: „Unterkonten unbegrenzt … sehr, sehr gut“):
  * Kontoführung doppelt (80 statt 40), Unterkonten dreifach (33 statt 11), zusammen 268. Kleinste Gewichtung im Punktesystem, mit der Vivid Freelance
  * Standard und Vivid Business Free Start vor N26 stehen; doppelt und doppelt reichte nicht.
+ * DR35 (22.12.2026, Elias DR35-02/03: KT Bank stand roh nur durch die Kontoführung vor DKB): Kontoführung 60, zusammen 248; Vivid bleibt vorn.
  */
-export const GESCHAEFT_FINANZ_MAX: Record<string, number> = {"kontofuehrung": 80, "kostenBuchung": 20, "freieBuchungen": 16, "fremdwaehrung": 8, "abheben": 10, "freieAbhebung": 10, "einzahlen": 8, "debitkarte": 14, "debitkarteKosten": 6, "mobilesBezahlen": 6, "unterkonten": 33, "rechte": 2, "nutzer": 3, "buchhaltung": 7, "buchhaltungstool": 2, "ident": 6, "kontowechsel": 4, "kundenservice": 9, "app": 6, "einlagensicherung": 18};
+export const GESCHAEFT_FINANZ_MAX: Record<string, number> = {"kontofuehrung": 60, "kostenBuchung": 20, "freieBuchungen": 16, "fremdwaehrung": 8, "abheben": 10, "freieAbhebung": 10, "einzahlen": 8, "debitkarte": 14, "debitkarteKosten": 6, "mobilesBezahlen": 6, "unterkonten": 33, "rechte": 2, "nutzer": 3, "buchhaltung": 7, "buchhaltungstool": 2, "ident": 6, "kontowechsel": 4, "kundenservice": 9, "app": 6, "einlagensicherung": 18};
 
 export const KRYPTO_FINANZ_MAX: Record<string, number> = {"gebuehren": 100, "transparenz": 100, "transferkosten": 70, "sicherheit": 50, "verifizierung": 60, "bezahlmethoden": 50, "mica": 30, "sparplan": 20, "mindestbetrag": 20};
 

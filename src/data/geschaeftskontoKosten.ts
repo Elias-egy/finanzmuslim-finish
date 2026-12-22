@@ -83,8 +83,8 @@ export const geschaeftFinanzPunkte = (k: KostenEingabe, m: GeschaeftMerkmale, ma
 };
 
 /** Teiler der Note wie bei Finanzfluss (dort 230 Punkte, geteilt durch 220): unsere 206 Punkte, geteilt durch 196. */
-/** DR33: Summe 268 (Kontoführung 80, Unterkonten 33), Teiler 258, wie bei Finanzfluss Summe minus 10. */
-export const GESCHAEFT_TEILER = 258;
+/** DR33: Summe 268 (Kontoführung 80, Unterkonten 33), Teiler 258. DR35 (Elias DR35-03): Kontoführung 60, Summe 248, Teiler 238, wie bei Finanzfluss Summe minus 10. */
+export const GESCHAEFT_TEILER = 238;
 
 /** Abzüge auf die Note (DR31-Bauplan, Elias DR30-02; „Zins offen“ seit DR34 ohne Abzug, für alle gleich): Dispo „teils“ (seit DR33 bei keinem Tarif; Dispo nur auf Antrag zählt als gut, Elias DR33-02), nur Kreditkarte je 0,25; laut Anbieter verzinst 1,5. */
 export const GESCHAEFT_ABZUG = { dispoAufAntrag: 0.25, nurKreditkarte: 0.25, verzinst: 1.5 } as const;

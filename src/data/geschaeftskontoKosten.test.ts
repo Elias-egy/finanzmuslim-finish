@@ -3,7 +3,7 @@ import { geschaeftFinanzPunkte, GESCHAEFT_ABZUG, GESCHAEFT_TEILER, type KostenEi
 import type { GeschaeftMerkmale } from "./geschaeftskontoMerkmale";
 import { GESCHAEFT_FINANZ_MAX } from "./finanzMax";
 
-/* Punkte nach der Finanzfluss-Methodik (DR32) mit Kontoführung 80 und Unterkonten 33 (Elias DR33-03), Teiler 258. */
+/* Punkte nach der Finanzfluss-Methodik (DR32) mit Kontoführung 60 (Elias DR35-03) und Unterkonten 33 (Elias DR33-03), Teiler 238. */
 
 const summe = (p: Record<string, number>) => Math.round(Object.values(p).reduce((s, x) => s + x, 0) * 100) / 100;
 
@@ -37,11 +37,11 @@ const p = (k: Partial<KostenEingabe> = {}, m: Partial<GeschaeftMerkmale> = {}) =
   geschaeftFinanzPunkte({ ...voll, ...k }, { ...alles, ...m }, GESCHAEFT_FINANZ_MAX);
 
 describe("Punkte Geschäftskonto", () => {
-  it("gewichtet Kontoführung mit 80 und Unterkonten mit 33, zusammen 268, Teiler 258", () => {
-    expect(GESCHAEFT_FINANZ_MAX.kontofuehrung).toBe(80);
+  it("gewichtet Kontoführung mit 60 und Unterkonten mit 33, zusammen 248, Teiler 238", () => {
+    expect(GESCHAEFT_FINANZ_MAX.kontofuehrung).toBe(60);
     expect(GESCHAEFT_FINANZ_MAX.unterkonten).toBe(33);
-    expect(summe(GESCHAEFT_FINANZ_MAX)).toBe(268);
-    expect(GESCHAEFT_TEILER).toBe(258);
+    expect(summe(GESCHAEFT_FINANZ_MAX)).toBe(248);
+    expect(GESCHAEFT_TEILER).toBe(238);
   });
 
   it("gibt dem besten denkbaren Konto alle Punkte, nie mehr", () => {
@@ -49,9 +49,9 @@ describe("Punkte Geschäftskonto", () => {
   });
 
   it("stuft die Kontoführung in Siebteln ab", () => {
-    expect(p({ kontofuehrung: 5 }).kontofuehrung).toBe(68.57);
-    expect(p({ kontofuehrung: 9.9 }).kontofuehrung).toBe(57.14);
-    expect(p({ kontofuehrung: 50 }).kontofuehrung).toBe(11.43);
+    expect(p({ kontofuehrung: 5 }).kontofuehrung).toBe(51.43);
+    expect(p({ kontofuehrung: 9.9 }).kontofuehrung).toBe(42.86);
+    expect(p({ kontofuehrung: 50 }).kontofuehrung).toBe(8.57);
     expect(p({ kontofuehrung: 60 }).kontofuehrung).toBe(0);
   });
 

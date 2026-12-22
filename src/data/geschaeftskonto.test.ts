@@ -196,9 +196,9 @@ describe("Geschäftskonto: Daten", () => {
 
   it("rechnet die Kostenpunkte von Tide Lite wie in der Hand nach", () => {
     const tide = geschaeftskontoVergleich.find((a) => a.id === "tide-lite")!;
-    // Kontoführung 0 € 80, Buchung 0,20 € 10, 5 frei 4, Fremdwährung 1 % 6, Abheben 2 € 0, Einzahlen nicht möglich 0, Debitkarte 14 und 6,
+    // Kontoführung 0 € 60, Buchung 0,20 € 10, 5 frei 4, Fremdwährung 1 % 6, Abheben 2 € 0, Einzahlen nicht möglich 0, Debitkarte 14 und 6,
     // Apple und Google Pay 6, Unterkonten keine 0, DATEV 2, eigenes Tool 2, zwei Ident-Verfahren 4, Telefon und Chat 5, App 4,1 4, Niederlande AAA 18.
-    expect(Object.values(tide.finanzPunkte!).reduce((s, x) => s + x, 0)).toBeCloseTo(161, 5);
+    expect(Object.values(tide.finanzPunkte!).reduce((s, x) => s + x, 0)).toBeCloseTo(141, 5);
   });
 
   it("nimmt bei widersprüchlichen Angaben den niedrigeren Wert (Lexware Solo 2 statt 4, Accountable 1 statt 10 Unterkonten)", () => {
@@ -394,11 +394,11 @@ describe("Geschäftskonto: Rangfolge", () => {
     const ohne = rang(ohneLinks(geschaeftskontoAnzeige));
     expect(mit.gerankt.map((b) => b.anbieter.id)).toEqual(ohne.gerankt.map((b) => b.anbieter.id));
     expect(mit.gerankt.map((b) => b.note)).toEqual(ohne.gerankt.map((b) => b.note));
-    // Jede Note ist die gerechnete (Regel 25): 5 × Punkte ÷ 258 + 0,5 − Kontoführung ÷ 1000 − Abzüge + Halal-Extra, höchstens 5.
+    // Jede Note ist die gerechnete (Regel 25): 5 × Punkte ÷ 238 + 0,5 − Kontoführung ÷ 1000 − Abzüge + Halal-Extra, höchstens 5.
     for (const b of mit.gerankt) {
       expect("noteGerechnet" in b, b.anbieter.id).toBe(false);
       const punkte = Object.keys(GESCHAEFT_FINANZ_MAX).reduce((s, k) => s + (b.anbieter.finanzPunkte?.[k] ?? 0), 0);
-      const roh = Math.max(0, (punkte / 258) * 5 + 0.5 - (b.anbieter.monatspreis ?? 0) / 1000 - (5 - b.halal)) + (b.halalExtra ?? 0);
+      const roh = Math.max(0, (punkte / 238) * 5 + 0.5 - (b.anbieter.monatspreis ?? 0) / 1000 - (5 - b.halal)) + (b.halalExtra ?? 0);
       expect(b.note, b.anbieter.id).toBeCloseTo(Math.min(5, roh), 2);
     }
     expect(nummerEins(mit).map((b) => b.anbieter.id)).toEqual(nummerEins(ohne).map((b) => b.anbieter.id));
@@ -514,15 +514,15 @@ describe("Geschäftskonto: Sätze zu Zinsen", () => {
 });
 
 describe("Geschäftskonto: Texte", () => {
-  it("sagt wahr, wie die Note entsteht: Punkte, Teiler 258, Abzug bei Zinsen, Halal-Extra, ohne „beliebt“ und ohne Änderungshinweis (Elias DR34-01)", () => {
+  it("sagt wahr, wie die Note entsteht: Punkte, Teiler 238, Abzug bei Zinsen, Halal-Extra, ohne „beliebt“ und ohne Änderungshinweis (Elias DR34-01)", () => {
     for (const t of [sortiertSatzGeschaeft(), reihenfolgeAntwortGeschaeft()]) {
       expect(t).not.toMatch(/beliebt|Lesern/i);
       expect(t).not.toMatch(/zur Hälfte|drei Gruppen|ganz hinten/);
       expect(t).not.toMatch(/geändert|aufgehoben|neu gewichtet|früher|bisher|seit dem/i);
       expect(t).not.toMatch(/[–—]/);
     }
-    expect(reihenfolgeAntwortGeschaeft()).toMatch(/80 Punkte.*33.*268 Punkte/);
-    expect(reihenfolgeAntwortGeschaeft()).toMatch(/÷ 258/);
+    expect(reihenfolgeAntwortGeschaeft()).toMatch(/60 Punkte.*33.*248 Punkte/);
+    expect(reihenfolgeAntwortGeschaeft()).toMatch(/÷ 238/);
     expect(reihenfolgeAntwortGeschaeft()).toMatch(/1,5 Punkte/);
   });
 });
