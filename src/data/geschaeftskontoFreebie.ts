@@ -20,6 +20,8 @@ export const GESCHAEFT_VERGLEICH_PFAD = "/vergleich/geschaeftskonto";
 export const GK_SRC = {
   "n26-business": "gknb",
   "vivid-business": "gkvb",
+  /** DR33: Vivid Freelance ist dasselbe Programm, gleiche Kennung. */
+  "vivid-freelance": "gkvb",
   accountable: "gkac",
   bunq: "gkbq",
   tide: "gktd",

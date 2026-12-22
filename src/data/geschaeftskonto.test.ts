@@ -267,10 +267,12 @@ describe("Geschäftskonto: Partnerlinks", () => {
         expect(partnerLinks.some((p) => p.kurzname === kurz && p.aktiv), a.id).toBe(true);
       }
     }
-    // Ein Tarif hat genau dann einen Link, wenn sein Partner aktiv ist (Tide: "tide", Vivid: "vivid-business", Accountable: "accountable").
+    // Ein Tarif hat genau dann einen Link, wenn sein Partner aktiv ist (Tide: "tide", Vivid: "vivid-business" und "vivid-freelance", Accountable: "accountable").
     const aktiv = new Set(partnerLinks.filter((p) => p.aktiv).map((p) => p.kurzname));
     const partner: Record<string, string> = { tide: "tide", vivid: "vivid-business", accountable: "accountable", n26: "n26-business", bunq: "bunq", postbank: "postbank-business", "deutsche-bank": "deutsche-bank-business" };
-    for (const a of geschaeftskontoVergleich) expect(Boolean(a.link), a.id).toBe(Boolean(partner[a.haus!]) && aktiv.has(partner[a.haus!]));
+    // DR33: Die Freelance-Tarife von Vivid laufen über den Freelancer-Textlink („vivid-freelance“).
+    const partnerVon = (a: (typeof geschaeftskontoVergleich)[number]) => (a.haus === "vivid" && a.produkt?.startsWith("Freelance") ? "vivid-freelance" : partner[a.haus!]);
+    for (const a of geschaeftskontoVergleich) expect(Boolean(a.link), a.id).toBe(Boolean(partnerVon(a)) && aktiv.has(partnerVon(a)));
   });
 
   it("gibt Grenke, Lexware, EthikBank und ING nie einen Link", () => {
@@ -289,7 +291,17 @@ describe("Geschäftskonto: Partnerlinks", () => {
     expect(START_LINKS["tide"]).toBe("https://c.neqty.net/trck/eclick/c08c6723e82961bd3f02ae4edc5abe59?subid={SUBID}");
     expect(START_LINKS["vivid-business"]).toBe("https://www.financeads.net/tc.php?t=87591C3448120568T");
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "tide")) expect(a.link, a.id).toBe("/out/tide");
-    for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "vivid")) expect(a.link, a.id).toBe("/out/vivid-business");
+    for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "vivid")) expect(a.link, a.id).toBe(a.produkt?.startsWith("Freelance") ? "/out/vivid-freelance" : "/out/vivid-business");
+  });
+
+  it("führt die vier Freelance-Tarife von Vivid über financeAds 3448, Textlink Freelancer-Konto 120606, auf ihre eigene Startseite (DR33, 22.12.2026)", () => {
+    const p = partnerLinks.find((x) => x.kurzname === "vivid-freelance")!;
+    expect(p.aktiv).toBe(true);
+    expect(p.ziel).toBe("/dein-investmentstart/vivid-freelance");
+    expect(START_LINKS["vivid-freelance"]).toBe("https://www.financeads.net/tc.php?t=87591C3448120606T");
+    const freelance = geschaeftskontoVergleich.filter((x) => x.haus === "vivid" && x.produkt?.startsWith("Freelance"));
+    expect(freelance.map((a) => a.id).sort()).toEqual(["vivid-freelance-prime", "vivid-freelance-pro", "vivid-freelance-pro-plus", "vivid-freelance-standard"]);
+    for (const a of freelance) expect(a.link, a.id).toBe("/out/vivid-freelance");
   });
 
   it("führt Accountable über financeAds ohne Sub-ID, Programm 3654, auf die Startseite", () => {
