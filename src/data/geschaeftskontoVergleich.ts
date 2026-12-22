@@ -35,6 +35,8 @@ export const GESCHAEFT_ZEILEN: VergleichsZeile[] = [
   },
   { key: "keinDispoAbStart", label: "Kein Dispo ab Start", art: "ampel", gruppe: "halal", imRaster: true, teilsText: "Dispo auf Antrag", hinweis: "Wird nach der Eröffnung kein Dispokredit eingeräumt? Ein Kredit nur auf eigenen Antrag zählt als erfüllt. Offen: Der Anbieter belegt es bisher nicht ausdrücklich." },
   { key: "karteOhneKredit", label: "Karte ohne Kredit", art: "ampel", gruppe: "halal", hinweis: "Gibt es eine Debitkarte ohne Kreditrahmen? Gibt es nur eine Kreditkarte, ist das Merkmal nicht erfüllt. Offen: Der Anbieter belegt es bisher nicht ausdrücklich." },
+  /* DR34 (Elias DR33-02c „wie bei Finanzfluss die Häkchen … weiter nach oben“): direkt nach den Halal-Merkmalen, je Rechtsform ein Haken. */
+  { key: "fuerWen", label: "Für wen", art: "text", gruppe: "angebot", imRaster: true, haken: true, hinweis: "Für welche Unternehmensformen der Anbieter das Konto anbietet." },
   { key: "kontofuehrung", label: "Kontoführung im Monat", art: "text", gruppe: "kosten", imRaster: true, hinweis: "Der Preis laut Finanzfluss-Vergleich. Gilt er nur mit einer Bedingung, steht sie dabei." },
   { key: "buchungen", label: "Buchungen im Monat", art: "text", gruppe: "kosten", imRaster: true, hinweis: "Wie viele beleglose Buchungen im Monat nichts kosten und was jede weitere kostet." },
   { key: "debitkarte", label: "Debitkarte im Monat", art: "text", gruppe: "kosten", hinweis: "Was die erste Debitkarte im Monat kostet." },
@@ -49,7 +51,6 @@ export const GESCHAEFT_ZEILEN: VergleichsZeile[] = [
   { key: "app", label: "App-Bewertung", art: "text", gruppe: "angebot" },
   { key: "ident", label: "Ident-Verfahren", art: "text", gruppe: "angebot" },
   { key: "kontowechsel", label: "Kontowechselservice", art: "text", gruppe: "angebot" },
-  { key: "fuerWen", label: "Für wen", art: "text", gruppe: "angebot", imRaster: true, hinweis: "Für welche Unternehmensformen der Anbieter das Konto anbietet." },
   { key: "freiberufler", label: "Für Freiberufler", art: "janein", gruppe: "angebot" },
   { key: "gewerbe", label: "Für Gewerbe", art: "janein", gruppe: "angebot" },
   { key: "kapitalgesellschaft", label: "Für UG und GmbH", art: "janein", gruppe: "angebot" },

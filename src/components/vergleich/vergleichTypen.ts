@@ -34,6 +34,8 @@ export type VergleichsZeile = {
   gruppe: "halal" | "angebot" | "kosten" | "platz";
   /** Wort für eine gelbe Ampel. Ohne Angabe „abschaltbar“ (Zinsen, Dispo); der Reinigungsbetrag sagt „teils“. */
   teilsText?: string;
+  /** Liste mit Häkchen statt Fließtext: „Freiberufler, Gewerbe, UG“ wird je Eintrag ein grüner Haken mit Wort darunter (Geschäftskonto „Für wen“, wie Finanzfluss, Elias DR33-02c). */
+  haken?: boolean;
 };
 
 /**

@@ -310,8 +310,8 @@ export const GeschaeftsRatgeber = ({
       <RH2 id="worauf-achten">Worauf achtest du als Muslim beim Geschäftskonto?</RH2>
       <RH3 id="zinsen-auf-dem-guthaben">Zinsen auf dem Guthaben</RH3>
       <RText>
-        Zinsen sind Riba, und Riba ist im Islam verboten. Zahlt ein Geschäftskonto Zinsen auf dein Guthaben, steht es in
-        unserem Vergleich ganz hinten.
+        Zinsen sind Riba, und Riba ist im Islam verboten. Zahlt ein Geschäftskonto Zinsen auf dein Guthaben, verliert es in
+        unserem Vergleich 1,5 Punkte und kommt nie auf Platz 1.
       </RText>
       <RH3 id="dispo-und-kreditrahmen">Dispo und Kreditrahmen</RH3>
       <RText>
@@ -534,8 +534,7 @@ export const GeschaeftsRatgeber = ({
 
       <RH2 id="so-vergleichen-wir">So vergleichen wir die Geschäftskonten</RH2>
       <RText>
-        Ein Geschäftskonto-Vergleich schaut meist nur auf die Kosten. Für Muslime kommen drei Fragen dazu, und Halal und Kosten
-        zählen bei uns je zur Hälfte:
+        Ein Geschäftskonto-Vergleich schaut meist nur auf die Kosten. Für Muslime kommen drei Fragen dazu:
       </RText>
       <RListe
         punkte={[

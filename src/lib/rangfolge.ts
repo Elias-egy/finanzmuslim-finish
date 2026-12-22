@@ -636,10 +636,10 @@ const zinsUrteil = (a: RohAnbieter, kategorie: "girokonto" | "krypto" | "geschae
   const { fehlt, lies } = sammler();
   if (kategorie === "geschaeftskonto") return geschaeftUrteil(a, finanzMax);
   // Geschäftskonto: Ein fehlender Zins-Wert (null) heißt „nicht erfasst“, der Tarif fällt aus der Anzeige. Nur „unbekannt“ ist ein gesetzter Wert.
-  if ((!alleRein && tuer !== "gut" && tuer !== "teils") || (kategorie === "geschaeftskonto" && (tuer === null || tuer === undefined))) fehlt.push(TOR);
+  if (!alleRein && tuer !== "gut" && tuer !== "teils") fehlt.push(TOR);
 
   // Dispo "teils" im Girokonto: voller Punkt für das Merkmal, dafür ein Zehntel Abzug auf den ganzen Halal-Teil.
-  const dispoAbschaltbar = (kategorie === "girokonto" || kategorie === "geschaeftskonto") && a.werte.keinDispoAbStart === "teils";
+  const dispoAbschaltbar = kategorie === "girokonto" && a.werte.keinDispoAbStart === "teils";
   let anteil = 0;
   for (const [key, gewicht] of AMPEL_GEWICHTE[kategorie]) {
     // Geschäftskonto und Girokonto: Was der Anbieter nicht ausdrücklich belegt ("unbekannt"), zählt 0 Punkte, nie geschätzt (wie im Depot).
@@ -670,12 +670,12 @@ const zinsUrteil = (a: RohAnbieter, kategorie: "girokonto" | "krypto" | "geschae
 /**
  * Regel 25 (DR32, 21.12.2026; Elias DR29-02 „Lass einfach nach den gleichen Kriterien bewerten wie er“, DR30-01, DR30-02 „Nummer eins mindestens 4,5“,
  * raw/2026-12-21-elias-dr29-02-vivid-n26-rangfolge-wie-finanzfluss.md und raw/2026-12-21-elias-dr30-02-nummer-eins-mindestens-4-5.md im Vault): Das
- * Geschäftskonto rechnet die Note wie Finanzfluss, Punkte ÷ 258 × 5 + 0,5 − Monatspreis ÷ 1000 (seit DR33 Kontoführung 80, Unterkonten 33), ohne Tagesgeld und Kreditkarte. Abzüge: Zins offen,
- * Dispo auf Antrag, nur Kreditkarte je 0,25, laut Anbieter verzinst 1,5. Die Liste ordnet nur nach der Note, ohne Stufen (Regel 9 aufgehoben).
+ * Geschäftskonto rechnet die Note wie Finanzfluss, Punkte ÷ 258 × 5 + 0,5 − Monatspreis ÷ 1000 (seit DR33 Kontoführung 80, Unterkonten 33), ohne Tagesgeld und Kreditkarte. Abzüge:
+ * Dispo auf Antrag, nur Kreditkarte je 0,25, laut Anbieter verzinst 1,5. „Zins offen“ zieht seit DR34 nichts ab, für alle Tarife gleich (Elias DR33-04 zu FYRST;
+ * ein Abzug nur für einen Anbieter wäre nicht objektiv, Elias DR34-01). Die Zelle zeigt weiter „Offen“. Die Liste ordnet nur nach der Note, ohne Stufen (Regel 9 aufgehoben).
  * Platz 1 weiter nur ohne Einschränkung (Regel 6).
  */
 export const geschaeftAbzuege = (a: RohAnbieter): Array<{ grund: string; abzug: number }> => [
-  ...(a.werte[TOR] === "unbekannt" ? [{ grund: "Zins offen", abzug: GESCHAEFT_ABZUG.zinsOffen }] : []),
   ...(a.werte[TOR] === "schlecht" ? [{ grund: "laut Anbieter verzinst", abzug: GESCHAEFT_ABZUG.verzinst }] : []),
   ...(a.werte.keinDispoAbStart === "teils" ? [{ grund: "Dispo auf Antrag", abzug: GESCHAEFT_ABZUG.dispoAufAntrag }] : []),
   ...(a.werte.karteOhneKredit === "schlecht" ? [{ grund: "nur Kreditkarte", abzug: GESCHAEFT_ABZUG.nurKreditkarte }] : []),

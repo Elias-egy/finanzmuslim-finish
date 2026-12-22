@@ -211,7 +211,7 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   f.push({
     frage: "Ist ein Geschäftskonto mit Zinsen haram?",
     antwort:
-      "Zinsen sind Riba, und Riba ist im Islam verboten. Darum stehen in unserem Vergleich zuerst Konten, deren Guthaben nicht verzinst wird. Zahlt ein Anbieter Zinsen auf das Guthaben, steht sein Konto ganz hinten.",
+      "Zinsen sind Riba, und Riba ist im Islam verboten. Darum zählen Zinsen in unserem Vergleich nie als Vorteil: Zahlt ein Anbieter Zinsen auf das Guthaben, verliert sein Konto 1,5 Punkte und kommt nie auf Platz 1.",
   });
   // SEO90 (K6, höchstens 10 Fragen): „Wie kann ich ein KT Bank Geschäftskonto eröffnen?“ fiel weg. Die Antwort (nur persönlich in einer Filiale) steht im Abschnitt
   // „Das KT Bank Geschäftskonto als Islamic-Konto“ und in Schritt 3 von „So eröffnest du dein Geschäftskonto“.

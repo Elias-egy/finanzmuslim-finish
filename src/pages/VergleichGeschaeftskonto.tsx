@@ -58,13 +58,12 @@ const ReihenfolgeSatz = () => (
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
     <p className="text-[14px] leading-snug text-muted-foreground lg:hidden">
-      Zuerst Konten mit zinsfreiem Hauptkonto, dann Konten mit offener Zins-Frage. Dazu zählen Halal-Merkmale und Kosten je zur Hälfte, plus Halal-Extra.
+      Geordnet nach unserer Note: Punkte für Kosten und Leistungen, Abzug bei Zinsen aufs Guthaben, dazu das Halal-Extra.
     </p>
-    <p className="hidden text-[16px] font-bold text-foreground lg:block">Sortiert nach Zins, dann nach Halal-Merkmalen und Kosten</p>
+    <p className="hidden text-[16px] font-bold text-foreground lg:block">Sortiert nach Kosten, Leistungen und Halal-Merkmalen</p>
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
-      Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt. Danach folgen die Konten, bei denen
-      das noch offen ist, ganz hinten, wer Zinsen zahlt. In jeder Gruppe zählen Halal-Merkmale (Zinsen, Dispo, Karte ohne Kredit) und Kosten
-      (Kontoführung, Buchungen, Bargeld, Karte, Unterkonten, Buchhaltung, Einlagensicherung) je zur Hälfte. Dazu kommen 0,5 Punkte Halal-Extra
+      Jeder Tarif bekommt Punkte für Kosten und Leistungen (Kontoführung, Buchungen, Bargeld, Karte, Unterkonten, Buchhaltung, Einlagensicherung).
+      Zahlt der Anbieter Zinsen auf das Guthaben, verliert das Konto 1,5 Punkte, gibt es nur eine Kreditkarte, 0,25. Dazu kommen 0,5 Punkte Halal-Extra
       für ein Halal-Angebot, das es höchstens bei zwei Anbietern gibt, heute die KT Bank mit Islamic Banking.{" "}
       <Link to="/vergleiche/methodik#tabelle-geschaeftskonto" className="font-semibold text-primary hover:underline">
         So bewerten wir
@@ -79,13 +78,13 @@ const FILTER = [...GESCHAEFT_FILTER, { key: "kontofuehrung", label: "Kontoführu
 const KRITERIEN = [
   {
     titel: "Ohne Zinsen nutzbar",
-    text: "Zahlt das Hauptkonto keinen Guthabenzins? Zinsen gibt es höchstens auf einem eigenen Konto, das du selbst eröffnen müsstest. Schreibt der Anbieter dazu nichts Ausdrückliches, steht „Offen“, das ist kein Urteil. Zahlt er Zinsen auf das Guthaben, steht das Konto ganz hinten.",
+    text: "Zahlt das Hauptkonto keinen Guthabenzins? Zinsen gibt es höchstens auf einem eigenen Konto, das du selbst eröffnen müsstest. Schreibt der Anbieter dazu nichts Ausdrückliches, steht „Offen“, das ist kein Urteil. Zahlt er Zinsen auf das Guthaben, verliert das Konto 1,5 Punkte.",
   },
   { titel: "Kein Dispo ab Start", text: "Wird dir nach der Eröffnung kein Dispokredit eingeräumt? Ein Kredit nur auf deinen Antrag zählt als erfüllt." },
   { titel: "Karte ohne Kredit", text: "Gibt es eine Debitkarte ohne Kreditrahmen? Gibt es nur eine Kreditkarte, ist das Merkmal nicht erfüllt." },
   {
     titel: "Kosten",
-    text: "Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, gewichtet wie bei Finanzfluss. Ein Tagesgeld zählt nie.",
+    text: "Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung nach Punkten, Kontoführung und Unterkonten am stärksten. Ein Tagesgeld zählt nie.",
   },
 ];
 
