@@ -20,6 +20,7 @@ import { DEPOT_FINANZ_MAX, GIRO_FINANZ_MAX } from "@/data/finanzMax";
 import { partnerLinks } from "@/data/partnerLinks";
 import { rangfolge } from "@/lib/rangfolge";
 import { festeOrdnung } from "@/lib/landRangfolge";
+import { aktiverLandPartner } from "@/data/land/partnerAktiv";
 
 export const AT_GIRO_VERGLEICH_PFAD = "/at/vergleich/girokonto";
 export const AT_DEPOT_VERGLEICH_PFAD = "/at/vergleich/depot";
@@ -40,7 +41,7 @@ const ordne = (pfad: string, kategorie: "girokonto" | "depot", finanzMax: typeof
   const liste = landVergleich("at", pfad.replace(/^\/at/, ""));
   if (!liste || liste.entwurf || liste.anbieter.length === 0) return { geordnet: [], stand: null, anzahl: 0 };
   const anbieter = liste.anbieter;
-  const rang = rangfolge(anbieter, kategorie, { finanzMax, anteilN: liste.anteilN, land: "at", reife: true });
+  const rang = rangfolge(anbieter, kategorie, { finanzMax, anteilN: liste.anteilN, land: "at", partnerAktiv: aktiverLandPartner("at"), reife: true });
   const fest = festeOrdnung(anbieter, kategorie, rang);
   // LG3e: nur Bewertete, in der Reihenfolge der Seite (Grau ohne Platz bleibt draußen).
   const geordnet = anbieter.filter((a) => fest.platz.has(a.id)).sort((p, q) => fest.platz.get(p.id)! - fest.platz.get(q.id)!);

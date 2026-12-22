@@ -17,6 +17,7 @@ import { landVergleich } from "@/data/land";
 import { finanzMaxFuerLand } from "@/data/land/landTexte";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { findPartnerLink } from "@/data/partnerLinks";
+import { aktiverLandPartner } from "@/data/land/partnerAktiv";
 import { normalerLink } from "@/lib/anbieterZiel";
 import { festeOrdnung } from "@/lib/landRangfolge";
 import { rangfolge, type RangKategorie } from "@/lib/rangfolge";
@@ -102,7 +103,7 @@ export const landKandidaten = (land: Exclude<Land, "de">, wahl: Wahl): Array<{ a
   const liste = landVergleich(land, wahl.pfad);
   if (!liste || liste.entwurf || liste.anbieter.length === 0) return [];
   const finanzMax = wahl.kategorie === "depot" ? finanzMaxFuerLand(DEPOT_FINANZ_MAX, land) : wahl.kategorie === "girokonto" ? finanzMaxFuerLand(GIRO_FINANZ_MAX, land) : undefined;
-  const rang = rangfolge(liste.anbieter, wahl.kategorie, { finanzMax, anteilN: liste.anteilN, ...(land === "at" ? { land: "at" as const } : {}), reife: true });
+  const rang = rangfolge(liste.anbieter, wahl.kategorie, { finanzMax, anteilN: liste.anteilN, land, partnerAktiv: aktiverLandPartner(land), reife: true });
   const fest = festeOrdnung(liste.anbieter, wahl.kategorie, rang);
   const platz = (a: RohAnbieter) => fest.platz.get(a.id) ?? Number.MAX_SAFE_INTEGER;
   const geordnet = [...liste.anbieter].sort((x, y) => platz(x) - platz(y));

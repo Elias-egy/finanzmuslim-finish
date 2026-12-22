@@ -202,7 +202,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "traders-place",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "5 von 6",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
@@ -248,8 +248,8 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
-            "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S. Nicht im Angebot: Franklin Shariah Technology Fund. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Die Suche am 01.12.2026 lädt ihre Ergebnisse per Skript und konnte deshalb nicht neu abgefragt werden. " + AT_ETF_UNIVERSUM
+            "stand": "22.12.2026",
+            "hinweis": "Kaufbar: alle sechs. Traders Place Wertpapiersuche (tradersplace.de/wertpapiersuche, deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026 für iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity und Comgest Growth Europe S. Neu am 22.12.2026, 09:12: Die Wertpapiersuche findet den Franklin Shariah Technology Fund (ISIN LU2458330086), „Franklin Shariah Technology Fund - A (acc) USD, Fonds, USD 18,25“, dazu gettex EUR 16,97; am 16.10.2026 stand er dort noch nicht im Angebot. Die Suche zeigt auch Börsenplätze, ein Kaufauftrag wurde nicht getestet (derselbe Maßstab wie beim Beleg vom 16.10.). Den Ausgabeaufschlag des Franklin belegt Traders Place nicht, er zählt darum in der Note wie bei vollem Aufschlag halb (Elias, 15.09.2026, wie bei flatex): 5,5 von 6 Punkten. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
@@ -278,7 +278,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 5,
+          "halalEtfsFonds": 5.5,
           "halalSukuk": 1,
           "halalEdelmetalle": 8
         },
@@ -4793,7 +4793,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "traders-place",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "5 von 6",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
@@ -4845,8 +4845,8 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
-            "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S. Nicht im Angebot: Franklin Shariah Technology Fund. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Die Suche am 01.12.2026 lädt ihre Ergebnisse per Skript und konnte deshalb nicht neu abgefragt werden. " + AT_ETF_UNIVERSUM
+            "stand": "22.12.2026",
+            "hinweis": "Kaufbar: alle sechs. Traders Place Wertpapiersuche (tradersplace.de/wertpapiersuche, deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026 für iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity und Comgest Growth Europe S. Neu am 22.12.2026, 09:12: Die Wertpapiersuche findet den Franklin Shariah Technology Fund (ISIN LU2458330086), „Franklin Shariah Technology Fund - A (acc) USD, Fonds, USD 18,25“, dazu gettex EUR 16,97; am 16.10.2026 stand er dort noch nicht im Angebot. Die Suche zeigt auch Börsenplätze, ein Kaufauftrag wurde nicht getestet (derselbe Maßstab wie beim Beleg vom 16.10.). Den Ausgabeaufschlag des Franklin belegt Traders Place nicht, er zählt darum in der Note wie bei vollem Aufschlag halb (Elias, 15.09.2026, wie bei flatex): 5,5 von 6 Punkten. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
@@ -4875,7 +4875,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 5,
+          "halalEtfsFonds": 5.5,
           "halalSukuk": 1,
           "halalEdelmetalle": 8
         },
@@ -5764,7 +5764,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "traders-place",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "5 von 6",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
@@ -5810,8 +5810,8 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
-            "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S. Nicht im Angebot: Franklin Shariah Technology Fund. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Die Suche am 01.12.2026 lädt ihre Ergebnisse per Skript und konnte deshalb nicht neu abgefragt werden. " + AT_ETF_UNIVERSUM
+            "stand": "22.12.2026",
+            "hinweis": "Kaufbar: alle sechs. Traders Place Wertpapiersuche (tradersplace.de/wertpapiersuche, deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026 für iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity und Comgest Growth Europe S. Neu am 22.12.2026, 09:12: Die Wertpapiersuche findet den Franklin Shariah Technology Fund (ISIN LU2458330086), „Franklin Shariah Technology Fund - A (acc) USD, Fonds, USD 18,25“, dazu gettex EUR 16,97; am 16.10.2026 stand er dort noch nicht im Angebot. Die Suche zeigt auch Börsenplätze, ein Kaufauftrag wurde nicht getestet (derselbe Maßstab wie beim Beleg vom 16.10.). Den Ausgabeaufschlag des Franklin belegt Traders Place nicht, er zählt darum in der Note wie bei vollem Aufschlag halb (Elias, 15.09.2026, wie bei flatex): 5,5 von 6 Punkten. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
@@ -5840,7 +5840,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 5,
+          "halalEtfsFonds": 5.5,
           "halalSukuk": 1,
           "halalEdelmetalle": 8
         },

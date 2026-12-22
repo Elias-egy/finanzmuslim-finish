@@ -16,6 +16,8 @@ import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
 import { landVergleich } from "@/data/land";
 import { finanzMaxFuerLand } from "@/data/land/landTexte";
+import { aktiverLandPartner } from "@/data/land/partnerAktiv";
+import { anzeigeNote } from "@/lib/anzeigeNote";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
@@ -86,15 +88,20 @@ describe("Unabhängig: gleiche Sortierung mit und ohne Partnerlinks (Regel 20)",
       const l = landVergleich(land, pfad);
       if (!l || l.anbieter.length === 0) continue;
       it(`Länderliste ${land.toUpperCase()} ${pfad}: Reihenfolge, Plätze, Noten und Nummer 1 ohne und mit Partnerlinks gleich`, () => {
-        const opt = { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN };
+        // LG3e (22.12.2026, Regel 25): Länderlisten rechnen mit `land` und lesen bei gleicher angezeigter Note den aktiven Partnerlink. Noten, Halal- und Kosten-Teil sind mit und
+        // ohne Links gleich; die Reihenfolge ist es auch, außer innerhalb einer Gruppe mit gleicher angezeigter Note (nur dort darf der Partnerlink vorziehen).
+        const opt = { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN, land, partnerAktiv: aktiverLandPartner(land) };
         const roh = rangfolge(l.anbieter, kategorie, opt);
         const o1 = festeOrdnung(l.anbieter, kategorie, roh);
+        const notenJeId = (r: Rangliste) => Object.fromEntries(r.gerankt.map((b) => [b.anbieter.id, [b.note, b.halal, b.kosten]]));
+        const anzeigeFolge = (r: Rangliste) => r.gerankt.map((b) => anzeigeNote(b.note));
         for (const variante of [ohneLinks(l.anbieter), alleMitLink(l.anbieter)]) {
           const r = rangfolge(variante, kategorie, opt);
-          expect(bild(r)).toEqual(bild(roh));
+          expect(notenJeId(r)).toEqual(notenJeId(roh));
+          expect(anzeigeFolge(r)).toEqual(anzeigeFolge(roh));
+          expect(r.nichtBewertet.map((n) => n.anbieter.id)).toEqual(roh.nichtBewertet.map((n) => n.anbieter.id));
+          expect(r.abgeraten.map((x) => x.anbieter.id)).toEqual(roh.abgeraten.map((x) => x.anbieter.id));
           const o2 = festeOrdnung(variante, kategorie, r);
-          expect([...o2.platz.entries()]).toEqual([...o1.platz.entries()]);
-          expect(o2.siegerId).toBe(o1.siegerId);
           expect(o2.noteZeigen).toBe(o1.noteZeigen);
         }
       });

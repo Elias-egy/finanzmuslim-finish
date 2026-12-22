@@ -46,6 +46,7 @@ import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } f
 import { BEISPIEL_EINTRAG } from "@/data/land/beispiel";
 import { beschreibungLand, beschreibungLandFragen } from "./BeschreibungLand";
 import { filterFuerLand, finanzMaxFuerLand, LAND_SPRACHE, zeilenFuerLand } from "@/data/land/landTexte";
+import { aktiverLandPartner } from "@/data/land/partnerAktiv";
 import { LAENDER, landPfad } from "@/lib/land";
 import { festeOrdnung } from "@/lib/landRangfolge";
 import { nachHaus } from "@/lib/hausGruppen";
@@ -400,7 +401,7 @@ export const VergleichsSeite = ({
   /* Ist jeder Anbieter ohne rotes Zins-Merkmal gerankt, steht die Liste in der Reihenfolge der
      Rangfolge und jede Spalte trägt ihren Platz. Sonst bleibt es alphabetisch. */
   const rang =
-    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe, ...(eigeneListe && !beispiel && land === "at" ? { land: "at" as const } : {}), reife: Boolean(eigeneListe && !beispiel) }) : null;
+    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe, ...(eigeneListe && !beispiel && (land === "at" || land === "ch") ? { land, partnerAktiv: aktiverLandPartner(land) } : {}), reife: Boolean(eigeneListe && !beispiel) }) : null;
   /* Länderlisten (Österreich, Schweiz): Platz und Nummer 1 kommen aus `festeOrdnung`, das seit 07.12.2026 die Reihenfolge der Formel nimmt
      (Regel 20, kein Wert von Hand, kein Partnerlink), die Note nur, wenn sie in dieser Reihenfolge absteigt. `reihenfolge` in src/data/land/ wird nicht mehr gelesen. */
   const fest = !beispiel && eigeneListe && kategorie ? festeOrdnung(anbieter, kategorie, rang) : null;
