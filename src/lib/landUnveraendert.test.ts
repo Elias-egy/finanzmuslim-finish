@@ -48,20 +48,41 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
     for (const p of ["depot", "etf-sparplan", "girokonto", "edelmetalle", "krypto"]) expect(Object.keys(alt), p).toContain(`at /vergleich/${p}`);
     expect(Object.keys(neu)).toEqual(Object.keys(alt));
   });
-  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch "))) {
-    it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02)`, () => {
+  /* LG3c (Elias 21.12.2026: „Die können alle raus“): Wer in der Schweiz eine wichtige Angabe offen hat, steht nicht in der Liste (`zurueckgestellt.ts`). Die Aufnahme
+     „live“ kennt sie noch; sie fallen hier heraus. Girokonto: Revolut, BCN, Bank Avera, FKB, Bank Linth, Bank CIC und Zak. Depot: Yuh, Swissquote, PostFinance, Migros Bank
+     und die Zürcher Kantonalbank (Kredit ab Start ohne Beleg). */
+  const RAUS_GIRO = ["revolut-standard-ch", "bcn-compte-prive-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bank-linth-privatkonto-ch", "cic-privatkonto-ch", "zak-privatkonto-ch"];
+  const RAUS_DEPOT = ["yuh-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"];
+  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch ") && n !== "ch /vergleich/depot")) {
+    it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02, und ohne die zurückgestellten, LG3c)`, () => {
       /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“): Trading 212 ist auch in der Schweiz aus Depot und Edelmetallen raus. Die übrigen Anbieter behalten
          Note, Halal-Teil und Kosten-Teil, nur die Plätze rücken nach (Reihenfolge gleich, Platz neu gezählt). */
       // VW6-05 (Elias 16.12.2026): neon invest ist aus dem Schweizer Depot raus, belegt ohne Halal-ETF.
-      const raus = (id: string) => id.startsWith("trading-212") || id === "neon-invest-depot-ch";
+      const raus = (id: string) => id.startsWith("trading-212") || id === "neon-invest-depot-ch" || RAUS_GIRO.includes(id);
       const ohne = (a: Aufnahme[string]) => a.gerankt.filter((g) => !raus(g[0]));
       const alter = ohne(alt[name]);
       expect(neu[name].gerankt.map((g) => [g[0], g[2], g[3], g[4]])).toEqual(alter.map((g) => [g[0], g[2], g[3], g[4]]));
-      expect(neu[name].gerankt.map((g) => g[1])).toEqual(alter.length === alt[name].gerankt.length ? alter.map((g) => g[1]) : alter.map((_, i) => i + 1));
+      // Ohne die Herausgenommenen rücken die Plätze nach: Platz alt minus die Zahl der Herausgenommenen davor (geteilte Plätze bleiben geteilt).
+      const nachgezaehlt = alter.map((g) => g[1] - alt[name].gerankt.filter((h) => raus(h[0]) && h[1] < g[1]).length);
+      expect(neu[name].gerankt.map((g) => g[1])).toEqual(alter.length === alt[name].gerankt.length ? alter.map((g) => g[1]) : nachgezaehlt);
       expect(neu[name].nichtBewertet).toEqual(alt[name].nichtBewertet.filter((i) => !raus(i)));
       expect(neu[name].abgeraten).toEqual(alt[name].abgeraten.filter((i) => !raus(i)));
     });
   }
+  it("ch /vergleich/depot: DEGIRO wie live, flatex mit dem belegten Stand (5 von 10 ETFs, Sukuk nicht belegt), Interactive Brokers neu (LG3d, 21.12.2026)", () => {
+    const live = alt["ch /vergleich/depot"].gerankt.find((g) => g[0] === "degiro-depot-ch")!;
+    const g = neu["ch /vergleich/depot"].gerankt;
+    expect(g.find((x) => x[0] === "degiro-depot-ch")!.slice(2)).toEqual(live.slice(2));
+    // Zins-Stufe zuerst (alle drei grün oder gelb abschaltbar), dann die Note absteigend.
+    expect(g.map((x) => [x[0], x[1], x[2], x[3], x[4]])).toEqual([
+      ["degiro-depot-ch", 1, 3.51, 4.32, 2.71],
+      ["flatex-depot-ch", 2, 3.21, 2.5, 3.93],
+      ["interactive-brokers-depot-ch", 3, 2.86, 2.5, 3.22],
+    ]);
+    for (const id of RAUS_DEPOT) expect(g.some((x) => x[0] === id), id).toBe(false);
+    expect(neu["ch /vergleich/depot"].nichtBewertet).toEqual([]);
+    expect(neu["ch /vergleich/depot"].abgeraten).toEqual([]);
+  });
   it("Österreich Depot live (vor SEO117): Smartbroker+ 4,63 auf 1, Traders Place 4,39 auf 2", () => {
     const g = alt["at /vergleich/depot"].gerankt;
     expect(g.slice(0, 2).map((x) => [x[0], x[1], x[2]])).toEqual([

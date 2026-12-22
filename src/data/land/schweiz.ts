@@ -26,13 +26,15 @@ export const SCHWEIZ: LandDaten = {
   "depot": {
     /* VW6 (16.12.2026, Elias: „Schweiz online“): Depot ist öffentlich. */
     entwurf: false,
-    stand: "17.12.2026",
-    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot. DEGIRO: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und der Preisliste, Zins, Kredit und Papiere aus Seiten und einer Mail des Anbieters, gelesen am 30.11. und 02.12.2026. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Wer eine dieser Angaben nicht belegt, steht nicht in der Liste.",
+    stand: "21.12.2026",
+    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen, gelesen am 21.12.2026. flatex: Zins, Kredit und Preise wie im deutschen Vergleich, dasselbe Depot; die Halal-ETFs nach der ISIN-Suche auf flatex.de (fünf von zehn gefunden), das Royal Mint Gold von der flatex.de-Seite Edelmetalle. DEGIRO: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und der Preisliste, Zins, Kredit und Papiere aus Seiten und einer Mail des Anbieters, gelesen am 30.11. und 02.12.2026. Interactive Brokers: Papiere aus der öffentlichen Produktsuche des Anbieters, Zins aus der Zinsseite und dem FAQ, Kontotyp aus dem FAQ, Provisionen aus der Preisseite von Interactive Brokers U.K. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Wer eine dieser Angaben nicht belegt, steht nicht in der Liste.",
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in der Schweiz eröffnen kannst. Die Preise stehen in CHF, wo der Anbieter sie so nennt.", "Für Muslime entscheiden zwei Punkte: Liegt dein Geld ohne Zinsen, und welche Halal-ETFs und welches Gold kannst du dort kaufen?"],
+    /* LG3d (21.12.2026): Die Beschreibung für Suchmaschinen kommt aus der Schweizer Liste, nicht aus dem deutschen Text: richtige Zahl, CHF, keine deutschen Kennzahlen. */
+    seoText: "Halal Depot Vergleich 2026 für die Schweiz: {anzahl} Depots geprüft, mit Halal-ETFs, Sukuk und Gold, Zinsen und Kredit je Anbieter belegt. Alle Kosten in CHF.",
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters."}, {"titel": "Halal-Anlagen für die Schweiz", "text": "Kannst du dort die zehn Halal-ETFs kaufen, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in der Schweiz zugelassen ist."}],
-    reihenfolge: ["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"],
+    reihenfolge: ["trading-212-depot-ch", "degiro-depot-ch", "zkb-depot-ch", "flatex-depot-ch", "interactive-brokers-depot-ch", "yuh-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch"],
     anteilN: {"halalEtfsFonds": 10, "halalSukuk": 1, "halalEdelmetalle": 1},
-    anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "USD Sukuk", "0 von 1": "nicht kaufbar"}, "halalEdelmetalle": {"1 von 1": "Royal Mint Gold", "0 von 1": "nicht kaufbar"}},
+    anzeige: {"halalEtfsFonds": {"10 von 10": "Alle 10 Halal-ETFs"}, "halalSukuk": {"1 von 1": "USD Sukuk", "0 von 1": "nicht belegt"}, "halalEdelmetalle": {"1 von 1": "Royal Mint Gold", "0 von 1": "nicht kaufbar"}},
     anbieter: [
       {
         "id": "flatex-depot-ch",
@@ -42,8 +44,8 @@ export const SCHWEIZ: LandDaten = {
         "haus": "flatex",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "10 von 10",
-          "halalSukuk": "1 von 1",
+          "halalEtfsFonds": "5 von 10",
+          "halalSukuk": "0 von 1",
           "kreditAbStart": "gut",
           "depotgebuehr": "0 CHF",
           "orderkosten": "5,90 CHF an der SIX",
@@ -63,13 +65,13 @@ export const SCHWEIZ: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.flatex.de/produkte-handel/produkte/etfs/ergebnisse/",
-            "stand": "07.10.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Depot: alle zehn Halal-ETFs der Liste kaufbar (flatex.de ETF-Suche). Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle: iShares MSCI World Islamic (IE00B27YCN58), iShares MSCI USA Islamic (IE00B296QM64), iShares MSCI EM Islamic (IE00B27YCP72), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), HSBC MSCI World Islamic (IE000X9FTI22), HSBC MSCI Europe Islamic (IE000AGFZM58), HSBC MSCI Emerging Markets Islamic (IE0009BC6K22) und Saturna Al-Kawthar (IE00BMYMHS24). Comgest und Franklin sind Fonds und zählen hier nicht."
+            "stand": "17.12.2026",
+            "hinweis": "flatex.de, ETF-Suche mit der ISIN (gelesen 17.12.2026), fünf der zehn Halal-ETFs gefunden: IE00B27YCN58 „ISHARES MSCI WORLD ISLAMIC ETF … ETF: Ja … Sparplanfähig: Ja“, IE00B296QM64 „ISHARES MSCI USA ISLAMIC ETF … ETF: Ja … Sparplanfähig: Ja“, IE00B27YCP72 „ISHARES MSCI EMERGING MKTS ISLAMIC ETF … Sparplanfähig: Ja“, IE000UOXRAM8 „INVESCO DOW JONES ISLMC GLB DEV MKTS ETF … Sparplanfähig: Ja“ und IE00BMYMHS24 „SATURNA AL-KAWTHAR GLBL FCS EQ ETF … Sparplanfähig: Ja“. Für die HSBC-Reihe (IE000X9FTI22, IE000I5NV504, IE000AGFZM58, IE0009BC6K22) und den Invesco MSCI ACWI Islamic (IE000LFC57H7) liefert dieselbe Suche keinen Treffer; sie zählen nicht. Die Kontrollsuche nach dem Vanguard FTSE All-World (IE00B3RBWM25) findet ihn. Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle."
           },
           "halalSukuk": {
-            "url": "https://www.flatex.de/",
-            "stand": "07.10.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Depot: iShares USD Sukuk (IE000929U2U9) kaufbar. iShares USD Sukuk (IE000929U2U9): In der Schweiz zugelassen laut BlackRock, Produktseite (ishares.com/ch/individual/en/products/333903, gelesen 30.11.2026): „BlackRock Asset Management Schweiz AG, Bahnhofstrasse 39, CH-8001 Zurich, is the Swiss Representative“, SIX-Notierung SKUK seit 30.04.2024."
+            "url": "https://www.flatex.de/produkte-handel/produkte/etfs/ergebnisse/",
+            "stand": "17.12.2026",
+            "hinweis": "flatex.de, ETF-Suche mit der ISIN (gelesen 17.12.2026): für den iShares USD Sukuk (IE000929U2U9) kein Treffer, ein Kaufbeleg liegt nicht vor, er zählt nicht. iShares USD Sukuk (IE000929U2U9): In der Schweiz zugelassen laut BlackRock, Produktseite (ishares.com/ch/individual/en/products/333903, gelesen 30.11.2026): „BlackRock Asset Management Schweiz AG, Bahnhofstrasse 39, CH-8001 Zurich, is the Swiss Representative“, SIX-Notierung SKUK seit 30.04.2024."
           },
           "kreditAbStart": {
             "url": "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/",
@@ -117,9 +119,9 @@ export const SCHWEIZ: LandDaten = {
             "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 23.11.2026, Preise in CHF"
           },
           "halalEdelmetalle": {
-            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336), dasselbe Depot wie im deutschen Vergleich. Finanzfluss Informer (finanzfluss.de/informer/etf/xs2115336336/, gelesen am 25.11.2026): „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Wer das Papier im Sparplan führt, verkauft es auch einzeln. In der Schweiz zugelassen: HANetf nennt die Schweiz bei den Registrierungen und die SIX-Notierung RMAU SW seit 30.04.2026 (hanetf.com/fund/rmau-physical-gold-etc/, gelesen 30.11.2026)."
+            "url": "https://www.flatex.de/produkte-handel/produkte/edelmetalle/",
+            "stand": "21.12.2026",
+            "hinweis": "Kaufbar: Royal Mint Responsibly Sourced Physical Gold ETC (XS2115336336). flatex.de, Edelmetalle (gelesen 21.12.2026): „The Royal Mint Responsibly Sourced Physical Gold ETC HANetf / The Royal Mint XS2115336336 0,25 % USD The Royal Mint übernimmt die Verwahrung des Goldes hinter diesem ETC.“ Dazu Finanzfluss Informer (finanzfluss.de/informer/etf/xs2115336336/, gelesen am 25.11.2026): „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ In der Schweiz zugelassen: HANetf nennt die Schweiz bei den Registrierungen und die SIX-Notierung RMAU SW seit 30.04.2026 (hanetf.com/fund/rmau-physical-gold-etc/, gelesen 30.11.2026)."
           }
         },
         "finanzPunkte": {
@@ -138,8 +140,8 @@ export const SCHWEIZ: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 10,
-          "halalSukuk": 1,
+          "halalEtfsFonds": 5,
+          "halalSukuk": 0,
           "halalEdelmetalle": 1
         }
       },
@@ -713,8 +715,8 @@ export const SCHWEIZ: LandDaten = {
         "haus": "zkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": null,
-          "halalSukuk": null,
+          "halalEtfsFonds": "10 von 10",
+          "halalSukuk": "1 von 1",
           "kreditAbStart": null,
           "depotgebuehr": "0,30 % im Jahr je Position (Ausland 0,40 %), mindestens 50 CHF je Depot",
           "orderkosten": "0,5 %, mindestens 50 CHF",
@@ -724,7 +726,7 @@ export const SCHWEIZ: LandDaten = {
           "handelsplaetze": "CH, EU, USA, Sonstige",
           "appIos": "4,8 / 5",
           "kundenservice": "Telefon",
-          "halalEdelmetalle": null
+          "halalEdelmetalle": "1 von 1"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -771,6 +773,21 @@ export const SCHWEIZ: LandDaten = {
             "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
             "stand": "30.11.2026",
             "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.zkb.ch/finanzinformationen",
+            "stand": "16.12.2026",
+            "hinweis": "ZKB Finanzinformationen, Titelsuche „Valor, ISIN, Symbol“, je ISIN gesucht (16.12.2026), alle zehn mit „Kaufen Verkaufen“ auf der Seite: IE00B27YCN58 „iShsII-MSCI Wld Islamic U.ETF …“, IE00B296QM64 „iShsII-MSCI USA Islamic U.ETF …“, IE00B27YCP72 „iShsII-MSCI EM Islamic U.ETF …“, IE000X9FTI22 „HSBC ETF-MSCI Wld Isl.ESG ETF …“, IE000LFC57H7 „I.M.II-MSCI ACWI Isl.M-Ser.ETF …“, IE000UOXRAM8 „I.M.II-Inv.DJ Isl.Gl Dev.Mkts …“, IE00BMYMHS24 „HANetf-Sat.Al-Kawth.Gl.Foc.Eq. …“, IE000I5NV504 „HSBC ETFs-MSCI USA Isl.ESG ETF …“, IE000AGFZM58 „HSBC ETFs-MSCI Eur.Isl.ESG …“, IE0009BC6K22 „HSBC ETFs-MSCI Em.Mkts Isl.ESG …“."
+          },
+          "halalSukuk": {
+            "url": "https://www.zkb.ch/finanzinformationen",
+            "stand": "16.12.2026",
+            "hinweis": "ZKB Finanzinformationen (16.12.2026): IE000929U2U9 „iShs II-iShs$Sukuk ETF Reg.Shs USD Dis. oN“, SWX USD 4.8982, mit „Kaufen Verkaufen“ auf der Seite."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.zkb.ch/finanzinformationen",
+            "stand": "16.12.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). ZKB Finanzinformationen (16.12.2026): „HANETF EXCHANGE TRADED COMMODITY SU GOLD SPOT“, Handelsplatz SIX Swiss Exchange, Briefkurs 31.04 CHF, mit „Kaufen Verkaufen“ auf der Seite. In der Schweiz zugelassen: HANetf nennt die Schweiz bei den Registrierungen und die SIX-Notierung RMAU SW seit 30.04.2026 (hanetf.com/fund/rmau-physical-gold-etc/, gelesen 30.11.2026)."
           }
         },
         "finanzPunkte": {
@@ -788,7 +805,11 @@ export const SCHWEIZ: LandDaten = {
           "app": 5,
           "abzug": 0
         },
-        "halalAnlagenPunkte": {}
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 10,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 1
+        }
       },
       {
         "id": "trading-212-depot-ch",
@@ -892,6 +913,105 @@ export const SCHWEIZ: LandDaten = {
           "halalSukuk": 1,
           "halalEdelmetalle": 1
         }
+      },
+      {
+        "id": "interactive-brokers-depot-ch",
+        "name": "Interactive Brokers",
+        "produkt": "Depot",
+        "domain": "interactivebrokers.com",
+        "haus": "interactive-brokers",
+        "werte": {
+          "zinsfreiAbStart": "teils",
+          "halalEtfsFonds": "10 von 10",
+          "halalSukuk": "1 von 1",
+          "kreditAbStart": "gut",
+          "depotgebuehr": "0 CHF",
+          "orderkosten": "0,05 %, mindestens 1,50 CHF (Tiered) oder 5 CHF (Fixed) an der SIX",
+          "etfSparplanKosten": null,
+          "sparrate": null,
+          "intervalle": "Tag, Woche, Monat",
+          "handelsplaetze": "CH, EU, USA, Sonstige",
+          "appIos": "4,4 / 5",
+          "kundenservice": "Telefon, Chat, E-Mail",
+          "halalEdelmetalle": "1 von 1"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.interactivebrokers.com/support/faq/content/disable-interest-earnings-cash-balances-688472378",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers FAQ „How can I disable interest earnings on cash balances in my Interactive Brokers account?“ (gelesen 21.12.2026): „A client can request to disable interest earnings on positive settled cash balances in their Interactive Brokers account.“ Ablauf: Ticket im Secure Message Center des Client Portal, „You will no longer receive credit interest on positive settled cash balances in your account.“ Zinsseite von Interactive Brokers U.K. Limited, bei der Kunden mit Wohnsitz Schweiz ihr Konto eröffnen (interactivebrokers.co.uk/en/accounts/fees/pricing-interest-rates.php, gelesen 21.12.2026): „Clients may earn interest on positive settled cash balances“, CHF „0 ≤ 100,000 0%“, darüber „-0.420% (BM - 0.25%)“, USD „0 ≤ 10,000 0%“, darüber „3.640% (BM - 0.5%)“. Der Zins läuft also nicht von allein auf CHF unter 100.000, auf USD und EUR über 10.000 schon; er lässt sich per Ticket abschalten (gelb)."
+          },
+          "kreditAbStart": {
+            "url": "https://www.interactivebrokers.com/support/faq/content/difference-between-cash-margin-34498610",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers FAQ „What is the difference between a Cash account and a Margin account?“ (gelesen 21.12.2026): „Unlike a margin account, a cash account cannot borrow money from Interactive Brokers to purchase assets.“ FAQ „How can I open a cash account?“: „In order to open a cash account, you must choose Cash Account as your Account Type during the application process.“ Der Kontotyp wird bei der Eröffnung gewählt, ein Kredit entsteht mit dem Cash-Konto nicht."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.interactivebrokers.com/en/trading/products-exchanges.php",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers, öffentliche Produktsuche „Products, Exchanges and Contracts Search“ (interactivebrokers.com, Suche mit der ISIN, gelesen 21.12.2026), alle zehn Halal-ETFs mit Kursseite („Quote Details“, Börse LSEETF) gefunden: IE00B27YCN58 ISWD „ISHARES MSCI WORLD ISLAMIC LSEETF“, IE00B296QM64 ISUS „ISHARES MSCI USA ISLAMIC LSEETF“, IE00B27YCP72 ISDE „ISHARES MSCI EM ISLAMIC LSEETF“, IE000X9FTI22 HIWS „HSBC MSCI WD ISLAMIC SCD ETF LSEETF“, IE000LFC57H7 MWIM „INVSCO ACWI ISLMC M SERS ETF LSEETF“, IE000UOXRAM8 IGDA „INVESCO DJ ISLAMIC GBL DEV LSEETF“, IE00BMYMHS24 AMAL „SATURNA AL-KAWTHAR GLB FOCUS LSEETF“, IE000I5NV504 HIUA „HSBC MSCI US ISLAMIC SCD ETF LSEETF“, IE000AGFZM58 HIEU „HSBC MSCI EU ISLAMIC SCD ETF LSEETF“, IE0009BC6K22 HIEM „HSBC MSCI EM ISLAMIC SCD ETF LSEETF“. Für IE00B27YCP72, IE000LFC57H7, IE000UOXRAM8, IE00BMYMHS24, IE000I5NV504, IE000AGFZM58 und IE0009BC6K22 listet die Suche zusätzlich die SIX (EBS). Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle."
+          },
+          "halalSukuk": {
+            "url": "https://www.interactivebrokers.com/en/trading/products-exchanges.php",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers, öffentliche Produktsuche (Suche mit der ISIN, gelesen 21.12.2026): IE000929U2U9 SKUK „ISHARES USD SUKUK UCITS ETF“ mit Kursseite („Quote Details“), Börsen laut Suche unter anderem EBS (SIX) und AEB. iShares USD Sukuk (IE000929U2U9): In der Schweiz zugelassen laut BlackRock, Produktseite (ishares.com/ch/individual/en/products/333903, gelesen 30.11.2026): „BlackRock Asset Management Schweiz AG, Bahnhofstrasse 39, CH-8001 Zurich, is the Swiss Representative“, SIX-Notierung SKUK seit 30.04.2024."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.interactivebrokers.com/en/trading/products-exchanges.php",
+            "stand": "21.12.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Interactive Brokers, öffentliche Produktsuche (Suche mit der ISIN, gelesen 21.12.2026): RMAU „TRM RSPNBY SRCD PHY GOLD ETC LSEETF“ mit Kursseite („Quote Details“), dazu RM8U an Tradegate, Frankfurt, Xetra und gettex sowie RMAU an der SIX (EBS). In der Schweiz zugelassen: HANetf nennt die Schweiz bei den Registrierungen und die SIX-Notierung RMAU SW seit 30.04.2026 (hanetf.com/fund/rmau-physical-gold-etc/, gelesen 30.11.2026)."
+          },
+          "depotgebuehr": {
+            "url": "https://www.interactivebrokers.com/en/trading/products-exchanges.php",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers (interactivebrokers.com, Fußzeile der Produktsuche, gelesen 21.12.2026): „IBKR charges no custody fees. Custody fees may be charged by third parties.“"
+          },
+          "orderkosten": {
+            "url": "https://www.interactivebrokers.co.uk/en/pricing/commissions-stocks.php",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers U.K. Limited, Provisionen Aktien und ETFs, Schweiz, CHF (gelesen 21.12.2026): Tiered „0.05% of Trade Value“, „Minimum per order (shares) CHF 1.50“, „Maximum per order (shares) CHF 49.00“; Fixed über IB SmartRouting „0.05% of Trade Value“, „CHF 5.00“. Dazu Gebühren der Börse und Dritter. Für 1.000 CHF an der SIX: 5 CHF (Fixed), 1,50 CHF (Tiered) plus Fremdgebühren."
+          },
+          "intervalle": {
+            "url": "https://www.interactivebrokers.co.uk/en/trading/recurring-investments.php",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers U.K. Limited, Recurring Investments (gelesen 21.12.2026): „Select from available US, Canadian and European shares, choose a start date and then select the schedule (daily, weekly or monthly) that you will use to invest.“ Eine Mindestrate und die Kosten je Sparplan-Order nennt die Seite nicht."
+          },
+          "handelsplaetze": {
+            "url": "https://www.interactivebrokers.com/webrest/exchanges/",
+            "stand": "16.12.2026",
+            "hinweis": "Interactive Brokers, öffentliche Börsenliste der Produktsuche (gelesen 16.12.2026): „EBS Elektronische Boerse Schweiz“ (Land Switzerland), „LSE London Stock Exchange“, „IBIS Integriertes Boersenhandels- und Informations-System“ (Xetra), dazu NYSE und NASDAQ. Konten für Kunden mit Wohnsitz Schweiz führt Interactive Brokers (U.K.) Limited (interactivebrokers.com/support/faq/content/transfer-account-ib-switzerland-61914746, gelesen 16.12.2026)."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/ibkr-mobile/id454558592",
+            "stand": "21.12.2026",
+            "hinweis": "App Store Schweiz, App „IBKR Mobile“ (Interactive Brokers LLC), Bewertung 4,43 von 5 aus 911 Bewertungen, abgerufen am 21.12.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          },
+          "kundenservice": {
+            "url": "https://www.interactivebrokers.co.uk/en/support/customer-service.php",
+            "stand": "21.12.2026",
+            "hinweis": "Interactive Brokers U.K. Limited, Customer Service (gelesen 21.12.2026): Die Seite führt die Wege „Phone“, „Chat“, „Email“ und „Upload/Post“. Der Chat steht laut Interactive Brokers (interactivebrokers.ie/en/support/customer-service.php, gelesen 08.12.2026) Bestandskunden offen: „IBKR offers online chat services to current clients.“"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 0,
+          "etfSparplanPauschal": 0,
+          "orderProzent": 1.5,
+          "orderPauschal": 4,
+          "mindestsparrate": 0,
+          "maximalsparrate": 0,
+          "intervalle": 1.0,
+          "handelsplaetze": 2,
+          "kapest": 0,
+          "kundenservice": 5,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 10,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 1
+        }
       }
     ],
   },
@@ -901,6 +1021,8 @@ export const SCHWEIZ: LandDaten = {
     stand: "17.12.2026",
     quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Bank Linth, Bank CIC und Zak (rot, Zins läuft automatisch): Antwort der Bank vom 26.11.2026, Kontosortiment und Zinsseite der Banken, gelesen am 23.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, kann dein Konto nicht ins Minus gehen (kein Überzug möglich), und kommt die Karte ohne Kreditrahmen?"],
+    /* LG3d (21.12.2026): Beschreibung aus der Schweizer Liste: richtige Zahl, „Überzug“ statt „Dispo“ (neon, Mail 04.12.2026), CHF statt Euro. */
+    seoText: "Halal Girokonto Vergleich 2026 für die Schweiz: {anzahl} Privatkonten geprüft, Zinsen, Überzug und Karte je Konto belegt. Dein Konto für den Alltag, Kosten in CHF.",
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten? Schreibt der Anbieter dazu nichts Ausdrückliches, steht „Offen“, das ist kein Urteil. Geht das nicht, steht das Konto ganz hinten."}, {"titel": "Kein Überzug möglich", "text": "Kann dein Konto nicht ins Minus gehen? Grün steht nur, wenn die Bank das belegt. Gelb heißt: Es wird kein Überzug eingeräumt, ein ungeplantes Minus ist aber möglich. Rot: Ein Überzug wird bei der Eröffnung eingeräumt."}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
     reihenfolge: ["yuh-konto-ch", "neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "sgkb-privatkonto-ch", "postfinance-privatkonto-ch", "clientis-sparcassa-1816-privatkonto-ch", "bank-wir-privatkonto-top-ch", "zugerkb-privatkonto-fix-ch", "akb-privatkonto-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "blkb-privatkonto-ch", "okb-privatkonto-basis-ch", "ukb-kontopaket-klassik-ch", "raiffeisen-privatkonto-ch", "bank-cler-privatkonto-ch", "bcj-compte-revenu-ch", "bekb-privatkonto-ch", "baloise-bank-soba-easy-ch", "bcv-privatkonto-ch", "sparkasse-schwyz-privatkonto-ch", "tkb-privatkonto-ch", "hbl-privatkonto-ch", "nkb-zahlen-click-ch", "lukb-privatkonto-ch", "glkb-servicekonto-privat-easy-ch", "szkb-privatkonto-ch", "ca-next-bank-extra-ch", "abs-privatkonto-ch", "revolut-standard-ch", "bps-suisse-privatkonto-ch", "bank-avera-privatkonto-ch", "fkb-privatkonto-ch", "bcge-privatkonto-ch", "bank-eki-privatkonto-ch", "bcvs-privatkonto-ch", "valiant-privatkonto-ch", "bancastato-prima-ch", "bcn-compte-prive-ch", "zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"],
     anbieter: [
