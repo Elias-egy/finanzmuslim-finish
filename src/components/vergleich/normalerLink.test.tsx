@@ -17,16 +17,15 @@ describe("Normaler Link zum Anbieter ohne Partnerlink", () => {
     expect(websiteAdresse("https://bitvavo.com")).toBe("https://bitvavo.com");
     expect(websiteAdresse("")).toBeNull();
     expect(websiteAdresse(undefined)).toBeNull();
-    // LG3d (Elias 22.12.2026: „alles wo wir keinen Partnerlink haben, auch nicht dahinführen“): kein normaler Link mehr.
-    expect(normalerLink({ name: "Bitvavo", domain: "bitvavo.com" })).toBeNull();
+    expect(normalerLink({ name: "Bitvavo", domain: "bitvavo.com" })).toEqual({ href: "https://bitvavo.com", name: "Bitvavo" });
     expect(normalerLink({ name: "Finst", domain: "finst.com", link: "/out/finst" })).toBeNull();
     expect(normalerLink({ name: "Ohne Domain" })).toBeNull();
   });
 
-  it("führt seit LG3d (22.12.2026) auch auf Platz 1 und 2 nicht mehr zum Anbieter ohne Partnerlink", () => {
+  it("gilt in den Spalten nur auf Platz 1 und 2, nie bei „abgeraten“", () => {
     const s = { anbieter: "Trading 212", domain: "trading212.com" };
-    expect(normalerLinkVorn({ ...s, platz: 1 })).toBeNull();
-    expect(normalerLinkVorn({ ...s, platz: 2 })).toBeNull();
+    expect(normalerLinkVorn({ ...s, platz: 1 })?.href).toBe("https://trading212.com");
+    expect(normalerLinkVorn({ ...s, platz: 2 })?.href).toBe("https://trading212.com");
     expect(normalerLinkVorn({ ...s, platz: 3 })).toBeNull();
     expect(normalerLinkVorn({ ...s })).toBeNull();
     expect(normalerLinkVorn({ ...s, platz: 1, abgeraten: true })).toBeNull();
