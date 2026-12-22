@@ -37,13 +37,13 @@ describe("Freebies Österreich (VG26/VG27)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("Broker: die echte Top 3 des Österreich-Depot-Vergleichs, auch ohne Partnerlink", () => {
-    expect(AT_BROKER.map((k) => k.id)).toEqual(["smartbroker-plus-depot-at", "trade-republic-depot-at", "flatex-depot-at"]);
+    expect(AT_BROKER.map((k) => k.id)).toEqual(["smartbroker-plus-depot-at", "traders-place-depot-at", "flatex-depot-at"]);
   });
 
   it("Broker: Knopf zum Anbieter nur mit Partnerweg, sonst in den Vergleich; kein Selbsttest, kein Kreditrahmen", () => {
     const { container } = zeige("/at/vorlagen/broker-vergleich", <BrokerVergleichAt />);
     const hrefs = [...container.querySelectorAll("[data-broker-karte] a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(["/at/vergleich/depot", "/at/vergleich/depot", "/out/flatex-at?src=atbv3"]);
+    expect(hrefs).toEqual(["/at/vergleich/depot", "/out/traders-place-at?src=atbv2", "/out/flatex-at?src=atbv3"]);
     expect(container.textContent).toContain("Smartbroker+ im Vergleich ansehen");
     expect(container.textContent).not.toMatch(/Kreditrahmen|Match|Selbsttest/);
     expect(container.querySelector("[data-broker-regeln]")!.textContent).toContain("Einen Wertpapierkredit beantragst du nicht.");

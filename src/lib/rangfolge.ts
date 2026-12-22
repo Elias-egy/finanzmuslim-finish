@@ -5,7 +5,7 @@ import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FIN
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
-import { belegIdFuerOesterreich, depotRechenweg, zusatzZeilen, type LandOptionen } from "@/lib/depotMethodik";
+import { belegIdFuerOesterreich, depotRechenweg, LAENDER_HALAL_GEWICHT, LAENDER_METHODIK, zusatzZeilen, type LandOptionen } from "@/lib/depotMethodik";
 import { ANBIETER_BELEGE } from "@/data/anbieterBelege";
 import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
 
@@ -139,6 +139,13 @@ import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
  *    Aufgehoben für Österreich (Elias, 08.12.2026, SEO117-02: „Smart Broker muss auf 1 anhand der 4 Kriterien, Flatex auf 2, Trader Space auf 3. Das muss auch geändert
  *    werden“, dazu Trading 212 raus): Mit `opt.land = "at"` rechnen Depot und ETF-Sparplan nach Regel 22 und Edelmetalle nach Regel 24, mit den Papieren des Landes (6, 1, 8)
  *    und den Anbieter-Belegen des deutschen Depots derselben Bank. Die Schweiz bleibt wie live; `src/lib/landUnveraendert.test.ts` hält sie gegen origin/main.
+ * 25. Länderlisten, Methodik und Gleichstand (Elias, 22.12.2026, Sitzung LG3e; Vault raw/2026-12-22-elias-lg3e-02-methodik-nach-elias-prioritaeten-nicht-staendig-wechseln.md und
+ *    raw/2026-12-22-elias-lg3e-01-easybank-gleichstand-vorn-trade-republic-zu-weit-vorn.md, Rechnung in data/vergleiche-ausbau/lg3e/methodik-depot-at.md): Wer `opt.land` ("at" oder "ch")
+ *    setzt, rechnet Depot, ETF-Sparplan und Gold (Edelmetall) mit der Methodik der Länderlisten (`LAENDER_METHODIK` in `src/lib/depotMethodik.ts`): Halal-Teil 60 %, Kosten 40 %, ein
+ *    Halal-ETF zählt 1,5 (Sukuk und Gold-ETC je 1), feste Orderkosten bis 6 € 3 von 6 Punkten, die Steuerabführung halbes Gewicht. Ohne Beleg 0 Punkte, ein Partnerlink ist nie ein
+ *    Kriterium. Deutschland (ohne `opt.land`) rechnet unverändert nach Regel 22 und 24. Gleichstand in Länderlisten: Bei gleicher angezeigter Note (`anzeigeNote`) steht der Anbieter
+ *    mit aktivem Partnerlink vorn (`opt.partnerAktiv`), vor der genauen Note. Das ändert nur die Reihenfolge, nie eine Note, und ändert Regel 20 nur beim Gleichstand; Regel 6 (Platz 1 nur
+ *    ohne Einschränkung) bleibt. Die Schweiz hat damit keinen eigenen alten Kern mehr (Regel 23 gilt nur noch für Listen ohne `opt.land`, das sind die Tests des alten Kerns).
  * 24. Edelmetall (Elias, 08.12.2026, SEO117-05, „Irgendwelche Kriterien ziehst du da nicht ein“): Der Kosten-Teil zählt zu den Kosten eines Kaufs dieselben Zusatzkriterien wie
  *    der Depot-Vergleich, Handelsplätze, Kundenservice-Wege und Sitz, nur mit Anbieter-Beleg, sonst 0 Punkte (`edelmetallKosten`). Die App-Bewertung zählt nicht.
  */
@@ -200,9 +207,14 @@ export type RangOptionen = {
   alterKern?: boolean;
   /**
    * Österreich (Elias, 08.12.2026, SEO117-02: Österreich rechnet nach der Methodik Dezember wie Deutschland): Depot und ETF-Sparplan nach Regel 22, Edelmetalle nach Regel 24.
-   * Die Schweiz setzt das nicht und rechnet weiter wie live (Regel 23).
+   * Seit LG3e (22.12.2026, Regel 25) gilt `land` auch für die Schweiz ("ch") und rechnet dort ebenso, mit der Methodik der Länderlisten.
    */
-  land?: "at";
+  land?: "at" | "ch";
+  /**
+   * Regel 25 (Länderlisten, nur mit `land`): Hat der Anbieter einen aktiven Partnerlink im Land? Nur der Gleichstand bei gleicher angezeigter Note liest das, nie eine Note.
+   * Die Funktion liefert `aktiverLandPartner` aus `src/data/land/partnerAktiv.ts`; dieses Modul bleibt frei von Linkdaten (Regel 20, `rangfolge.test.ts`: Reinheit).
+   */
+  partnerAktiv?: (a: RohAnbieter) => boolean;
   /**
    * LG3e (Elias 22.12.2026): Bewertungsreife der Länderlisten, `src/lib/bewertungsreife.ts`. Fehlt ein großer Punkt oder ist zu viel offen, steht der Anbieter
    * unter `nichtBewertet` mit „Noch keine endgültige Bewertung“ statt mit einer Note; offene Kleinigkeiten fallen aus Punkten und Höchstwert.
@@ -497,13 +509,23 @@ export const edelmetallKosten = (a: RohAnbieter, finanzMax: Record<string, numbe
   const kp = kostenPunkteDepot(a) ?? {};
   let punkte = 0;
   let max = 0;
+  const schluessel = land?.belegId ?? a.id;
+  const zeigt = DEPOT_ZUSATZ[schluessel];
+  // Regel 25 (Länderlisten): Die Steuerabführung zählt halb, feste Orderkosten bis 6 € mindestens 3 von 6 Punkten (Order der Bank in `DEPOT_ZUSATZ`, kleine Orders zuerst wie im Depot).
+  const orderEuro = typeof zeigt?.orderKlein === "number" ? zeigt.orderKlein : typeof zeigt?.order === "number" ? zeigt.order : null;
   for (const [k, m] of Object.entries(nurKosten(finanzMax))) {
-    punkte += kp[k] ?? 0;
+    if (land?.laender && k === "kapest") {
+      const f = LAENDER_METHODIK.kapestGewicht / m;
+      punkte += (kp[k] ?? 0) * f;
+      max += m * f;
+      continue;
+    }
+    const bis6 = land?.laender && k === "orderPauschal" && orderEuro !== null && orderEuro <= 6 + 1e-9 ? LAENDER_METHODIK.orderBis6 : 0;
+    punkte += Math.max(kp[k] ?? 0, bis6);
     max += m;
   }
   const abzug = Math.min(0, a.finanzPunkte.abzug ?? 0);
-  const schluessel = land?.belegId ?? a.id;
-  const zusatz = zusatzZeilen(ANBIETER_BELEGE[schluessel], DEPOT_ZUSATZ[schluessel], land?.at);
+  const zusatz = zusatzZeilen(ANBIETER_BELEGE[schluessel], zeigt, land?.at);
   const gesamt = max + zusatz.max;
   const teil = gesamt === 0 ? 0 : 5 * Math.min(1, Math.max(0, (punkte + abzug + zusatz.punkte) / gesamt));
   return { kosten: { punkte, max }, abzug, zusatz, teil };
@@ -533,11 +555,12 @@ export const halalPunkte = (
   a: RohAnbieter,
   zeilen: Record<string, number> = ANTEIL_N,
   mitRoyalMint = zeilen === ANTEIL_N || zeilen === NUR_METALLE,
+  gewicht: Readonly<Record<string, number>> = HALAL_GEWICHT,
 ): { punkte: number; max: number } => {
   const rm = mitRoyalMint && "halalEdelmetalle" in zeilen;
-  const max = Object.entries(zeilen).reduce((s, [key, n]) => s + n * (HALAL_GEWICHT[key] ?? 1), 0) + (rm ? GEWICHT_ROYAL_MINT : 0);
+  const max = Object.entries(zeilen).reduce((s, [key, n]) => s + n * (gewicht[key] ?? 1), 0) + (rm ? GEWICHT_ROYAL_MINT : 0);
   const punkte =
-    Object.entries(zeilen).reduce((s, [key, n]) => s + anlagenPunkte(a, key, n) * (HALAL_GEWICHT[key] ?? 1), 0) +
+    Object.entries(zeilen).reduce((s, [key, n]) => s + anlagenPunkte(a, key, n) * (gewicht[key] ?? 1), 0) +
     (rm && royalMintBelegt(a) ? GEWICHT_ROYAL_MINT : 0);
   return { punkte, max };
 };
@@ -552,9 +575,10 @@ export const depotHalal = (
   zeilen: Record<string, number> = ANTEIL_N,
   offenZaehlt = false,
   mitRoyalMint = zeilen === ANTEIL_N || zeilen === NUR_METALLE,
+  gewicht: Readonly<Record<string, number>> = HALAL_GEWICHT,
 ): { halal: number; halalVorKredit: number; kredit: boolean } => {
   const tuer = a.werte[TOR];
-  const { punkte, max } = halalPunkte(a, zeilen, mitRoyalMint);
+  const { punkte, max } = halalPunkte(a, zeilen, mitRoyalMint, gewicht);
   const anteil = max > 0 ? punkte / max : 0;
   // Regel 10: Im Depot-Vergleich rechnet ein Depot, zu dessen Zins der Anbieter nichts belegt (offen), wie ein zinsfreies; die Stufe stellt es
   // hinter die belegten. Ein belegt verzinstes ("schlecht") rechnet mit 0.
@@ -619,16 +643,18 @@ const edelmetallUrteil = (
   const metalle = anteilN === ANTEIL_N ? NUR_METALLE : { halalEdelmetalle: anteilN.halalEdelmetalle ?? 0 };
   const u = depotUrteil(a, finanzMax, "edelmetall", metalle, false, liveKern);
   if (u.art !== "bewertet") return u;
-  const alle = depotHalal(a, anteilN);
+  const alle = depotHalal(a, anteilN, false, undefined, land?.laender ? LAENDER_HALAL_GEWICHT : HALAL_GEWICHT);
   const halal = (u.halal + alle.halal) / 2;
   // Regel 24: Der Kosten-Teil im Edelmetall-Vergleich Deutschland (und Österreich) zählt auch Handelsplätze, Kundenservice-Wege und Sitz mit Anbieter-Beleg wie im Depot.
   const kosten = liveKern ? (u.kosten ?? 0) : (edelmetallKosten(a, finanzMax, land)?.teil ?? 0);
+  // Regel 25: In den Länderlisten zählt der Halal-Teil 60 %, die Kosten 40 %.
+  const halalAnteil = land?.laender ? LAENDER_METHODIK.halalAnteil : 0.5;
   return {
     ...u,
     halal,
     kosten,
     halalVorKredit: ((u.halalVorKredit ?? u.halal) + alle.halalVorKredit) / 2,
-    note: halbe(halal, kosten),
+    note: halalAnteil * halal + (1 - halalAnteil) * kosten,
   };
 };
 
@@ -791,11 +817,16 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
 
   // Regel 22: Depot-Vergleich Deutschland und ETF-Sparplan (ohne eigene Zahl der Anlagen) rechnen nach der Methodik Dezember 2026.
   // Österreich (`opt.land`, Regel 23 aufgehoben) rechnet ebenso, mit den eigenen Papieren des Landes.
-  const nachGenauerNote = kategorie === "depot" && (!opt.anteilN || opt.land === "at") && !opt.alterKern;
-  // Regel 23: Die Schweiz führt ihre eigene Zahl der Anlagen (`opt.anteilN`) und rechnet weiter wie live, ohne Regel 21 und 22.
-  const liveKern = Boolean(opt.anteilN) && opt.land !== "at" && !opt.alterKern;
+  // Regel 25 (LG3e, 22.12.2026): Die Schweiz rechnet seit dem wie Österreich mit der Methodik der Länderlisten (`opt.land` "ch").
+  const nachGenauerNote = kategorie === "depot" && (!opt.anteilN || opt.land !== undefined) && !opt.alterKern;
+  // Regel 23: Eine Liste mit eigener Zahl der Anlagen (`opt.anteilN`) ohne `opt.land` rechnet den alten Kern, ohne Regel 21 und 22 (nur noch in Tests des Kerns).
+  const liveKern = Boolean(opt.anteilN) && opt.land === undefined && !opt.alterKern;
+  const laender = opt.land !== undefined;
   for (const anbieter of liste) {
-    const land: LandOptionen | undefined = opt.land === "at" ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id), at: true } : undefined;
+    // Die Schweiz führt keine Steuerabführung (`finanzMaxFuerLand` nimmt `kapest` heraus): Die Zeile fehlt dann auch in der Methodik der Länderlisten.
+    const land: LandOptionen | undefined = opt.land
+      ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id), at: opt.land === "at", laender: true, ohneKapest: !("kapest" in finanzMax) }
+      : undefined;
     const reife = opt.reife ? bewertungsreife(anbieter, kategorie, finanzMax, Object.keys(anteilN)) : null;
     if (reife?.grau) {
       nichtBewertet.push({ anbieter, grund: NOCH_KEINE_BEWERTUNG, fehlt: reife.fehlt });
@@ -830,10 +861,17 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   }
 
   // Regel 22: Depot Deutschland und ETF-Sparplan ordnen nach Stufe, dann nach der genauen, ungekappten Note. Sonst nichts entscheidet, auch kein Partnerlink.
+  // Regel 25: In Länderlisten steht bei gleicher angezeigter Note der Anbieter mit aktivem Partnerlink vorn, nach der angezeigten und vor der genauen Note. Nur die Reihenfolge, nie die Note.
+  const partner = (a: RohAnbieter) => Number(opt.partnerAktiv?.(a) ?? false);
+  const laenderGleichstand = (p: Omit<Bewertet, "platz">, q: Omit<Bewertet, "platz">) =>
+    laender ? anzeigeNote(q.note) - anzeigeNote(p.note) || partner(q.anbieter) - partner(p.anbieter) : 0;
   const gleichauf = (p: Omit<Bewertet, "platz">, q: Omit<Bewertet, "platz">) =>
     nachGenauerNote
-      ? stufe(kategorie, p.anbieter) - stufe(kategorie, q.anbieter) || (Math.abs(q.noteExakt - p.noteExakt) < 1e-9 ? 0 : q.noteExakt - p.noteExakt)
+      ? stufe(kategorie, p.anbieter) - stufe(kategorie, q.anbieter) ||
+        laenderGleichstand(p, q) ||
+        (Math.abs(q.noteExakt - p.noteExakt) < 1e-9 ? 0 : q.noteExakt - p.noteExakt)
       : vorrang(kategorie, p, q) ||
+    laenderGleichstand(p, q) ||
     depotGleichstand(kategorie, p, q) ||
     q.note - p.note || (q.kosten ?? 0) - (p.kosten ?? 0) || q.halal - p.halal ||
     // Regel 21: In Depot, ETF-Sparplan und Edelmetall entscheiden App-Bewertung und Service-Wege nie, auch nicht bei Gleichstand.

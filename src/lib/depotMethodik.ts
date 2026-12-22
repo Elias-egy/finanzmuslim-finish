@@ -67,6 +67,27 @@ export const ORDER_STUFEN: ReadonlyArray<readonly [number, number]> = [
 export const ORDER_UEBER = 1;
 export const ORDER_MAX = 6;
 
+/**
+ * Methodik der Länderlisten (Österreich und Schweiz, Depot, ETF-Sparplan und Gold), Elias 22.12.2026, Sitzung LG3e (Vault
+ * raw/2026-12-22-elias-lg3e-02-methodik-nach-elias-prioritaeten-nicht-staendig-wechseln.md: „du passt die Methodik so an, dass dementsprechend auch die Reihenfolge so ist …
+ * nicht dass irgendwelche Kleinigkeiten wie Steuer abführen zu viele Punkte zählen“, „bis 6 € natürlich abziehen, aber nicht so extrem“, Anlagen vor Kosten); Zerlegung und
+ * Rechnung in data/vergleiche-ausbau/lg3e/methodik-depot-at.md im Vault. Gilt nur, wenn `LandOptionen.laender` gesetzt ist. Deutschland rechnet unverändert mit den
+ * Konstanten oben und kennt keinen dieser Werte. Die Methodik wird einmal festgelegt und ändert sich nur, wenn Elias es sagt, nicht bei einzelnen Belegen.
+ */
+export const LAENDER_METHODIK = {
+  /** Anteil des Halal-Teils an der Note (Kosten: der Rest). Deutschland 0,5. */
+  halalAnteil: 0.6,
+  /** Gewicht eines Halal-ETFs oder Fonds im Halal-Teil (Sukuk und Gold-ETC je 1). Deutschland 1 im Depot, 2 im Gold. */
+  etfGewicht: 1.5,
+  /** Punkte (von 6) für feste Orderkosten bis 6 €. Deutschland 1. */
+  orderBis6: 3,
+  /** Gewicht der Steuerabführung in den Kosten: halb so viel wie in Deutschland (9). */
+  kapestGewicht: 4.5,
+} as const;
+
+/** Halal-Gewichte je Papier in den Länderlisten (Elias 22.12.2026): ETF und Fonds 1,5, Sukuk und Gold- oder Silber-ETC je 1. */
+export const LAENDER_HALAL_GEWICHT: Readonly<Record<string, number>> = { halalEtfsFonds: LAENDER_METHODIK.etfGewicht, halalSukuk: 1, halalEdelmetalle: 1 };
+
 /** Abzug für versteckte Gebühren zählt voll (100 %), skaliert auf die Summe der Gewichte gegenüber 44 Punkten. */
 export const ABZUG_PROZENT = 100;
 export const ABZUG_BASIS = 44;
@@ -74,8 +95,8 @@ export const ABZUG_BASIS = 44;
 /** Die Punkte der Sparplan-Stufen bei einer Mindestgebühr, wie in `bauen.py` (`depot_punkte`). */
 const stufeSparplan = (euro: number) => (euro === 0 ? 4 : euro <= 1 ? 8 / 3 : euro <= 2 ? 4 / 3 : 0);
 
-export const ordernStufe = (euro: number): number => {
-  for (const [bis, punkte] of ORDER_STUFEN) if (euro <= bis + 1e-9) return punkte;
+export const ordernStufe = (euro: number, laender = false): number => {
+  for (const [bis, punkte] of ORDER_STUFEN) if (euro <= bis + 1e-9) return laender && bis === 6 ? LAENDER_METHODIK.orderBis6 : punkte;
   return ORDER_UEBER;
 };
 
@@ -142,14 +163,14 @@ const wertText = (w: RohWert | undefined, leer = "nicht belegt"): string =>
   w === true ? "ja" : w === false ? "nein" : typeof w === "string" && w.trim() ? w : leer;
 
 /** Punkte der sechs Kostenmerkmale nach der festen Orderstufe, kleinen Orders und Mindestgebühr (alles in der Skala von Finanzfluss, 0 bis Höchstpunkte). */
-const kostenPunkte = (a: RohAnbieter, z: { order: number | null; orderKlein: number | null } | undefined) => {
+const kostenPunkte = (a: RohAnbieter, z: { order: number | null; orderKlein: number | null } | undefined, laender = false) => {
   const p: Record<string, number> = {};
   for (const k of Object.keys(KOSTEN_MAX_FINANZFLUSS)) p[k] = a.finanzPunkte?.[k] ?? 0;
-  if (z && typeof z.order === "number") p.orderPauschal = ordernStufe(z.order);
-  if (z && typeof z.orderKlein === "number") p.orderPauschal = ordernStufe(z.orderKlein);
+  if (z && typeof z.order === "number") p.orderPauschal = ordernStufe(z.order, laender);
+  if (z && typeof z.orderKlein === "number") p.orderPauschal = ordernStufe(z.orderKlein, laender);
   const order = mindestGebuehr(a.werte.orderkosten);
   const sparplan = mindestGebuehr(a.werte.etfSparplanKosten);
-  if (order !== null) p.orderPauschal = Math.min(p.orderPauschal, ordernStufe(order));
+  if (order !== null) p.orderPauschal = Math.min(p.orderPauschal, ordernStufe(order, laender));
   if (sparplan !== null) p.etfSparplanPauschal = Math.min(p.etfSparplanPauschal, stufeSparplan(sparplan));
   return p;
 };
@@ -179,7 +200,15 @@ const OHNE_BELEG: PunktWert = { wert: "nicht belegt", anteil: 0 };
  * `anteilN` ist die Zahl der Papiere je Halal-Zeile im Land (Österreich 6, 1, 8; der Royal Mint Gold-ETC steckt dort in den 8 und zählt wie jeder Gold-ETC einen Punkt),
  * `belegId` das deutsche Depot derselben Bank, dessen Anbieter-Beleg (Handelsplätze, Kundenservice, Sitz) gilt. Ohne Beleg zählt ein Zusatzkriterium 0 Punkte.
  */
-export type LandOptionen = { anteilN?: Record<string, number>; belegId?: string; at?: boolean };
+export type LandOptionen = {
+  anteilN?: Record<string, number>;
+  belegId?: string;
+  at?: boolean;
+  /** Methodik der Länderlisten (`LAENDER_METHODIK`): Österreich und Schweiz. Ohne die Option rechnet alles wie Deutschland. */
+  laender?: boolean;
+  /** Die Liste führt keine Steuerabführung (Schweiz: keine KESt, `finanzMaxFuerLand`): Die Zeile fehlt in Punkten und Höchstwert. */
+  ohneKapest?: boolean;
+};
 
 /** Das deutsche Depot derselben Bank zu einer Österreich-ID („flatex-depot-at“, „flatex-depot-gold-at“, „smartbroker-plus-sparplan-at“), sonst die ID selbst. */
 const BELEG_ALIAS: Readonly<Record<string, string>> = {
@@ -192,7 +221,7 @@ const BELEG_ALIAS: Readonly<Record<string, string>> = {
   "boerse-live-depot": "boerse-live-depot-at",
 };
 export const belegIdFuerOesterreich = (id: string): string => {
-  const m = id.match(/^(.*?)-(?:depot|sparplan)(?:-gold)?-at$/);
+  const m = id.match(/^(.*?)-(?:depot|sparplan)(?:-gold)?-(?:at|ch)$/);
   const de = m ? `${m[1]}-depot` : id;
   return BELEG_ALIAS[de] ?? de;
 };
@@ -255,10 +284,11 @@ export const depotRechenweg = (
     const m = typeof roh === "string" ? roh.match(/^\s*(?:mind\.\s+)?(\d+)\s+von\s+(\d+)(?:\s+bestätigt)?\s*$/) : null;
     const gewichtet = a.halalAnlagenPunkte?.[h.key];
     const belegt = m !== null && Number(m[2]) === n && Number(m[1]) <= n && typeof gewichtet === "number" && gewichtet >= 0 && gewichtet <= n;
-    const punkte = belegt ? (gewichtet as number) * h.gewicht : 0;
+    const gewichtJe = land.laender ? (LAENDER_HALAL_GEWICHT[h.key] ?? h.gewicht) : h.gewicht;
+    const punkte = belegt ? (gewichtet as number) * gewichtJe : 0;
     hPunkte += punkte;
-    hMax += n * h.gewicht;
-    zeilen.push({ gruppe: "halal", kriterium: h.label, wert: wertText(roh), punkte, max: n * h.gewicht, quelle: quelleAus(a, h.key) });
+    hMax += n * gewichtJe;
+    zeilen.push({ gruppe: "halal", kriterium: h.label, wert: wertText(roh), punkte, max: n * gewichtJe, quelle: quelleAus(a, h.key) });
   }
   // In Österreich steckt der Royal Mint Gold-ETC in den acht Gold- und Silber-ETCs; eine eigene Zeile gibt es dort nicht.
   if (!land.anteilN) {
@@ -283,11 +313,12 @@ export const depotRechenweg = (
   const halalTeil = vorFaktor * zinsFaktor * kreditFaktor;
 
   // Kosten-Teil
-  const p = kostenPunkte(a, zusatz);
+  const p = kostenPunkte(a, zusatz, land.laender);
   let kSumme = 0;
   let kMax = 0;
   for (const z of ZEILEN_KOSTEN) {
-    const w = KOSTEN_GEWICHT[z.key];
+    if (land.ohneKapest && z.key === "kapest") continue;
+    const w = land.laender && z.key === "kapest" ? LAENDER_METHODIK.kapestGewicht : KOSTEN_GEWICHT[z.key];
     const f = w / KOSTEN_MAX_FINANZFLUSS[z.key];
     kMax += w;
     kSumme += p[z.key] * f;
@@ -317,7 +348,8 @@ export const depotRechenweg = (
   kSumme += zus.punkte;
   const kostenTeil = kMax === 0 ? 0 : 5 * Math.min(1, Math.max(0, kSumme / kMax));
 
-  const note = 0.5 * halalTeil + 0.5 * kostenTeil;
+  const halalAnteil = land.laender ? LAENDER_METHODIK.halalAnteil : 0.5;
+  const note = halalAnteil * halalTeil + (1 - halalAnteil) * kostenTeil;
   const vl = vlAngebotFuer(a.id) ? 0.5 : 0;
   const noteExakt = note + vl;
   return {

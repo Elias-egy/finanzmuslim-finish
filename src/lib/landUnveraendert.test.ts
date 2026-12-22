@@ -3,6 +3,7 @@ import live from "@/lib/fixtures/vergleicheLiveLaender.json";
 import { rangfolge, type RangKategorie } from "@/lib/rangfolge";
 import { landVergleich } from "@/data/land";
 import { finanzMaxFuerLand } from "@/data/land/landTexte";
+import { aktiverLandPartner } from "@/data/land/partnerAktiv";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
 
 /**
@@ -31,7 +32,8 @@ const jetzt = (): Aufnahme => {
     for (const [pfad, kategorie, max] of LAENDER) {
       const l = landVergleich(land, pfad);
       if (!l || l.anbieter.length === 0) continue;
-      const r = rangfolge(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN, ...(land === "at" ? { land: "at" as const } : {}) });
+      // Wie die Seite: Österreich und Schweiz rechnen mit der Methodik der Länderlisten (Regel 25, LG3e 22.12.2026).
+      const r = rangfolge(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN, land, partnerAktiv: aktiverLandPartner(land) });
       a[`${land} ${pfad}`] = {
         gerankt: r.gerankt.map((b) => [b.anbieter.id, b.platz, b.note, b.halal, b.kosten] as Bild[number]),
         nichtBewertet: r.nichtBewertet.map((n) => n.anbieter.id),
@@ -55,7 +57,9 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
   const RAUS_DEPOT = ["yuh-depot-ch", "swissquote-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch", "interactive-brokers-depot-ch"];
   /* LG3e (22.12.2026): Das Schweizer Girokonto rechnet den Überzug wie Deutschland und Österreich (ohne Rahmen ab Start grün, Elias VG20-01 und DR33-02);
      es weicht darum bewusst von der Aufnahme ab und steht in data/vergleiche-ausbau/lg3e/ im Vault. */
-  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch ") && n !== "ch /vergleich/depot" && n !== "ch /vergleich/girokonto")) {
+  /* LG3e (22.12.2026, Regel 25): Schweizer Depot und Gold rechnen mit der Methodik der Länderlisten wie Österreich (Halal 60 %, ETF 1,5, Order bis 6 € 3 von 6); sie weichen
+     bewusst von der Aufnahme ab und stehen unten mit den neuen Zahlen. Girokonto, Krypto und alles andere bleibt wie live. */
+  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch ") && !["ch /vergleich/depot", "ch /vergleich/girokonto", "ch /vergleich/edelmetalle", "ch /vergleich/etf-sparplan"].includes(n))) {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live (ohne Trading 212, VW6-02, und ohne die zurückgestellten, LG3c)`, () => {
       /* VW6-02 (Elias 16.12.2026: „Ja, auch raus“): Trading 212 ist auch in der Schweiz aus Depot und Edelmetallen raus. Die übrigen Anbieter behalten
          Note, Halal-Teil und Kosten-Teil, nur die Plätze rücken nach (Reihenfolge gleich, Platz neu gezählt). */
@@ -71,18 +75,20 @@ describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
       expect(neu[name].abgeraten).toEqual(alt[name].abgeraten.filter((i) => !raus(i)));
     });
   }
-  it("ch /vergleich/depot: flatex und DEGIRO wie live (LG3d, 22.12.2026: Interactive Brokers und ZKB zurückgestellt)", () => {
-    const live = alt["ch /vergleich/depot"].gerankt.find((g) => g[0] === "degiro-depot-ch")!;
+  it("ch /vergleich/depot: flatex 1, DEGIRO 2 (LG3d, 22.12.2026: Interactive Brokers und ZKB zurückgestellt; LG3e: Methodik der Länderlisten)", () => {
     const g = neu["ch /vergleich/depot"].gerankt;
-    expect(g.find((x) => x[0] === "degiro-depot-ch")!.slice(2)).toEqual(live.slice(2));
     // Zins-Stufe zuerst (alle drei grün oder gelb abschaltbar), dann die Note absteigend.
+    // LG3e (22.12.2026, Regel 25): Methodik der Länderlisten, flatex bleibt 1, DEGIRO 2; die Schweiz führt keine Steuerabführung, die Zeile fehlt in den Kosten.
     expect(g.map((x) => [x[0], x[1], x[2], x[3], x[4]])).toEqual([
-      ["flatex-depot-ch", 1, 4.46, 5, 3.93],
-      ["degiro-depot-ch", 2, 3.51, 4.32, 2.71],
+      ["flatex-depot-ch", 1, 4.79, 5, 4.48],
+      ["degiro-depot-ch", 2, 3.97, 4.26, 3.52],
     ]);
     for (const id of RAUS_DEPOT) expect(g.some((x) => x[0] === id), id).toBe(false);
     expect(neu["ch /vergleich/depot"].nichtBewertet).toEqual([]);
     expect(neu["ch /vergleich/depot"].abgeraten).toEqual([]);
+  });
+  it("ch /vergleich/edelmetalle: flatex allein, mit der Methodik der Länderlisten (Regel 25)", () => {
+    expect(neu["ch /vergleich/edelmetalle"].gerankt.map((x) => [x[0], x[1], x[2], x[3], x[4]])).toEqual([["flatex-depot-gold-ch", 1, 4.76, 5, 4.41]]);
   });
   it("Österreich Depot live (vor SEO117): Smartbroker+ 4,63 auf 1, Traders Place 4,39 auf 2", () => {
     const g = alt["at /vergleich/depot"].gerankt;
@@ -100,30 +106,36 @@ describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-0
     for (const p of ["depot", "etf-sparplan", "edelmetalle"]) expect(ids(`at /vergleich/${p}`).some((i) => i.startsWith("trading-212")), p).toBe(false);
     for (const p of ["depot", "edelmetalle"]) expect(ids(`ch /vergleich/${p}`).some((i) => i.startsWith("trading-212")), `ch ${p}`).toBe(false);
   });
-  it("Depot Österreich: Reihenfolge ist Stufe, dann genaue Note, dann Name; Smartbroker+ vorn", () => {
+  it("Depot Österreich: Reihenfolge ist Stufe, dann angezeigte Note, dann Partnerlink, dann genaue Note; Smartbroker+ vorn, Traders Place 6 von 6 auf 2 (LG3e, Methodik der Länderlisten)", () => {
     const g = neu["at /vergleich/depot"].gerankt;
     expect(g.slice(0, 5).map((x) => [x[0], x[1], x[2]])).toEqual([
-      ["smartbroker-plus-depot-at", 1, 4.48],
-      ["trade-republic-depot-at", 2, 4.38],
-      ["flatex-depot-at", 3, 4.38],
-      ["scalable-capital-depot-at", 4, 4.37],
-      ["traders-place-depot-at", 5, 4.27],
+      ["smartbroker-plus-depot-at", 1, 4.73],
+      ["traders-place-depot-at", 2, 4.56],
+      ["flatex-depot-at", 3, 4.45],
+      ["trade-republic-depot-at", 4, 4.25],
+      ["scalable-capital-depot-at", 5, 4.14],
     ]);
   });
-  it("ETF-Sparplan Österreich: Top 5 ohne Trading 212, Smartbroker+ 4,48 vorn", () => {
+  it("ETF-Sparplan Österreich: Top 5 ohne Trading 212, Smartbroker+ 4,73 vorn (Methodik der Länderlisten)", () => {
     const g = neu["at /vergleich/etf-sparplan"].gerankt;
     expect(g.slice(0, 5).map((x) => [x[0], x[1], x[2]])).toEqual([
-      ["smartbroker-plus-sparplan-at", 1, 4.48],
-      ["trade-republic-sparplan-at", 2, 4.38],
-      ["scalable-capital-sparplan-at", 3, 4.37],
-      ["traders-place-sparplan-at", 4, 4.27],
-      ["bitpanda-sparplan-at", 5, 4.05],
+      ["smartbroker-plus-sparplan-at", 1, 4.73],
+      ["traders-place-sparplan-at", 2, 4.56],
+      ["trade-republic-sparplan-at", 3, 4.25],
+      ["scalable-capital-sparplan-at", 4, 4.14],
+      ["bitpanda-sparplan-at", 5, 3.83],
     ]);
   });
   it("kein Quellenhinweis einer Österreich-Liste nennt Trading 212", () => {
     for (const p of ["/vergleich/depot", "/vergleich/etf-sparplan", "/vergleich/edelmetalle"]) expect(landVergleich("at", p)!.quellenHinweis, p).not.toMatch(/trading[ -]?212/i);
   });
-  it("Edelmetalle Österreich rechnet wie Deutschland (Regel 24)", () => {
-    expect(ids("at /vergleich/edelmetalle").slice(0, 3)).toEqual(["flatex-depot-gold-at", "scalable-capital-depot-gold-at", "smartbroker-plus-depot-gold-at"]);
+  it("Edelmetalle Österreich: Kosten wie Regel 24, Methodik der Länderlisten (Regel 25)", () => {
+    expect(ids("at /vergleich/edelmetalle").slice(0, 5)).toEqual([
+      "smartbroker-plus-depot-gold-at",
+      "flatex-depot-gold-at",
+      "traders-place-depot-gold-at",
+      "scalable-capital-depot-gold-at",
+      "trade-republic-depot-gold-at",
+    ]);
   });
 });
