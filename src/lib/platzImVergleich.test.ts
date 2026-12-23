@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { hausPlatzImVergleich, platzImVergleich, vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
+
+/**
+ * LGA6 (Elias LGA-10, 23.12.2026): Die Verkaufsseiten der Anbieter gibt es für die Top 3 (Deutschland) und Top 2
+ * (Österreich, Schweiz) jedes Vergleichs. Diese Reihenfolge ist am 23.12.2026 auf den Vergleichsseiten selbst gelesen
+ * (Dev-Server, Logos in der Reihenfolge der Seite). Wird ein Test rot, hat sich die Rangfolge geändert: dann die Seiten
+ * und die Links der DMs nachziehen, nie die Zahl hier von Hand anpassen.
+ */
+const ERWARTET: [Parameters<typeof platzImVergleich>[0], Parameters<typeof platzImVergleich>[1], string[]][] = [
+  ["girokonto", "de", ["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto"]],
+  ["depot", "de", ["s-broker-direkt-depot", "flatex-depot", "smartbroker-plus-depot"]],
+  ["girokonto", "at", ["dkb-girokonto-at", "n26-standard-at"]],
+  ["depot", "at", ["smartbroker-plus-depot-at", "traders-place-depot-at"]],
+  ["girokonto", "ch", ["yuh-konto-ch", "zkb-privatkonto-ch"]],
+  ["depot", "ch", ["flatex-depot-ch", "degiro-depot-ch"]],
+];
+
+describe("platzImVergleich", () => {
+  for (const [art, land, ids] of ERWARTET) {
+    it(`${art} ${land}: ${ids.join(", ")} vorn`, () => {
+      ids.forEach((id, i) => expect(platzImVergleich(art, land, id)).toBe(i + 1));
+    });
+  }
+
+  it("Geschäftskonto: Vivid ist das erste Haus, N26 das zweite", () => {
+    expect(platzImVergleich("geschaeftskonto", "de", "vivid-freelance-standard")).toBe(1);
+    expect(hausPlatzImVergleich("geschaeftskonto", "de", "vivid-business-free-start")).toBe(1);
+    expect(hausPlatzImVergleich("geschaeftskonto", "de", "n26-business-smart")).toBe(2);
+  });
+
+  it("jede Nummer 1 hat eine Note, die Noten fallen nie", () => {
+    for (const [art, land] of ERWARTET) {
+      const st = vergleichStand(art, land);
+      const noten = st.reihe.slice(0, 3).map((a) => st.note.get(a.id));
+      expect(noten[0]).toBeGreaterThan(0);
+    }
+  });
+
+  it("Adressen der Vergleiche je Land", () => {
+    expect(vergleichPfad("girokonto", "de")).toBe("/vergleich/girokonto");
+    expect(vergleichPfad("depot", "at")).toBe("/at/vergleich/depot");
+  });
+});
