@@ -12,7 +12,7 @@ import { STARTER_GUIDE_SEITEN } from "@/components/optin/starterGuideSeiten";
 import { Flagge } from "@/components/land/Flagge";
 import { sichtbareLaender } from "@/components/land/LandWahl";
 import { beitragBySlug, beitragPfad } from "@/data/wissenBeitraege";
-import { ANZAHL_DEPOTS, ANZAHL_HALAL_ANLAGEN, ANZAHL_KONTEN } from "@/data/anzahlen";
+import { ANZAHL_ANBIETER, ANZAHL_HALAL_ANLAGEN, ueberZehner } from "@/data/anzahlen";
 import { DIENST_META } from "@/data/dienstleistung";
 import { LAENDER, type Land } from "@/lib/land";
 import { cn } from "@/lib/utils";
@@ -30,37 +30,51 @@ import { cn } from "@/lib/utils";
  * Vergleiche“, ein Beige statt Grau, Rechner als größere Kacheln vor den Beiträgen, schärferes Foto.
  */
 
-const LAND_ZIEL: Record<Land, string> = { de: "/vergleiche", at: "/at/vergleiche", ch: "/ch/vergleiche" };
+const LAND_ZIEL: Record<Land, string> = {
+  de: "/vergleiche",
+  at: "/at/vergleiche",
+  ch: "/ch/vergleiche",
+};
 
 const ErsterSchirm = () => {
   const laender = sichtbareLaender();
   return (
-    <section aria-labelledby="start-titel" className="relative z-10 rounded-b-[32px] bg-primary text-white lg:rounded-b-[40px]">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 sm:px-6 lg:min-h-[min(620px,calc(100svh-68px))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10">
+    /* SN4 (Elias SN3-01: „man hätte sie noch ein bisschen länger machen können. Und dass dieser Guide von unten nicht rausguckt …
+       2 cm offen lässt“): das Blau füllt den Schirm unter dem Kopf (60 / 68 px) bis auf rund 2 cm Weiß (72 / 80 px, Abstand im
+       Block darunter), der Inhalt steht senkrecht mittig; Obergrenze für hohe Schirme. Am Handy groß gemessen (lvh), Inhalt geht vor. */
+    <section
+      aria-labelledby="start-titel"
+      className="relative z-10 flex min-h-[min(880px,calc(100lvh-132px))] items-center rounded-b-[32px] bg-primary text-white md:min-h-[min(940px,calc(100svh-148px))] lg:rounded-b-[40px]"
+    >
+      <div className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 kurz:gap-4 kurz:pb-4 kurz:pt-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10">
         <div>
-          {/* SN2 (Elias: „Halal Girokonto und Depot ist irgendwie kein geiler Titel“): derselbe Satz wie auf financemuslim.com („Bank and invest halal“). */}
+          {/* SN4-01 (Elias 23.12.2026, gewählt): „Finanzen, die zu deinem Glauben passen“. */}
           <h1
             id="start-titel"
-            className="text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] kurz:text-[36px] sm:text-[52px] lg:text-[64px] xl:text-[72px]"
+            className="text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] kurz:text-[36px] sm:text-[52px] lg:text-[56px] xl:text-[60px]"
           >
-            Halal bezahlen und investieren
+            Finanzen, die zu deinem Glauben passen
           </h1>
-          <p className="mt-3 max-w-[440px] text-[17px] leading-[26px] text-white/90 lg:mt-6 lg:text-[19px] lg:leading-[30px]">
-            finanzmuslim vergleicht {ANZAHL_KONTEN} Girokonten und {ANZAHL_DEPOTS} Depots nach Zinsen, Dispo und Kosten.
+          <p className="mt-3 max-w-[440px] text-[17px] leading-[26px] text-white/90 kurz:mt-2 kurz:text-[16px] kurz:leading-[23px] lg:mt-6 lg:text-[19px] lg:leading-[30px]">
+            {/* SN4-01 (Elias: „finanzmuslim vergleicht über 120 anbieter auf islamische kriterien … sowas wie zinsen kosten“): gezählt sind es
+                93 einzelne Anbieter, darum die echte Zahl abgerundet (ANZAHL_ANBIETER, Test in vergleiche.test.ts). */}
+            finanzmuslim vergleicht über {ueberZehner(ANZAHL_ANBIETER)} Anbieter nach islamischen Kriterien, von Zinsen bis Kosten.
           </p>
           {/* Länder (Elias SN1: „dass man … die Sprachen immer wieder erkennt, mit Österreich, Schweiz“): je Land ein Link zu seinen Vergleichen. */}
-          <nav aria-label="Vergleiche nach Land" className="mt-4 lg:mt-6">
-            <ul className="flex flex-wrap gap-1.5 lg:gap-2">
+          {/* SN4-01 (Elias: „bisschen freiheit, dass es nicht gequetscht wirkt bei den flaggen, ohne dass es unnatürlich aussieht“):
+              mehr Abstand zwischen den Pillen und zu Satz und Knopf, Pillen etwas größer. */}
+          <nav aria-label="Vergleiche nach Land" className="mt-4 kurz:mt-3 lg:mt-8">
+            <ul className="flex flex-wrap gap-2.5 lg:gap-3">
               {laender.map((land) => (
                 <li key={land}>
                   <Link
                     to={LAND_ZIEL[land]}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/15 px-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/25 lg:gap-2 lg:px-3 lg:text-[15px]"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full kurz:min-h-[36px] bg-white/15 px-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/25 lg:min-h-[44px] lg:px-4 lg:text-[15px]"
                   >
                     <Flagge land={land} />
-                    {/* Am Handy das Kürzel, damit alle drei in einer Zeile stehen; ab 400 px der Name. */}
-                    <span className="min-[400px]:hidden">{LAENDER[land].kurz}</span>
-                    <span className="hidden min-[400px]:inline">{LAENDER[land].name}</span>
+                    {/* Am Handy das Kürzel, damit alle drei in einer Zeile stehen; ab 440 px der Name (mit mehr Luft passt er erst dort). */}
+                    <span className="min-[440px]:hidden">{LAENDER[land].kurz}</span>
+                    <span className="hidden min-[440px]:inline">{LAENDER[land].name}</span>
                   </Link>
                 </li>
               ))}
@@ -68,7 +82,7 @@ const ErsterSchirm = () => {
           </nav>
           <Link
             to="/check?quelle=homepage"
-            className="group mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-8"
+            className="group mt-5 inline-flex min-h-[52px] w-full kurz:mt-4 kurz:min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-10"
           >
             Selbsttest starten
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -94,9 +108,33 @@ const ErsterSchirm = () => {
   );
 };
 
-/** Ein Block der Seite: dieselbe Spalte wie der erste Schirm, große runde Ecken wie auf financemuslim.com. */
-const Block = ({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) => (
-  <section id={id} className="px-4 sm:px-6">
+/**
+ * Ein Block der Seite: dieselbe Spalte wie der erste Schirm, große runde Ecken wie auf financemuslim.com.
+ * `schirm` (SN4, Elias SN3-01: „Oft macht man ein Thema pro Seitengröße, dass man nicht zu viel sieht“): am Laptop nimmt der Abschnitt
+ * etwa eine Schirmhöhe unter dem Kopf ein (höchstens 900 px), der Inhalt steht mittig; so sieht man nie Guide-Knopf und Rechner zugleich.
+ */
+const Block = ({
+  children,
+  className,
+  id,
+  schirm = false,
+  schirmHandy = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  id?: string;
+  schirm?: boolean;
+  /** Auch am Handy höher (höchstens 820 px), wo sonst an großen Handys zwei Themen zugleich im Bild stehen (gemessen 412 × 915). */
+  schirmHandy?: boolean;
+}) => (
+  <section
+    id={id}
+    className={cn(
+      "px-4 sm:px-6",
+      schirm && "lg:flex lg:min-h-[min(900px,calc(100svh-68px))] lg:flex-col lg:justify-center",
+      schirmHandy && "flex min-h-[min(820px,calc(100lvh-60px))] flex-col justify-center md:min-h-0",
+    )}
+  >
     <div className={cn("mx-auto w-full max-w-[1200px] rounded-[28px] px-5 py-8 sm:px-8 lg:rounded-[32px] lg:px-14 lg:py-14", className)}>{children}</div>
   </section>
 );
@@ -121,7 +159,17 @@ const NEU = new Set(["islamische-bank-deutschland", "trade-republic-halal"]);
 const wissenKarten: WissenKarte[] = [
   ...BESTE_BEITRAEGE.flatMap((slug) => {
     const b = beitragBySlug(slug);
-    return b && !b.bald ? [{ thema: b.thema, titel: b.name, text: b.desc, to: beitragPfad(b), neu: NEU.has(slug) }] : [];
+    return b && !b.bald
+      ? [
+          {
+            thema: b.thema,
+            titel: b.name,
+            text: b.desc,
+            to: beitragPfad(b),
+            neu: NEU.has(slug),
+          },
+        ]
+      : [];
   }),
   { titel: "Alle Beiträge ansehen", to: "/blog", schlicht: true },
 ];
@@ -133,18 +181,46 @@ const wissenKarten: WissenKarte[] = [
 const RECHNER = [
   { titel: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator },
   { titel: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
-  { titel: "Bereinigungs\u00ADrechner", to: "/bereinigungsrechner", icon: HandCoins },
+  {
+    titel: "Bereinigungs\u00ADrechner",
+    to: "/bereinigungsrechner",
+    icon: HandCoins,
+  },
   { titel: "Sparzielrechner", to: "/sparzielrechner", icon: Target },
   { titel: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank },
-  { titel: "Auswanderungs\u00ADrechner", to: "/auswanderungsrechner", icon: Globe },
-  { titel: "Inflations\u00ADrechner", to: "/inflationsrechner", icon: TrendingDown },
+  {
+    titel: "Auswanderungs\u00ADrechner",
+    to: "/auswanderungsrechner",
+    icon: Globe,
+  },
+  {
+    titel: "Inflations\u00ADrechner",
+    to: "/inflationsrechner",
+    icon: TrendingDown,
+  },
 ];
 
 const KANAELE = [
-  { name: "Instagram", href: "https://instagram.com/finanz.muslim", Logo: InstagramLogo },
-  { name: "TikTok", href: "https://tiktok.com/@finanz.muslim", Logo: TikTokLogo },
-  { name: "YouTube", href: "https://youtube.com/@finanz.muslim", Logo: YouTubeLogo },
-  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61590041086013", Logo: FacebookLogo },
+  {
+    name: "Instagram",
+    href: "https://instagram.com/finanz.muslim",
+    Logo: InstagramLogo,
+  },
+  {
+    name: "TikTok",
+    href: "https://tiktok.com/@finanz.muslim",
+    Logo: TikTokLogo,
+  },
+  {
+    name: "YouTube",
+    href: "https://youtube.com/@finanz.muslim",
+    Logo: YouTubeLogo,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61590041086013",
+    Logo: FacebookLogo,
+  },
 ];
 
 const StartNeu = () => (
@@ -153,9 +229,10 @@ const StartNeu = () => (
     <ErsterSchirm />
 
     {/* SN2 (Elias: „wir haben zu viele verschiedene Töne. Dieses Beige ist gut“): Blau, Weiß und ein Beige, im Wechsel. Gelb bleibt nur der Kopfknopf. */}
-    <div className="mt-4 space-y-4 lg:mt-8 lg:space-y-8">
+    {/* SN4: rund 2 cm Weiß unter dem Blau (72 / 80 px), so beginnt der Guide erst unter der Kante. */}
+    <div className="mt-[72px] space-y-4 md:mt-20 lg:space-y-8">
       {/* Guide: derselbe blätternde Guide und derselbe Knopf wie bisher (AG4-06, GG2-07), jetzt im Beige statt Grau. */}
-      <Block className={cn("relative overflow-hidden pt-16 text-center lg:pt-20", CREME, TINTE)}>
+      <Block schirm className={cn("relative overflow-hidden pt-16 text-center lg:pt-20", CREME, TINTE)}>
         {/* SN3 (Prüfer SN2 MUSS 1, Elias SN2: „zu viele verschiedene Töne“): Etikett blau statt gelb. */}
         <span className="absolute right-0 top-0 rounded-bl-2xl bg-primary px-5 py-2.5 text-[15px] font-extrabold uppercase italic tracking-wide text-white sm:text-[17px]">
           Ganz neu
@@ -168,52 +245,77 @@ const StartNeu = () => (
       </Block>
 
       {/* Anlagen auf Weiß zwischen zwei beigen Blöcken. SN3 (Prüfer SN2 SOLLTE): ohne Untersatz, ein Knopf, der Kursvermerk steht als Fußnote unten. */}
-      <Block>
-        {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf. */}
+      <Block schirm schirmHandy>
+        {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf.
+            SN4 (Elias SN3-01: „Das ist so klein … Die Knöpfe können ein bisschen größer sein“): Titel und Knopf eine Stufe größer, Form bleibt. */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-6 [&>*]:min-w-0">
-          <Titel className="lg:col-start-1 lg:row-start-2">Geprüfte Halal-Anlagen</Titel>
+          <Titel className="text-[34px] leading-[1.06] lg:col-start-1 lg:row-start-2 lg:text-[56px] lg:leading-[1.04]">Geprüfte Halal-Anlagen</Titel>
           <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1">
             <Tagesgewinner fussnoteIn="kurs-fussnote" />
           </div>
-          <Aufruf to="/halal-anlagen" className="block lg:col-start-1 lg:row-start-3 lg:justify-self-start">
+          <Aufruf to="/halal-anlagen" fokus className="block lg:col-start-1 lg:row-start-3 lg:justify-self-start">
             Alle {ANZAHL_HALAL_ANLAGEN} Anlagen ansehen
           </Aufruf>
         </div>
       </Block>
 
       {/* Rechner vor den Beiträgen (SN2: „Unsere besten Beiträge auf jeden Fall unter den Rechner“). */}
-      <Block className="py-2 lg:py-4">
+      {/* SN4 (Elias SN3-01: „Die Rechner sind eigentlich cool, aber es ist auch zu überspringbar. Deswegen, es ist irgendwie ein Bild
+          fehlt“): ein echtes Bildschirmfoto unseres Renditerechners (aufgenommen 23.12.2026 am Server, 1.000 € Start, 200 € im Monat,
+          10 Jahre, 6 %), am Laptop links neben den Kacheln, am Handy darüber. Die Kacheln selbst bleiben, wie sie sind. */}
+      <Block schirm className="py-2 lg:py-4">
         <Titel>Rechner</Titel>
-        <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-8 lg:grid-cols-4 lg:gap-4">
-          {RECHNER.map(({ titel, to, icon: Icon }, i) => (
-            <li key={to} className={cn(i >= 5 && "max-sm:hidden")}>
+        <div className="mt-5 grid gap-5 lg:mt-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+          <Link
+            to="/renditerechner"
+            aria-label="Renditerechner öffnen"
+            className={cn(
+              "group block w-full rounded-[20px] p-3 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none sm:mx-auto sm:max-w-[520px] lg:max-w-none lg:rounded-[28px] lg:p-5",
+              CREME,
+            )}
+          >
+            <img
+              src="/bilder/start/renditerechner-1040.webp"
+              srcSet="/bilder/start/renditerechner-720.webp 720w, /bilder/start/renditerechner-1040.webp 1040w"
+              sizes="(min-width: 1024px) 520px, 100vw"
+              alt="Renditerechner von finanzmuslim: Portfolioentwicklung über 10 Jahre, geschätzter Wert 34.286 €"
+              width={1040}
+              height={1167}
+              loading="lazy"
+              className="h-auto w-full rounded-[14px] lg:rounded-[16px]"
+            />
+          </Link>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 lg:gap-4">
+            {RECHNER.map(({ titel, to, icon: Icon }, i) => (
+              <li key={to} className={cn(i >= 5 && "max-sm:hidden")}>
+                <Link
+                  to={to}
+                  className={cn(
+                    "group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6",
+                    CREME,
+                    TINTE,
+                  )}
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary lg:h-12 lg:w-12 dark:bg-background">
+                    <Icon className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
+                  </span>
+                  <span className="hyphens-manual text-[17px] font-bold leading-tight group-hover:underline group-hover:underline-offset-4 lg:text-[20px]">{titel}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
               <Link
-                to={to}
-                className={cn(
-                  "group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6",
-                  CREME,
-                  TINTE,
-                )}
+                to="/rechner"
+                className="group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] bg-primary p-4 text-white transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary lg:h-12 lg:w-12 dark:bg-background">
-                  <Icon className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 lg:h-12 lg:w-12">
+                  <ArrowRight className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
                 </span>
-                <span className="hyphens-manual text-[17px] font-bold leading-tight group-hover:underline group-hover:underline-offset-4 lg:text-[20px]">{titel}</span>
+                <span className="text-[17px] font-bold leading-tight lg:text-[20px]">Alle Rechner</span>
               </Link>
             </li>
-          ))}
-          <li>
-            <Link
-              to="/rechner"
-              className="group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] bg-primary p-4 text-white transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 lg:h-12 lg:w-12">
-                <ArrowRight className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
-              </span>
-              <span className="text-[17px] font-bold leading-tight lg:text-[20px]">Alle Rechner</span>
-            </Link>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </Block>
 
       {/* Beiträge unter den Rechnern (SN2: „Die Blogs aber da drunter“). */}
@@ -224,7 +326,7 @@ const StartNeu = () => (
         </div>
       </Block>
 
-      {/* Über mich wie in SN1 (SN3-02). Offen: dasselbe Bild in besserer Qualität (SN2), das Original fehlt im Projekt. */}
+      {/* Über mich wie in SN1 (SN3-02). SN4: dasselbe Bild schärfer, neu aus dem Original grau2.png (1600 px), 480 und 1024 px. */}
       <Block className={cn(CREME, TINTE)}>
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
           <div>
@@ -253,7 +355,16 @@ const StartNeu = () => (
           </div>
           {/* SN3-02 (Elias 23.12.2026: „muss gar nicht so riesig sein … das alte Bild war besser“): wieder Bild und Größe aus SN1. */}
           <figure className="w-full max-w-[260px] lg:ml-auto lg:max-w-[340px]">
-            <img src="/elias-el-gendy.webp" alt="Elias El-Gendy" width={480} height={480} loading="lazy" className="aspect-square w-full rounded-[24px] object-cover object-top" />
+            <img
+              src="/elias-el-gendy.webp"
+              srcSet="/elias-el-gendy.webp 480w, /elias-el-gendy-1024.webp 1024w"
+              sizes="(min-width: 1024px) 340px, 260px"
+              alt="Elias El-Gendy"
+              width={480}
+              height={480}
+              loading="lazy"
+              className="aspect-square w-full rounded-[24px] object-cover object-top"
+            />
             <figcaption className="mt-3">
               <span className="block text-[18px] font-bold leading-6">Elias El-Gendy</span>
               <span className="block text-[15px] leading-6 opacity-80">Gründer von finanzmuslim</span>
@@ -273,7 +384,7 @@ const StartNeu = () => (
           </div>
           <Link
             to="/check?quelle=homepage-band"
-            className="group mt-6 inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-0"
+            className="group mt-5 inline-flex min-h-[52px] w-full kurz:mt-4 kurz:min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-0"
           >
             Selbsttest starten
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />

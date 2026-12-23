@@ -12,6 +12,14 @@ export const ANZAHL_KONTEN = 57;
 export const ANZAHL_KRYPTO = 26;
 export const ANZAHL_APPS = 4;
 export const ANZAHL_STEUERPROGRAMME = 10;
+/**
+ * Einzelne Anbieter (nach Domain) über alle sieben Vergleiche: Depot, Girokonto, Geschäftskonto, Krypto, Edelmetalle, Apps, Steuer.
+ * Steht im ersten Schirm der Startseite abgerundet als „über 90“ (SN4-01, Elias 23.12.2026: „über 120 anbieter“, gezählt 93).
+ */
+export const ANZAHL_ANBIETER = 93;
+
+/** Abgerundet auf volle Zehner für „über …“: 93 wird 90. */
+export const ueberZehner = (n: number): number => Math.floor(n / 10) * 10;
 
 const WOERTER = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 

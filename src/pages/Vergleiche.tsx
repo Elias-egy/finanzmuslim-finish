@@ -133,12 +133,8 @@ const Vergleiche = () => {
         )}
       </div>
 
-      {/* Österreich (SEO117 Runde 9, Semrush: „konto österreich eröffnen“, „konto eröffnen“, „online eröffnen“): ein Satz unter den Karten statt eines Absatzes im Kopf. */}
-      {land === "at" && (
-        <p className="mt-5 max-w-[620px] text-[16px] leading-[25px] text-foreground/80">
-          Ein Konto in Österreich eröffnen: Jedes Girokonto und Depot hier eröffnest du mit Wohnsitz in Österreich online.
-        </p>
-      )}
+      {/* SN4 (Elias SN3-01 zu Österreich: „es ist noch ein bisschen too much“): Kartensätze in einer Zeile, der Zusatzsatz unter den Karten
+          (SEO117 Runde 9, Semrush „konto österreich eröffnen“) fällt weg. */}
 
       {land === "de" && (
         <>

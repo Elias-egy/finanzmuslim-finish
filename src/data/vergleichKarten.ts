@@ -25,7 +25,7 @@ export type VergleichKarteDaten = {
    * `partnerAktiv` und `reife`, siehe `VergleichsSeite.tsx`). Fehlt ein Land, zeigt die Karte dort keine Logos. Geprüft in `vergleichKarten.test.ts`.
    */
   logosLand?: Partial<Record<"at" | "ch", readonly KartenLogo[]>>;
-  /** Satz im Land, wo er anders lautet (Österreich: Suchwörter aus SEO117 Runde 8, Schweiz: ohne „Dispo“). */
+  /** Satz im Land, wo er anders lautet (Österreich: Suchwort aus SEO117 Runde 8 vorn, seit SN4 eine kurze Zeile; Schweiz: ohne „Dispo“). */
   zeileLand?: Partial<Record<"at" | "ch", string>>;
 };
 
@@ -53,7 +53,7 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       ],
     },
     /* SEO117 Runde 8: „broker vergleich österreich“ (Semrush AT 590). */
-    zeileLand: { at: "Broker-Vergleich für Österreich: islamkonform investieren." },
+    zeileLand: { at: "Broker-Vergleich für Österreich." },
   },
   {
     id: "girokonto",
@@ -79,7 +79,7 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       ],
     },
     /* „girokonto österreich“ (Semrush AT 140); in Österreich heißt Dispo Überziehung (DACH1 S-9), in der Schweiz ohne „Dispo“ (VG26). */
-    zeileLand: { at: "Girokonto in Österreich ohne Zinsen und Überziehung.", ch: "Ein Konto ohne Zinsen und ohne Überziehung." },
+    zeileLand: { at: "Girokonto ohne Zinsen und Überziehung.", ch: "Ein Konto ohne Zinsen und ohne Überziehung." },
   },
   {
     id: "edelmetalle",
@@ -100,7 +100,7 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       ],
     },
     /* „gold kaufen österreich“ (Semrush AT 2.900); in Österreich zählt nur Gold (DACH1 S-8). */
-    zeileLand: { at: "Gold kaufen in Österreich, physisch hinterlegt." },
+    zeileLand: { at: "Gold kaufen in Österreich." },
   },
   {
     id: "geschaeftskonto",
@@ -133,7 +133,7 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       ],
     },
     /* „etf sparplan österreich“ (Semrush AT 170). */
-    zeileLand: { at: "ETF-Sparplan in Österreich, jeden Monat in Halal-ETFs." },
+    zeileLand: { at: "ETF-Sparplan in Österreich." },
   },
   {
     id: "krypto",

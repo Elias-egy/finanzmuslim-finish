@@ -14,6 +14,7 @@ const Aufruf = ({
   children,
   className,
   gross = false,
+  fokus = false,
   nativ = false,
   art = "haupt",
 }: {
@@ -21,6 +22,8 @@ const Aufruf = ({
   children: ReactNode;
   className?: string;
   gross?: boolean;
+  /** Fokus-Knopf eines eigenen Abschnitts, an jeder Breite groß (SN4, Elias SN3-01: „Die Knöpfe können ein bisschen größer sein“). */
+  fokus?: boolean;
   /** Ziel liegt außerhalb der React-Seiten (z. B. der OS-Entwurf unter /os-entwurf): normaler Link. */
   nativ?: boolean;
   art?: "haupt" | "zweit";
@@ -35,6 +38,7 @@ const Aufruf = ({
           ? "bg-primary text-white shadow-[0_6px_16px_rgb(0_87_250/.22)] group-hover:bg-[#1f6bff]"
           : "border border-border bg-card text-foreground group-hover:border-foreground",
         gross && "md:min-h-[52px] md:px-8 md:text-[17px]",
+        fokus && "min-h-[56px] px-9 text-[18px]",
       )}
     >
       {children}

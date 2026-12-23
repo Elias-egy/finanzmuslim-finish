@@ -38,20 +38,21 @@ type Props = {
   ohneZeile?: boolean;
 };
 
+/* SN4-01 (Elias 23.12.2026: „logogs minimal kleiner“): eine Stufe kleiner, Startseite 36 / 48 px, Übersicht 40 / 48 px. */
 const Zeichen = ({ logo, gross }: { logo: KartenLogo; gross: boolean }) => {
   const kachel = KACHEL_ZEICHEN[logo.domain];
-  const mass = gross ? "h-11 w-11 lg:h-14 lg:w-14" : "h-10 w-10 lg:h-14 lg:w-14";
+  const mass = gross ? "h-10 w-10 lg:h-12 lg:w-12" : "h-9 w-9 lg:h-12 lg:w-12";
   return (
     <span
       title={logo.name}
       className={cn(
-        "block overflow-hidden rounded-[10px] bg-white lg:rounded-[14px] [&>span]:rounded-none [&>span]:bg-white lg:[&>span]:h-14 lg:[&>span]:w-14",
-        gross && "[&>span]:h-11 [&>span]:w-11",
+        "block overflow-hidden rounded-[9px] bg-white lg:rounded-[12px] [&>span]:rounded-none [&>span]:bg-white lg:[&>span]:h-12 lg:[&>span]:w-12",
+        gross ? "[&>span]:h-10 [&>span]:w-10" : "[&>span]:h-9 [&>span]:w-9",
         kachel && mass,
       )}
     >
       {kachel ? (
-        <img src={kachel} alt={`${logo.name} Logo`} width={56} height={56} loading="lazy" className="h-full w-full object-contain" />
+        <img src={kachel} alt={`${logo.name} Logo`} width={48} height={48} loading="lazy" className="h-full w-full object-contain" />
       ) : (
         <AnbieterLogo name={logo.name} domain={logo.domain} />
       )}
@@ -64,7 +65,7 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gros
     to={to}
     className={cn(
       "group relative flex flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none lg:min-h-[208px] lg:rounded-[28px] lg:p-6",
-      gross ? "min-h-[156px] p-5" : "min-h-[128px]",
+      gross ? "min-h-[156px] p-5" : "min-h-[120px] kurz:min-h-[108px] kurz:gap-3 kurz:p-3.5",
       aufBlau ? "focus-visible:outline-white" : "focus-visible:outline-primary",
       CREME,
       TINTE,

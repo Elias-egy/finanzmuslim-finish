@@ -462,4 +462,20 @@ describe("Zahlen in Kacheltexten", () => {
     expect(ANZAHL_KRYPTO).toBe(anzeige.kryptoAnzeige.length);
     expect(ANZAHL_APPS).toBe(anzeige.screenerAnzeige.length);
   });
+
+  it("zählen die einzelnen Anbieter über alle Vergleiche (Startseite „über 90 Anbieter“)", async () => {
+    const { ANZAHL_ANBIETER } = await import("./anzahlen");
+    const a = await import("./vergleichAnzeige");
+    const alle = [
+      a.depotAnzeige,
+      a.girokontoAnzeige,
+      a.geschaeftskontoAnzeige,
+      a.kryptoAnzeige,
+      a.edelmetallAnzeige,
+      a.screenerAnzeige,
+      a.steuerAnzeige,
+    ].flat() as readonly { domain?: string }[];
+    const domains = new Set(alle.map((x) => x.domain).filter(Boolean));
+    expect(ANZAHL_ANBIETER).toBe(domains.size);
+  });
 });
