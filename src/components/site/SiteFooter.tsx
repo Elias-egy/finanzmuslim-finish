@@ -157,7 +157,8 @@ export const SiteFooter = () => {
         <Column title="Über" items={ueber} />
       </div>
 
-      <div className="mt-10 border-t border-border pt-6 space-y-2 lg:mt-12">
+      {/* SN4e: Unter 1024 px trägt die letzte Klappzeile schon die Linie, sonst standen zwei Linien mit Lücke untereinander. */}
+      <div className="mt-10 border-t border-border pt-6 space-y-2 max-lg:mt-0 max-lg:border-t-0 lg:mt-12">
         <p className="text-[13px] text-muted-foreground">
           © 2026 finanzmuslim
           {/* SEO109 (Elias 06.12.: „Österreich … auch da bei ChatGPT angezeigt“; Bericht SEO108 Z. 17: Google kennt die /at-Seiten nicht,

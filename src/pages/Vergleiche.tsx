@@ -119,14 +119,16 @@ const Vergleiche = () => {
             to="/halal-anlagen"
             className={cn(
               "group relative flex min-h-[112px] flex-col justify-center rounded-[20px] p-5 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none sm:col-span-2 lg:col-span-3 lg:min-h-[120px] lg:rounded-[28px] lg:px-6",
+              /* SN4e: am Handy dieselbe Zeile wie die Vergleiche darüber (64 px, Pfeil ohne Kreis). */
+              "max-sm:min-h-[64px] max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:rounded-[16px] max-sm:py-3 max-sm:pl-4 max-sm:pr-3",
               CREME,
               TINTE,
             )}
           >
-            <span className="block pr-12 text-[22px] font-bold leading-[1.15] group-hover:underline group-hover:underline-offset-4 lg:text-[26px]">
+            <span className="block pr-12 text-[22px] font-bold leading-[1.15] group-hover:underline group-hover:underline-offset-4 max-sm:pr-0 max-sm:text-[17px] max-sm:leading-[1.2] lg:text-[26px]">
               Halal-Anlagen<span className="sr-only"> finden, {ANZAHL_HALAL_ANLAGEN} geprüfte ETFs, Sukuk, Gold und Krypto</span>
             </span>
-            <span aria-hidden className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#13233A] text-white group-hover:bg-primary lg:right-5 lg:h-11 lg:w-11 dark:bg-primary">
+            <span aria-hidden className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#13233A] text-white group-hover:bg-primary max-sm:static max-sm:h-6 max-sm:w-6 max-sm:shrink-0 max-sm:translate-y-0 max-sm:bg-transparent max-sm:text-[#13233A] max-sm:group-hover:bg-transparent lg:right-5 lg:h-11 lg:w-11 dark:bg-primary dark:max-sm:bg-transparent dark:max-sm:text-foreground">
               <ArrowRight className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
             </span>
           </Link>

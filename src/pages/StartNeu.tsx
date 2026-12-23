@@ -234,7 +234,7 @@ const RechnerBlock = () => {
   const [aktiv, setAktiv] = useState<number | null>(null);
   const a = aktiv === null ? null : RECHNER[aktiv];
   return (
-    <Block abstand className="py-2 lg:py-4">
+    <Block abstand className="py-2 max-sm:px-0 lg:py-4">
       <Titel>Rechner</Titel>
       <p className="mt-3 max-w-[560px] text-[17px] leading-[26px] text-foreground/80 lg:mt-4 lg:text-[19px] lg:leading-[30px]">
         Rechne mit deinen eigenen Zahlen, von der Zakat bis zum Sparziel. Das Ergebnis siehst du sofort.
@@ -383,7 +383,8 @@ const StartNeu = () => (
       </Block>
 
       {/* Anlagen auf Weiß zwischen zwei beigen Blöcken. SN3 (Prüfer SN2 SOLLTE): ohne Untersatz, ein Knopf, der Kursvermerk steht als Fußnote unten. */}
-      <Block abstand>
+      {/* SN4e: weiße Blöcke am Handy ohne zweiten Innenrand, damit sie an derselben Kante stehen wie der erste Schirm. */}
+      <Block abstand className="max-sm:px-0">
         {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf.
             SN4 (Elias SN3-01: „Das ist so klein … Die Knöpfe können ein bisschen größer sein“): Titel und Knopf eine Stufe größer, Form bleibt. */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-6 [&>*]:min-w-0">
@@ -401,9 +402,10 @@ const StartNeu = () => (
       <RechnerBlock />
 
       {/* Beiträge unter den Rechnern (SN2: „Die Blogs aber da drunter“). */}
-      <Block abstandHandy className="py-2 lg:py-4">
+      <Block abstandHandy className="py-2 max-sm:px-0 lg:py-4">
         <Titel>Unsere besten Beiträge</Titel>
-        <div className="mt-6 lg:mt-10">
+        {/* SN4e: Die Spur des Sliders rastet 8 px links der Kante ein; am Handy 8 px Innenrand, damit die erste Karte unter dem Titel steht. */}
+        <div className="mt-6 max-sm:px-2 lg:mt-10">
           <WissenSlider karten={wissenKarten} />
         </div>
       </Block>

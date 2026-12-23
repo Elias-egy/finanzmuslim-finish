@@ -1,24 +1,31 @@
+import { useId } from "react";
+
 export const InstagramLogo = ({
   className = "h-6 w-6",
   muted = false,
 }: {
   className?: string;
   muted?: boolean;
-}) => (
+}) => {
+  /* SN4e: eigene Verlaufs-id je Einsatz. Mit einer festen id verschwand das
+     Zeichen im Fuß, sobald das erste Logo auf der Seite versteckt war. */
+  const gradId = `ig-grad-${useId().replace(/:/g, "")}`;
+  return (
   <svg viewBox="0 0 24 24" className={className} aria-hidden>
     <defs>
-      <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+      <radialGradient id={gradId} cx="30%" cy="107%" r="150%">
         <stop offset="0%" stopColor="#FDF497" />
         <stop offset="25%" stopColor="#FD5949" />
         <stop offset="60%" stopColor="#D6249F" />
         <stop offset="100%" stopColor="#285AEB" />
       </radialGradient>
     </defs>
-    <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill={muted ? "#B9BEC8" : "url(#ig-grad)"} />
+    <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill={muted ? "#B9BEC8" : `url(#${gradId})`} />
     <circle cx="12" cy="12" r="4.6" fill="none" stroke="#fff" strokeWidth="2" />
     <circle cx="17.4" cy="6.6" r="1.3" fill="#fff" />
   </svg>
-);
+  );
+};
 
 export const TikTokLogo = ({
   className = "h-6 w-6",
