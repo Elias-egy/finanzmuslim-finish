@@ -247,9 +247,6 @@ const StartNeu = () => (
           <Titel className="text-[34px] leading-[1.06] lg:col-start-1 lg:row-start-2 lg:text-[56px] lg:leading-[1.04]">Geprüfte Halal-Anlagen</Titel>
           <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1">
             <Tagesgewinner fussnoteIn="kurs-fussnote" />
-            {/* Fußnote zum Kursstand direkt unter der Liste (SN4c, Prüfer KANN; Regelbuch Nie: keine grauen Kleinzeilen oben, Pflichthinweise
-                in die Fußnote). Den Text setzt `Tagesgewinner` hinein, sobald er geladen ist (TagesgewinnerSpaeter). */}
-            <p id="kurs-fussnote" className="mt-3 text-[13px] leading-5 text-muted-foreground empty:hidden lg:w-[500px]" />
           </div>
           <Aufruf to="/halal-anlagen" fokus className="block lg:col-start-1 lg:row-start-3 lg:justify-self-start">
             Alle {ANZAHL_HALAL_ANLAGEN} Anlagen ansehen
@@ -277,13 +274,13 @@ const StartNeu = () => (
           >
             <picture>
               <source media="(max-width: 639px)" srcSet="/bilder/start/renditerechner-handy.webp" width={852} height={993} />
+              {/* SN4c (Prüfer 2 SOLLTE 2: am Laptop rund 7 px Schrift im Bild): ab 640 px derselbe Ausschnitt aus dem Rechner bei 560 px
+                  Breite und zweifacher Dichte, Schrift im Bild rund 11 px. */}
               <img
-                src="/bilder/start/renditerechner-1040.webp"
-                srcSet="/bilder/start/renditerechner-720.webp 720w, /bilder/start/renditerechner-1040.webp 1040w"
-                sizes="(min-width: 1024px) 520px, 100vw"
+                src="/bilder/start/renditerechner-laptop.webp"
                 alt="Renditerechner von finanzmuslim: Portfolioentwicklung über 10 Jahre, geschätzter Wert 34.286 €"
-                width={1040}
-                height={1167}
+                width={1048}
+                height={846}
                 loading="lazy"
                 className="h-auto w-full rounded-[14px] lg:rounded-[16px]"
               />
@@ -397,6 +394,10 @@ const StartNeu = () => (
         </div>
       </Block>
     </div>
+    {/* Fußnote zum Anlagen-Block (SN3, Regelbuch Nie: keine grauen Kleinzeilen oben, Pflichthinweise in die Fußnote). Den Text setzt
+        `Tagesgewinner` hinein, sobald er geladen ist; so bleiben die Kursdaten aus dem ersten Paket der Startseite (TagesgewinnerSpaeter).
+        SN4c: kurz unter die Liste gezogen (Prüfer 1 KANN), zurück ans Ende nach Prüfer 2 (Regelbuch Nie graue Kleinzeilen). */}
+    <p id="kurs-fussnote" className="mx-auto mt-6 w-full max-w-[1200px] px-4 text-[13px] leading-5 text-muted-foreground empty:hidden sm:px-6 lg:mt-8" />
   </main>
 );
 
