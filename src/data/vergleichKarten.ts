@@ -25,7 +25,7 @@ export type VergleichKarteDaten = {
    * `partnerAktiv` und `reife`, siehe `VergleichsSeite.tsx`). Fehlt ein Land, zeigt die Karte dort keine Logos. Geprüft in `vergleichKarten.test.ts`.
    */
   logosLand?: Partial<Record<"at" | "ch", readonly KartenLogo[]>>;
-  /** Satz im Land, wo er anders lautet (Österreich: Suchwort aus SEO117 Runde 8 vorn, seit SN4 eine kurze Zeile; Schweiz: ohne „Dispo“). */
+  /** Satz im Land, wo er anders lautet (Österreich: Suchwort aus SEO117 Runde 8 vorn; Schweiz: ohne „Dispo“). Seit SN4c-01 nicht mehr sichtbar, nur im Linktext der Karte auf der Länderübersicht. */
   zeileLand?: Partial<Record<"at" | "ch", string>>;
 };
 

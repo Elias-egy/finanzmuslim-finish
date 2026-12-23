@@ -110,30 +110,25 @@ const ErsterSchirm = () => {
 
 /**
  * Ein Block der Seite: dieselbe Spalte wie der erste Schirm, große runde Ecken wie auf financemuslim.com.
- * `schirm` (SN4, Elias SN3-01: „Oft macht man ein Thema pro Seitengröße, dass man nicht zu viel sieht“): am Laptop nimmt der Abschnitt
- * etwa eine Schirmhöhe unter dem Kopf ein (höchstens 900 px), der Inhalt steht mittig; so sieht man nie Guide-Knopf und Rechner zugleich.
+ * `abstand` (SN4, Elias SN3-01: „Oft macht man ein Thema pro Seitengröße, dass man nicht zu viel sieht“): fester großer Abstand über dem
+ * Block, Handy 88 px, Laptop 120 px. Nur an hohen Schirmen wächst er, gerade so weit, dass Guide-Knopf und Rechner nie zugleich im Bild
+ * stehen (770 und 724 sind die gemessenen Höhen von Guide-Knopf bis Rechner-Titel ohne Abstände, plus Kopf). SN4c (Prüfer SOLLTE 4): ersetzt
+ * die schirmhohen Abschnitte mit mittigem Inhalt, die leere Flächen über Anlagen und Rechner ließen.
  */
 const Block = ({
   children,
   className,
   id,
-  schirm = false,
-  schirmHandy = false,
+  abstand = false,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
-  schirm?: boolean;
-  /** Auch am Handy höher (höchstens 820 px), wo sonst an großen Handys zwei Themen zugleich im Bild stehen (gemessen 412 × 915). */
-  schirmHandy?: boolean;
+  abstand?: boolean;
 }) => (
   <section
     id={id}
-    className={cn(
-      "px-4 sm:px-6",
-      schirm && "lg:flex lg:min-h-[min(900px,calc(100svh-68px))] lg:flex-col lg:justify-center",
-      schirmHandy && "flex min-h-[min(820px,calc(100lvh-60px))] flex-col justify-center md:min-h-0",
-    )}
+    className={cn("px-4 sm:px-6", abstand && "!mt-[max(88px,calc((100lvh-770px)/2))] lg:!mt-[max(120px,calc((100svh-724px)/2))]")}
   >
     <div className={cn("mx-auto w-full max-w-[1200px] rounded-[28px] px-5 py-8 sm:px-8 lg:rounded-[32px] lg:px-14 lg:py-14", className)}>{children}</div>
   </section>
@@ -229,10 +224,10 @@ const StartNeu = () => (
     <ErsterSchirm />
 
     {/* SN2 (Elias: „wir haben zu viele verschiedene Töne. Dieses Beige ist gut“): Blau, Weiß und ein Beige, im Wechsel. Gelb bleibt nur der Kopfknopf. */}
-    {/* SN4: rund 2 cm Weiß unter dem Blau (72 / 80 px), so beginnt der Guide erst unter der Kante. */}
+    {/* SN4: rund 2 cm Weiß unter dem Blau (72 / 80 px), so beginnt der Guide erst unter der Kante. SN4c: der Guide steht ohne eigene Schirmhöhe, das Weiß ist damit genau diese 2 cm. */}
     <div className="mt-[72px] space-y-4 md:mt-20 lg:space-y-8">
       {/* Guide: derselbe blätternde Guide und derselbe Knopf wie bisher (AG4-06, GG2-07), jetzt im Beige statt Grau. */}
-      <Block schirm className={cn("relative overflow-hidden pt-16 text-center lg:pt-20", CREME, TINTE)}>
+      <Block className={cn("relative overflow-hidden pt-16 text-center lg:pt-20", CREME, TINTE)}>
         {/* SN3 (Prüfer SN2 MUSS 1, Elias SN2: „zu viele verschiedene Töne“): Etikett blau statt gelb. */}
         <span className="absolute right-0 top-0 rounded-bl-2xl bg-primary px-5 py-2.5 text-[15px] font-extrabold uppercase italic tracking-wide text-white sm:text-[17px]">
           Ganz neu
@@ -245,13 +240,16 @@ const StartNeu = () => (
       </Block>
 
       {/* Anlagen auf Weiß zwischen zwei beigen Blöcken. SN3 (Prüfer SN2 SOLLTE): ohne Untersatz, ein Knopf, der Kursvermerk steht als Fußnote unten. */}
-      <Block schirm schirmHandy>
+      <Block abstand>
         {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf.
             SN4 (Elias SN3-01: „Das ist so klein … Die Knöpfe können ein bisschen größer sein“): Titel und Knopf eine Stufe größer, Form bleibt. */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-6 [&>*]:min-w-0">
           <Titel className="text-[34px] leading-[1.06] lg:col-start-1 lg:row-start-2 lg:text-[56px] lg:leading-[1.04]">Geprüfte Halal-Anlagen</Titel>
           <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1">
             <Tagesgewinner fussnoteIn="kurs-fussnote" />
+            {/* Fußnote zum Kursstand direkt unter der Liste (SN4c, Prüfer KANN; Regelbuch Nie: keine grauen Kleinzeilen oben, Pflichthinweise
+                in die Fußnote). Den Text setzt `Tagesgewinner` hinein, sobald er geladen ist (TagesgewinnerSpaeter). */}
+            <p id="kurs-fussnote" className="mt-3 text-[13px] leading-5 text-muted-foreground empty:hidden lg:w-[500px]" />
           </div>
           <Aufruf to="/halal-anlagen" fokus className="block lg:col-start-1 lg:row-start-3 lg:justify-self-start">
             Alle {ANZAHL_HALAL_ANLAGEN} Anlagen ansehen
@@ -263,27 +261,33 @@ const StartNeu = () => (
       {/* SN4 (Elias SN3-01: „Die Rechner sind eigentlich cool, aber es ist auch zu überspringbar. Deswegen, es ist irgendwie ein Bild
           fehlt“): ein echtes Bildschirmfoto unseres Renditerechners (aufgenommen 23.12.2026 am Server, 1.000 € Start, 200 € im Monat,
           10 Jahre, 6 %), am Laptop links neben den Kacheln, am Handy darüber. Die Kacheln selbst bleiben, wie sie sind. */}
-      <Block schirm className="py-2 lg:py-4">
+      <Block abstand className="py-2 lg:py-4">
         <Titel>Rechner</Titel>
         <div className="mt-5 grid gap-5 lg:mt-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+          {/* SN4c (Prüfer SOLLTE 5: am Handy war die Schrift im Bild rund 5 px): bis 639 px ein eigener enger Ausschnitt aus dem Handy-Layout
+              des Renditerechners (Kurve und 34.286 €, aufgenommen am Server bei 320 px und dreifacher Dichte, Diagramm 128 px hoch). Höchstens
+              284 px breit (308 mit Rahmen), so hat die Schrift im Bild 12 px und der Abschnitt bleibt unter einer Schirmhöhe. */}
           <Link
             to="/renditerechner"
             aria-label="Renditerechner öffnen"
             className={cn(
-              "group block w-full rounded-[20px] p-3 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none sm:mx-auto sm:max-w-[520px] lg:max-w-none lg:rounded-[28px] lg:p-5",
+              "group mx-auto block w-full max-w-[308px] rounded-[20px] p-3 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none sm:max-w-[520px] lg:max-w-none lg:rounded-[28px] lg:p-5",
               CREME,
             )}
           >
-            <img
-              src="/bilder/start/renditerechner-1040.webp"
-              srcSet="/bilder/start/renditerechner-720.webp 720w, /bilder/start/renditerechner-1040.webp 1040w"
-              sizes="(min-width: 1024px) 520px, 100vw"
-              alt="Renditerechner von finanzmuslim: Portfolioentwicklung über 10 Jahre, geschätzter Wert 34.286 €"
-              width={1040}
-              height={1167}
-              loading="lazy"
-              className="h-auto w-full rounded-[14px] lg:rounded-[16px]"
-            />
+            <picture>
+              <source media="(max-width: 639px)" srcSet="/bilder/start/renditerechner-handy.webp" width={852} height={993} />
+              <img
+                src="/bilder/start/renditerechner-1040.webp"
+                srcSet="/bilder/start/renditerechner-720.webp 720w, /bilder/start/renditerechner-1040.webp 1040w"
+                sizes="(min-width: 1024px) 520px, 100vw"
+                alt="Renditerechner von finanzmuslim: Portfolioentwicklung über 10 Jahre, geschätzter Wert 34.286 €"
+                width={1040}
+                height={1167}
+                loading="lazy"
+                className="h-auto w-full rounded-[14px] lg:rounded-[16px]"
+              />
+            </picture>
           </Link>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 lg:gap-4">
             {RECHNER.map(({ titel, to, icon: Icon }, i) => (
@@ -377,9 +381,10 @@ const StartNeu = () => (
       <Block className="bg-primary text-white">
         <div className="lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div>
-            <Titel>Unsicher, was zu dir passt?</Titel>
+            {/* SN4c-01 (Elias 23.12.2026, gewählt): statt „Unsicher, was zu dir passt?“ (nah am Nie „Finde, was zu dir passt“). */}
+            <Titel>Noch nicht sicher?</Titel>
             <p className="mt-3 max-w-[480px] text-[17px] leading-[26px] text-white/90 lg:text-[19px] lg:leading-[30px]">
-              Beantworte ein paar Fragen und finde dein Girokonto oder Depot in unter 60 Sekunden.
+              Beantworte ein paar Fragen. Nach 60 Sekunden weißt du, mit welchem Girokonto oder Depot du startest.
             </p>
           </div>
           <Link
@@ -392,9 +397,6 @@ const StartNeu = () => (
         </div>
       </Block>
     </div>
-    {/* Fußnote zum Anlagen-Block (SN3, Regelbuch Nie: keine grauen Kleinzeilen oben, Pflichthinweise in die Fußnote). Den Text setzt
-        `Tagesgewinner` hinein, sobald er geladen ist; so bleiben die Kursdaten aus dem ersten Paket der Startseite (TagesgewinnerSpaeter). */}
-    <p id="kurs-fussnote" className="mx-auto mt-6 w-full max-w-[1200px] px-4 text-[13px] leading-5 text-muted-foreground empty:hidden sm:px-6 lg:mt-8" />
   </main>
 );
 

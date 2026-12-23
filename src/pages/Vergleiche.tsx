@@ -40,11 +40,10 @@ const zielImLand = (toDe: string, land: Land): string | undefined =>
   land === "de" ? toDe : hatLandVersion(toDe) && landFreigegeben(land, toDe) ? landPfad(toDe, land) : undefined;
 
 /** Eine Karte, deren Länderversion noch nicht fertig ist: grau, ohne Link. */
-const BaldKarte = ({ titel, zeile }: { titel: string; zeile: string }) => (
+const BaldKarte = ({ titel }: { titel: string }) => (
   <div aria-disabled="true" className={cn("relative flex min-h-[156px] flex-col gap-1.5 rounded-[20px] p-5 opacity-60 lg:min-h-[208px] lg:rounded-[28px] lg:p-6", CREME, TINTE)}>
     <span className="badge-soon absolute right-4 top-4">bald</span>
     <span className="block pr-12 text-[22px] font-bold leading-[1.15] lg:text-[26px]">{titel}</span>
-    <span className="block text-[16px] leading-[23px] opacity-80 lg:text-[17px] lg:leading-[26px]">{zeile}</span>
   </div>
 );
 
@@ -105,12 +104,14 @@ const Vergleiche = () => {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
         {karten.map((k) => {
           const to = zielImLand(k.to, land);
-          const zeile = (land !== "de" && k.zeileLand?.[land]) || k.zeile;
+          /* SN4c-01 (Elias 23.12.2026: Kartenzeilen „Ganz weg“, wie auf der Startseite): sichtbar nur Titel, Logos, Pfeil. Das Suchwort
+             des Landes (SEO117 Runde 8, z. B. „Broker-Vergleich für Österreich“) bleibt im Linktext für Suchmaschinen und Vorleser. */
+          const suchwort = land !== "de" ? k.zeileLand?.[land]?.replace(/\.$/, "") : undefined;
           const logos = land === "de" ? k.logos : (k.logosLand?.[land] ?? []);
           return to ? (
-            <VergleichKarte key={k.id} titel={k.titel} zeile={zeile} to={to} ankerZusatz={k.ankerZusatz} logos={logos} gross />
+            <VergleichKarte key={k.id} titel={k.titel} zeile={k.zeile} to={to} ankerZusatz={suchwort ?? k.ankerZusatz} logos={logos} gross ohneZeile />
           ) : (
-            <BaldKarte key={k.id} titel={k.titel} zeile={zeile} />
+            <BaldKarte key={k.id} titel={k.titel} />
           );
         })}
         {land === "de" && (
@@ -123,9 +124,8 @@ const Vergleiche = () => {
             )}
           >
             <span className="block pr-12 text-[22px] font-bold leading-[1.15] group-hover:underline group-hover:underline-offset-4 lg:text-[26px]">
-              Halal-Anlagen<span className="sr-only"> finden</span>
+              Halal-Anlagen<span className="sr-only"> finden, {ANZAHL_HALAL_ANLAGEN} geprüfte ETFs, Sukuk, Gold und Krypto</span>
             </span>
-            <span className="mt-1.5 block pr-12 text-[16px] leading-[23px] opacity-80 lg:text-[17px]">{ANZAHL_HALAL_ANLAGEN} geprüfte ETFs, Sukuk, Gold und Krypto.</span>
             <span aria-hidden className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#13233A] text-white group-hover:bg-primary lg:right-5 lg:h-11 lg:w-11 dark:bg-primary">
               <ArrowRight className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
             </span>
@@ -164,9 +164,10 @@ const Vergleiche = () => {
       {land === "de" && (
         <div className="mt-10 rounded-[28px] bg-primary px-5 py-8 text-white sm:px-8 lg:mt-14 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:rounded-[32px] lg:px-14 lg:py-12">
           <div>
-            <h2 className="text-[28px] font-bold leading-[1.08] tracking-[-0.03em] [text-wrap:balance] lg:text-[40px]">Unsicher, was zu dir passt?</h2>
+            {/* SN4c-01 (Elias 23.12.2026, gewählt), wie auf der Startseite. */}
+            <h2 className="text-[28px] font-bold leading-[1.08] tracking-[-0.03em] [text-wrap:balance] lg:text-[40px]">Noch nicht sicher?</h2>
             <p className="mt-3 max-w-[480px] text-[17px] leading-[26px] text-white/90 lg:text-[19px] lg:leading-[30px]">
-              Beantworte ein paar Fragen und finde dein Girokonto oder Depot in unter 60 Sekunden.
+              Beantworte ein paar Fragen. Nach 60 Sekunden weißt du, mit welchem Girokonto oder Depot du startest.
             </p>
           </div>
           <Link

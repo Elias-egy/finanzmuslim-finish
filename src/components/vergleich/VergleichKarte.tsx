@@ -65,7 +65,8 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gros
     to={to}
     className={cn(
       "group relative flex flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none lg:min-h-[208px] lg:rounded-[28px] lg:p-6",
-      gross ? "min-h-[156px] p-5" : "min-h-[120px] kurz:min-h-[108px] kurz:gap-3 kurz:p-3.5",
+      /* SN4c-01: ohne Zeile auf der Übersicht keine leere Mitte, die Karte ist so hoch wie Titel und Logos. */
+      gross ? cn("p-5", ohneZeile ? "min-h-[124px]" : "min-h-[156px]") : "min-h-[120px] kurz:min-h-[108px] kurz:gap-3 kurz:p-3.5",
       aufBlau ? "focus-visible:outline-white" : "focus-visible:outline-primary",
       CREME,
       TINTE,
