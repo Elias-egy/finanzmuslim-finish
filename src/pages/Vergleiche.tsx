@@ -101,7 +101,7 @@ const Vergleiche = () => {
 
     <div className="mx-auto mt-4 w-full max-w-[1200px] px-4 sm:px-6 lg:mt-8">
       {/* Karten wie auf financemuslim.com: am Handy eine Spalte, groß, mit Titel, Satz, Logos und Pfeil. */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 lg:gap-4">
         {karten.map((k) => {
           const to = zielImLand(k.to, land);
           /* SN4c-01 (Elias 23.12.2026: Kartenzeilen „Ganz weg“, wie auf der Startseite): sichtbar nur Titel, Logos, Pfeil. Das Suchwort
@@ -109,7 +109,7 @@ const Vergleiche = () => {
           const suchwort = land !== "de" ? k.zeileLand?.[land]?.replace(/\.$/, "") : undefined;
           const logos = land === "de" ? k.logos : (k.logosLand?.[land] ?? []);
           return to ? (
-            <VergleichKarte key={k.id} titel={k.titel} zeile={k.zeile} to={to} ankerZusatz={suchwort ?? k.ankerZusatz} logos={logos} gross ohneZeile />
+            <VergleichKarte key={k.id} titel={k.titel} zeile={k.zeile} to={to} ankerZusatz={suchwort ?? k.ankerZusatz} logos={logos} gross ohneZeile zeileHandy />
           ) : (
             <BaldKarte key={k.id} titel={k.titel} />
           );

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * Tagesgewinner erst laden, wenn der Abschnitt in die Nähe des Bildschirms kommt (Nacht-Tempo, RN25L, 20.11.2026).
@@ -10,14 +11,14 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 const Tagesgewinner = lazy(() => import("@/components/Tagesgewinner"));
 
 /** Gleiche Hülle wie die echte Karte (Tagesgewinner.tsx), Höhe gemessen am Handy und am Laptop. */
-const Huelle = ({ children }: { children?: React.ReactNode }) => (
-  <div className="min-h-[443px] w-full min-w-0 rounded-lg border border-border bg-card p-4 lg:min-h-[448px] lg:w-[500px] lg:p-6">
+const Huelle = ({ children, handyRuhig }: { children?: React.ReactNode; handyRuhig?: boolean }) => (
+  <div className={cn("min-h-[443px] w-full min-w-0 rounded-lg border border-border bg-card p-4 lg:min-h-[448px] lg:w-[500px] lg:p-6", handyRuhig && "max-sm:min-h-[360px]")}>
     <h3 className="text-[15px] font-bold text-foreground">Tagesgewinner</h3>
     {children}
   </div>
 );
 
-const TagesgewinnerSpaeter = ({ fussnoteIn }: { fussnoteIn?: string }) => {
+const TagesgewinnerSpaeter = ({ fussnoteIn, handyRuhig }: { fussnoteIn?: string; handyRuhig?: boolean }) => {
   const [laden, setLaden] = useState(
     () => typeof window === "undefined" || typeof IntersectionObserver === "undefined" || navigator.webdriver === true,
   );
@@ -43,13 +44,13 @@ const TagesgewinnerSpaeter = ({ fussnoteIn }: { fussnoteIn?: string }) => {
   if (!laden) {
     return (
       <div ref={platz}>
-        <Huelle />
+        <Huelle handyRuhig={handyRuhig} />
       </div>
     );
   }
   return (
-    <Suspense fallback={<Huelle />}>
-      <Tagesgewinner fussnoteIn={fussnoteIn} />
+    <Suspense fallback={<Huelle handyRuhig={handyRuhig} />}>
+      <Tagesgewinner fussnoteIn={fussnoteIn} handyRuhig={handyRuhig} />
     </Suspense>
   );
 };

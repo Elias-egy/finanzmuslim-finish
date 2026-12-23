@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
 import { messungAktiv, oeffneBanner } from "@/lib/messung";
 import { Wordmark } from "@/components/Wordmark";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
@@ -48,6 +50,18 @@ export const vergleiche: NavEntry[] = [
   { label: "Alle Vergleiche", to: "/vergleiche" },
 ];
 
+/**
+ * SN4d (eigener Fund SN4c, Prüfer 2 KANN): auf den Seiten für Österreich und die Schweiz zeigte die Spalte die deutschen Vergleiche, auch das
+ * Geschäftskonto, das es dort nicht gibt. Dort führt sie jetzt auf die Vergleiche des Landes (Routen in App.tsx), Krypto weiter nicht.
+ */
+const vergleicheLand = (land: "at" | "ch"): NavEntry[] => [
+  { label: "Halal Depot Vergleich", to: `/${land}/vergleich/depot` },
+  { label: "Halal Girokonto Vergleich", to: `/${land}/vergleich/girokonto` },
+  { label: "ETF Sparplan Vergleich", to: `/${land}/vergleich/etf-sparplan` },
+  { label: "Edelmetalle kaufen im Depot", to: `/${land}/vergleich/edelmetalle` },
+  { label: "Alle Vergleiche", to: `/${land}/vergleiche` },
+];
+
 const werkzeuge: NavEntry[] = [
   { label: "Rechner", to: "/rechner" },
   { label: "Vergleiche", to: "/vergleiche" },
@@ -67,21 +81,35 @@ const ueber: NavEntry[] = [
 
 /** Eine Linkspalte. Auf dem Handy stehen die Eintraege zweispaltig,
  *  einspaltig wird die Fusszeile endlos lang. Lange Linktexte (Spalte Vergleiche) stehen am schmalen Handy einspaltig,
- *  damit kein Eintrag umbricht und gequetscht wirkt; ab sm wieder zweispaltig. */
-const Column = ({ title, items, lang = false }: { title: string; items: NavEntry[]; lang?: boolean }) => (
-  <div>
-    <p className="mb-1 text-[18px] font-bold text-foreground lg:mb-2 lg:text-[12px] lg:font-semibold lg:uppercase lg:tracking-wide lg:text-muted-foreground">
-      {title}
-    </p>
-    <ul className={`grid gap-x-4 lg:grid-cols-1 ${lang ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
-      {items.filter((i) => i.to).map((i) => (
-        <li key={i.label}>
-          <Item item={i} />
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+ *  damit kein Eintrag umbricht und gequetscht wirkt; ab sm wieder zweispaltig.
+ *  SN4d (Elias SN4c-02: „Handy … überfordert“; der Fuß lief am Handy über zwei Schirme): unter 1024 px ist jede Spalte eine Zeile zum
+ *  Aufklappen, die Links bleiben im Dokument. Am Laptop steht die Spalte wie bisher offen. */
+const Column = ({ title, items, lang = false }: { title: string; items: NavEntry[]; lang?: boolean }) => {
+  const [offen, setOffen] = useState(false);
+  return (
+    <div className="max-lg:border-b max-lg:border-border">
+      <p className="mb-1 text-[18px] font-bold text-foreground max-lg:hidden lg:mb-2 lg:text-[12px] lg:font-semibold lg:uppercase lg:tracking-wide lg:text-muted-foreground">
+        {title}
+      </p>
+      <button
+        type="button"
+        aria-expanded={offen}
+        onClick={() => setOffen((o) => !o)}
+        className="flex min-h-[56px] w-full items-center justify-between text-left text-[18px] font-bold text-foreground lg:hidden"
+      >
+        {title}
+        <ChevronDown className={`h-5 w-5 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      <ul className={`grid gap-x-4 lg:grid-cols-1 ${lang ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"} ${offen ? "max-lg:pb-3" : "max-lg:hidden"}`}>
+        {items.filter((i) => i.to).map((i) => (
+          <li key={i.label}>
+            <Item item={i} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
 const kanaele = [
   { name: "Instagram", href: "https://instagram.com/finanz.muslim", Logo: InstagramLogo },
@@ -91,7 +119,10 @@ const kanaele = [
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61590041086013", Logo: FacebookLogo },
 ];
 
-export const SiteFooter = () => (
+export const SiteFooter = () => {
+  const { pathname } = useLocation();
+  const land = pathname.startsWith("/at/") || pathname === "/at" ? "at" : pathname.startsWith("/ch/") || pathname === "/ch" ? "ch" : null;
+  return (
   <footer className="bg-card border-t border-border">
     <div className="container py-10 lg:py-14">
       {/* Social-Kasten oben, wie bei Finanzfluss: eine Flaeche, eine Reihe Symbole. */}
@@ -113,15 +144,15 @@ export const SiteFooter = () => (
         </div>
       </div>
 
-      <div className="mt-8 grid gap-7 lg:mt-12 lg:grid-cols-5 lg:gap-8">
-        <div>
+      <div className="mt-8 grid gap-7 max-lg:gap-0 lg:mt-12 lg:grid-cols-5 lg:gap-8">
+        <div className="max-lg:mb-3">
           <Wordmark className="text-xl" />
           <p className="mt-2 text-[14px] text-muted-foreground">
             Geld halal anlegen.
           </p>
         </div>
         <Column title="Blog" items={blog} />
-        <Column title="Vergleiche" items={vergleiche} lang />
+        <Column title="Vergleiche" items={land ? vergleicheLand(land) : vergleiche} lang />
         <Column title="Werkzeuge" items={werkzeuge} />
         <Column title="Über" items={ueber} />
       </div>
@@ -159,6 +190,7 @@ export const SiteFooter = () => (
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default SiteFooter;

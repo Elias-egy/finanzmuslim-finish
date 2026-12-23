@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import AnlageZeile from "@/components/AnlageZeile";
 import { halalAnlagen, type Anlage } from "@/data/halalAnlagen";
 import { kursFuerAnlage, kursStand, tagesVeraenderung } from "@/lib/kurse";
+import { cn } from "@/lib/utils";
 
 /** Veränderung seit dem vorherigen Schlusskurs, einmal je Anlage berechnet.
  *  Anlagen ohne Tagesreihe (etwa ein Fonds, dessen Kurs erst mit ein paar
@@ -22,7 +23,11 @@ const tagesgewinner = [...mitTagesveraenderung]
  * `fussnoteIn` (SN3, neue Startseite): Kursvermerk und „Alle Anlagen ansehen“ stehen nicht im Kasten; der Vermerk geht als Fußnote in das
  * Element mit dieser Id (Regelbuch Nie: keine grauen Kleinzeilen, Pflichthinweise in die Fußnote), den Knopf setzt die Seite selbst.
  */
-const Tagesgewinner = ({ fussnoteIn }: { fussnoteIn?: string } = {}) => {
+/**
+ * `handyRuhig` (Startseite SN4d, Elias SN4c-02: „du wirst hier richtig ja überfordert“): am Handy (unter 640 px) ohne Suchfeld und ohne
+ * eigenen Scrollbereich in der Seite, genau vier Anlagen, Namen dürfen umbrechen statt abgeschnitten zu werden. Die Suche hat /halal-anlagen.
+ */
+const Tagesgewinner = ({ fussnoteIn, handyRuhig = false }: { fussnoteIn?: string; handyRuhig?: boolean } = {}) => {
   const [suche, setSuche] = useState("");
   const [fussnote, setFussnote] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -43,7 +48,7 @@ const Tagesgewinner = ({ fussnoteIn }: { fussnoteIn?: string } = {}) => {
         <h3 className="text-[15px] font-bold text-foreground">Tagesgewinner</h3>
       </div>
 
-      <div className="mt-3 flex h-12 items-center gap-2 rounded-md border border-border px-3 focus-within:border-primary sm:gap-3 sm:px-4">
+      <div className={cn("mt-3 flex h-12 items-center gap-2 rounded-md border border-border px-3 focus-within:border-primary sm:gap-3 sm:px-4", handyRuhig && "max-sm:hidden")}>
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         <input
           type="search"
@@ -56,7 +61,12 @@ const Tagesgewinner = ({ fussnoteIn }: { fussnoteIn?: string } = {}) => {
       </div>
 
       {/* Genau vier Zeilen sichtbar, die fuenfte wird angeschnitten. */}
-      <ul className="mt-2 max-h-[252px] divide-y divide-border overflow-y-auto pr-1">
+      <ul
+        className={cn(
+          "mt-2 max-h-[252px] divide-y divide-border overflow-y-auto pr-1",
+          handyRuhig && "max-sm:max-h-none max-sm:overflow-visible max-sm:pr-0 max-sm:[&>li:nth-child(n+5)]:hidden max-sm:[&_.truncate:first-child]:whitespace-normal max-sm:[&_.truncate:first-child]:line-clamp-2",
+        )}
+      >
         {treffer.map((a) => (
           <li key={a.slug}>
             <AnlageZeile a={a} veraenderung={tagesVeraenderung(kursFuerAnlage(a))} />

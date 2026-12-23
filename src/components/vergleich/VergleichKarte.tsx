@@ -36,18 +36,25 @@ type Props = {
   aufBlau?: boolean;
   /** Startseite: nur Titel und Logos (SN3-03, Elias 23.12.2026: „Ich würde dieses Untertext weglassen … Das kriegt man ja, wenn man raufklickt“). */
   ohneZeile?: boolean;
+  /**
+   * SN4d (Elias SN4c-02, 23.12.2026: „Handy sieht richtig, richtig schlecht aus … du wirst hier richtig ja überfordert“): am Handy (unter
+   * 640 px) eine ruhige Zeile wie die Vergleichsliste von Finanzfluss am Handy: Titel links, drei Logos, Pfeil ohne dunklen Kreis.
+   * Ab 640 px bleibt die Karte, wie sie ist.
+   */
+  zeileHandy?: boolean;
 };
 
 /* SN4-01 (Elias 23.12.2026: „logogs minimal kleiner“): eine Stufe kleiner, Startseite 36 / 48 px, Übersicht 40 / 48 px. */
-const Zeichen = ({ logo, gross }: { logo: KartenLogo; gross: boolean }) => {
+const Zeichen = ({ logo, gross, zeileHandy }: { logo: KartenLogo; gross: boolean; zeileHandy: boolean }) => {
   const kachel = KACHEL_ZEICHEN[logo.domain];
-  const mass = gross ? "h-10 w-10 lg:h-12 lg:w-12" : "h-9 w-9 lg:h-12 lg:w-12";
+  const mass = cn(gross ? "h-10 w-10 lg:h-12 lg:w-12" : "h-9 w-9 lg:h-12 lg:w-12", zeileHandy && "max-sm:!h-8 max-sm:!w-8");
   return (
     <span
       title={logo.name}
       className={cn(
         "block overflow-hidden rounded-[9px] bg-white lg:rounded-[12px] [&>span]:rounded-none [&>span]:bg-white lg:[&>span]:h-12 lg:[&>span]:w-12",
         gross ? "[&>span]:h-10 [&>span]:w-10" : "[&>span]:h-9 [&>span]:w-9",
+        zeileHandy && "max-sm:rounded-[8px] max-sm:[&>span]:!h-8 max-sm:[&>span]:!w-8",
         kachel && mass,
       )}
     >
@@ -60,7 +67,17 @@ const Zeichen = ({ logo, gross }: { logo: KartenLogo; gross: boolean }) => {
   );
 };
 
-export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gross = false, aufBlau = false, ohneZeile = false }: Props) => (
+export const VergleichKarte = ({
+  titel,
+  zeile,
+  to,
+  logos = [],
+  ankerZusatz,
+  gross = false,
+  aufBlau = false,
+  ohneZeile = false,
+  zeileHandy = false,
+}: Props) => (
   <Link
     to={to}
     className={cn(
@@ -68,15 +85,17 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gros
       /* SN4c-01: ohne Zeile auf der Übersicht keine leere Mitte, die Karte ist so hoch wie Titel und Logos. */
       gross ? cn("p-5", ohneZeile ? "min-h-[124px]" : "min-h-[156px]") : "min-h-[120px] kurz:min-h-[108px] kurz:gap-3 kurz:p-3.5",
       aufBlau ? "focus-visible:outline-white" : "focus-visible:outline-primary",
+      zeileHandy && "max-sm:!min-h-[64px] max-sm:!flex-row max-sm:!items-center max-sm:!gap-3 max-sm:!rounded-[16px] max-sm:!py-3 max-sm:!pl-4 max-sm:!pr-3",
       CREME,
       TINTE,
     )}
   >
-    <span className="block">
+    <span className={cn("block", zeileHandy && "max-sm:min-w-0 max-sm:flex-1")}>
       <span
         className={cn(
           "block font-bold leading-[1.15] tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4 lg:pr-14 lg:text-[26px]",
           gross ? "pr-12 text-[22px]" : "pr-11 text-[18px]",
+          zeileHandy && "max-sm:!pr-0 max-sm:!text-[17px] max-sm:!leading-[1.2]",
         )}
       >
         {titel}
@@ -90,9 +109,9 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gros
     </span>
     {logos.length > 0 && (
       /* Logos wie die App-Kacheln auf financemuslim.com: runde Quadrate, ohne Namen (SN2). */
-      <span aria-hidden className="flex items-center gap-1.5 lg:gap-3">
+      <span aria-hidden className={cn("flex items-center gap-1.5 lg:gap-3", zeileHandy && "max-sm:shrink-0 max-sm:gap-1")}>
         {logos.map((l) => (
-          <Zeichen key={l.domain} logo={l} gross={gross} />
+          <Zeichen key={l.domain} logo={l} gross={gross} zeileHandy={zeileHandy} />
         ))}
       </span>
     )}
@@ -101,6 +120,7 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gros
       className={cn(
         "absolute flex items-center justify-center rounded-full bg-[#13233A] text-white transition-colors group-hover:bg-primary lg:right-5 lg:top-5 lg:h-11 lg:w-11 dark:bg-primary",
         gross ? "right-4 top-4 h-10 w-10" : "right-3 top-3 h-9 w-9",
+        zeileHandy && "max-sm:!static max-sm:!h-6 max-sm:!w-6 max-sm:shrink-0 max-sm:!bg-transparent max-sm:!text-[#13233A] dark:max-sm:!text-foreground",
       )}
     >
       <ArrowRight className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
