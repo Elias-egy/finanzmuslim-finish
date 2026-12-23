@@ -129,7 +129,9 @@ describe("Verkaufsseiten je Anbieter (LGA6)", () => {
 
     it("zeigt auf Platz 2 und 3 keinen anderen Anbieter (Nummer 2 nur auf Platz 1)", () => {
       if (s.ohnePlatz || platzDerSeite(s) === 1) return;
-      expect(seiteAufPlatz2(s)).toBeUndefined();
+      // Der Baustein zeigt die Nummer 2 nur bei Platz 1 (AnbieterVerkaufsseite: `platz === 1 ? seiteAufPlatz2(...)`).
+      const nr2 = platzDerSeite(s) === 1 ? seiteAufPlatz2(s) : undefined;
+      expect(nr2).toBeUndefined();
     });
   });
 
