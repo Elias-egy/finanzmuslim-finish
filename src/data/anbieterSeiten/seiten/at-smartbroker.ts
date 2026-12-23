@@ -20,7 +20,7 @@ const seite: AnbieterSeite = {
   ohnePartner: true,
   kurz: [
     { text: "Ohne Zinsen nutzbar, Depotgebühr 0\u00a0€", schluessel: ["zinsfreiAbStart", "depotgebuehr"] },
-    { text: "Halal-ETFs und Fonds: 6 von 6 kaufbar", schluessel: ["halalEtfsFonds"] },
+    { text: "Halal-ETFs und Fonds kaufbar", schluessel: ["halalEtfsFonds"] },
     { text: "ETF-Sparplan 0\u00a0€, Sparrate ab 1\u00a0€", schluessel: ["etfSparplanKosten", "sparrate"] },
     { text: "Order ab 500\u00a0€ kostenlos, darunter 1\u00a0€", schluessel: ["orderkosten"] },
   ],

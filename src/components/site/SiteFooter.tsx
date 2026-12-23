@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { istSeiteOhnePartner } from "@/data/anbieterSeiten/pfade";
 import { messungAktiv, oeffneBanner } from "@/lib/messung";
 import { Wordmark } from "@/components/Wordmark";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
@@ -91,7 +92,9 @@ const kanaele = [
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61590041086013", Logo: FacebookLogo },
 ];
 
-export const SiteFooter = () => (
+export const SiteFooter = () => {
+  const { pathname } = useLocation();
+  return (
   <footer className="bg-card border-t border-border">
     <div className="container py-10 lg:py-14">
       {/* Social-Kasten oben, wie bei Finanzfluss: eine Flaeche, eine Reihe Symbole. */}
@@ -149,16 +152,20 @@ export const SiteFooter = () => (
             </>
           )}
         </p>
-        <p className="text-[13px] text-muted-foreground">
-          Mit * markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt,
-          erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
-        </p>
+        {/* LGA6: Verkaufsseiten ohne Partnerlink (`ohnePartner`) haben kein Sternchen, der Hinweis entfällt dort. */}
+        {!istSeiteOhnePartner(pathname) && (
+          <p className="text-[13px] text-muted-foreground">
+            Mit * markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt,
+            erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
+          </p>
+        )}
         <p className="text-[13px] text-muted-foreground">
           Keine Anlageberatung.
         </p>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default SiteFooter;

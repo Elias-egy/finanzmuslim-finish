@@ -26,8 +26,8 @@ export type KriterienGruppe = { titel: string; zeilen: KriterienZeile[] };
 /** Zeilen, die nie auf der Seite stehen: `geldautomaten` ist Zählwert, `fuerWen` und die drei Rechtsformen stehen unter „Für wen“. */
 const WEG = new Set(["geldautomaten", "kapitalgesellschaft", "freiberufler", "gewerbe", "fuerWen"]);
 
-/** Werte, die nichts versprechen und deshalb wegfallen. */
-const NEGATIV = new Set(["nicht möglich", "kein sparplan", "nein"]);
+/** Werte, die nichts versprechen und deshalb wegfallen (Verneinungen stehen nie auf einer Verkaufsseite). */
+const NEGATIV = new Set(["nicht möglich", "kein sparplan", "nein", "nicht kaufbar", "nicht belegt", "nicht bestätigt"]);
 
 const KOSTEN = new Set(["kontofuehrung", "girocard", "debitkarte", "depotgebuehr", "buchungen", "sepaKostenlos"]);
 const BARGELD = new Set(["abhebungen", "bargeldEinzahlen", "abheben", "einzahlen"]);
@@ -39,7 +39,7 @@ export const GRUPPEN = ["Ohne Zinsen", "Halal-Anlagen", "Kosten", "Bargeld", "Im
 /** Ab dieser Länge steht der Wert als Zusatzzeile unter dem Titel statt rechts. */
 const LANG = 24;
 
-/** Der Anbieter der Seite so, wie der Vergleich ihn führt; bei `ohnePlatz` aus der ganzen Liste, weil er im sichtbaren Vergleich fehlt. */
+/** Der Anbieter der Seite so, wie der Vergleich ihn führt (auch bei `ohnePlatz`, etwa Accountable: sichtbar im Vergleich, Seite ohne Platz auf Elias' Wort). Nur wenn er in der sichtbaren Reihe fehlt, kommt er aus der ganzen Liste. */
 export const anbieterDerSeite = (seite: Pick<AnbieterSeite, "art" | "land" | "id" | "ohnePlatz">, id: string = seite.id): RohAnbieter | undefined => {
   const reihe = vergleichStand(seite.art, seite.land).reihe;
   const gefunden = reihe.find((a) => a.id === id);
@@ -56,11 +56,14 @@ export const angezeigterWert = (seite: Pick<AnbieterSeite, "art" | "land">, a: R
 };
 
 const bereinigen = (text: string, key: string): string => {
-  const t = text.trim();
-  // „4,7 / 5“ als „4,7 von 5“
-  if (/^app/i.test(key) && /\d\s*\/\s*5$/.test(t)) return t.replace(/\s*\/\s*5$/, " von 5");
-  return t;
+  let t = text.trim();
+  // „4,7 / 5“ als „4,7 von 5“, auch mitten im Text („4,8 / 5 (iOS), 4,3 / 5 (Android)“)
+  if (/^app/i.test(key)) t = t.replace(/(\d)\s*\/\s*5\b/g, "$1 von 5");
+  return mitFestemLeerzeichen(t);
 };
+
+/** Geschütztes Leerzeichen zwischen Zahl und Einheit (nur Darstellung): „0€“ → „0 €“, „1,5%“ → „1,5 %“, „4 CHF“. */
+export const mitFestemLeerzeichen = (text: string): string => text.replace(/(\d)[ \u00a0]?(€|%|CHF\b)/g, "$1\u00a0$2");
 
 const gruppeVon = (key: string, gruppe: string, art: string): (typeof GRUPPEN)[number] => {
   if (gruppe === "halal") return art === "ampel" ? "Ohne Zinsen" : "Halal-Anlagen";
@@ -87,11 +90,15 @@ export const kriterienGruppen = (seite: AnbieterSeite, anbieter: RohAnbieter): K
     } else if (wert === true) {
       zeile = { key: z.key, titel: z.label, wert: null, haken: true, zusatz: eigen };
     } else if (typeof wert === "string") {
+      // Der Bruch „x von y“ wird am ROHWERT geprüft, vor der Anzeige-Übersetzung der Länderliste (die macht aus „0 von 1“ ein
+      // „nicht kaufbar“ und aus „10 von 10“ ein „Alle 10 Halal-ETFs“): bei x = 0 fällt die Zeile weg, sonst bleibt nur der Haken.
+      const roh = anbieter.werte[z.key];
+      const bruch = typeof roh === "string" ? roh.trim().match(/^(\d+) von (\d+)\b/) : null;
+      if (bruch && Number(bruch[1]) === 0) continue;
       const text = bereinigen(wert, z.key);
       if (!text || NEGATIV.has(text.toLowerCase()) || /^0 von\b/.test(text)) continue;
-      const bruch = text.match(/^(\d+) von (\d+)$/);
-      if (z.gruppe === "halal" && bruch) {
-        // Halal-Anlagen: nur der Haken, ohne Bruch.
+      if (z.gruppe === "halal" && (bruch || /^\d+ von \d+\b/.test(text))) {
+        // Halal-Anlagen: nur der Haken, ohne Zahl.
         zeile = { key: z.key, titel: z.label, wert: null, haken: true, zusatz: eigen };
       } else if (text.length > LANG) {
         zeile = { key: z.key, titel: z.label, wert: null, haken: false, zusatz: eigen ? `${text}${/[.!?]$/.test(text) ? "" : "."} ${eigen}` : text };

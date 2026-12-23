@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { anbieterSeiten, anbieterSeitenQuellen } from "@/data/anbieterSeiten";
 import type { AnbieterSeite } from "@/data/anbieterSeiten/typ";
 import { anbieterDerSeite, angezeigterWert, kriterienGruppen } from "@/components/anbieter/kriterien";
-import { platzDerSeite, seiteAufPlatz2, titelDerSeite } from "@/components/anbieter/logik";
+import { platzDerSeite, titelDerSeite } from "@/components/anbieter/logik";
 import { partnerLinks } from "@/data/partnerLinks";
 import { VALID_SRC, istGueltigeQuelle } from "@/lib/attribution";
 import { alleRouten, bewusstDraussen, nichtIndexiert, weiterleitungen } from "@/data/routen";
@@ -122,16 +122,10 @@ describe("Verkaufsseiten je Anbieter (LGA6)", () => {
       expect(gruppen.length).toBeGreaterThan(0);
       for (const g of gruppen)
         for (const z of g.zeilen) {
-          expect(z.wert ?? "").not.toMatch(/^(nein|nicht möglich|kein sparplan|0 von)/i);
+          expect(z.wert ?? "").not.toMatch(/^(nein|nicht möglich|nicht kaufbar|nicht belegt|kein sparplan|0 von)/i);
+          expect(`${z.wert ?? ""} ${z.zusatz ?? ""}`).not.toMatch(/\b\d+ von \d+\b(?<! von 5)/);
           expect(`${z.zusatz ?? ""}`).not.toMatch(/^(nein|nicht möglich)$/i);
         }
-    });
-
-    it("zeigt auf Platz 2 und 3 keinen anderen Anbieter (Nummer 2 nur auf Platz 1)", () => {
-      if (s.ohnePlatz || platzDerSeite(s) === 1) return;
-      // Der Baustein zeigt die Nummer 2 nur bei Platz 1 (AnbieterVerkaufsseite: `platz === 1 ? seiteAufPlatz2(...)`).
-      const nr2 = platzDerSeite(s) === 1 ? seiteAufPlatz2(s) : undefined;
-      expect(nr2).toBeUndefined();
     });
   });
 

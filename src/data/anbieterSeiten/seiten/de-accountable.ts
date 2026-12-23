@@ -1,8 +1,9 @@
 import type { AnbieterSeite } from "../typ";
 
 /**
- * /accountable: „Warum Accountable zu dir passt“ (LGA-10, 23.12.2026). Accountable steht nicht im sichtbaren Geschäftskonto-Vergleich
- * (`ohnePlatz`), der Titel entsteht daraus von selbst; kein Superlativ, kein anderer Anbieter. Schritte wortgleich aus
+ * /accountable: „Warum Accountable zu dir passt“ (LGA-10, 23.12.2026). Accountable steht im sichtbaren Geschäftskonto-Vergleich
+ * (Platz 16, Haus 8). Die Seite bleibt ohne Platz auf Elias' Wort: LGA-10 verlangt sie, LGA-05 „nicht meine Nummer eins“
+ * (`ohnePlatz`, der Titel entsteht daraus von selbst); kein Superlativ, kein anderer Anbieter. Schritte wortgleich aus
  * src/data/investmentStart.ts (kurzname accountable). Werte laut Vergleich: Unterkonten 1, Kontowechselservice „Nein“ (steht darum nicht
  * auf der Seite). Kein Halal-Urteil: nur die Werte des Vergleichs, die Belege je Zeile stehen dort.
  */

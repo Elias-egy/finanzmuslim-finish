@@ -16,8 +16,8 @@ const seite: AnbieterSeite = {
   domain: "yuh.com",
   kurz: [
     { text: "Ohne Zinsen nutzbar, kein Überzug möglich", schluessel: ["zinsfreiAbStart", "keinDispoAbStart"] },
-    { text: "0 CHF Kontoführung im Monat", schluessel: ["kontofuehrung"] },
-    { text: "Debit Mastercard für 0 CHF", schluessel: ["debitkarte"] },
+    { text: "0\u00a0CHF Kontoführung im Monat", schluessel: ["kontofuehrung"] },
+    { text: "Debit Mastercard für 0\u00a0CHF", schluessel: ["debitkarte"] },
     { text: "Apple Pay und Google Pay", schluessel: ["applePay"] },
   ],
   passt: [
@@ -31,7 +31,7 @@ const seite: AnbieterSeite = {
   ],
   ohnePartner: true,
   src: { oben: "lgachyuh1", mitte: "lgachyuh2", ende: "lgachyuh3" },
-  seoBeschreibung: "Ohne Zinsen nutzbar, kein Überzug möglich und 0 CHF Kontoführung im Monat: das Konto von Yuh im Girokonto-Vergleich für die Schweiz.",
+  seoBeschreibung: "Ohne Zinsen nutzbar, kein Überzug möglich und 0\u00a0CHF Kontoführung im Monat: das Konto von Yuh im Girokonto-Vergleich für die Schweiz.",
   knopf: "Bei Yuh eröffnen",
 };
 

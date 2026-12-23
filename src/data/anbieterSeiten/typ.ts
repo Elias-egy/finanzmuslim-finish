@@ -67,9 +67,9 @@ export type AnbieterSeite = {
   ohnePartner?: boolean;
   /** SubIDs der drei Knöpfe, klein, höchstens 12 Zeichen, nur a-z und 0-9, über alle Seiten eindeutig. Pflicht ohne `wege`; mit `wege` tragen die Wege ihre eigenen. */
   src?: { oben: string; mitte: string; ende: string };
-  /** Depot: Checkliste wortgleich aus src/data/investmentStart.ts (`checklisteTitel`, `checkliste`). */
+  /** Nicht setzen: Regelbuch „Kein Text zu Zinskonten unten auf der Seite“. Feld bleibt nur, damit der Baustein eine Checkliste zeigen könnte. */
   checkliste?: { titel: string[]; punkte: { titel: string; text: string }[] };
-  /** Der Anbieter fehlt im sichtbaren Vergleich (Accountable): kein Platz, Titel „… zu dir passt“. */
+  /** Seite ohne Platz (Accountable: im Vergleich sichtbar, die Seite nennt auf Elias' Wort keinen Platz, LGA-05): Titel „… zu dir passt“. */
   ohnePlatz?: boolean;
   /** Zinssatz am Knopf (src/data/zinsHinweise.ts), wenn der Vergleich den Anbieter grün führt. */
   zinsHinweis?: boolean;

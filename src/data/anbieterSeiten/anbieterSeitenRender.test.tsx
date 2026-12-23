@@ -2,9 +2,10 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import AnbieterVerkaufsseite from "@/components/anbieter/AnbieterVerkaufsseite";
-import { seiteAufPlatz2 } from "@/components/anbieter/logik";
+import { platzDerSeite, seiteAufPlatz2 } from "@/components/anbieter/logik";
 import { anbieterSeiten } from "@/data/anbieterSeiten";
 import type { AnbieterSeite } from "@/data/anbieterSeiten/typ";
+import { platzImVergleich } from "@/lib/platzImVergleich";
 
 /** LGA6: Der Baustein rendert jede Seite aus der Liste; für die zwei Musterseiten prüft der Test Titel, Platzzeile und Knöpfe. */
 
@@ -97,5 +98,61 @@ describe("AnbieterVerkaufsseite", () => {
       expect(container.querySelectorAll("a[data-anbieter-knopf]").length).toBeGreaterThanOrEqual(2);
       unmount();
     }
+  });
+
+  it("die Platzzeile nennt den Platz im Vergleich, der Titel die Haus-Nummer (Geschäftskonto: Vivid hat zwei Tarife vorn)", () => {
+    const n26 = seite("/n26-business");
+    const { container } = zeige(n26);
+    const stelle = platzImVergleich(n26.art, n26.land, n26.id);
+    expect(container.querySelector("[data-platzzeile]")?.textContent).toMatch(new RegExp(`^Platz ${stelle} von \\d+ im Geschäftskonto-Vergleich`));
+    expect(container.querySelector("h1")?.textContent).toContain(`Nummer ${platzDerSeite(n26)}`);
+    for (const s of anbieterSeiten.filter((x) => !x.ohnePlatz)) {
+      const r = zeige(s);
+      expect(r.container.querySelector("[data-platzzeile]")?.textContent, s.pfad).toMatch(new RegExp(`^Platz ${platzImVergleich(s.art, s.land, s.id)} von `));
+      r.unmount();
+    }
+  });
+
+  describe.each(anbieterSeiten.map((s) => [s.pfad, s] as const))("%s im Render", (_pfad, s) => {
+    const eigeneKurznamen = (s.wege?.length ? s.wege.map((w) => w.out) : s.out ? [s.out] : []).filter(Boolean);
+    const fremdePfade = anbieterSeiten.filter((x) => x.pfad !== s.pfad).map((x) => x.pfad);
+
+    it("zeigt eine Nummer 2 nur auf Platz 1; jedes Logo, jeder /out-Link und jeder Seitenlink gehört dieser Seite", () => {
+      const { container } = zeige(s);
+      const nr2 = container.querySelector("[data-anbieter-nr2]");
+      if (s.ohnePlatz || platzDerSeite(s) !== 1) expect(nr2, "keine Nummer 2 ohne Platz 1").toBeNull();
+      // Außerhalb der Nummer-2-Karte: nur das eigene Logo.
+      for (const img of container.querySelectorAll("img")) {
+        if (nr2?.contains(img)) continue;
+        expect(img.getAttribute("alt"), `alt von ${img.getAttribute("src")}`).toBe(`${s.logoName} Logo`);
+      }
+      for (const a of container.querySelectorAll("a")) {
+        const href = a.getAttribute("href") ?? "";
+        if (nr2?.contains(a)) {
+          expect(href.startsWith("/out/"), "Nummer 2 ohne Partnerlink").toBe(false);
+          continue;
+        }
+        if (href.startsWith("/out/")) expect(eigeneKurznamen, `${href} auf ${s.pfad}`).toContain(href.slice(5).split("?")[0]);
+        expect(fremdePfade, `Link ${href} auf eine andere Verkaufsseite`).not.toContain(href.replace(/\/$/, ""));
+      }
+      if (s.ohnePartner) expect(container.querySelector('a[href^="/out/"]'), "ohnePartner: kein /out-Link").toBeNull();
+    });
+
+    it("zeigt keinen Bruch „x von y“ (außer „von 5“), keine Verneinung, kein Zinskonto, kein Tagesgeld", () => {
+      const { container } = zeige(s);
+      const klon = container.cloneNode(true) as HTMLElement;
+      // Die Platzzeile „Platz 3 von 72“ ist kein Wert, sondern die Stelle im Vergleich.
+      klon.querySelectorAll("[data-platzzeile]").forEach((e) => e.remove());
+      // Die grünen Meldungen am ersten Knopf erklären das Tagesgeld oder Zinskonto des Anbieters; sie stehen nur oben, nie weiter unten.
+      for (const m of container.querySelectorAll("[data-zins-hinweis], [data-giro-knopf-hinweis]")) expect(m.closest('[data-anbieter-block="oben"]'), "Meldung nur oben").not.toBeNull();
+      klon.querySelectorAll("[data-zins-hinweis], [data-giro-knopf-hinweis]").forEach((e) => e.remove());
+      // Zahl und Einheit stehen mit geschütztem Leerzeichen, nie getrennt und nie ohne Abstand („0€“, „1,5%“).
+      expect(klon.textContent ?? "", "Zahl und Einheit mit festem Leerzeichen").not.toMatch(/\d(?: |(?=€|%))(€|%|CHF\b)/);
+      const text = (klon.textContent ?? "").replace(/\u00a0/g, " ");
+      expect(text).not.toMatch(/\b\d+ von \d+\b(?<! von 5)/);
+      expect(text).not.toMatch(/nicht kaufbar|nicht belegt|nicht möglich/i);
+      expect(text).not.toMatch(/Zinskonto|Tagesgeld/i);
+      expect(container.querySelector("[data-anbieter-checkliste]"), "keine Checkliste").toBeNull();
+    });
   });
 });

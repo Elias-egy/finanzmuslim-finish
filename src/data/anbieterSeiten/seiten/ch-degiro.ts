@@ -5,7 +5,7 @@ import type { AnbieterSeite } from "../typ";
  * Depot-Vergleich Schweiz (`degiro-depot-ch`, src/data/land/schweiz.ts). Der Partnerlink `degiro-ch` ist zurückgestellt
  * (src/data/land/zurueckgestellt.ts, Vertrag nicht unterschrieben, Link leer): darum `ohnePartner`, der Knopf geht direkt auf degiro.ch.
  * Wird der Link aktiv, wird aus `ohnePartner` ein `out` mit SubIDs. Kein Sparplan und keine Edelmetalle auf der Seite
- * (dort „nicht möglich“ und „0 von 1“). Auf Platz 2 kein Superlativ und kein anderer Anbieter. Kein Halal-Urteil: nur die Werte des Vergleichs.
+ * (dort „nicht möglich“ und „0 von 1“; der Baustein lässt solche Werte und jeden Bruch „x von y“ weg, siehe kriterien.ts). Auf Platz 2 kein Superlativ und kein anderer Anbieter. Kein Halal-Urteil: nur die Werte des Vergleichs.
  */
 const seite: AnbieterSeite = {
   pfad: "/ch/degiro",
@@ -18,13 +18,13 @@ const seite: AnbieterSeite = {
   domain: "degiro.ch",
   kurz: [
     { text: "Ohne Zinsen nutzbar", schluessel: ["zinsfreiAbStart"] },
-    { text: "9 von 10 Halal-ETFs und Fonds bestätigt", schluessel: ["halalEtfsFonds"] },
-    { text: "0 CHF Depotgebühr im Jahr", schluessel: ["depotgebuehr"] },
-    { text: "6 CHF pro Order an der SIX", schluessel: ["orderkosten"] },
+    { text: "Handel an Börsen in CH, EU und USA", schluessel: ["handelsplaetze"] },
+    { text: "0\u00a0CHF Depotgebühr im Jahr", schluessel: ["depotgebuehr"] },
+    { text: "6\u00a0CHF pro Order an der SIX", schluessel: ["orderkosten"] },
   ],
   passt: [
-    { wenn: "Du willst keine Depotgebühr zahlen.", dann: "Die Depotgebühr im Jahr ist 0 CHF." },
-    { wenn: "Du kaufst an der Schweizer Börse.", dann: "Eine Order an der SIX kostet 6 CHF." },
+    { wenn: "Du willst keine Depotgebühr zahlen.", dann: "Die Depotgebühr im Jahr ist 0\u00a0CHF." },
+    { wenn: "Du kaufst an der Schweizer Börse.", dann: "Eine Order an der SIX kostet 6\u00a0CHF." },
   ],
   schritte: [
     { titel: "Antrag ausfüllen", text: "Name, Adresse und Ausweis." },
@@ -33,7 +33,7 @@ const seite: AnbieterSeite = {
   ],
   ohnePartner: true,
   src: { oben: "lgachdg1", mitte: "lgachdg2", ende: "lgachdg3" },
-  seoBeschreibung: "Ohne Zinsen nutzbar, 9 von 10 Halal-ETFs und Fonds bestätigt und 0 CHF Depotgebühr: das Depot von DEGIRO im Depot-Vergleich für die Schweiz.",
+  seoBeschreibung: "Ohne Zinsen nutzbar, 0\u00a0CHF Depotgebühr und 6\u00a0CHF pro Order an der SIX: das Depot von DEGIRO im Depot-Vergleich für die Schweiz.",
   knopf: "Bei DEGIRO eröffnen",
 };
 

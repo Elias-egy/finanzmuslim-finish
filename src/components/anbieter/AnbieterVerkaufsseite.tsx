@@ -10,8 +10,8 @@ import { anbieterSeiten } from "@/data/anbieterSeiten";
 import type { AnbieterSeite, Weg } from "@/data/anbieterSeiten/typ";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
-import { aufzaehlung, anbieterDerSeite, kriterienGruppen, type KriterienZeile } from "./kriterien";
-import { platzDerSeite, seiteAufPlatz2, titelDerSeite } from "./logik";
+import { aufzaehlung, anbieterDerSeite, kriterienGruppen, mitFestemLeerzeichen, type KriterienZeile } from "./kriterien";
+import { platzDerSeite, platzZeileDerSeite, seiteAufPlatz2, titelDerSeite } from "./logik";
 
 /**
  * Verkaufsseite eines Anbieters für die DMs (LGA6, Elias LGA-10, 23.12.2026). Aufbau und Look wie /norisbank
@@ -83,17 +83,18 @@ const ZinsMeldung = ({ satz, titel, className = "" }: { satz: string; titel?: st
   </div>
 );
 
-/** Einzelknopf mit grüner Meldung (Girokonto Deutschland, RN21; oben steht sie unter dem Knopf, damit der Knopf im ersten Bildschirm bleibt). */
+/**
+ * Einzelknopf mit grüner Meldung (Girokonto Deutschland, RN21). Die Meldung steht nur oben, unter dem Knopf, damit der Knopf im ersten
+ * Bildschirm bleibt: Sie erwähnt Tagesgeld oder Zinskonto des Anbieters, und das Regelbuch sagt „Kein Text zu Zinskonten unten auf der Seite“.
+ */
 const Angebot = ({ s, stelle, id, zins }: { s: AnbieterSeite; stelle: "oben" | "mitte" | "ende"; id?: string; zins?: ZinsInfo }) => {
-  const hinweis = s.art === "girokonto" && s.land === "de" && !s.ohnePartner ? <GiroKnopfHinweis anbieter={s.out} className="w-full" /> : null;
-  const zinsSatz = zins ? <ZinsMeldung satz={zins.satz} titel={zins.titel} className="w-full" /> : null;
+  const hinweis = stelle === "oben" && s.art === "girokonto" && s.land === "de" && !s.ohnePartner ? <GiroKnopfHinweis anbieter={s.out} className="w-full" /> : null;
+  const zinsSatz = stelle === "oben" && zins ? <ZinsMeldung satz={zins.satz} titel={zins.titel} className="w-full" /> : null;
   return (
     <div id={id} className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-3 scroll-mt-24" data-anbieter-block={stelle}>
-      {stelle !== "oben" && hinweis}
-      {stelle !== "oben" && zinsSatz}
       <Knopf s={s} out={s.out} src={s.src?.[stelle]} stelle={stelle} />
-      {stelle === "oben" && hinweis}
-      {stelle === "oben" && zinsSatz}
+      {hinweis}
+      {zinsSatz}
     </div>
   );
 };
@@ -109,7 +110,7 @@ const WegKarte = ({ s, w, stelle }: { s: AnbieterSeite; w: Weg; stelle: "oben" |
       {fuerWen && <p className="mt-1.5 text-[15px] leading-snug text-foreground/80">{fuerWen}</p>}
       {a && kosten && (
         <p className="mt-1 text-[14px] leading-snug text-muted-foreground">
-          {s.logoName} {a.produkt}: <span className="font-semibold text-gain">{kosten}</span> Kontoführung
+          {s.logoName} {a.produkt}: <span className="font-semibold text-gain">{mitFestemLeerzeichen(kosten)}</span> Kontoführung
         </p>
       )}
       <div className="mt-4 flex flex-col gap-2">
@@ -126,7 +127,7 @@ const Wege = ({ s, stelle, id, zins }: { s: AnbieterSeite; stelle: "oben" | "end
         <WegKarte key={w.id} s={s} w={w} stelle={stelle} />
       ))}
     </ul>
-    {zins && <ZinsMeldung satz={zins.satz} titel={zins.titel} className="mx-auto mt-3 max-w-[520px]" />}
+    {zins && stelle === "oben" && <ZinsMeldung satz={zins.satz} titel={zins.titel} className="mx-auto mt-3 max-w-[520px]" />}
   </div>
 );
 
@@ -153,7 +154,8 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
     return m ? [m[1], m[2].trim()] : [t, ""];
   })();
   const vergleichName = `${VERGLEICH_WORT[s.art]}-Vergleich${LAND_WORT[s.land]}`;
-  const platzZeile = !s.ohnePlatz && platz > 0;
+  const platzInReihe = platzZeileDerSeite(s);
+  const platzZeile = !s.ohnePlatz && platz > 0 && platzInReihe > 0;
 
   return (
     <>
@@ -171,7 +173,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
         )}
         {/* S1: Titel mit Anbieter, Kurzpunkte, erster Knopf */}
         <section className="bg-background text-foreground" data-anbieter-kopf>
-          <div className="container pb-10 pt-6 md:pb-14 md:pt-12">
+          <div className="container pb-10 pt-6 md:pb-14 md:pt-8">
             <div className="mx-auto max-w-[820px] text-center">
               <h1 className="headline text-[30px] leading-[1.06] text-foreground sm:text-[38px] md:text-[46px]">
                 {titelEins} <br className="hidden sm:block" />
@@ -187,7 +189,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
               </div>
               {platzZeile && (
                 <p className="mt-3 text-[15px] leading-snug text-foreground md:text-[16px]" data-platzzeile>
-                  Platz {platz} von {stand.anzahl} im {vergleichName}
+                  Platz {platzInReihe} von {stand.anzahl} im {vergleichName}
                   {note !== undefined && (
                     <>
                       ,{" "}
@@ -308,7 +310,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
         {/* S5: Schritte, dann der letzte Knopf */}
         <section className="border-t border-border bg-background py-14 md:py-20" data-anbieter-schritte>
           <div className="container max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-1.5 text-[11px] font-semibold tracking-wide text-foreground">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-1.5 text-[12px] font-semibold tracking-wide text-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Bereit?
             </span>
             <h2 className="headline mt-5 text-3xl leading-[1.05] text-foreground md:text-5xl">

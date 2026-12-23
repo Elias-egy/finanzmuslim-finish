@@ -16,13 +16,13 @@ const seite: AnbieterSeite = {
   logoName: "flatex",
   domain: "flatex.de",
   kurz: [
-    { text: "Ohne Zinsen nutzbar, 10 von 10 Halal-ETFs und Fonds", schluessel: ["zinsfreiAbStart", "halalEtfsFonds"] },
-    { text: "0 CHF Depotgebühr im Jahr", schluessel: ["depotgebuehr"] },
-    { text: "5,90 CHF pro Order an der SIX", schluessel: ["orderkosten"] },
-    { text: "ETF-Sparplan ab 25 CHF, 0 % Kosten", schluessel: ["sparrate", "etfSparplanKosten"] },
+    { text: "Ohne Zinsen nutzbar, alle Halal-ETFs und Fonds kaufbar", schluessel: ["zinsfreiAbStart", "halalEtfsFonds"] },
+    { text: "0\u00a0CHF Depotgebühr im Jahr", schluessel: ["depotgebuehr"] },
+    { text: "5,90\u00a0CHF pro Order an der SIX", schluessel: ["orderkosten"] },
+    { text: "ETF-Sparplan ab 25\u00a0CHF, 0\u00a0% Kosten", schluessel: ["sparrate", "etfSparplanKosten"] },
   ],
   passt: [
-    { wenn: "Du sparst jeden Monat.", dann: "Der ETF-Sparplan startet ab 25 CHF." },
+    { wenn: "Du sparst jeden Monat.", dann: "Der ETF-Sparplan startet ab 25\u00a0CHF." },
     { wenn: "Du willst an mehreren Börsen kaufen.", dann: "Du handelst in CH, EU, USA und OTC." },
   ],
   schritte: [
@@ -32,7 +32,7 @@ const seite: AnbieterSeite = {
   ],
   ohnePartner: true,
   src: { oben: "lgachfx1", mitte: "lgachfx2", ende: "lgachfx3" },
-  seoBeschreibung: "Ohne Zinsen nutzbar, 10 von 10 Halal-ETFs und Fonds und 0 CHF Depotgebühr: das Depot von flatex im Depot-Vergleich für die Schweiz.",
+  seoBeschreibung: "Ohne Zinsen nutzbar, alle Halal-ETFs und Fonds kaufbar und 0\u00a0CHF Depotgebühr: das Depot von flatex im Depot-Vergleich für die Schweiz.",
   knopf: "Bei flatex eröffnen",
 };
 

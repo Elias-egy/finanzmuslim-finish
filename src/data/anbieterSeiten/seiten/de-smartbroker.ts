@@ -2,8 +2,8 @@ import type { AnbieterSeite } from "../typ";
 
 /**
  * /smartbroker: „Warum Smartbroker+ meine Nummer 3 ist“ (LGA6). Kurzpunkte nur mit Werten des Vergleichs (depotgebuehr,
- * orderkosten, etfSparplanKosten, aktienSparplanKosten, sparrate). Checkliste wortgleich aus src/data/investmentStart.ts
- * (kurzname smartbroker). Platz 3: kein Superlativ, kein anderer Anbieter. Kein Halal-Urteil: nur die Vergleichswerte.
+ * orderkosten, etfSparplanKosten, aktienSparplanKosten, sparrate). Keine Checkliste (Regelbuch: kein Text zu Zinskonten unten auf der Seite).
+ * Platz 3: kein Superlativ, kein anderer Anbieter. Kein Halal-Urteil: nur die Vergleichswerte.
  */
 const seite: AnbieterSeite = {
   pfad: "/smartbroker",
@@ -25,16 +25,6 @@ const seite: AnbieterSeite = {
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },
     { titel: "Geld einzahlen", text: "Danach legst du deinen ersten Sparplan an." },
   ],
-  checkliste: {
-    titel: ["2 Regeln halten dein Smartbroker+-Depot", "riba-frei"],
-    punkte: [
-      {
-        titel: "Kein Zinskonto eröffnen.",
-        text: "Smartbroker+ bietet ein Zinskonto mit Guthabenzins an. Eröffne es nicht, dein Depot funktioniert ohne.",
-      },
-      { titel: "Finger weg von Derivaten, Optionsscheinen und Hebelprodukten.", text: "Übermäßige Unsicherheit (Gharar), unabhängig vom Broker nicht islamkonform." },
-    ],
-  },
   out: "smartbroker",
   src: { oben: "lgasmb1", mitte: "lgasmb2", ende: "lgasmb3" },
   seoBeschreibung: "Ohne Zinsen nutzbar, 0 € Depotgebühr und Sparpläne für 0 € ab 1 € im Monat: das Depot von Smartbroker+ im Depot-Vergleich.",

@@ -20,7 +20,6 @@ const seite: AnbieterSeite = {
     { text: "Visa-Debitkarte ohne Monatsgebühr", schluessel: ["debitkarte"] },
     { text: "Unbegrenzt kostenlos abheben", schluessel: ["abhebungen"] },
   ],
-  unterKurz: "Mit Wohnsitz in Österreich bestätigst du deine Identität per Video-Ident.",
   passt: [
     { wenn: "Du hast mindestens 700\u00a0€ Geldeingang im Monat.", dann: "Dann kostet die Kontoführung nichts." },
     { wenn: "Du bist unter 28.", dann: "Dann kostet die Kontoführung auch nichts." },
