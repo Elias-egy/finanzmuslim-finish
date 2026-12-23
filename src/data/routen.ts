@@ -16,6 +16,7 @@ import { ETF_PFAD } from "./etfPlan";
 import { SUKUK_PFAD } from "./sukukPlan";
 import { ERFAHRUNG_NICHT_LIVE, RATGEBER_NICHT_LIVE } from "./zurueckgestellt";
 import { ausgaben, ausgabePfad } from "./newsletterAusgaben";
+import { anbieterSeiten } from "./anbieterSeiten";
 import { depotNummerEinsZiel } from "@/lib/depotNummerEins";
 import { LAND_VERGLEICHE, landFreigegeben, landHatFreigegebenes } from "@/data/land";
 import { landPfad, type Land } from "@/lib/land";
@@ -301,6 +302,8 @@ export const nichtIndexiert: string[] = [
   "/norisbank",
   // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
   "/girokonto-guide",
+  // LGA6 (LGA-10, 23.12.2026): Verkaufsseiten je Anbieter für die DMs, eine Route je Datei in src/data/anbieterSeiten/seiten/.
+  ...anbieterSeiten.map((s) => s.pfad),
   // VW6 (16.12.2026, Elias): schlanke Link-Seite für die Instagram-Bio, noindex, nicht in der Sitemap.
   "/links",
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
@@ -462,6 +465,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
   { pfad: "/girokonto-guide", grund: "Anmeldeseite Girokonto Guide für das YouTube-Video (GG1), setzt noindex wie /guide" },
+  ...anbieterSeiten.map((s) => ({ pfad: s.pfad, grund: "Verkaufsseite für die DMs (LGA-10)" })),
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },

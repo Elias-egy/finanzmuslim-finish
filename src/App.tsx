@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { checkZielAusVorhaben } from "@/lib/checkZiel";
 import { captureSrc } from "@/lib/attribution";
+import { anbieterSeiten } from "@/data/anbieterSeiten";
 import Layout from "@/components/site/Layout";
 import Einwilligung from "@/components/site/Einwilligung";
 import { LandWeiche } from "@/components/land/LandWeiche";
@@ -17,6 +18,7 @@ const Index = lazy(() => import("./pages/Index.tsx"));
 const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
+const AnbieterVerkaufsseite = lazy(() => import("./components/anbieter/AnbieterVerkaufsseite.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const GirokontoGuide = lazy(() => import("./pages/GirokontoGuide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
@@ -259,6 +261,10 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            {/* LGA6 (LGA-10, 23.12.2026): Verkaufsseiten je Anbieter für die DMs, noindex. Eine Route je Datei in src/data/anbieterSeiten/seiten/, nichts hier eintragen. */}
+            {anbieterSeiten.map((seite) => (
+              <Route key={seite.pfad} path={seite.pfad} element={<AnbieterVerkaufsseite seite={seite} />} />
+            ))}
             {/* GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), nirgends verlinkt, noindex wie /guide. */}
             <Route path="/girokonto-guide" element={<GirokontoGuide />} />
             {/* VW6 (16.12.2026): Link-Seite für die Instagram-Bio (Vergleich Deutschland, Österreich, Schweiz, Impressum), noindex, nicht in der Sitemap. */}

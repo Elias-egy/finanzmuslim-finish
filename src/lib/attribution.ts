@@ -10,6 +10,8 @@
 // Die Freebie-PDFs haengen eigene Kennungen an ihre Links (?src=lstc usw.).
 // Fehlt eine hier, faellt der Klick still auf "start" zurueck und im
 // Partnerportal ist nicht mehr zu sehen, welches PDF verkauft hat.
+import { anbieterSeitenQuellen } from "@/data/anbieterSeiten";
+
 export const VALID_SRC = [
   "g1",
   "g2",
@@ -222,9 +224,12 @@ const CHECK_STELLE = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|
 // vb Vivid Business, ac Accountable, bq bunq, td Tide, gk andere), gleiche Form wie src/data/geschaeftskontoCheck.ts GESCHAEFT_SRC.
 const GESCHAEFT_STELLE = /^fg(ko|me|hp|bl|fr|bu)(nb|vb|ac|bq|td|gk)$/;
 
+// LGA6: SubIDs der Verkaufsseiten je Anbieter (src/data/anbieterSeiten/seiten/*.ts) gelten ohne Eintrag hier.
+const ANBIETER_SEITEN_SRC = new Set<string>(anbieterSeitenQuellen());
+
 export const istGueltigeQuelle = (src: string | null | undefined): src is string =>
   !!src &&
-  ((VALID_SRC as readonly string[]).includes(src) || QUELLEN_FAMILIE.test(src) || CHECK_STELLE.test(src) || GESCHAEFT_STELLE.test(src));
+  ((VALID_SRC as readonly string[]).includes(src) || ANBIETER_SEITEN_SRC.has(src) || QUELLEN_FAMILIE.test(src) || CHECK_STELLE.test(src) || GESCHAEFT_STELLE.test(src));
 
 export const SRC_STORAGE_KEY = "amanah_src";
 /** Die zuletzt geklickte Stelle auf unserer Seite (Freebie-Knopf, Bonus-Karte), getrennt von der Herkunft. */
