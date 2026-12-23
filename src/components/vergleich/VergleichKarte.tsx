@@ -34,6 +34,8 @@ type Props = {
   gross?: boolean;
   /** Fokusring weiß auf blauem Grund (Startseite), sonst blau. */
   aufBlau?: boolean;
+  /** Startseite: nur Titel und Logos (SN3-03, Elias 23.12.2026: „Ich würde dieses Untertext weglassen … Das kriegt man ja, wenn man raufklickt“). */
+  ohneZeile?: boolean;
 };
 
 const Zeichen = ({ logo, gross }: { logo: KartenLogo; gross: boolean }) => {
@@ -57,7 +59,7 @@ const Zeichen = ({ logo, gross }: { logo: KartenLogo; gross: boolean }) => {
   );
 };
 
-export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gross = false, aufBlau = false }: Props) => (
+export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gross = false, aufBlau = false, ohneZeile = false }: Props) => (
   <Link
     to={to}
     className={cn(
@@ -78,9 +80,11 @@ export const VergleichKarte = ({ titel, zeile, to, logos = [], ankerZusatz, gros
         {titel}
         {ankerZusatz && <span className="sr-only"> {ankerZusatz}</span>}
       </span>
-      <span className={cn("mt-1.5 block opacity-80 lg:text-[17px] lg:leading-[26px]", gross ? "text-[16px] leading-[23px]" : "text-[14px] leading-[19px]")}>
-        {zeile}
-      </span>
+      {!ohneZeile && (
+        <span className={cn("mt-1.5 block opacity-80 lg:text-[17px] lg:leading-[26px]", gross ? "text-[16px] leading-[23px]" : "text-[14px] leading-[19px]")}>
+          {zeile}
+        </span>
+      )}
     </span>
     {logos.length > 0 && (
       /* Logos wie die App-Kacheln auf financemuslim.com: runde Quadrate, ohne Namen (SN2). */

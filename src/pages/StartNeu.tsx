@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Calculator, Globe, HandCoins, PiggyBank, Target, TrendingDown, TrendingUp } from "lucide-react";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import Aufruf from "@/components/Aufruf";
+import WissenSlider, { type WissenKarte } from "@/components/WissenSlider";
 import Seo, { startseiteJsonLd } from "@/components/Seo";
 import VergleichKarte, { CREME, TINTE } from "@/components/vergleich/VergleichKarte";
 import { START_KARTEN } from "@/data/vergleichKarten";
-import eliasFoto from "@/assets/elias-freigestellt.webp";
 import Tagesgewinner from "@/components/TagesgewinnerSpaeter";
 import GuideBlaettern from "@/components/optin/GuideBlaettern";
 import { STARTER_GUIDE_SEITEN } from "@/components/optin/starterGuideSeiten";
@@ -77,7 +77,7 @@ const ErsterSchirm = () => {
         <div>
           <div className="grid grid-cols-2 gap-2 lg:gap-4">
             {START_KARTEN.map((k) => (
-              <VergleichKarte key={k.to} {...k} aufBlau />
+              <VergleichKarte key={k.to} {...k} ohneZeile aufBlau />
             ))}
           </div>
           {/* SN2 (Elias: „Dieses ETF Sparplan, Kryptobörsen, alle Vergleiche. Ich würde nur alle Vergleiche machen“). */}
@@ -117,48 +117,14 @@ const BESTE_BEITRAEGE = [
   "halal-investieren",
 ];
 const NEU = new Set(["islamische-bank-deutschland", "trade-republic-halal"]);
-const beitraege = BESTE_BEITRAEGE.flatMap((slug) => {
-  const b = beitragBySlug(slug);
-  return b && !b.bald ? [{ thema: b.thema, titel: b.name, to: beitragPfad(b), neu: NEU.has(slug) }] : [];
-});
-
-/**
- * Beiträge als beige Karten ohne Bild (SN3, Prüfer SN2 MUSS 2: Platzhalter-Bild, Weiß und 6-px-Ecken brachen die Familie): Rubrik, Titel,
- * Pfeil, 20 px Ecken wie die Vergleichskarten. Am Handy vier und „Alle Beiträge“, ab sm alle acht. Nur hier; der Blog behält seine Kacheln.
- */
-const Beitraege = () => (
-  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-    {beitraege.map((b, i) => (
-      <li key={b.to} className={cn(i >= 4 && "max-sm:hidden")}>
-        <Link
-          to={b.to}
-          className={cn(
-            "group flex h-full min-h-[96px] flex-col justify-between gap-3 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[176px] lg:rounded-[24px] lg:p-6",
-            CREME,
-            TINTE,
-          )}
-        >
-          <span className="text-[13px] font-semibold opacity-70 lg:text-[14px]">
-            {b.thema}
-            {b.neu && <span className="ml-2 text-primary opacity-100">Neu</span>}
-          </span>
-          <span className="flex items-end justify-between gap-3">
-            <span className="text-[17px] font-bold leading-[1.25] group-hover:underline group-hover:underline-offset-4 lg:text-[18px]">{b.titel}</span>
-            <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#13233A] text-white transition-colors group-hover:bg-primary dark:bg-primary">
-              <ArrowRight className="h-[18px] w-[18px]" />
-            </span>
-          </span>
-        </Link>
-      </li>
-    ))}
-    <li className="sm:col-span-2 lg:col-span-4">
-      <Link to="/blog" className="inline-flex min-h-[44px] items-center gap-1.5 text-[16px] font-bold text-primary hover:underline lg:mt-2">
-        Alle Beiträge ansehen
-        <ArrowRight className="h-4 w-4" aria-hidden />
-      </Link>
-    </li>
-  </ul>
-);
+/* SN3-01 (Elias 23.12.2026: „Die Blogbeiträge davor waren viel besser“): wieder der WissenSlider wie vor SN3. */
+const wissenKarten: WissenKarte[] = [
+  ...BESTE_BEITRAEGE.flatMap((slug) => {
+    const b = beitragBySlug(slug);
+    return b && !b.bald ? [{ thema: b.thema, titel: b.name, text: b.desc, to: beitragPfad(b), neu: NEU.has(slug) }] : [];
+  }),
+  { titel: "Alle Beiträge ansehen", to: "/blog", schlicht: true },
+];
 
 /**
  * Rechner als Kacheln im Cremeton (SN2, Elias: „Die Rechner, die sind ein bisschen zu klein geworden. Was kann man da machen, damit es ein
@@ -253,14 +219,14 @@ const StartNeu = () => (
       {/* Beiträge unter den Rechnern (SN2: „Die Blogs aber da drunter“). */}
       <Block className="py-2 lg:py-4">
         <Titel>Unsere besten Beiträge</Titel>
-        <div className="mt-5 lg:mt-8">
-          <Beitraege />
+        <div className="mt-6 lg:mt-10">
+          <WissenSlider karten={wissenKarten} />
         </div>
       </Block>
 
-      {/* Über mich: schärferes Foto (SN2: „Das Bild von mir … hat keine gute Qualität“), dasselbe wie oben auf der bisherigen Startseite, in voller Auflösung. */}
+      {/* Über mich wie in SN1 (SN3-02). Offen: dasselbe Bild in besserer Qualität (SN2), das Original fehlt im Projekt. */}
       <Block className={cn(CREME, TINTE)}>
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
           <div>
             <Titel>Wer hinter finanzmuslim steht</Titel>
             <p className="mt-3 max-w-[480px] text-[17px] leading-[26px] opacity-90 lg:text-[19px] lg:leading-[30px]">
@@ -285,16 +251,9 @@ const StartNeu = () => (
               Meine Geschichte
             </Aufruf>
           </div>
-          <figure className="w-full max-w-[300px] lg:ml-auto lg:max-w-[360px]">
-            <img
-              src={eliasFoto}
-              alt="Elias El-Gendy"
-              width={1218}
-              height={1291}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/5] w-full rounded-[24px] bg-white object-cover object-top"
-            />
+          {/* SN3-02 (Elias 23.12.2026: „muss gar nicht so riesig sein … das alte Bild war besser“): wieder Bild und Größe aus SN1. */}
+          <figure className="w-full max-w-[260px] lg:ml-auto lg:max-w-[340px]">
+            <img src="/elias-el-gendy.webp" alt="Elias El-Gendy" width={480} height={480} loading="lazy" className="aspect-square w-full rounded-[24px] object-cover object-top" />
             <figcaption className="mt-3">
               <span className="block text-[18px] font-bold leading-6">Elias El-Gendy</span>
               <span className="block text-[15px] leading-6 opacity-80">Gründer von finanzmuslim</span>
