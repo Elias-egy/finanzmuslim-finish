@@ -23,15 +23,6 @@ const seite: AnbieterSeite = {
     { text: "Buchungen unbegrenzt kostenlos", schluessel: ["buchungen"] },
     { text: "Mastercard Debitkarte ohne Monatsgebühr", schluessel: ["debitkarte"] },
   ],
-  passt: [
-    { wenn: "Du bist Freiberufler, hast ein Gewerbe oder eine GbR.", dann: "Das Konto ist für Selbstständige gedacht." },
-    { wenn: "Du willst keine Grundgebühr zahlen.", dann: "Die Kontoführung kostet 0\u00a0€." },
-  ],
-  kriterienText: "Ohne Zinsen, ohne Dispo ab Start, ohne Grundgebühr: die Werte des Geschäftskontos im Überblick.",
-  zusaetze: {
-    keinDispoAbStart: "Eine Zahlung ohne Deckung wird abgelehnt.",
-    karteOhneKredit: "Die Debit Card bucht nur ab, was auf dem Konto liegt.",
-  },
   schritte: [
     { titel: "Konto online eröffnen", text: "Du richtest das Geschäftskonto in der App ein, ohne Filiale." },
     { titel: "Per Video- oder E-Ident bestätigen", text: "Ausweis in die Kamera halten, eine Schufa-Abfrage gibt es nicht." },

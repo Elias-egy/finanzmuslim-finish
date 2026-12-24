@@ -22,10 +22,6 @@ const seite: AnbieterSeite = {
     { text: "0\u00a0CHF Depotgebühr im Jahr", schluessel: ["depotgebuehr"] },
     { text: "6\u00a0CHF pro Order an der SIX", schluessel: ["orderkosten"] },
   ],
-  passt: [
-    { wenn: "Du willst keine Depotgebühr zahlen.", dann: "Die Depotgebühr im Jahr ist 0\u00a0CHF." },
-    { wenn: "Du kaufst an der Schweizer Börse.", dann: "Eine Order an der SIX kostet 6\u00a0CHF." },
-  ],
   schritte: [
     { titel: "Antrag ausfüllen", text: "Name, Adresse und Ausweis." },
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },

@@ -7,6 +7,11 @@ import type { SeitenLand, VergleichArt } from "@/lib/platzImVergleich";
  * (index.ts, App.tsx, routen.ts, attribution.ts). Die Datei bleibt reine Daten: nur `import type` und Werte aus Datendateien,
  * damit das Skript für Sitemap und Prerender (esbuild, scripts/routen-laden.mjs) sie ohne Browser lädt.
  *
+ * LGA7 (Elias LGA-19 und LGA-20, 24.12.2026): So knapp wie /consorsbank. Keine Zeile „Passt zu dir“, keine graue Kleingedruckt-Zeile, keine
+ * eigenen Zusätze unter den Kriterien; grau bleibt nur der Pflicht-Werbehinweis zum Partnerlink. Das grüne Kästchen (zinsHinweis, bei
+ * Girokonto Deutschland GiroKnopfHinweis) steht nur, wenn die Startseite hinter dem Partnerlink etwas zeigt, das einen Muslim abschrecken
+ * könnte (Laufzettel data/laufzettel/lga9-startseiten-einwand.md im Vault).
+ *
  * Kriterien, Platz, Note und Belege kommen aus dem Vergleich (`vergleichStand`), nicht aus dieser Datei. Der Beleg zu
  * jeder Kriterienzeile ist `quellen[key]` des Anbieters im Vergleich.
  */
@@ -47,18 +52,10 @@ export type AnbieterSeite = {
   domain: string;
   /** Drei bis vier Kurzpunkte im ersten Bildschirm. */
   kurz: KurzPunkt[];
-  /** Kleine Zeile unter den Kurzpunkten (zum Beispiel Bedingung der Startprämie). */
-  unterKurz?: string;
   /** Zahlen, die nicht im Vergleich stehen, mit ihrer Quelle im Code (`fakten.praemie`). */
   fakten?: Record<string, string>;
   /** Genau drei Schritte „So eröffnest du“, wortgleich aus src/data/investmentStart.ts. */
   schritte: { titel: string; text: string }[];
-  /** „Das passt zu dir, wenn“. */
-  passt?: { wenn: string; dann: string }[];
-  /** Eigene Zeile unter „Alle Kriterien im Check“, ohne Superlativ bei Platz 2 und 3. */
-  kriterienText?: string;
-  /** Eigene kurze Zusätze unter einer Kriterienzeile, Schlüssel ist der Schlüssel der Vergleichszeile. */
-  zusaetze?: Record<string, string>;
   /** Mehrere Knöpfe (zum Beispiel GmbH und Freelancer). Dann steht kein Einzelknopf, jeder Weg hat seinen Block oben und am Ende. */
   wege?: Weg[];
   /** Kurzname aus src/data/partnerLinks.ts (Knopf geht über /out/<kurzname>). Genau eins von `out` oder `ohnePartner`, bei `wege` je Weg. */

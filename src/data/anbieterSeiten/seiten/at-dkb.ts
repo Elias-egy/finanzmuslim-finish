@@ -20,15 +20,6 @@ const seite: AnbieterSeite = {
     { text: "Visa-Debitkarte ohne Monatsgebühr", schluessel: ["debitkarte"] },
     { text: "Unbegrenzt kostenlos abheben", schluessel: ["abhebungen"] },
   ],
-  passt: [
-    { wenn: "Du hast mindestens 700\u00a0€ Geldeingang im Monat.", dann: "Dann kostet die Kontoführung nichts." },
-    { wenn: "Du bist unter 28.", dann: "Dann kostet die Kontoführung auch nichts." },
-    { wenn: "Du hebst oft Bargeld ab.", dann: "Die Abhebungen sind unbegrenzt kostenlos." },
-  ],
-  kriterienText: "Ohne Zinsen, ohne Überziehung, mit kostenlosen Abhebungen: das Girokonto der DKB im Überblick.",
-  zusaetze: {
-    karteOhneKredit: "Die Visa-Debitkarte bucht direkt vom Konto ab, ohne Kreditrahmen und ohne Teilzahlung.",
-  },
   schritte: [
     { titel: "Antrag online ausfüllen", text: "Name, Adresse und Ausweis. Dauert ein paar Minuten." },
     { titel: "Per Video-Ident bestätigen", text: "Mit Wohnsitz in Österreich geht es nur per Video-Ident." },

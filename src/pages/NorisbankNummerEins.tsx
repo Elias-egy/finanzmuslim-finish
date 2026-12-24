@@ -35,8 +35,7 @@ const Haken = ({ className = "h-5 w-5" }: { className?: string }) => (
 /** Knopf zum Angebot wie CtaBlock der Brückenseiten, Ziel /out/norisbank wie im Vergleich. Grüne Meldung zum Tagesgeld (RN21). */
 const Angebot = ({ stelle, id }: { stelle: "oben" | "mitte" | "ende"; id?: string }) => (
   <div id={id} className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-3 scroll-mt-24" data-noris-knopf={stelle}>
-    {/* Oben steht die grüne Meldung unter dem Knopf, damit der Knopf am Handy im ersten Bildschirm bleibt. */}
-    {stelle !== "oben" && <GiroKnopfHinweis anbieter={NORIS_OUT} className="w-full" />}
+    {/* LGA7 (Elias LGA-19): Die grüne Meldung (Einwand zum Tagesgeld auf der Startseite der Bank) steht einmal, oben unter dem Knopf, damit der Knopf am Handy im ersten Bildschirm bleibt. */}
     <p className="text-[14px] leading-tight text-muted-foreground">Werbung/Affiliate-Link. Gleiche Konditionen, keine Mehrkosten.</p>
     <Link
       to={norisKnopf(stelle)}
@@ -49,12 +48,11 @@ const Angebot = ({ stelle, id }: { stelle: "oben" | "mitte" | "ende"; id?: strin
   </div>
 );
 
-/** Zeile wie in „Dein Check“ (src/components/AnbieterCheck.tsx), mit einer kurzen Zeile darunter, wo sie etwas sagt. */
+/** Zeile wie in „Dein Check“ (src/components/AnbieterCheck.tsx). LGA7 (Elias LGA-19): keine Zusatzzeile, so knapp wie /consorsbank. */
 const ZeileAnsicht = ({ zeile }: { zeile: Zeile }) => (
   <div className="flex items-start justify-between gap-4 border-b border-border py-3 last:border-b-0">
     <div className="min-w-0">
       <p className="text-[15px] font-medium leading-snug text-foreground">{zeile.titel}</p>
-      {zeile.zusatz && <p className="mt-0.5 text-[14px] leading-snug text-foreground/75">{zeile.zusatz}</p>}
     </div>
     <span className="shrink-0 text-right text-[15px] font-semibold">
       {zeile.wert === null ? <Haken /> : <span className="whitespace-nowrap text-gain">{zeile.wert}</span>}
@@ -121,9 +119,6 @@ const NorisbankNummerEins = () => (
           <div className="text-center">
             <span className="eyebrow">Dein Check</span>
             <h2 className="headline mt-3 text-3xl md:text-4xl">Alle Kriterien im Check</h2>
-            <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">
-              Das ist meine Nummer 1 für Muslime, weil sie komplett zinsfrei ist. Und im Alltag ist sie das flexibelste Konto.
-            </p>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {NORIS_GRUPPEN.map((g) => (
@@ -161,9 +156,6 @@ const NorisbankNummerEins = () => (
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-5 max-w-[560px] text-[16px] leading-snug text-foreground">
-            Schon ein Konto? Der Kontowechsel-Service zieht alles für dich um.
-          </p>
           <div className="mt-8">
             <Angebot stelle="ende" id="eroeffnen" />
           </div>
@@ -185,14 +177,6 @@ const NorisbankNummerEins = () => (
             <p className="mt-2 text-[15px] font-bold text-foreground">
               {NR2.name} {NR2.produkt}
             </p>
-            <ul className="mt-2 space-y-1.5">
-              {NR2.punkte.map((p) => (
-                <li key={p} className="flex items-start gap-2 text-[15px] leading-snug text-foreground">
-                  <Haken className="mt-0.5 h-4 w-4" />
-                  {p}
-                </li>
-              ))}
-            </ul>
             <p className="mt-4 text-[13px] leading-tight text-muted-foreground">Werbung/Affiliate-Link.</p>
             <Link
               to={`${NR2.link}?src=${NR2_SRC}`}

@@ -22,18 +22,6 @@ const seite: AnbieterSeite = {
     { text: "10 Unterkonten", schluessel: ["unterkonten"] },
     { text: "Kartenzahlung in Fremdwährung 0\u00a0%", schluessel: ["fremdwaehrung"] },
   ],
-  unterKurz: "Business Smart kostet 4,90\u00a0€ im Monat. Die Business-Karte gibt N26 nur an Selbstständige, zum Beispiel Freelancer.",
-  passt: [
-    { wenn: "Du bist Freelancer oder hast ein Gewerbe.", dann: "Das Konto ist für Selbstständige gedacht." },
-    { wenn: "Du zahlst oft in Fremdwährung.", dann: "Die Kartenzahlung kostet dich 0\u00a0%." },
-    { wenn: "Du willst Rücklagen trennen.", dann: "Dafür hast du 10 Unterkonten." },
-  ],
-  kriterienText: "Ohne Zinsen, ohne Dispo ab Start: die Werte des Business-Smart-Kontos im Überblick.",
-  zusaetze: {
-    keinDispoAbStart: "N26 führt das Konto als Guthabenkonto.",
-    karteOhneKredit: "Die Mastercard bucht direkt vom Konto ab.",
-    unterkonten: "Zum Beispiel für Steuer und Rücklagen.",
-  },
   schritte: [
     { titel: "Antrag in der App", text: "Name, Adresse, Ausweis und deine Selbstständigkeit angeben. Dauert ein paar Minuten." },
     { titel: "Identität bestätigen", text: "Ausweis in die Kamera halten, alles in der App." },

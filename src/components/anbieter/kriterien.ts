@@ -17,7 +17,7 @@ export type KriterienZeile = {
   wert: string | null;
   /** Haken rechts statt Wert. */
   haken: boolean;
-  /** Eine kurze Zeile unter dem Titel (lange Werte, eigene Zusätze der Seite). */
+  /** Eine kurze Zeile unter dem Titel (lange Werte). */
   zusatz?: string;
 };
 
@@ -82,13 +82,12 @@ export const kriterienGruppen = (seite: AnbieterSeite, anbieter: RohAnbieter): K
     const wert = angezeigterWert(seite, anbieter, z.key);
     if (wert === null || wert === undefined || wert === false) continue;
     const gruppe = gruppeVon(z.key, z.gruppe, z.art);
-    const eigen = seite.zusaetze?.[z.key];
     let zeile: KriterienZeile | null = null;
     if (z.art === "ampel") {
       // Nur „gut“ ist ein Haken; gelb, rot und offen stehen nicht auf einer Verkaufsseite.
-      if (wert === "gut") zeile = { key: z.key, titel: z.label, wert: null, haken: true, zusatz: eigen };
+      if (wert === "gut") zeile = { key: z.key, titel: z.label, wert: null, haken: true };
     } else if (wert === true) {
-      zeile = { key: z.key, titel: z.label, wert: null, haken: true, zusatz: eigen };
+      zeile = { key: z.key, titel: z.label, wert: null, haken: true };
     } else if (typeof wert === "string") {
       // Der Bruch „x von y“ wird am ROHWERT geprüft, vor der Anzeige-Übersetzung der Länderliste (die macht aus „0 von 1“ ein
       // „nicht kaufbar“ und aus „10 von 10“ ein „Alle 10 Halal-ETFs“): bei x = 0 fällt die Zeile weg, sonst bleibt nur der Haken.
@@ -99,11 +98,11 @@ export const kriterienGruppen = (seite: AnbieterSeite, anbieter: RohAnbieter): K
       if (!text || NEGATIV.has(text.toLowerCase()) || /^0 von\b/.test(text)) continue;
       if (z.gruppe === "halal" && (bruch || /^\d+ von \d+\b/.test(text))) {
         // Halal-Anlagen: nur der Haken, ohne Zahl.
-        zeile = { key: z.key, titel: z.label, wert: null, haken: true, zusatz: eigen };
+        zeile = { key: z.key, titel: z.label, wert: null, haken: true };
       } else if (text.length > LANG) {
-        zeile = { key: z.key, titel: z.label, wert: null, haken: false, zusatz: eigen ? `${text}${/[.!?]$/.test(text) ? "" : "."} ${eigen}` : text };
+        zeile = { key: z.key, titel: z.label, wert: null, haken: false, zusatz: text };
       } else {
-        zeile = { key: z.key, titel: z.label, wert: text, haken: false, zusatz: eigen };
+        zeile = { key: z.key, titel: z.label, wert: text, haken: false };
       }
     }
     if (zeile) nach.get(gruppe)!.push(zeile);

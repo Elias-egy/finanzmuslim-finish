@@ -41,8 +41,10 @@ describe("AnbieterVerkaufsseite", () => {
     // Platz 2: kein anderer Anbieter, keine Nummer 2, kein Link auf /norisbank
     expect(container.querySelector("[data-anbieter-nr2]")).toBeNull();
     expect(container.querySelector('a[href="/norisbank"]')).toBeNull();
-    expect(container.querySelector("[data-unter-kurz]")?.textContent).toMatch(/^Startprämie/);
-    expect(container.querySelector("[data-anbieter-passt]")).not.toBeNull();
+    // LGA-20: keine graue Zeile zur Startprämie, LGA-19: kein „Passt zu dir“, so knapp wie /consorsbank
+    expect(container.querySelector("[data-unter-kurz]")).toBeNull();
+    expect(container.querySelector("[data-anbieter-passt]")).toBeNull();
+    expect(container.textContent).not.toMatch(/Startprämie/);
   });
 
   it("/bbbank: Kriterien aus dem Vergleich, grüne Haken nur für „gut“, nichts Verneinendes", () => {
@@ -89,6 +91,24 @@ describe("AnbieterVerkaufsseite", () => {
     mit.unmount();
     const ohne = zeige(nr1, [nr1]);
     expect(ohne.container.querySelector("[data-anbieter-nr2]")).toBeNull();
+  });
+
+  it("grünes Kästchen nur dort, wo die Startseite hinter dem Partnerlink etwas Abschreckendes zeigt (LGA-19, Tabelle lga9-startseiten-einwand im Vault)", () => {
+    const mitKaestchen = ["/bbbank", "/vivid", "/at/traders-place"];
+    for (const s of anbieterSeiten) {
+      const r = zeige(s);
+      const hat = r.container.querySelector("[data-zins-hinweis], [data-giro-knopf-hinweis]") !== null;
+      expect(hat, s.pfad).toBe(mitKaestchen.includes(s.pfad));
+      r.unmount();
+    }
+  });
+
+  it("graue Kleingedruckt-Zeilen gibt es nur als Pflicht-Werbehinweis (LGA-20): keine Zusatzzeilen der Seite", () => {
+    for (const s of anbieterSeiten) {
+      const r = zeige(s);
+      expect(r.container.querySelector("[data-unter-kurz], [data-anbieter-passt]"), s.pfad).toBeNull();
+      r.unmount();
+    }
   });
 
   it("jede Seite der Liste lässt sich rendern", () => {

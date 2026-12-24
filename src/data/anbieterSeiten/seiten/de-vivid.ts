@@ -23,12 +23,6 @@ const seite: AnbieterSeite = {
     { text: "Buchungen unbegrenzt kostenlos", schluessel: ["buchungen"] },
     { text: "Unterkonten unbegrenzt", schluessel: ["unterkonten"] },
   ],
-  kriterienText: "Ohne Zinsen, ohne Grundgebühr zum Start.",
-  zusaetze: {
-    keinDispoAbStart: "Vivid bietet keinen Dispo an.",
-    karteOhneKredit: "Die Visa-Karte bucht direkt vom Konto ab.",
-    unterkonten: "Zum Beispiel für Steuer und Rücklagen.",
-  },
   wege: [
     {
       titel: "Vivid für GmbH und UG",

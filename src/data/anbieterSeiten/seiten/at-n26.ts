@@ -21,14 +21,6 @@ const seite: AnbieterSeite = {
     { text: "Unbegrenzt kostenlos abheben", schluessel: ["abhebungen"] },
     { text: "Kartenzahlung in Fremdwährung 0\u00a0€", schluessel: ["auslandFremdZahlen"] },
   ],
-  passt: [
-    { wenn: "Du willst alles in der App erledigen.", dann: "Antrag, Ausweis und Karte laufen ohne Filiale." },
-    { wenn: "Du zahlst oft im Ausland.", dann: "Die Kartenzahlung in Fremdwährung kostet 0\u00a0€." },
-  ],
-  kriterienText: "Ohne Zinsen, ohne Überziehung, ohne Grundgebühr: die Werte des Standard Kontos im Überblick.",
-  zusaetze: {
-    karteOhneKredit: "Die Mastercard bucht direkt vom Konto ab.",
-  },
   schritte: [
     { titel: "Antrag in der App", text: "Name, Adresse und Ausweis. Dauert ein paar Minuten." },
     { titel: "Identität bestätigen", text: "Ausweis in die Kamera halten, alles in der App." },

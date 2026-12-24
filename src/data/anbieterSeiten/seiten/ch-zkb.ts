@@ -20,10 +20,6 @@ const seite: AnbieterSeite = {
     { text: "Bargeld einzahlen kostenlos", schluessel: ["bargeldEinzahlen"] },
     { text: "Gratis abheben an den Geldautomaten aller Kantonalbanken", schluessel: ["abhebungen"] },
   ],
-  passt: [
-    { wenn: "Du zahlst Bargeld ein.", dann: "Das kostet nichts." },
-    { wenn: "Du hebst oft Bargeld ab.", dann: "An den Geldautomaten aller Kantonalbanken in CHF ist es gratis." },
-  ],
   schritte: [
     { titel: "Konto beantragen", text: "Name, Adresse und Ausweis." },
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },

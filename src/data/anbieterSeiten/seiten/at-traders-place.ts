@@ -21,16 +21,12 @@ const seite: AnbieterSeite = {
     { text: "Sparplan von wöchentlich bis jährlich", schluessel: ["intervalle"] },
     { text: "Order ab 500\u00a0€ kostenlos, darunter 0,95\u00a0€", schluessel: ["orderkosten"] },
   ],
-  passt: [
-    { wenn: "Du sparst gern in kurzen Abständen.", dann: "Der Sparplan läuft auch wöchentlich." },
-    { wenn: "Du willst keine Depotgebühr zahlen.", dann: "Das Depot kostet 0\u00a0€ im Jahr." },
-  ],
-  kriterienText: "Ohne Zinsen, mit Halal-ETFs, Sukuk und Edelmetallen: das Depot von Traders Place im Überblick.",
   schritte: [
     { titel: "Antrag online ausfüllen", text: "Name, Adresse, Ausweis." },
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },
     { titel: "Geld einzahlen", text: "Danach legst du deinen ersten Sparplan an." },
   ],
+  zinsHinweis: true,
   out: "traders-place-at",
   src: { oben: "lgaattp1", mitte: "lgaattp2", ende: "lgaattp3" },
   seoBeschreibung: "Ohne Zinsen nutzbar, 0 € Depotgebühr und Sparpläne von 1 € bis 7.500 €: das Depot von Traders Place im Depot-Vergleich für Österreich.",

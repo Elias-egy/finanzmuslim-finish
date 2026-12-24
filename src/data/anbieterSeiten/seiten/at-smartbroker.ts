@@ -24,11 +24,6 @@ const seite: AnbieterSeite = {
     { text: "ETF-Sparplan 0\u00a0€, Sparrate ab 1\u00a0€", schluessel: ["etfSparplanKosten", "sparrate"] },
     { text: "Order ab 500\u00a0€ kostenlos, darunter 1\u00a0€", schluessel: ["orderkosten"] },
   ],
-  passt: [
-    { wenn: "Du willst mit kleinen Beträgen anfangen.", dann: "Die Sparrate beginnt bei 1\u00a0€." },
-    { wenn: "Du willst keine Depotgebühr zahlen.", dann: "Das Depot kostet 0\u00a0€ im Jahr." },
-  ],
-  kriterienText: "Ohne Zinsen, mit Halal-ETFs, Sukuk und Edelmetallen: das Depot von Smartbroker+ im Überblick.",
   schritte: [
     { titel: "Antrag online ausfüllen", text: "Name, Adresse, Ausweis." },
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },

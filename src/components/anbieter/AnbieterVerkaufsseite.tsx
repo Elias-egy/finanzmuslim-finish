@@ -10,13 +10,14 @@ import { anbieterSeiten } from "@/data/anbieterSeiten";
 import type { AnbieterSeite, Weg } from "@/data/anbieterSeiten/typ";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
-import { aufzaehlung, anbieterDerSeite, kriterienGruppen, mitFestemLeerzeichen, type KriterienZeile } from "./kriterien";
+import { aufzaehlung, anbieterDerSeite, kriterienGruppen, type KriterienZeile } from "./kriterien";
 import { platzDerSeite, platzZeileDerSeite, seiteAufPlatz2, titelDerSeite } from "./logik";
 
 /**
  * Verkaufsseite eines Anbieters für die DMs (LGA6, Elias LGA-10, 23.12.2026). Aufbau und Look wie /norisbank
  * (src/pages/NorisbankNummerEins.tsx): Titel mit Platz, Logo-Pille, Platzzeile mit Note, Kurzpunkte, Knopf, „Dein Check“,
- * Schritte, letzter Knopf, klein die Nummer 2 (nur auf Platz 1), Pflichthinweis. Alle Inhalte stehen in einer Datei
+ * Schritte, letzter Knopf, klein die Nummer 2 (nur auf Platz 1), Pflichthinweis.
+ * LGA7 (Elias LGA-19/-20): so knapp wie /consorsbank, keine graue Kleingedruckt-Zeile außer dem Pflicht-Werbehinweis. Alle Inhalte stehen in einer Datei
  * `src/data/anbieterSeiten/seiten/<land>-<anbieter>.ts`; Platz, Note und Kriterien rechnet diese Datei aus dem Vergleich.
  * Der Beleg zu jeder Kriterienzeile ist `quellen[key]` des Anbieters im Vergleich (Attribut `data-zeile`).
  */
@@ -99,20 +100,14 @@ const Angebot = ({ s, stelle, id, zins }: { s: AnbieterSeite; stelle: "oben" | "
   );
 };
 
-/** Ein Weg bei mehreren Knöpfen: Name, für wen, Kontoführung, Knopf. */
+/** Ein Weg bei mehreren Knöpfen: Name, für wen, Knopf. */
 const WegKarte = ({ s, w, stelle }: { s: AnbieterSeite; w: Weg; stelle: "oben" | "ende" }) => {
   const a = anbieterDerSeite(s, w.id);
   const fuerWen = w.fuerWen ?? (a && typeof a.werte.fuerWen === "string" ? `Für ${aufzaehlung(a.werte.fuerWen)}.` : undefined);
-  const kosten = a && typeof a.werte.kontofuehrung === "string" ? a.werte.kontofuehrung : undefined;
   return (
     <li className="flex flex-col rounded-lg border border-border bg-card p-5 text-left" data-weg={w.id}>
       <p className="text-[18px] font-bold leading-snug text-foreground">{w.titel}</p>
       {fuerWen && <p className="mt-1.5 text-[15px] leading-snug text-foreground/80">{fuerWen}</p>}
-      {a && kosten && (
-        <p className="mt-1 text-[14px] leading-snug text-muted-foreground">
-          {s.logoName} {a.produkt}: <span className="font-semibold text-gain">{mitFestemLeerzeichen(kosten)}</span> Kontoführung
-        </p>
-      )}
       <div className="mt-4 flex flex-col gap-2">
         <Knopf s={s} out={w.out} src={w.src[stelle]} stelle={`${w.id}-${stelle}`} />
       </div>
@@ -213,11 +208,6 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
                 </li>
               ))}
             </ul>
-            {s.unterKurz && (
-              <p className="mx-auto mt-2 max-w-[460px] text-center text-[13px] leading-snug text-muted-foreground md:mt-3" data-unter-kurz>
-                {s.unterKurz}
-              </p>
-            )}
 
             {mitWegen ? (
               <>
@@ -234,36 +224,12 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
           </div>
         </section>
 
-        {/* S2: Das passt zu dir, wenn */}
-        {s.passt && s.passt.length > 0 && (
-          <section className="border-t border-border bg-background py-12 md:py-16" data-anbieter-passt>
-            <div className="container max-w-[960px]">
-              <div className="text-center">
-                <span className="eyebrow">Für wen</span>
-                <h2 className="headline mt-3 text-3xl md:text-4xl">Das passt zu dir, wenn</h2>
-              </div>
-              <ul className="mx-auto mt-8 grid max-w-[760px] gap-3 sm:grid-cols-2">
-                {s.passt.map((p) => (
-                  <li key={p.wenn} className="card-surface flex items-start gap-3 p-5 text-left">
-                    <Haken className="mt-0.5 h-5 w-5" />
-                    <span>
-                      <span className="block text-[16px] font-bold leading-snug text-foreground">{p.wenn}</span>
-                      <span className="mt-1 block text-[15px] leading-snug text-foreground/80">{p.dann}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {/* S3: Alle Kriterien, Form von „Dein Check“ (Werte aus dem Vergleich, Beleg je Zeile: quellen[key]) */}
+        {/* S2: Alle Kriterien, Form von „Dein Check“ (Werte aus dem Vergleich, Beleg je Zeile: quellen[key]) */}
         <section className="border-t border-border bg-background py-12 md:py-16" data-anbieter-kriterien>
           <div className="container max-w-[960px]">
             <div className="text-center">
               <span className="eyebrow">Dein Check</span>
               <h2 className="headline mt-3 text-3xl md:text-4xl">Alle Kriterien im Check</h2>
-              {s.kriterienText && <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">{s.kriterienText}</p>}
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {gruppen.map((g) => (
@@ -285,7 +251,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
           </div>
         </section>
 
-        {/* S4: Checkliste (Depot), wortgleich aus investmentStart.ts */}
+        {/* S3: Checkliste (Depot), wortgleich aus investmentStart.ts */}
         {s.checkliste && (
           <section className="border-t border-border bg-background py-12 md:py-16" data-anbieter-checkliste>
             <div className="container max-w-3xl">
@@ -307,7 +273,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
           </section>
         )}
 
-        {/* S5: Schritte, dann der letzte Knopf */}
+        {/* S4: Schritte, dann der letzte Knopf */}
         <section className="border-t border-border bg-background py-14 md:py-20" data-anbieter-schritte>
           <div className="container max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-1.5 text-[12px] font-semibold tracking-wide text-foreground">
@@ -331,7 +297,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
           </div>
         </section>
 
-        {/* S6: Nummer 2, klein, nur auf Platz 1 und nur mit eigener Seite, ein interner Link ohne Partnerlink */}
+        {/* S5: Nummer 2, klein, nur auf Platz 1 und nur mit eigener Seite, ein interner Link ohne Partnerlink */}
         {nr2Seite && nr2 && (
           <section className="border-t border-border bg-background py-10 md:py-14" data-anbieter-nr2>
             <div className="container max-w-[560px]">
@@ -360,7 +326,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
           </section>
         )}
 
-        {/* S7: Pflichthinweise, Werbehinweis nur mit Partnerlink */}
+        {/* S6: Pflichthinweise, Werbehinweis nur mit Partnerlink */}
         <section className="border-t border-border/60 bg-surface py-8">
           <div className="container max-w-3xl text-center">
             {partner && (

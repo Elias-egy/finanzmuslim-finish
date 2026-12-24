@@ -20,10 +20,6 @@ const seite: AnbieterSeite = {
     { text: "Debit Mastercard für 0\u00a0CHF", schluessel: ["debitkarte"] },
     { text: "Apple Pay und Google Pay", schluessel: ["applePay"] },
   ],
-  passt: [
-    { wenn: "Du willst mit dem Handy bezahlen.", dann: "Apple Pay und Google Pay gehen." },
-    { wenn: "Du willst Hilfe, wenn du sie brauchst.", dann: "Du erreichst Yuh per Telefon und Chat." },
-  ],
   schritte: [
     { titel: "Konto beantragen", text: "Name, Adresse und Ausweis." },
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },

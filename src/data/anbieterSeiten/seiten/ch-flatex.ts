@@ -21,10 +21,6 @@ const seite: AnbieterSeite = {
     { text: "5,90\u00a0CHF pro Order an der SIX", schluessel: ["orderkosten"] },
     { text: "ETF-Sparplan ab 25\u00a0CHF, 0\u00a0% Kosten", schluessel: ["sparrate", "etfSparplanKosten"] },
   ],
-  passt: [
-    { wenn: "Du sparst jeden Monat.", dann: "Der ETF-Sparplan startet ab 25\u00a0CHF." },
-    { wenn: "Du willst an mehreren Börsen kaufen.", dann: "Du handelst in CH, EU, USA und OTC." },
-  ],
   schritte: [
     { titel: "Antrag ausfüllen", text: "Name, Adresse und Ausweis." },
     { titel: "Identität bestätigen", text: "Mit deinem Ausweis." },
