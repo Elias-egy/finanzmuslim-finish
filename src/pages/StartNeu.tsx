@@ -37,41 +37,21 @@ const LAND_ZIEL: Record<Land, string> = {
   ch: "/ch/vergleiche",
 };
 
-/* SN4g-01 (Elias 24.12.2026: „mach auf jeden Fall 4 Vergleiche rein. Und meinetwegen doch nochmal die Flaggen … Du kannst 2, 3 Versionen
-   machen, aber auf jeden Fall in der Größe von A“): drei Fassungen am Handy zum Vergleichen, umschaltbar mit ?v=1|2|3 (nur im Entwurf,
-   nach Elias' Wahl bleibt eine). 1: Länder zwischen Satz und Knopf, 2: Länder als kleine Zeile über der Überschrift, 3: Länder unter den
-   Vergleichen. Auf hohen Handys (über 844 px) wächst der Abstand oben, zwischen Satz und Zeilen und zwischen den Zeilen mit (--mehr),
-   damit das Blau gefüllt ist, ohne dass etwas dazukommt. */
-const handyFassung = (): "1" | "2" | "3" => {
-  try {
-    const v = new URLSearchParams(window.location.search).get("v");
-    return v === "2" || v === "3" ? v : "1";
-  } catch {
-    return "1";
-  }
-};
-
-const LaenderHandy = ({ laender, art }: { laender: Land[]; art: "pillen" | "zeile" | "kacheln" }) => (
+/* SN4g-01/-03 (Elias 24.12.2026: „mach auf jeden Fall 4 Vergleiche rein. Und meinetwegen doch nochmal die Flaggen … in der Größe von
+   A“; gewählt: „Mir gefällt die erste Fassung am besten“): am Handy die Länder als Pillen zwischen Satz und Knopf, je ein Link zu den
+   Vergleichen des Landes. Auf hohen Handys (über 844 px) wachsen der Abstand oben, zwischen Satz und Zeilen und zwischen den Zeilen mit
+   (--mehr), damit das Blau gefüllt ist, ohne dass etwas dazukommt. */
+const LaenderHandy = ({ laender }: { laender: Land[] }) => (
   <nav aria-label="Vergleiche nach Land" className="sm:hidden">
-    <ul
-      className={cn(
-        art === "pillen" && "flex flex-wrap gap-2",
-        art === "zeile" && "flex flex-wrap items-center gap-x-4 gap-y-1",
-        art === "kacheln" && "grid grid-cols-3 gap-2",
-      )}
-    >
+    <ul className="flex flex-wrap gap-2">
       {laender.map((land) => (
         <li key={land}>
           <Link
             to={LAND_ZIEL[land]}
-            className={cn(
-              "inline-flex items-center text-white",
-              art === "pillen" && "min-h-[40px] gap-1.5 rounded-full bg-white/15 px-2.5 text-[13px] font-semibold",
-              art === "zeile" && "min-h-[32px] gap-1.5 text-[14px] font-semibold text-white/90 underline-offset-4 hover:underline",
-              art === "kacheln" && "min-h-[48px] w-full justify-center gap-2 rounded-[14px] bg-white/15 px-2 text-[14px] font-semibold",
-            )}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/15 px-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/25"
           >
             <Flagge land={land} />
+            {/* Ab 390 px passen die Namen in eine Zeile, darunter die Kürzel. */}
             <span className="max-[389px]:hidden">{LAENDER[land].name}</span>
             <span className="min-[390px]:hidden">{LAENDER[land].kurz}</span>
           </Link>
@@ -83,7 +63,6 @@ const LaenderHandy = ({ laender, art }: { laender: Land[]; art: "pillen" | "zeil
 
 const ErsterSchirm = () => {
   const laender = sichtbareLaender();
-  const v = handyFassung();
   return (
     /* SN4g (Elias SN4f-01: „generell die Proportion siehst, die Höhe, in der Sachen stehen … entspricht nicht der Norm von einer
        Webseite“): am Handy steht der Inhalt oben unter dem Kopf statt senkrecht mittig, die Überschrift hat 30 px (375 px breit: 28 px)
@@ -97,11 +76,6 @@ const ErsterSchirm = () => {
     >
       <div className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 kurz:gap-4 kurz:pb-4 kurz:pt-4 max-sm:!pt-[calc(clamp(24px,calc(100lvh-640px),40px)+var(--mehr)/4)] max-sm:!gap-[calc(clamp(16px,calc(100lvh-676px),24px)+var(--mehr)/4)] sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10">
         <div>
-          {v === "2" && (
-            <div className="mb-3">
-              <LaenderHandy laender={laender} art="zeile" />
-            </div>
-          )}
           {/* SN4-01 (Elias 23.12.2026, gewählt): „Finanzen, die zu deinem Glauben passen“. */}
           <h1
             id="start-titel"
@@ -119,11 +93,9 @@ const ErsterSchirm = () => {
               mehr Abstand zwischen den Pillen und zu Satz und Knopf, Pillen etwas größer. */}
           {/* SN4f (Elias SN4e-01: „ich würde dann vielleicht die Flaggen rausnehmen. Ist too much“): am Handy ohne Flaggen; die Länder
               stehen im Fuß und auf „Alle Vergleiche“. Ab 640 px bleiben sie. */}
-          {v === "1" && (
-            <div className="mt-4">
-              <LaenderHandy laender={laender} art="pillen" />
-            </div>
-          )}
+          <div className="mt-4 sm:hidden">
+            <LaenderHandy laender={laender} />
+          </div>
           <nav aria-label="Vergleiche nach Land" className="mt-4 kurz:mt-3 max-sm:hidden lg:mt-8">
             <ul className="flex flex-wrap gap-2.5 lg:gap-3">
               {laender.map((land) => (
@@ -157,11 +129,6 @@ const ErsterSchirm = () => {
               <VergleichKarte key={k.to} {...k} ohneZeile aufBlau zeileHandy />
             ))}
           </div>
-          {v === "3" && (
-            <div className="mt-3">
-              <LaenderHandy laender={laender} art="kacheln" />
-            </div>
-          )}
           {/* SN2 (Elias: „Dieses ETF Sparplan, Kryptobörsen, alle Vergleiche. Ich würde nur alle Vergleiche machen“). */}
           <Link
             to="/vergleiche"
