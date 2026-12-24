@@ -106,14 +106,14 @@ describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-0
     for (const p of ["depot", "etf-sparplan", "edelmetalle"]) expect(ids(`at /vergleich/${p}`).some((i) => i.startsWith("trading-212")), p).toBe(false);
     for (const p of ["depot", "edelmetalle"]) expect(ids(`ch /vergleich/${p}`).some((i) => i.startsWith("trading-212")), `ch ${p}`).toBe(false);
   });
-  it("Depot Österreich: Reihenfolge ist Stufe, dann angezeigte Note, dann Partnerlink, dann genaue Note; Smartbroker+ vorn, Traders Place 6 von 6 auf 2 (LG3e, Methodik der Länderlisten)", () => {
+  it("Depot Österreich: Reihenfolge ist Stufe, dann angezeigte Note, dann Partnerlink, dann genaue Note; Smartbroker+ vorn, Scalable 6 von 6 auf 2 (Mail 23.12.), Traders Place auf 3 (LG3e, Methodik der Länderlisten)", () => {
     const g = neu["at /vergleich/depot"].gerankt;
     expect(g.slice(0, 5).map((x) => [x[0], x[1], x[2]])).toEqual([
       ["smartbroker-plus-depot-at", 1, 4.73],
-      ["traders-place-depot-at", 2, 4.56],
-      ["flatex-depot-at", 3, 4.45],
-      ["trade-republic-depot-at", 4, 4.25],
-      ["scalable-capital-depot-at", 5, 4.14],
+      ["scalable-capital-depot-at", 2, 4.64],
+      ["traders-place-depot-at", 3, 4.56],
+      ["flatex-depot-at", 4, 4.45],
+      ["trade-republic-depot-at", 5, 4.25],
     ]);
   });
   it("ETF-Sparplan Österreich: Top 5 ohne Trading 212, Smartbroker+ 4,73 vorn (Methodik der Länderlisten)", () => {
@@ -121,8 +121,8 @@ describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-0
     expect(g.slice(0, 5).map((x) => [x[0], x[1], x[2]])).toEqual([
       ["smartbroker-plus-sparplan-at", 1, 4.73],
       ["traders-place-sparplan-at", 2, 4.56],
-      ["trade-republic-sparplan-at", 3, 4.25],
-      ["scalable-capital-sparplan-at", 4, 4.14],
+      ["scalable-capital-sparplan-at", 3, 4.39],
+      ["trade-republic-sparplan-at", 4, 4.25],
       ["bitpanda-sparplan-at", 5, 3.83],
     ]);
   });
