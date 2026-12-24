@@ -40,19 +40,22 @@ const LAND_ZIEL: Record<Land, string> = {
 const ErsterSchirm = () => {
   const laender = sichtbareLaender();
   return (
-    /* SN4 (Elias SN3-01: „man hätte sie noch ein bisschen länger machen können. Und dass dieser Guide von unten nicht rausguckt …
+    /* SN4g (Elias SN4f-01: „generell die Proportion siehst, die Höhe, in der Sachen stehen … entspricht nicht der Norm von einer
+       Webseite“): am Handy steht der Inhalt oben unter dem Kopf statt senkrecht mittig, die Überschrift hat 30 px (375 px breit: 28 px)
+       wie IFG und finanzmuslim.com heute (gemessen am DOM, mess4g.mjs), zwei Zeilen statt drei. Ab 640 px unverändert.
+       SN4 (Elias SN3-01: „man hätte sie noch ein bisschen länger machen können. Und dass dieser Guide von unten nicht rausguckt …
        2 cm offen lässt“): das Blau füllt den Schirm unter dem Kopf (60 / 68 px) bis auf rund 2 cm Weiß (72 / 80 px, Abstand im
        Block darunter), der Inhalt steht senkrecht mittig; Obergrenze für hohe Schirme. Am Handy groß gemessen (lvh), Inhalt geht vor. */
     <section
       aria-labelledby="start-titel"
-      className="relative z-10 flex min-h-[min(880px,calc(100lvh-132px))] items-center rounded-b-[32px] bg-primary text-white md:min-h-[min(940px,calc(100svh-148px))] lg:rounded-b-[40px]"
+      className="relative z-10 flex min-h-[min(880px,calc(100lvh-132px))] items-center max-sm:items-start rounded-b-[32px] bg-primary text-white md:min-h-[min(940px,calc(100svh-148px))] lg:rounded-b-[40px]"
     >
-      <div className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 kurz:gap-4 kurz:pb-4 kurz:pt-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 kurz:gap-4 kurz:pb-4 kurz:pt-4 max-sm:!pt-[clamp(24px,calc(100lvh-640px),40px)] sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10">
         <div>
           {/* SN4-01 (Elias 23.12.2026, gewählt): „Finanzen, die zu deinem Glauben passen“. */}
           <h1
             id="start-titel"
-            className="text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] kurz:text-[36px] sm:text-[52px] lg:text-[56px] xl:text-[60px]"
+            className="text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] kurz:text-[36px] max-sm:!text-[30px] max-sm:!leading-[1.15] max-sm:!tracking-[-0.02em] max-[380px]:!text-[28px] sm:text-[52px] lg:text-[56px] xl:text-[60px]"
           >
             Finanzen, die zu deinem Glauben passen
           </h1>
