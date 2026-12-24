@@ -188,6 +188,9 @@ export const VALID_SRC = [
   "gkbq",
   "gktd",
   "gkgk",
+  // BF1 (23.12.2026): zweiter Knopf der Nummer 1 und die Zeile für GmbH und UG (GK_STELLE).
+  "gkeins2",
+  "gkgmbh",
   // Mail D1 der Duas-Kette (Knopf Girokonto-Vergleich, ~/rebrand/mails/bauen.py), live seit 06.11.2026 (CV15F)
   "d1",
   // RN19: Partner-Knöpfe auf /dokumente, je Anbieter eine Stelle (src/data/dokumente.ts DOKUMENTE_SRC).

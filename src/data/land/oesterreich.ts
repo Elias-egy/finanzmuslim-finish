@@ -560,7 +560,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 6",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
@@ -626,8 +626,8 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
-            "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco Dow Jones Islamic Global Developed Markets, Comgest Growth Europe S, Franklin Shariah Technology Fund. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). Invesco Dow Jones Islamic: Die deutsche Seite von Scalable nennt ihn (Beleg vom 15.09.2026), das Universum nicht, deshalb offen. Comgest und Franklin: Das Universum führt keine Fonds, ein Beleg von Scalable für Österreich fehlt. " + AT_ETF_UNIVERSUM
+            "stand": "23.12.2026",
+            "hinweis": "Kaufbar: alle sechs. iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity nach justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). Invesco Dow Jones Islamic Global Developed Markets, Comgest Growth Europe S und Franklin Shariah Technology Fund schriftlich vom Scalable Affiliate-Team für Kunden mit Wohnsitz in Österreich (Mail vom 23.12.2026): „ISIN 1: Einmalkauf und Sparplan möglich“, ISIN 2 und 3 „Einmalkauf möglich, Sparplan nicht möglich“. Den Ausgabeaufschlag der beiden Fonds belegt Scalable nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
@@ -656,7 +656,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 3,
+          "halalEtfsFonds": 5,
           "halalSukuk": 1,
           "halalEdelmetalle": 8
         }
@@ -6048,7 +6048,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 6",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
@@ -6114,8 +6114,8 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
-            "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco Dow Jones Islamic Global Developed Markets, Comgest Growth Europe S, Franklin Shariah Technology Fund. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). Invesco Dow Jones Islamic: Die deutsche Seite von Scalable nennt ihn (Beleg vom 15.09.2026), das Universum nicht, deshalb offen. Comgest und Franklin: Das Universum führt keine Fonds, ein Beleg von Scalable für Österreich fehlt. " + AT_ETF_UNIVERSUM
+            "stand": "23.12.2026",
+            "hinweis": "Als Sparplan kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity nach justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026), dazu Invesco Dow Jones Islamic Global Developed Markets schriftlich vom Scalable Affiliate-Team für Kunden mit Wohnsitz in Österreich (Mail vom 23.12.2026): „ISIN 1: Einmalkauf und Sparplan möglich“. Nicht als Sparplan: Comgest Growth Europe S, Franklin Shariah Technology Fund (ebd., „Einmalkauf möglich, Sparplan nicht möglich“). " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
@@ -6144,7 +6144,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 3,
+          "halalEtfsFonds": 4,
           "halalSukuk": 1,
           "halalEdelmetalle": 8
         }
