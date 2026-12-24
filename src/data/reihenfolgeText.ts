@@ -48,23 +48,21 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan", opt: { a
 };
 
 /**
- * Geschäftskonto (VG2, 23.11.2026): Die Note besteht je zur Hälfte aus Halal-Merkmalen und Kosten. „Bei meinen Lesern beliebt“
- * gibt es hier nicht, weil es keine Eröffnungen über unsere Links gibt. Fehlt es in der Rechnung, steht es auch nicht im Text.
+ * Geschäftskonto (Regel 25, `geschaeftUrteil` in src/lib/rangfolge.ts): Die Texte beschreiben genau die Rechnung, nur Kriterien, nie eine Änderung
+ * (Elias DR34-01). Fehlt etwas in der Rechnung, steht es auch nicht im Text.
  */
 export const sortiertSatzGeschaeft = (): string =>
-  "Jeder Tarif steht auf einem eigenen Platz. " +
-  "Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte, ${HALAL_EXTRA_KURZ}.`;
+  "Jeder Tarif steht auf einem eigenen Platz, geordnet nach unserer Note: Punkte für Kosten und Leistungen, ein Abzug, wenn der Anbieter Zinsen auf das Guthaben zahlt, " +
+  `${HALAL_EXTRA_KURZ}.`;
 
 export const reihenfolgeAntwortGeschaeft = (): string =>
   [
-    "Die Note besteht zur Hälfte aus Halal-Merkmalen und zur Hälfte aus Kosten und Konditionen.",
-    "Zu den Halal-Merkmalen zählen Zinsen, Dispo und Karte ohne Kredit. Jedes prüfen wir beim Anbieter.",
+    "Die Note entsteht aus Punkten für Kosten und Leistungen: Kontoführung bis 60 Punkte, Unterkonten bis 33, dazu Buchungen, Bargeld, Debitkarte, Buchhaltung, Einlagensicherung, Kundenservice und App, zusammen höchstens 248 Punkte.",
+    "Die Note ist 5 × Punkte ÷ 238 + 0,5, abzüglich eines Tausendstels der Kontoführung im Monat, höchstens 5.",
+    "Zahlt der Anbieter Zinsen auf das Guthaben, verliert das Konto 1,5 Punkte. Gibt es nur eine Kreditkarte, verliert es 0,25.",
     HALAL_EXTRA_SATZ,
-    "Zu den Kosten zählen Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, wie bei Finanzfluss gewichtet, ohne Tagesgeld.",
-    "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
+    "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil, ein Tagesgeld zählt nicht.",
     "Jeder Tarif steht auf einem eigenen Platz, auch mehrere Tarife desselben Anbieters.",
-    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note.",
-    "Was der Anbieter bei Dispo oder Karte nicht ausdrücklich schreibt, zählt als nicht erfüllt, bis wir es beim Anbieter geprüft haben.",
+    "Schreibt der Anbieter nichts Ausdrückliches zu Zinsen, steht „Offen“. Platz 1 bekommt nur ein Konto, bei dem wir beim Anbieter geprüft haben, dass das Guthaben ohne Zinsen liegt.",
     UNABHAENGIG_SATZ,
   ].join(" ");

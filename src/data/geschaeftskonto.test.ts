@@ -95,6 +95,11 @@ describe("Geschäftskonto: Daten", () => {
         expect(a.quellen!.abheben.url, a.id).toContain("help-business.vivid.money");
         continue;
       }
+      // DR31: FYRST BASE kostet laut eigenem Preisverzeichnis Freiberuflern und Gewerbe 0 €, die Quelle ist FYRST selbst.
+      if (a.id === "fyrst-base") {
+        expect(a.quellen!.kontofuehrung.url).toContain("fyrst.de");
+        continue;
+      }
       expect(a.quellen!.kontofuehrung.url).toBe("https://www.finanzfluss.de/vergleich/geschaeftskonto/");
       expect(a.quellen!.kontofuehrung.stand).toBe("11.11.2026");
     }
@@ -103,8 +108,8 @@ describe("Geschäftskonto: Daten", () => {
   it("wertet bei den 29 ersten Tarifen Zinsen und Dispo grün und die Karte grün, nur Grenke Business (ohne Girocard, nur Kreditkarte) rot", () => {
     for (const a of geschaeftskontoVergleich.filter((x) => HAEUSER.includes(x.haus!))) {
       expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
-      // VW6D (Elias VW6-04, 16.12.2026): N26 Business teils wie N26 in der Schweiz (Dispokredit im Preisverzeichnis, AGB 2.3)
-      expect(a.werte.keinDispoAbStart, a.id).toBe(a.haus === "n26" ? "teils" : "gut");
+      // DR33 (Elias DR33-02, 22.12.2026): Dispo nur auf Antrag zählt bei allen gleich, auch bei N26 Business (VW6D zurückgenommen).
+      expect(a.werte.keinDispoAbStart, a.id).toBe("gut");
       expect(a.werte.karteOhneKredit, a.id).toBe(a.id === "grenke-business" ? "schlecht" : "gut");
     }
   });
@@ -191,7 +196,9 @@ describe("Geschäftskonto: Daten", () => {
 
   it("rechnet die Kostenpunkte von Tide Lite wie in der Hand nach", () => {
     const tide = geschaeftskontoVergleich.find((a) => a.id === "tide-lite")!;
-    expect(Object.values(tide.finanzPunkte!).reduce((s, x) => s + x, 0)).toBeCloseTo(98.3, 5);
+    // Kontoführung 0 € 60, Buchung 0,20 € 10, 5 frei 4, Fremdwährung 1 % 6, Abheben 2 € 0, Einzahlen nicht möglich 0, Debitkarte 14 und 6,
+    // Apple und Google Pay 6, Unterkonten keine 0, DATEV 2, eigenes Tool 2, zwei Ident-Verfahren 4, Telefon und Chat 5, App 4,1 4, Niederlande AAA 18.
+    expect(Object.values(tide.finanzPunkte!).reduce((s, x) => s + x, 0)).toBeCloseTo(141, 5);
   });
 
   it("nimmt bei widersprüchlichen Angaben den niedrigeren Wert (Lexware Solo 2 statt 4, Accountable 1 statt 10 Unterkonten)", () => {
@@ -249,11 +256,12 @@ describe("Geschäftskonto: KT Bank (VG3 KT Bank, 23.11.2026)", () => {
     expect(kt.finanzPunkte!.unterkonten).toBe(0);
   });
 
-  it("steht in der Stufe belegt ohne Zins, mit Halal-Teil 2,5 (Karte offen), nicht auf Platz 1", () => {
+  it("ist belegt ohne Zins, ohne Abzug (Karte offen zieht nichts ab), mit Halal-Extra 0,5, nicht auf Platz 1", () => {
     const r = rang(geschaeftskontoAnzeige);
     const b = r.gerankt.find((x) => x.anbieter.id === "kt-bank-geschaeftskonto")!;
     expect(geschaeftStufe(b.anbieter)).toBe(0);
-    expect(b.halal).toBe(2.5);
+    expect(b.halal).toBe(5);
+    expect(b.halalExtra).toBe(0.5);
     expect(b.platz).toBeGreaterThan(1);
     expect(zinsHinweis("geschaeftskonto", kt)).toMatch(/unverzinslich/);
   });
@@ -267,10 +275,12 @@ describe("Geschäftskonto: Partnerlinks", () => {
         expect(partnerLinks.some((p) => p.kurzname === kurz && p.aktiv), a.id).toBe(true);
       }
     }
-    // Ein Tarif hat genau dann einen Link, wenn sein Partner aktiv ist (Tide: "tide", Vivid: "vivid-business", Accountable: "accountable").
+    // Ein Tarif hat genau dann einen Link, wenn sein Partner aktiv ist (Tide: "tide", Vivid: "vivid-business" und "vivid-freelance", Accountable: "accountable").
     const aktiv = new Set(partnerLinks.filter((p) => p.aktiv).map((p) => p.kurzname));
     const partner: Record<string, string> = { tide: "tide", vivid: "vivid-business", accountable: "accountable", n26: "n26-business", bunq: "bunq", postbank: "postbank-business", "deutsche-bank": "deutsche-bank-business" };
-    for (const a of geschaeftskontoVergleich) expect(Boolean(a.link), a.id).toBe(Boolean(partner[a.haus!]) && aktiv.has(partner[a.haus!]));
+    // DR33: Die Freelance-Tarife von Vivid laufen über den Freelancer-Textlink („vivid-freelance“).
+    const partnerVon = (a: (typeof geschaeftskontoVergleich)[number]) => (a.haus === "vivid" && a.produkt?.startsWith("Freelance") ? "vivid-freelance" : partner[a.haus!]);
+    for (const a of geschaeftskontoVergleich) expect(Boolean(a.link), a.id).toBe(Boolean(partnerVon(a)) && aktiv.has(partnerVon(a)));
   });
 
   it("gibt Grenke, Lexware, EthikBank und ING nie einen Link", () => {
@@ -289,7 +299,17 @@ describe("Geschäftskonto: Partnerlinks", () => {
     expect(START_LINKS["tide"]).toBe("https://c.neqty.net/trck/eclick/c08c6723e82961bd3f02ae4edc5abe59?subid={SUBID}");
     expect(START_LINKS["vivid-business"]).toBe("https://www.financeads.net/tc.php?t=87591C3448120568T");
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "tide")) expect(a.link, a.id).toBe("/out/tide");
-    for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "vivid")) expect(a.link, a.id).toBe("/out/vivid-business");
+    for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "vivid")) expect(a.link, a.id).toBe(a.produkt?.startsWith("Freelance") ? "/out/vivid-freelance" : "/out/vivid-business");
+  });
+
+  it("führt die vier Freelance-Tarife von Vivid über financeAds 3448, Textlink Freelancer-Konto 120606, auf ihre eigene Startseite (DR33, 22.12.2026)", () => {
+    const p = partnerLinks.find((x) => x.kurzname === "vivid-freelance")!;
+    expect(p.aktiv).toBe(true);
+    expect(p.ziel).toBe("/dein-investmentstart/vivid-freelance");
+    expect(START_LINKS["vivid-freelance"]).toBe("https://www.financeads.net/tc.php?t=87591C3448120606T");
+    const freelance = geschaeftskontoVergleich.filter((x) => x.haus === "vivid" && x.produkt?.startsWith("Freelance"));
+    expect(freelance.map((a) => a.id).sort()).toEqual(["vivid-freelance-prime", "vivid-freelance-pro", "vivid-freelance-pro-plus", "vivid-freelance-standard"]);
+    for (const a of freelance) expect(a.link, a.id).toBe("/out/vivid-freelance");
   });
 
   it("führt Accountable über financeAds ohne Sub-ID, Programm 3654, auf die Startseite", () => {
@@ -314,35 +334,31 @@ describe("Geschäftskonto: Rangfolge", () => {
     for (const b of r.gerankt) expect(b.note, b.anbieter.id).toBeGreaterThan(0);
   });
 
-  it("ordnet in drei Stufen: erst belegt ohne Zins (59: 29, KT GeschäftsKonto, VG12 bunq 4 und Finom 3, VG14 Holvi 4 und Postbank 4, VG16 Deutsche Bank 4, Kontist 3, Qonto alle sieben Pläne seit VG18), dann offen (10), ganz hinten belegt mit Zins (Wise und seit VG17 Commerzbank Klassik und Premium, 3)", () => {
+  it("ordnet nur nach der Note (Regel 25): 59 belegt ohne Zins, 10 offen, 3 belegt mit Zins (Wise, Commerzbank Klassik und Premium)", () => {
     const r = rang(geschaeftskontoAnzeige);
     const stufen = r.gerankt.map((b) => stufe(b.anbieter));
-    expect(stufen).toEqual([...stufen].sort((x, y) => x - y));
     expect(stufen.filter((x) => x === 0)).toHaveLength(59);
     expect(stufen.filter((x) => x === 1)).toHaveLength(10);
     expect(stufen.filter((x) => x === 2)).toHaveLength(3);
-    expect(r.gerankt[71].anbieter.haus).toBe("wise");
-    expect(r.gerankt[71].platz).toBe(72);
-    // Innerhalb jeder Stufe steht die Liste nach Note.
-    for (const st of [0, 1]) {
-      const noten = r.gerankt.filter((b) => stufe(b.anbieter) === st).map((b) => b.note);
-      expect(noten, `Stufe ${st}`).toEqual([...noten].sort((x, y) => y - x));
-    }
+    // Ab Platz 2 fällt die angezeigte Note (Platz 1 darf nach Regel 6 vorgezogen sein).
+    const noten = r.gerankt.slice(1).map((b) => b.note);
+    expect(noten).toEqual([...noten].sort((x, y) => y - x));
   });
 
   it("macht nie einen offenen oder verzinsten Tarif zur Nummer 1 und rechnet sie ohne Urteil, nur mit belegten Punkten", () => {
     const r = rang(geschaeftskontoAnzeige);
     for (const b of r.gerankt.filter((x) => stufe(x.anbieter) > 0)) expect(b.uneingeschraenkt, b.anbieter.id).toBe(false);
     expect(r.gerankt[0].anbieter.werte.zinsfreiAbStart).toBe("gut");
-    // Wise zahlt laut Anbieter Zinsen: der Halal-Teil ist 0, die Kosten zählen weiter.
-    expect(r.gerankt[71].halal).toBe(0);
-    expect(r.gerankt[71].kosten).toBeGreaterThan(0);
-    // Ein offener Dispo oder eine offene Karte zählt 0 Punkte (KT Bank: Karte offen, Halal-Teil 2,5 statt 5). Qonto: Dispo und Karte belegt,
-    // alle sieben Pläne haben 5 (VG18: ab Smart laufen Zinsen nur nach Einschalten in der App).
+    // Wise zahlt laut Anbieter Zinsen: 1,5 Abzug, die Kosten zählen weiter.
+    const wise = r.gerankt.find((x) => x.anbieter.haus === "wise")!;
+    expect(wise.halal).toBe(3.5);
+    expect(wise.kosten).toBeGreaterThan(0);
     for (const b of r.gerankt.filter((x) => x.anbieter.haus === "qonto")) expect(b.halal, b.anbieter.id).toBe(5);
     for (const b of r.gerankt.filter((x) => x.anbieter.haus === "kontist")) expect(b.halal, b.anbieter.id).toBe(5);
-    // Alle übrigen offenen Konten mit belegter Dispo und Karte rechnen wie zinsfreie (Faktor 1): fyrst-base hat 5.
-    expect(r.gerankt.find((x) => x.anbieter.id === "fyrst-base")!.halal).toBe(5);
+    // DR34: Eine offene Zins-Frage zieht nichts ab, für alle gleich: fyrst-base hat 5, bleibt aber ohne Platz 1.
+    const fyrst = r.gerankt.find((x) => x.anbieter.id === "fyrst-base")!;
+    expect(fyrst.halal).toBe(5);
+    expect(fyrst.uneingeschraenkt).toBe(false);
   });
 
   it("stellt Grenke Business wegen fehlender Girocard (nur Kreditkarte) ans Ende der belegten Stufe, nie auf Platz 1; Professional und Premium haben laut Preisverzeichnis eine Girocard", () => {
@@ -351,15 +367,13 @@ describe("Geschäftskonto: Rangfolge", () => {
     expect(grenke).toHaveLength(3);
     const business = grenke.find((b) => b.anbieter.id === "grenke-business")!;
     expect(business.uneingeschraenkt).toBe(false);
-    expect(business.halal).toBe(2.5);
+    expect(business.halal).toBe(4.75);
     for (const b of grenke.filter((x) => x.anbieter.id !== "grenke-business")) {
       expect(b.anbieter.werte.karteOhneKredit, b.anbieter.id).toBe("gut");
       expect(b.halal, b.anbieter.id).toBe(5);
       expect(b.anbieter.quellen!.karteOhneKredit.hinweis, b.anbieter.id).toContain("„Girocard – 0,00 Euro 0,00 Euro“");
       expect(b.anbieter.quellen!.debitkarte.url, b.anbieter.id).toContain("grenke_bank_PLV");
     }
-    // Das KT GeschäftsKonto (Karte offen, Halal-Teil ebenfalls 2,5) und Grenke Business stehen am Ende der belegten Stufe (Platz 58 und 59, seit VG18).
-    expect(r.gerankt.slice(57, 59).map((b) => b.anbieter.id).sort()).toEqual(["grenke-business", "kt-bank-geschaeftskonto"]);
     // Auch mit Partnerlink bleibt Grenke von Platz 1 weg.
     expect(rang(mitLink(geschaeftskontoAnzeige, "grenke")).gerankt[0].anbieter.haus).not.toBe("grenke");
   });
@@ -380,11 +394,12 @@ describe("Geschäftskonto: Rangfolge", () => {
     const ohne = rang(ohneLinks(geschaeftskontoAnzeige));
     expect(mit.gerankt.map((b) => b.anbieter.id)).toEqual(ohne.gerankt.map((b) => b.anbieter.id));
     expect(mit.gerankt.map((b) => b.note)).toEqual(ohne.gerankt.map((b) => b.note));
-    // Jede Note ist die gerechnete, Halal-Teil und Kosten je zur Hälfte; Accountable steht nicht mehr fest auf 4,7, Vivid und N26 haben keinen Deckel von 4,6.
+    // Jede Note ist die gerechnete (Regel 25): 5 × Punkte ÷ 238 + 0,5 − Kontoführung ÷ 1000 − Abzüge + Halal-Extra, höchstens 5.
     for (const b of mit.gerankt) {
       expect("noteGerechnet" in b, b.anbieter.id).toBe(false);
-      // Regel 19: das Halal-Extra (KT Bank) steht in `halalExtra` und zählt für alle Anbieter mit seltenem Halal-Angebot gleich.
-      expect(b.note, b.anbieter.id).toBeCloseTo(0.5 * b.halal + 0.5 * (b.kosten ?? 0) + (b.halalExtra ?? 0), 1);
+      const punkte = Object.keys(GESCHAEFT_FINANZ_MAX).reduce((s, k) => s + (b.anbieter.finanzPunkte?.[k] ?? 0), 0);
+      const roh = Math.max(0, (punkte / 238) * 5 + 0.5 - (b.anbieter.monatspreis ?? 0) / 1000 - (5 - b.halal)) + (b.halalExtra ?? 0);
+      expect(b.note, b.anbieter.id).toBeCloseTo(Math.min(5, roh), 2);
     }
     expect(nummerEins(mit).map((b) => b.anbieter.id)).toEqual(nummerEins(ohne).map((b) => b.anbieter.id));
     // Nummer 1 mit einem Link: Der Kasten der Seite hat dann einen Partnerlink, sonst einen normalen Link zur Seite des Anbieters.
@@ -499,12 +514,16 @@ describe("Geschäftskonto: Sätze zu Zinsen", () => {
 });
 
 describe("Geschäftskonto: Texte", () => {
-  it("sagt wahr, wie die Note entsteht: halb Halal, halb Kosten, ohne „beliebt“", () => {
+  it("sagt wahr, wie die Note entsteht: Punkte, Teiler 238, Abzug bei Zinsen, Halal-Extra, ohne „beliebt“ und ohne Änderungshinweis (Elias DR34-01)", () => {
     for (const t of [sortiertSatzGeschaeft(), reihenfolgeAntwortGeschaeft()]) {
       expect(t).not.toMatch(/beliebt|Lesern/i);
-      expect(t).toMatch(/zur Hälfte|je zur Hälfte/);
+      expect(t).not.toMatch(/zur Hälfte|drei Gruppen|ganz hinten/);
+      expect(t).not.toMatch(/geändert|aufgehoben|neu gewichtet|früher|bisher|seit dem/i);
       expect(t).not.toMatch(/[–—]/);
     }
+    expect(reihenfolgeAntwortGeschaeft()).toMatch(/60 Punkte.*33.*248 Punkte/);
+    expect(reihenfolgeAntwortGeschaeft()).toMatch(/÷ 238/);
+    expect(reihenfolgeAntwortGeschaeft()).toMatch(/1,5 Punkte/);
   });
 });
 
@@ -620,14 +639,12 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
 
   it("die Reihenfolge ist stabil: Platz folgt aus Stufe, Note und den Kriterien, nie von Hand, und mit Platz 1 auch ohne Link (Regel 20, 07.12.2026)", () => {
     const r = rang(geschaeftskontoAnzeige);
-    // Stufe aufsteigend, innerhalb der Stufe fällt die genaue Note; Platz 1 darf vorgezogen sein (Regel 6).
+    // Regel 25: die angezeigte Note ordnet, keine Stufe; Platz 1 darf vorgezogen sein (Regel 6).
     r.gerankt.slice(2).forEach((b, i) => {
       const p = r.gerankt[i + 1];
-      expect(geschaeftStufe(b.anbieter), `${b.anbieter.id} nach ${p.anbieter.id}`).toBeGreaterThanOrEqual(geschaeftStufe(p.anbieter));
-      if (geschaeftStufe(b.anbieter) === geschaeftStufe(p.anbieter)) expect(b.note, `${b.anbieter.id} nach ${p.anbieter.id}`).toBeLessThanOrEqual(p.note);
+      expect(b.note, `${b.anbieter.id} nach ${p.anbieter.id}`).toBeLessThanOrEqual(p.note);
     });
-    // VG17: dazu Commerzbank Klassik und Premium (Mitteilung des Anbieters vom 20.11.2026: 3,75 % p.a. Guthabenverzinsung).
-    expect(r.gerankt.slice(69).map((b) => b.anbieter.haus).sort()).toEqual(["commerzbank", "commerzbank", "wise"]);
-    for (const b of r.gerankt.slice(69)) expect(b.anbieter.werte.zinsfreiAbStart).toBe("schlecht");
+    // VG17: Commerzbank Klassik und Premium zahlen laut Anbieter Zinsen (3,75 % p.a., Mitteilung vom 20.11.2026), dazu Wise: alle drei unter den letzten vier.
+    expect(r.gerankt.slice(68).filter((b) => b.anbieter.werte.zinsfreiAbStart === "schlecht")).toHaveLength(3);
   });
 });

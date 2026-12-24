@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { geschaeftFinanzPunkte, type KostenEingabe } from "./geschaeftskontoKosten";
+import { geschaeftFinanzPunkte, GESCHAEFT_ABZUG, GESCHAEFT_TEILER, type KostenEingabe } from "./geschaeftskontoKosten";
+import type { GeschaeftMerkmale } from "./geschaeftskontoMerkmale";
 import { GESCHAEFT_FINANZ_MAX } from "./finanzMax";
+
+/* Punkte nach der Finanzfluss-Methodik (DR32) mit Kontoführung 60 (Elias DR35-03) und Unterkonten 33 (Elias DR33-03), Teiler 238. */
 
 const summe = (p: Record<string, number>) => Math.round(Object.values(p).reduce((s, x) => s + x, 0) * 100) / 100;
 
@@ -12,77 +15,63 @@ const voll: KostenEingabe = {
   abheben: { euro: 0 },
   einzahlen: { euro: 0 },
   unterkonten: "unbegrenzt",
-  buchhaltung: ["DATEV", "Lexware Office", "SevDesk", "Papierkram"],
+  buchhaltung: ["DATEV", "HBCI", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"],
   einlagensicherung: "ja",
 };
 
-describe("Kostenpunkte Geschäftskonto", () => {
-  it("hat die Gewichte aus dem Auftrag und 150 Punkte zusammen", () => {
-    expect(GESCHAEFT_FINANZ_MAX).toEqual({
-      kontofuehrung: 40,
-      kostenBuchung: 20,
-      freieBuchungen: 16,
-      abheben: 10,
-      einzahlen: 8,
-      debitkarte: 20,
-      unterkonten: 11,
-      buchhaltung: 7,
-      einlagensicherung: 18,
-    });
-    expect(summe(GESCHAEFT_FINANZ_MAX)).toBe(150);
+const alles: GeschaeftMerkmale = {
+  fremdwaehrung: 0,
+  freieAbhebung: true,
+  gebuehrDanach: null,
+  mobil: ["Apple Pay", "Google Pay"],
+  rechte: true,
+  nutzer: "unbegrenzt",
+  ident: ["Video", "Post", "eID"],
+  wechsel: true,
+  service: ["Telefon", "E-Mail", "Chat", "Filiale"],
+  app: 4.8,
+  rating: "AAA",
+};
+
+const p = (k: Partial<KostenEingabe> = {}, m: Partial<GeschaeftMerkmale> = {}) =>
+  geschaeftFinanzPunkte({ ...voll, ...k }, { ...alles, ...m }, GESCHAEFT_FINANZ_MAX);
+
+describe("Punkte Geschäftskonto", () => {
+  it("gewichtet Kontoführung mit 60 und Unterkonten mit 33, zusammen 248, Teiler 238", () => {
+    expect(GESCHAEFT_FINANZ_MAX.kontofuehrung).toBe(60);
+    expect(GESCHAEFT_FINANZ_MAX.unterkonten).toBe(33);
+    expect(summe(GESCHAEFT_FINANZ_MAX)).toBe(248);
+    expect(GESCHAEFT_TEILER).toBe(238);
   });
 
   it("gibt dem besten denkbaren Konto alle Punkte, nie mehr", () => {
-    expect(geschaeftFinanzPunkte(voll, GESCHAEFT_FINANZ_MAX)).toEqual(GESCHAEFT_FINANZ_MAX);
+    expect(p()).toEqual(GESCHAEFT_FINANZ_MAX);
   });
 
-  it("rechnet Tide Lite von Hand nach: 98,3 von 150", () => {
-    // Kontoführung 0 € = 40, Buchung 0,20 € = 20 * (1 - 0,2/0,4) = 10, 5 freie = 16 * 5/100 = 0,8,
-    // Abheben 2 € = 10 * (1 - 2/5) = 6, Einzahlen nicht möglich = 0, Debitkarte 0 € = 20, Unterkonten 0 = 0,
-    // Buchhaltung 2 von 4 = 3,5, Einlagensicherung Ja = 18.
-    const p = geschaeftFinanzPunkte(
-      { ...voll, freieBuchungen: 5, kostenBuchung: 0.2, abheben: { euro: 2 }, einzahlen: "nicht möglich", unterkonten: 0, buchhaltung: ["DATEV", "eigenes Tool"] },
-      GESCHAEFT_FINANZ_MAX,
-    );
-    expect(p).toEqual({ kontofuehrung: 40, kostenBuchung: 10, freieBuchungen: 0.8, abheben: 6, einzahlen: 0, debitkarte: 20, unterkonten: 0, buchhaltung: 3.5, einlagensicherung: 18 });
-    expect(summe(p)).toBe(98.3);
+  it("stuft die Kontoführung in Siebteln ab", () => {
+    expect(p({ kontofuehrung: 5 }).kontofuehrung).toBe(51.43);
+    expect(p({ kontofuehrung: 9.9 }).kontofuehrung).toBe(42.86);
+    expect(p({ kontofuehrung: 50 }).kontofuehrung).toBe(8.57);
+    expect(p({ kontofuehrung: 60 }).kontofuehrung).toBe(0);
   });
 
-  it("rechnet N26 Business Standard von Hand nach: 133,25 von 150", () => {
-    // Einzahlen 1,5 % = 8 * (1 - 1,5/3) = 4, drei Anbindungen = 7 * 3/4 = 5,25, keine Unterkonten = 0.
-    const p = geschaeftFinanzPunkte({ ...voll, einzahlen: { prozent: 1.5 }, unterkonten: 0, buchhaltung: ["Lexware Office", "SevDesk", "Papierkram"] }, GESCHAEFT_FINANZ_MAX);
-    expect(summe(p)).toBe(133.25);
+  it("stuft die Unterkonten ab: unbegrenzt alles, ab 20 drei Viertel, ab 5 die Hälfte, ab 1 ein Viertel, keine Angabe 0", () => {
+    expect([p({ unterkonten: 25 }), p({ unterkonten: 5 }), p({ unterkonten: 1 }), p({ unterkonten: 0 }), p({ unterkonten: null })].map((x) => x.unterkonten)).toEqual([
+      24.75, 16.5, 8.25, 0, 0,
+    ]);
   });
 
-  it("fällt linear bis zur Grenze und nie unter 0", () => {
-    expect(geschaeftFinanzPunkte({ ...voll, kontofuehrung: 15 }, GESCHAEFT_FINANZ_MAX).kontofuehrung).toBe(20);
-    expect(geschaeftFinanzPunkte({ ...voll, kontofuehrung: 30 }, GESCHAEFT_FINANZ_MAX).kontofuehrung).toBe(0);
-    expect(geschaeftFinanzPunkte({ ...voll, kontofuehrung: 296.31 }, GESCHAEFT_FINANZ_MAX).kontofuehrung).toBe(0);
-    expect(geschaeftFinanzPunkte({ ...voll, freieBuchungen: 0, kostenBuchung: 0.4 }, GESCHAEFT_FINANZ_MAX).kostenBuchung).toBe(0);
-    expect(geschaeftFinanzPunkte({ ...voll, freieBuchungen: 200 }, GESCHAEFT_FINANZ_MAX).freieBuchungen).toBe(16);
-  });
-
-  it("zählt ohne Debitkarte 0, mit Gebühr anteilig", () => {
-    expect(geschaeftFinanzPunkte({ ...voll, debitkarte: null }, GESCHAEFT_FINANZ_MAX).debitkarte).toBe(0);
-    expect(geschaeftFinanzPunkte({ ...voll, debitkarte: 1.25 }, GESCHAEFT_FINANZ_MAX).debitkarte).toBe(15);
-  });
-
-  it("zählt Gebühr der Fremdbank halb, nicht möglich nichts", () => {
-    expect(geschaeftFinanzPunkte({ ...voll, abheben: "Fremdbank" }, GESCHAEFT_FINANZ_MAX).abheben).toBe(5);
-    expect(geschaeftFinanzPunkte({ ...voll, abheben: "nicht möglich" }, GESCHAEFT_FINANZ_MAX).abheben).toBe(0);
-  });
-
-  it("zählt die Einlagensicherung: Ja 18, Teilweise 9, Nein 0", () => {
-    const e = (x: KostenEingabe["einlagensicherung"]) => geschaeftFinanzPunkte({ ...voll, einlagensicherung: x }, GESCHAEFT_FINANZ_MAX).einlagensicherung;
-    expect([e("ja"), e("teilweise"), e("nein")]).toEqual([18, 9, 0]);
-  });
-
-  it("zählt Unterkonten bis 5 linear und eine Anbindung nur einmal", () => {
-    expect(geschaeftFinanzPunkte({ ...voll, unterkonten: 2 }, GESCHAEFT_FINANZ_MAX).unterkonten).toBe(4.4);
-    expect(geschaeftFinanzPunkte({ ...voll, buchhaltung: ["DATEV", "datev", "DATEV "] }, GESCHAEFT_FINANZ_MAX).buchhaltung).toBe(1.75);
+  it("zählt Einlagensicherung nach Länderrating, teilweise die Hälfte", () => {
+    expect(p({}, { rating: "AA" }).einlagensicherung).toBe(12);
+    expect(p({ einlagensicherung: "teilweise" }).einlagensicherung).toBe(9);
+    expect(p({ einlagensicherung: "nein" }).einlagensicherung).toBe(0);
   });
 
   it("zählt kein Tagesgeld und keinen Zins mit", () => {
     expect(Object.keys(GESCHAEFT_FINANZ_MAX).join(" ")).not.toMatch(/zins|tagesgeld|rendite/i);
+  });
+
+  it("zieht für eine offene Zins-Frage nichts ab, für alle Tarife gleich (DR34)", () => {
+    expect(Object.keys(GESCHAEFT_ABZUG)).toEqual(["dispoAufAntrag", "nurKreditkarte", "verzinst"]);
   });
 });

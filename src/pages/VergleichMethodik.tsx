@@ -114,8 +114,8 @@ const punkteText = (punkte: number, max: number) => (max > 0 ? `${kurz(punkte)} 
 const AnbieterKarte = ({ a, vergleich }: { a: AnbieterTabelle; vergleich: string }) => {
   // Die Tabelle steht immer im HTML (für Google und KI-Suchen lesbar); <details> klappt sie nur optisch zu.
   const gruppen = [
-    { id: "halal", titel: "Halal-Teil" },
-    { id: "kosten", titel: "Kosten-Teil" },
+    { id: "halal", titel: a.gruppenTitel?.halal ?? "Halal-Teil" },
+    { id: "kosten", titel: a.gruppenTitel?.kosten ?? "Kosten-Teil" },
   ] as const;
   return (
     <details
@@ -157,24 +157,18 @@ const AnbieterKarte = ({ a, vergleich }: { a: AnbieterTabelle; vergleich: string
                 </Fragment>
               );
             })}
-            <tr className="mtab-summe">
-              <th scope="row">Halal-Teil</th>
-              <td />
-              <td>{punkteText(a.halal, 5)}</td>
-              <td />
-            </tr>
-            <tr className="mtab-summe">
-              <th scope="row">Kosten-Teil</th>
-              <td />
-              <td>{punkteText(a.kosten, 5)}</td>
-              <td />
-            </tr>
-            <tr className="mtab-summe">
-              <th scope="row">Note</th>
-              <td />
-              <td>{punkteText(a.note, 5)}</td>
-              <td />
-            </tr>
+            {(a.summen ?? [
+              { label: "Halal-Teil", wert: punkteText(a.halal, 5) },
+              { label: "Kosten-Teil", wert: punkteText(a.kosten, 5) },
+              { label: "Note", wert: punkteText(a.note, 5) },
+            ]).map((z) => (
+              <tr key={z.label} className="mtab-summe">
+                <th scope="row">{z.label}</th>
+                <td />
+                <td>{z.wert}</td>
+                <td />
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

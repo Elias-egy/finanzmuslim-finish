@@ -199,7 +199,7 @@ export const gPassung = (k: RohAnbieter, a: GAntworten): number => {
 // Kennung am Knopf: fg, Einstieg, Anbieter (src/lib/attribution.ts GESCHAEFT_STELLE, gleiche Form wie fc im Check, ohne Test-Fassung).
 
 const QUELLE_KURZ: Record<GQuelle, string> = { kopf: "ko", menue: "me", blog: "bl", freebie: "fr", business: "bu", homepage: "hp" };
-const PARTNER_KURZ: Record<string, string> = { "n26-business": "nb", "vivid-business": "vb", accountable: "ac", bunq: "bq", tide: "td" };
+const PARTNER_KURZ: Record<string, string> = { "n26-business": "nb", "vivid-business": "vb", "vivid-freelance": "vb", accountable: "ac", bunq: "bq", tide: "td" };
 export const GESCHAEFT_SRC = /^fg(ko|me|hp|bl|fr|bu)(nb|vb|ac|bq|td|gk)$/;
 const partnerVon = (a: RohAnbieter) => (a.link ?? "").replace(/^\/out\//, "").split("?")[0];
 export const gSrc = (quelle: GQuelle, a: RohAnbieter): string => `fg${QUELLE_KURZ[quelle]}${PARTNER_KURZ[partnerVon(a)] ?? "gk"}`;

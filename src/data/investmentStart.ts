@@ -2076,9 +2076,62 @@ export const startPartner: StartPartner[] = [
     titel: ["Dein zinsfreies", "Geschäftskonto."],
     knopf: "Bei Vivid eröffnen →",
     videoHinweis: false,
-    chips: ["Freelance Standard 0 €", "Visa Debit", "Für Selbstständige und Firmen"],
+    chips: ["Business Free Start 0 €", "Visa Debit", "Für Selbstständige und Firmen"],
     schritte: [
       { titel: "Konto online eröffnen", text: "Du richtest das Geschäftskonto in der App ein, ohne Filiale." },
+      { titel: "Identität bestätigen", text: "Ausweis in die Kamera halten, alles in der App." },
+      { titel: "Loslegen", text: "Die Visa-Karte bestellst du in der App." },
+    ],
+    fakten: [
+      {
+        titel: "Guthaben ohne Zinsen",
+        text: "Die Vivid-AGB sagen in Ziffer 3.10: „Ihr Guthaben auf dem Vivid-Konto berechtigt Sie nicht zu Zinsen.“",
+      },
+      {
+        titel: "Kein Overdraft",
+        text: "Laut Hilfe-Center bietet Vivid Business keinen Überziehungsservice an.",
+      },
+      {
+        titel: "Visa Debit auf Guthabenbasis",
+        text: "Die Visa-Karten von Vivid sind Debitkarten auf Guthabenbasis, ohne Kreditrahmen. Business Free Start kostet 0 € im Monat.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein Vivid-Konto", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Kein Zinskonto eröffnen.",
+        text: "Zinsen gibt es bei Vivid nur auf dem Zinskonto, das du selbst eröffnest. Eröffne keines.",
+      },
+      {
+        titel: "Mit der Visa Debit bezahlen.",
+        text: "Die Karte nutzt nur das Geld, das auf dem Konto liegt. Es entsteht kein Kredit.",
+      },
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Ist ein Geschäftskonto überhaupt halal?",
+        a: "Ein Konto ohne Zinsen und ohne genutzten Kredit ist nach den gängigen Gelehrten-Standards erlaubt. Entscheidend sind die 2 Regeln aus der Checkliste.",
+      },
+    ],
+  },
+  {
+    // DR33 (22.12.2026): financeAds 3448, Textlink Freelancer-Konto 120606, für die vier Freelance-Tarife. Sätze nur aus den Belegen in
+    // geschaeftskontoVergleich.ts (Konstante VIVID, FREELANCE_FUER), keine Bonus-Beträge.
+    kurzname: "vivid-freelance",
+    anbieter: "Vivid",
+    kurz: "Vivid",
+    domain: "vivid.money",
+    markenfarbe: "#7B2DFF",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/vivid-freelance",
+    link: START_LINKS["vivid-freelance"],
+    titel: ["Dein zinsfreies", "Freelance-Konto."],
+    knopf: "Bei Vivid eröffnen →",
+    videoHinweis: false,
+    chips: ["Freelance Standard 0 €", "Visa Debit", "Für Freiberufler und Gewerbe"],
+    schritte: [
+      { titel: "Konto online eröffnen", text: "Du richtest das Freelance-Konto in der App ein, ohne Filiale." },
       { titel: "Identität bestätigen", text: "Ausweis in die Kamera halten, alles in der App." },
       { titel: "Loslegen", text: "Die Visa-Karte bestellst du in der App." },
     ],

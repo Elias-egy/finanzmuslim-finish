@@ -161,10 +161,13 @@ export const kurzGirokonto = (a: RohAnbieter): string => {
 export const kurzGeschaeftskonto = (a: RohAnbieter): string => {
   const name = a.produkt && !/gesch(ä|ae)ftskonto/i.test(a.produkt) ? `${a.name} ${a.produkt}` : a.name;
   const k = kurzKosten.geschaeftskonto(a);
+  /* DR34: Gilt der Preis nur für Freiberufler und Gewerbe (FYRST BASE: „0 € (UG, GmbH und andere Rechtsformen: …)“), sagt der Satz das dazu. */
+  const nurFg = /^([\d,]+\s?€) \(UG, GmbH/.exec(text(a, "kontofuehrung"));
+  const kosten = k ? `${k} Kontoführung` : nurFg ? `${euro(nurFg[1])} Kontoführung für Freiberufler und Gewerbe` : null;
   /* Tarifnamen sind hier lang („Vivid Business Free Start“): Passt der Satz mit Dispo nicht unter die Grenze, steht der Dispo nur in der langen Fassung (KF 20). */
   return passend([
-    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", ohneZinsen(a) && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`]),
-    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", k && `${k} Kontoführung`]),
+    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", ohneZinsen(a) && ohneDispo(a) && "kein Dispo ab Start", kosten]),
+    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", kosten]),
   ]);
 };
 
@@ -230,9 +233,12 @@ export const vornGirokonto = (a: RohAnbieter): string => {
 export const vornGeschaeftskonto = (a: RohAnbieter): string => {
   const k = kurzKosten.geschaeftskonto(a);
   const quelle = ohneZinsen(a);
+  /* DR34: Preis nur für Freiberufler und Gewerbe (FYRST BASE), dann sagt der Satz das dazu. */
+  const nurFg = /^([\d,]+\s?€) \(UG, GmbH/.exec(text(a, "kontofuehrung"));
+  const kosten = k ? `${k} Kontoführung im Monat` : nurFg ? `${euro(nurFg[1])} Kontoführung im Monat für Freiberufler und Gewerbe` : null;
   return vornSatz(
     geschaeftsName(a),
-    aufzaehlung([quelle && "ein Geschäftskonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung im Monat`]),
+    aufzaehlung([quelle && "ein Geschäftskonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", kosten]),
   );
 };
 

@@ -10,6 +10,7 @@ import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import type { Quelle } from "@/components/vergleich/vergleichTypen";
 import { GESCHAEFT_FINANZ_MAX } from "./finanzMax";
 import { geschaeftFinanzPunkte, type Gebuehr, type KostenEingabe } from "./geschaeftskontoKosten";
+import { FF_MERKMALE, FF_MERKMALE_STAND, KT_MERKMALE, type GeschaeftMerkmale } from "./geschaeftskontoMerkmale";
 import { mitIslamicKonto } from "./islamicKonto";
 import { partnerLinks } from "./partnerLinks";
 import type { RohAnbieter } from "./vergleichHelfer";
@@ -34,6 +35,8 @@ export const GESCHAEFT_ZEILEN: VergleichsZeile[] = [
   },
   { key: "keinDispoAbStart", label: "Kein Dispo ab Start", art: "ampel", gruppe: "halal", imRaster: true, teilsText: "Dispo auf Antrag", hinweis: "Wird nach der Eröffnung kein Dispokredit eingeräumt? Ein Kredit nur auf eigenen Antrag zählt als erfüllt. Offen: Der Anbieter belegt es bisher nicht ausdrücklich." },
   { key: "karteOhneKredit", label: "Karte ohne Kredit", art: "ampel", gruppe: "halal", hinweis: "Gibt es eine Debitkarte ohne Kreditrahmen? Gibt es nur eine Kreditkarte, ist das Merkmal nicht erfüllt. Offen: Der Anbieter belegt es bisher nicht ausdrücklich." },
+  /* DR34 (Elias DR33-02c „wie bei Finanzfluss die Häkchen … weiter nach oben“): direkt nach den Halal-Merkmalen, je Rechtsform ein Haken. */
+  { key: "fuerWen", label: "Für wen", art: "text", gruppe: "angebot", imRaster: true, haken: true, hinweis: "Für welche Unternehmensformen der Anbieter das Konto anbietet." },
   { key: "kontofuehrung", label: "Kontoführung im Monat", art: "text", gruppe: "kosten", imRaster: true, hinweis: "Der Preis laut Finanzfluss-Vergleich. Gilt er nur mit einer Bedingung, steht sie dabei." },
   { key: "buchungen", label: "Buchungen im Monat", art: "text", gruppe: "kosten", imRaster: true, hinweis: "Wie viele beleglose Buchungen im Monat nichts kosten und was jede weitere kostet." },
   { key: "debitkarte", label: "Debitkarte im Monat", art: "text", gruppe: "kosten", hinweis: "Was die erste Debitkarte im Monat kostet." },
@@ -42,7 +45,12 @@ export const GESCHAEFT_ZEILEN: VergleichsZeile[] = [
   { key: "unterkonten", label: "Unterkonten", art: "text", gruppe: "kosten", hinweis: "Wie viele Unterkonten du ohne Aufpreis anlegen kannst, zum Beispiel für Steuerrücklagen." },
   { key: "buchhaltung", label: "Buchhaltung", art: "text", gruppe: "angebot", hinweis: "Anbindungen an Buchhaltungsprogramme und Steuerberater." },
   { key: "einlagensicherung", label: "Einlagensicherung", art: "text", gruppe: "angebot", hinweis: "Angabe von Finanzfluss: ob die gesetzliche Einlagensicherung greift und in welchem Land sie sitzt. Was bei dir gilt, steht in den Bedingungen des Anbieters." },
-  { key: "fuerWen", label: "Für wen", art: "text", gruppe: "angebot" },
+  { key: "fremdwaehrung", label: "Kartenzahlung in Fremdwährung", art: "text", gruppe: "kosten", hinweis: "Aufschlag, wenn du mit der Karte außerhalb des Euro zahlst." },
+  { key: "mobilesBezahlen", label: "Apple Pay und Google Pay", art: "text", gruppe: "angebot" },
+  { key: "service", label: "Kundenservice", art: "text", gruppe: "angebot" },
+  { key: "app", label: "App-Bewertung", art: "text", gruppe: "angebot" },
+  { key: "ident", label: "Ident-Verfahren", art: "text", gruppe: "angebot" },
+  { key: "kontowechsel", label: "Kontowechselservice", art: "text", gruppe: "angebot" },
   { key: "freiberufler", label: "Für Freiberufler", art: "janein", gruppe: "angebot" },
   { key: "gewerbe", label: "Für Gewerbe", art: "janein", gruppe: "angebot" },
   { key: "kapitalgesellschaft", label: "Für UG und GmbH", art: "janein", gruppe: "angebot" },
@@ -114,7 +122,7 @@ const N26: Halal = {
   keinDispoAbStart: beleg(
     N26_AGB,
     "N26 AGB Ziffer 2.3",
-    "AGB „N26 Girokonto“ (Version 3.1, 19.11.2026), Ziffer 2.3: „Das Konto wird als Guthabenkonto geführt. Bitte beachte die Überziehungsmöglichkeit aufgrund zeitlich versetzter Synchronisierungsvorgänge (Ziffer 11). Darüber hinaus kann abhängig von deiner Bonität separat ein Überziehungskreditvertrag mit uns geschlossen werden.“ Preis- und Leistungsverzeichnis (Version 4.7, 09.12.2026), Zinssätze: „Dispokredit 13,4% p.a. Sollzinsen“. Teils wie N26 in der Schweiz (Elias VG27-01, 06.12.2026: gut ist nur „nicht möglich“; VW6-04, 16.12.2026: „Dispo bei N26 ist aber ein größerer Punkt“): Es wird kein Rahmen eingeräumt, N26 bietet den Dispokredit aber an und ein Minus ist möglich.",
+    "AGB „N26 Girokonto“ (Version 3.1, 19.11.2026), Ziffer 2.3: „Das Konto wird als Guthabenkonto geführt. Bitte beachte die Überziehungsmöglichkeit aufgrund zeitlich versetzter Synchronisierungsvorgänge (Ziffer 11). Darüber hinaus kann abhängig von deiner Bonität separat ein Überziehungskreditvertrag mit uns geschlossen werden.“ Preis- und Leistungsverzeichnis (Version 4.7, 09.12.2026), Zinssätze: „Dispokredit 13,4% p.a. Sollzinsen“. Kein Rahmen ab Start, ein Dispokredit nur auf eigenen Antrag: zählt wie bei jeder anderen Bank (Elias DR33-02, 22.12.2026; der Abzug aus VW6D war die Bewertung einer Leser-Mail, keine Regel).",
   ),
   karteOhneKredit: beleg(
     N26_AGB,
@@ -644,6 +652,14 @@ const KT_QUELLEN: Record<string, Quelle> = {
   ),
 };
 for (const k of ["freiberufler", "gewerbe", "kapitalgesellschaft"]) KT_QUELLEN[k] = KT_QUELLEN.fuerWen;
+/* DR31 (21.12.2026): Belege der KT Bank für die Merkmale, die Finanzfluss zusätzlich zählt (`KT_MERKMALE`). kt-bank.de sperrt Abrufe ohne Browser, gelesen im Webarchiv. */
+const KT_DR31 = "21.12.2026";
+KT_QUELLEN.service = { url: `${KT}/kundenservice/kontakt/`, stand: KT_DR31, anzeige: "KT Bank Kontakt", hinweis: "Kontaktseite (Aufnahme 18.08.2026): „telefonisch unter 069 255 10 200 (montags bis freitags von 08:00 Uhr – 18:00 Uhr) oder per Mail“. Produktseite (11.12.2026): persönlich in den Filialen. Ein Chat ist nicht genannt." };
+KT_QUELLEN.app = { url: "https://apps.apple.com/de/app/id1345993618", stand: KT_DR31, anzeige: "App Store, KT Bank Mobile Banking", hinweis: "App Store „KT Bank Mobile Banking“: 3,7 von 5 bei 220 Bewertungen, gelesen 21.12.2026." };
+KT_QUELLEN.fremdwaehrung = { url: KT_PLV, stand: KT_DR31, anzeige: "KT Bank Preis- und Leistungsverzeichnis", hinweis: "Preis- und Leistungsverzeichnis (Fassung gültig ab 13.03.2025, im Webarchiv): Debit Mastercard, Fremdwährung 1,50 %. Die Fassung ab 23.06.2026 ist noch gegenzulesen." };
+KT_QUELLEN.mobilesBezahlen = { url: KT_PRODUKT, stand: KT_DR31, anzeige: "KT Bank Produktseite GeschäftsKonto", hinweis: "Apple Pay und Google Pay sind auf Produktseite, Mastercard-Seite, App-Seite und in den FAQ nicht genannt." };
+KT_QUELLEN.ident = { url: KT_PRODUKT, stand: KT_DR31, anzeige: "KT Bank Produktseite GeschäftsKonto", hinweis: "Die Eröffnung läuft persönlich in einer Filiale, ein Video-, Post- oder E-Ident ist nicht genannt." };
+KT_QUELLEN.kontowechsel = { url: KT_PRODUKT, stand: KT_DR31, anzeige: "KT Bank Produktseite GeschäftsKonto", hinweis: "Ein Kontowechselservice ist nicht genannt." };
 
 /* ------------------------------------------------------------------ Tarife */
 
@@ -659,7 +675,7 @@ type Tarif = {
   halal: Halal;
   /** Zins ab Start: gut belegt ohne Zins (Standard), unbekannt offen, schlecht belegt mit Zins. */
   zins?: Stand;
-  /** Dispo ab Start: gut, wo der Anbieter „nicht verfügbar“ oder „nur auf Antrag“ belegt (Standard), sonst unbekannt. teils: kein Rahmen ab Start, aber ein Dispokredit im eigenen Preisverzeichnis und ein Minus möglich (N26, Elias VW6-04). */
+  /** Dispo ab Start: gut, wo der Anbieter „nicht verfügbar“ oder „nur auf Antrag“ belegt (Standard), sonst unbekannt. teils trägt seit DR33 kein Tarif: N26 Business ist „nur auf Antrag“ wie alle anderen (Elias DR33-02, 22.12.2026, VW6-04 zurückgenommen). */
   dispo?: Stand | "teils";
   /** Karte ohne Kredit: gut bei belegter Debitkarte, schlecht bei nur einer Kreditkarte, sonst unbekannt. */
   karte: Stand;
@@ -718,7 +734,9 @@ const buchungFrei = (a: "unbegrenzt" | number, k: number): Pick<KostenEingabe, "
   kostenBuchung: a === "unbegrenzt" ? 0 : k,
 });
 
-const VIVID_ANBINDUNG = ["DATEV", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"];
+/** DR33 (22.12.2026): HBCI laut Vivid Hilfe-Center vom 20.11.2026 (VIVID_FINTS), vorher fehlte es auf unserer Seite. */
+const VIVID_ANBINDUNG = ["HBCI", "DATEV", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"];
+const VIVID_FINTS = "https://help-business.vivid.money/de/articles/17744258-wie-verbinde-ich-meine-buchhaltungssoftware-uber-fints-hbci-mit-vivid-business";
 /** VW6D (16.12.2026): Preise und Bargeld laut Vivid selbst statt Finanzfluss (11.11.). Preis im Monat bei monatlicher Zahlung. */
 const VIVID_PREISE = "https://help-business.vivid.money/en/articles/8757219-what-are-the-different-plans-available";
 const VIVID_ABHEBEN = "https://help-business.vivid.money/en/articles/16761076-what-fees-apply-when-i-withdraw-cash-from-an-atm";
@@ -741,6 +759,12 @@ const vividBelege = (tarif: string, preis: number, abheben?: { text: string; zit
           },
         }
       : {}),
+    buchhaltung: {
+      url: VIVID_FINTS,
+      stand: "20.11.2026",
+      anzeige: "Vivid Hilfe-Center, FinTS (HBCI)",
+      hinweis: "Vivid Hilfe-Center „Wie verbinde ich meine Buchhaltungssoftware über FinTS (HBCI) mit Vivid Business?“ (20.11.2026, gelesen 22.12.2026): „kannst du dein Vivid Business Konto direkt mit FinTS-kompatibler Software verbinden“; „FinTS ist für Unternehmen mit Sitz in Deutschland verfügbar.“",
+    },
   },
 });
 const vividKosten = (kontofuehrung: number, abheben: Gebuehr): KostenEingabe => ({
@@ -838,6 +862,15 @@ const HBCI5 = ["HBCI", "DATEV", "Lexware Office", "SevDesk", "Sonstige"];
 const HBCI6 = [...HBCI5, "eigenes Tool"];
 const DATEV_ALLE = ["DATEV", "Lexware Office", "SevDesk", "Sonstige", "eigenes Tool"];
 
+/** DR31 (21.12.2026): FYRST BASE kostet nur Freiberufler und Gewerbe dauerhaft 0 €. Gerechnet wird mit 0 €, der Preis für andere Rechtsformen steht dabei. */
+const FYRST_PREIS: Quelle = {
+  url: "https://www.fyrst.de/dam/fyrst/pdf/FYRST_PLV.pdf",
+  stand: "21.12.2026",
+  anzeige: "FYRST Preis- und Leistungsverzeichnis",
+  hinweis:
+    "Preis- und Leistungsverzeichnis (Stand 1. Oktober 2026): Gewerbetreibende und Freiberufler erstes Konto 0,00 EUR, alle anderen Rechtsformen 6,00 EUR im Monat. Produktseite https://www.fyrst.de/konten/geschaeftskonten/fyrstbase.html (gelesen 21.12.2026): „Für juristische Personen mit eigener Rechtsform 6 Monate kostenfrei (danach 6 € mtl.)“.",
+};
+
 const TARIFE: Tarif[] = [
   {
     id: "tide-lite", haus: "tide", name: "Tide", produkt: "Lite", domain: "tide.co", partner: "tide", halal: TIDE, karte: "gut", zeile: "Tide Geschäftskonto",
@@ -849,19 +882,19 @@ const TARIFE: Tarif[] = [
     kosten: { kontofuehrung: 9.99, ...buchungFrei(75, 0.2), debitkarte: 0, abheben: { euro: 2 }, einzahlen: "nicht möglich", unterkonten: 5, buchhaltung: ["DATEV", "eigenes Tool"], einlagensicherung: "ja" },
     fuerWen: ["Freiberufler", "Gewerbe", "UG", "GmbH"], einlagenLand: "Niederlande",
   },
-  { id: "vivid-freelance-standard", haus: "vivid", name: "Vivid", produkt: "Freelance Standard", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Standard", kosten: vividKosten(0, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Standard", 0, { text: "200 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Standard: 200 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-freelance-standard", haus: "vivid", name: "Vivid", produkt: "Freelance Standard", domain: "vivid.money", partner: "vivid-freelance", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Standard", kosten: vividKosten(0, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Standard", 0, { text: "200 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Standard: 200 EUR free per month, then 3% (minimum 1 EUR)“" }) },
   { id: "vivid-business-free-start", haus: "vivid", name: "Vivid", produkt: "Business Free Start", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Free Start", kosten: vividKosten(0, { prozent: 2 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Free Start", 0, { text: "100 € im Monat frei, danach 2 %", zitat: "„Free Start: 100 EUR free per month, then 2%“" }) },
   { id: "vivid-business-basic", haus: "vivid", name: "Vivid", produkt: "Business Basic", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Basic", kosten: vividKosten(8.9, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Basic", 8.9, { text: "200 € im Monat frei, danach 1 %", zitat: "„Basic: 200 EUR free per month, then 1%“" }) },
-  { id: "vivid-freelance-prime", haus: "vivid", name: "Vivid", produkt: "Freelance Prime", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Prime", kosten: vividKosten(8.9, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Prime", 8.9, { text: "1.000 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Prime: 1,000 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-freelance-prime", haus: "vivid", name: "Vivid", produkt: "Freelance Prime", domain: "vivid.money", partner: "vivid-freelance", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Prime", kosten: vividKosten(8.9, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Prime", 8.9, { text: "1.000 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Prime: 1,000 EUR free per month, then 3% (minimum 1 EUR)“" }) },
   { id: "vivid-business-pro", haus: "vivid", name: "Vivid", produkt: "Business Pro", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Pro", kosten: vividKosten(24.9, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Pro", 24.9, { text: "500 € im Monat frei, danach 1 %", zitat: "„Pro, Enterprise and Enterprise+: 500 EUR free per month, then 1%“" }) },
-  { id: "vivid-freelance-pro", haus: "vivid", name: "Vivid", produkt: "Freelance Pro", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro", kosten: vividKosten(24.9, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Pro", 24.9, { text: "1.500 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Pro: 1,500 EUR free per month, then 3% (minimum 1 EUR)“" }) },
-  { id: "vivid-freelance-pro-plus", haus: "vivid", name: "Vivid", produkt: "Freelance Pro+", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro+", kosten: vividKosten(50, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Pro+", 50, { text: "2.000 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Pro+: 2,000 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-freelance-pro", haus: "vivid", name: "Vivid", produkt: "Freelance Pro", domain: "vivid.money", partner: "vivid-freelance", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro", kosten: vividKosten(24.9, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Pro", 24.9, { text: "1.500 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Pro: 1,500 EUR free per month, then 3% (minimum 1 EUR)“" }) },
+  { id: "vivid-freelance-pro-plus", haus: "vivid", name: "Vivid", produkt: "Freelance Pro+", domain: "vivid.money", partner: "vivid-freelance", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Freelance Pro+", kosten: vividKosten(50, { prozent: 3 }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich", ...vividBelege("Freelance Pro+", 50, { text: "2.000 € im Monat frei, danach 3 % (mindestens 1 €)", zitat: "„Pro+: 2,000 EUR free per month, then 3% (minimum 1 EUR)“" }) },
   { id: "vivid-business-enterprise", haus: "vivid", name: "Vivid", produkt: "Business Enterprise", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Enterprise", kosten: vividKosten(96, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Enterprise", 96, { text: "500 € im Monat frei, danach 1 %", zitat: "„Pro, Enterprise and Enterprise+: 500 EUR free per month, then 1%“" }) },
   { id: "vivid-business-enterprise-plus", haus: "vivid", name: "Vivid", produkt: "Business Enterprise+", domain: "vivid.money", partner: "vivid-business", halal: VIVID, karte: "gut", marke: "VISA", zeile: "Vivid Business Enterprise+", kosten: vividKosten(319, { prozent: 1 }), fuerWen: BUSINESS_FUER, einlagenLand: "Frankreich", ...vividBelege("Business Enterprise+", 319, { text: "500 € im Monat frei, danach 1 %", zitat: "„Pro, Enterprise and Enterprise+: 500 EUR free per month, then 1%“" }) },
-  { id: "n26-business-standard", haus: "n26", name: "N26", produkt: "Business Standard", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Standard", kosten: n26Kosten(0, 0), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(2) },
-  { id: "n26-business-smart", haus: "n26", name: "N26", produkt: "Business Smart", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Smart", kosten: n26Kosten(4.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(3) },
-  { id: "n26-business-go", haus: "n26", name: "N26", produkt: "Business Go", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Go", kosten: n26Kosten(9.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(5) },
-  { id: "n26-business-metal", haus: "n26", name: "N26", produkt: "Business Metal", domain: "n26.com", partner: "n26-business", halal: N26, dispo: "teils", karte: "gut", marke: "Mastercard", zeile: "N26 Business Metal", kosten: n26Kosten(16.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(8) },
+  { id: "n26-business-standard", haus: "n26", name: "N26", produkt: "Business Standard", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Standard", kosten: n26Kosten(0, 0), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(2) },
+  { id: "n26-business-smart", haus: "n26", name: "N26", produkt: "Business Smart", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Smart", kosten: n26Kosten(4.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(3) },
+  { id: "n26-business-go", haus: "n26", name: "N26", produkt: "Business Go", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Go", kosten: n26Kosten(9.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(5) },
+  { id: "n26-business-metal", haus: "n26", name: "N26", produkt: "Business Metal", domain: "n26.com", partner: "n26-business", halal: N26, karte: "gut", marke: "Mastercard", zeile: "N26 Business Metal", kosten: n26Kosten(16.9, 10), fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland", ...n26Abheben(8) },
   {
     // Unterkonten: Finanzfluss 4, Lexware selbst „Solo bis 2“ (Recherche 23.11.2026). Bei Widerspruch zählt der niedrigere Wert.
     id: "lexware-solo", haus: "lexware", name: "Lexware", produkt: "Geschäftskonto Solo", domain: "lexware.de", halal: LEXWARE, karte: "gut", marke: "VISA", zeile: "Lexware Solo",
@@ -926,7 +959,7 @@ const TARIFE: Tarif[] = [
     ohneFinanzfluss: true, eigeneQuellen: KT_QUELLEN,
   },
   /* ---------------------------------------------------------------- Offene Häuser (Zins ohne ausdrücklichen Satz) und Wise */
-  { id: "fyrst-base", haus: "fyrst", name: "FYRST", produkt: "BASE", domain: "fyrst.de", halal: FYRST, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "FYRST BASE", kosten: ke({ f: 0, frei: 50, kb: 0.19, debit: 0, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
+  { id: "fyrst-base", haus: "fyrst", name: "FYRST", produkt: "BASE", domain: "fyrst.de", halal: FYRST, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "FYRST BASE", kosten: ke({ f: 0, frei: 50, kb: 0.19, debit: 0, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(UG, GmbH und andere Rechtsformen: 6 € ab dem 7. Monat)", eigeneQuellen: { kontofuehrung: FYRST_PREIS }, fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
   { id: "fyrst-complete", haus: "fyrst", name: "FYRST", produkt: "Complete (Gründerkonto)", domain: "fyrst.de", halal: FYRST, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Fyrst Complete (Gründerkonto)", kosten: ke({ f: 10, frei: 75, kb: 0.08, debit: 0, ab: e(0), ein: e(2.5), unter: 1, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
   { id: "fyrst-premium", haus: "fyrst", name: "FYRST", produkt: "Premium", domain: "fyrst.de", halal: FYRST, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Fyrst Premium", kosten: ke({ f: 24, frei: 0, kb: 0.04, debit: 0, ab: e(0), ein: e(2.5), unter: 5, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
 
@@ -963,8 +996,8 @@ const TARIFE: Tarif[] = [
   { id: "bunq-elite-business", haus: "bunq", name: "bunq", produkt: "Elite Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Elite Business", kosten: ke({ f: 23.99, frei: 500 / 12, kb: 0.13, debit: 0, ab: e(0), ein: p(2.5), unter: 25, buch: ["SevDesk", "Sonstige"], sich: "ja" }), buchungenText: "500 im Jahr frei, danach 0,13 €", texte: { einzahlen: BUNQ_EINZAHLEN_TEXT }, fuerWen: BUNQ_FUER, einlagenLand: "Niederlande", eigeneQuellen: { einzahlen: bunqEinzahlen(true) } },
 
   { id: "finom-solo", haus: "finom", name: "Finom", produkt: "Solo", domain: "finom.co", halal: finom(true), karte: "gut", marke: "Visa", zeile: "Finom Solo", kosten: ke({ f: 0, frei: "unbegrenzt", kb: 0, debit: 3, ab: p(1), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FREELANCE_FUER, einlagenLand: "keins" },
-  { id: "finom-basic", haus: "finom", name: "Finom", produkt: "Basic", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Basic", kosten: ke({ f: 10.71, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
-  { id: "finom-smart", haus: "finom", name: "Finom", produkt: "Smart", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Smart", kosten: ke({ f: 28.56, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
+  { id: "finom-basic", haus: "finom", name: "Finom", produkt: "Basic", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Basic", kosten: ke({ f: 9.52, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: 2, buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
+  { id: "finom-smart", haus: "finom", name: "Finom", produkt: "Smart", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Smart", kosten: ke({ f: 22.61, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
 
   { id: "kontist-free", haus: "kontist", name: "Kontist", produkt: "Free", domain: "kontist.com", halal: KONTIST, karte: "gut", marke: "Visa", zeile: "Kontist Free", kosten: ke({ f: 0, frei: 5, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 0, buch: ["SevDesk"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "kontist-start", haus: "kontist", name: "Kontist", produkt: "Start", domain: "kontist.com", halal: KONTIST, karte: "gut", marke: "Visa", zeile: "Kontist Start", kosten: ke({ f: 13.09, frei: 30, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 3, buch: ["DATEV", "SevDesk", "Sonstige"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
@@ -991,8 +1024,19 @@ const finanzfluss = (t: Tarif, hinweis: string, anzeige?: string): Quelle => ({
 
 const zuAnbieter = (t: Tarif): RohAnbieter => {
   const k = t.kosten;
+  const m: GeschaeftMerkmale = t.ohneFinanzfluss ? KT_MERKMALE : FF_MERKMALE[t.zeile];
+  if (!m) throw new Error(`Merkmale fehlen: ${t.zeile}`);
+  const liste = (x: string[]) => (x.length > 0 ? x.join(", ") : "Keine angegeben");
+  const neu: Record<string, string> = {
+    fremdwaehrung: m.fremdwaehrung === null ? "Nicht angegeben" : prozent(m.fremdwaehrung),
+    mobilesBezahlen: liste(m.mobil),
+    service: liste(m.service),
+    app: m.app === null ? "Nicht angegeben" : `${m.app.toLocaleString("de-DE")} von 5`,
+    ident: liste(m.ident),
+    kontowechsel: m.wechsel ? "Ja" : "Nein",
+  };
   const debit = t.texte?.debitkarte ?? (k.debitkarte === null ? "Keine" : t.marke ? `${t.marke}, ${euro(k.debitkarte)}` : euro(k.debitkarte));
-  const abheben = t.texte?.abheben ?? gebuehrText(k.abheben);
+  const abheben = t.texte?.abheben ?? m.gebuehrDanach ?? gebuehrText(k.abheben);
   const unterkonten = t.texte?.unterkonten ?? (k.unterkonten === "unbegrenzt" ? "Unbegrenzt" : k.unterkonten === 0 ? "Keine" : String(k.unterkonten));
   const rechts3 = (form: string): boolean | "unbekannt" => (t.rechtsformenOffen ? "unbekannt" : t.fuerWen.includes(form));
   const link = t.partner ? partnerLink(t.partner) : undefined;
@@ -1005,7 +1049,8 @@ const zuAnbieter = (t: Tarif): RohAnbieter => {
     haus: t.haus,
     ...(link ? { link } : {}),
     ...(t.ohneFinanzfluss ? {} : { finanzfluss: { produkt: t.zeile, partnerlink: null } }),
-    finanzPunkte: geschaeftFinanzPunkte(k, GESCHAEFT_FINANZ_MAX),
+    finanzPunkte: geschaeftFinanzPunkte(k, m, GESCHAEFT_FINANZ_MAX),
+    monatspreis: k.kontofuehrung,
     werte: {
       zinsfreiAbStart: t.zins ?? "gut",
       keinDispoAbStart: t.dispo ?? "gut",
@@ -1022,6 +1067,7 @@ const zuAnbieter = (t: Tarif): RohAnbieter => {
       freiberufler: rechts3("Freiberufler"),
       gewerbe: rechts3("Gewerbe"),
       kapitalgesellschaft: t.rechtsformenOffen ? "unbekannt" : rechts3("UG") === true || rechts3("GmbH") === true,
+      ...neu,
     },
     quellen: {
       zinsfreiAbStart: t.halal.zinsfreiAbStart,
@@ -1039,6 +1085,7 @@ const zuAnbieter = (t: Tarif): RohAnbieter => {
       freiberufler: finanzfluss(t, t.fuerWen.join(", ")),
       gewerbe: finanzfluss(t, t.fuerWen.join(", ")),
       kapitalgesellschaft: finanzfluss(t, t.fuerWen.join(", ")),
+      ...Object.fromEntries(Object.entries(neu).map(([key, w]) => [key, { url: FINANZFLUSS, stand: FF_MERKMALE_STAND, anzeige: "Finanzfluss-Vergleich Geschäftskonto", hinweis: `Finanzfluss-Vergleich Geschäftskonto, Zeile „${t.zeile}“, Seitendaten abgerufen ${FF_MERKMALE_STAND}: ${w}.` }])),
       ...t.eigeneQuellen,
     },
   };

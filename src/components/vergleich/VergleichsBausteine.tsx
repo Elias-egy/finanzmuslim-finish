@@ -338,6 +338,7 @@ export const ZellInhalt = ({
   mitQuelle = false,
   teilsText = "abschaltbar",
   zusatz,
+  haken = false,
 }: {
   wert?: Zellwert;
   art: string;
@@ -345,7 +346,24 @@ export const ZellInhalt = ({
   teilsText?: string;
   /** Pflichtfußnote des Partners direkt unter dem Wert (flatex, `src/data/flatexHinweise.ts`), 12 px, in Textfarbe. */
   zusatz?: string;
+  /** Wert als Liste mit grünen Haken zeigen (Zeile mit `haken`). */
+  haken?: boolean;
 }) => {
+  if (haken && wert?.text && wert.text.includes(", ")) {
+    return (
+      <ul className="inline-flex flex-wrap justify-center gap-x-3 gap-y-2" aria-label={wert.text}>
+        {wert.text.split(", ").map((t) => (
+          <li key={t} className="flex flex-col items-center gap-0.5 text-[12px] leading-[16px] text-foreground">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-success/15" aria-hidden>
+              <Check className="h-3 w-3 text-success" strokeWidth={3} />
+            </span>
+            {t}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   if (art === "ampel") {
     const status = wert?.status ?? "unbekannt";
     return (
@@ -570,7 +588,7 @@ export const ProduktDetails = ({
               <HinweisPunkt text={z.hinweis} />
             </dt>
             <dd className="text-right">
-              <ZellInhalt wert={spalte.werte[z.key]} art={z.art} teilsText={z.teilsText} zusatz={flatexWertHinweis(spalte.id, z.key)} />
+              <ZellInhalt wert={spalte.werte[z.key]} art={z.art} teilsText={z.teilsText} haken={z.haken} zusatz={flatexWertHinweis(spalte.id, z.key)} />
             </dd>
           </div>
         ))}

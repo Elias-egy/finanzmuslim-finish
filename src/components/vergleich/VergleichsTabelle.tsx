@@ -425,7 +425,7 @@ export const VergleichsTabelle = ({
                       ) : z.key === "__angebot" ? (
                         angebot(s)
                       ) : (
-                        <ZellInhalt wert={s.werte[z.key]} art={z.art} teilsText={z.teilsText} zusatz={flatexWertHinweis(s.id, z.key)} />
+                        <ZellInhalt wert={s.werte[z.key]} art={z.art} teilsText={z.teilsText} haken={z.haken} zusatz={flatexWertHinweis(s.id, z.key)} />
                       )}
                     </div>
                   ))}

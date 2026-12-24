@@ -30,6 +30,8 @@ export const START_LINKS = {
   "tide": "https://c.neqty.net/trck/eclick/c08c6723e82961bd3f02ae4edc5abe59?subid={SUBID}",
   // VG20 (01.12.2026): Vivid Business läuft über financeAds, Programm 3448, Textlink Geschäftskonto 120568 (120 € je Sale), ohne Sub-ID (Regel financeAds). Der FinanceQuality-Link (Programm 2036, Werbemittel 390901, 60 €) ist abgelöst.
   "vivid-business": "https://www.financeads.net/tc.php?t=87591C3448120568T",
+  // DR33 (22.12.2026): Vivid Freelance über dasselbe Programm 3448, Textlink Freelancer-Konto 120606 (60 € je Sale), ohne Sub-ID. Leitet am 22.12.2026 auf vivid.money/de-de/business/freelancers-affiliates/.
+  "vivid-freelance": "https://www.financeads.net/tc.php?t=87591C3448120606T",
   "joe-broker": "https://www.financeads.net/tc.php?t=87591C5496129308T",
   "bunq": "https://www.financeads.net/tc.php?t=87591C3156123231T",
   "wise": "https://wise.prf.hn/click/camref:1011l5RuSL/destination:https%3A%2F%2Fwise.com%2Fde%2F",

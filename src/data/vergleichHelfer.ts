@@ -59,6 +59,8 @@ export type RohAnbieter = {
   finanzfluss?: { produkt: string; partnerlink: string | null; rang?: number };
   /** Finanzpunkte je Kriterium nach der Punktetabelle von Finanzfluss. */
   finanzPunkte?: Record<string, number>;
+  /** Geschäftskonto (DR32): Kontoführung im Monat in Euro, für die Note nach Finanzfluss (minus Monatspreis ÷ 1000). */
+  monatspreis?: number;
   /**
    * Gewichtete Halal-Anlagen je Zeile, nur bei "x von N": Fonds ohne
    * Ausgabeaufschlag 1, mit Rabatt 0,75, voll 0,5, börsengehandelte Papiere 1.

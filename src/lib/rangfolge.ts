@@ -1,6 +1,7 @@
 import { bewertungsreife, finanzMaxOhne, NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
 import type { RohAnbieter, RohWert } from "@/data/vergleichHelfer";
 import { halalExtraFuer } from "@/data/halalExtra";
+import { GESCHAEFT_ABZUG, GESCHAEFT_TEILER } from "@/data/geschaeftskontoKosten";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
@@ -339,7 +340,7 @@ type MitNote = { note: number; anbieter: RohAnbieter };
  */
 export const vorrang = (kategorie: RangKategorie, p: MitNote, q: MitNote): number =>
   kategorie === "geschaeftskonto"
-    ? geschaeftStufe(p.anbieter) - geschaeftStufe(q.anbieter)
+    ? anzeigeNote(q.note) - anzeigeNote(p.note)
     : ANZEIGE_REIHENFOLGE.has(kategorie)
     ? (STUFEN_ALLE_REIN.has(kategorie) ? stufe(kategorie, p.anbieter) - stufe(kategorie, q.anbieter) : 0) ||
       anzeigeNote(q.note) - anzeigeNote(p.note)
@@ -665,11 +666,12 @@ const zinsUrteil = (a: RohAnbieter, kategorie: "girokonto" | "krypto" | "geschae
   if (alleRein ? a.abgeraten && tuer !== "schlecht" : tuer === "schlecht" || a.abgeraten) return { art: "abgeraten", grund: "Zinsen nicht abschaltbar" };
 
   const { fehlt, lies } = sammler();
+  if (kategorie === "geschaeftskonto") return geschaeftUrteil(a, finanzMax);
   // Geschäftskonto: Ein fehlender Zins-Wert (null) heißt „nicht erfasst“, der Tarif fällt aus der Anzeige. Nur „unbekannt“ ist ein gesetzter Wert.
-  if ((!alleRein && tuer !== "gut" && tuer !== "teils") || (kategorie === "geschaeftskonto" && (tuer === null || tuer === undefined))) fehlt.push(TOR);
+  if (!alleRein && tuer !== "gut" && tuer !== "teils") fehlt.push(TOR);
 
   // Dispo "teils" im Girokonto: voller Punkt für das Merkmal, dafür ein Zehntel Abzug auf den ganzen Halal-Teil.
-  const dispoAbschaltbar = (kategorie === "girokonto" || kategorie === "geschaeftskonto") && a.werte.keinDispoAbStart === "teils";
+  const dispoAbschaltbar = kategorie === "girokonto" && a.werte.keinDispoAbStart === "teils";
   let anteil = 0;
   for (const [key, gewicht] of AMPEL_GEWICHTE[kategorie]) {
     // Geschäftskonto und Girokonto: Was der Anbieter nicht ausdrücklich belegt ("unbekannt"), zählt 0 Punkte, nie geschätzt (wie im Depot).
@@ -695,6 +697,31 @@ const zinsUrteil = (a: RohAnbieter, kategorie: "girokonto" | "krypto" | "geschae
     uneingeschraenkt: tuer === "gut" && !basisRot && !dispoAbschaltbar,
     halalVorKredit: halalVorDispo,
   };
+};
+
+/**
+ * Regel 25 (DR32, 21.12.2026; Elias DR29-02 „Lass einfach nach den gleichen Kriterien bewerten wie er“, DR30-01, DR30-02 „Nummer eins mindestens 4,5“,
+ * raw/2026-12-21-elias-dr29-02-vivid-n26-rangfolge-wie-finanzfluss.md und raw/2026-12-21-elias-dr30-02-nummer-eins-mindestens-4-5.md im Vault): Das
+ * Geschäftskonto rechnet die Note wie Finanzfluss, Punkte ÷ 238 × 5 + 0,5 − Monatspreis ÷ 1000 (seit DR35 Kontoführung 60, Unterkonten 33), ohne Tagesgeld und Kreditkarte. Abzüge:
+ * Dispo auf Antrag, nur Kreditkarte je 0,25, Zinsen auf das Guthaben 1,5. „Zins offen“ zieht seit DR34 nichts ab, für alle Tarife gleich (Elias DR33-04 zu FYRST;
+ * ein Abzug nur für einen Anbieter wäre nicht objektiv, Elias DR34-01). Die Zelle zeigt weiter „Offen“. Die Liste ordnet nur nach der Note, ohne Stufen (Regel 9 aufgehoben).
+ * Platz 1 weiter nur ohne Einschränkung (Regel 6).
+ */
+export const geschaeftAbzuege = (a: RohAnbieter): Array<{ grund: string; abzug: number }> => [
+  ...(a.werte[TOR] === "schlecht" ? [{ grund: "Zinsen auf das Guthaben", abzug: GESCHAEFT_ABZUG.verzinst }] : []),
+  ...(a.werte.keinDispoAbStart === "teils" ? [{ grund: "Dispo auf Antrag", abzug: GESCHAEFT_ABZUG.dispoAufAntrag }] : []),
+  ...(a.werte.karteOhneKredit === "schlecht" ? [{ grund: "nur Kreditkarte", abzug: GESCHAEFT_ABZUG.nurKreditkarte }] : []),
+];
+const geschaeftUrteil = (a: RohAnbieter, finanzMax: Record<string, number>): Urteil => {
+  const tuer = a.werte[TOR];
+  if (a.abgeraten && tuer !== "schlecht") return { art: "abgeraten", grund: "Zinsen nicht abschaltbar" };
+  if (tuer === null || tuer === undefined || !a.finanzPunkte) return { art: "offen", fehlt: [TOR] };
+  const punkte = Object.keys(finanzMax).reduce((s, k) => s + (a.finanzPunkte?.[k] ?? 0), 0);
+  const kosten = kostenAus(a, finanzMax) ?? 0;
+  const abzug = geschaeftAbzuege(a).reduce((s, x) => s + x.abzug, 0);
+  const note = Math.max(0, (punkte / GESCHAEFT_TEILER) * 5 + 0.5 - (a.monatspreis ?? 0) / 1000 - abzug);
+  const basisRot = BASIS.geschaeftskonto.some((k) => a.werte[k] === "schlecht");
+  return { art: "bewertet", halal: 5 - abzug, kosten, note, uneingeschraenkt: tuer === "gut" && !basisRot && a.werte.keinDispoAbStart !== "teils", halalVorKredit: 5 };
 };
 
 const steuerUrteil = (a: RohAnbieter): Urteil => {

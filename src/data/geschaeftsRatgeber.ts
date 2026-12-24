@@ -75,6 +75,8 @@ const w = (a: RohAnbieter, k: string) => String(a.werte[k] ?? "").trim();
 
 export const geschaeftsName = (a: RohAnbieter) => `${a.name} ${a.produkt ?? ""}`.trim();
 export const fuerWen = (a: RohAnbieter) => w(a, "fuerWen");
+/** „Für wen“ als Satzteil: das letzte Glied mit „und“ („Freiberufler und Gewerbe“), für Fließtext statt Tabellenzelle. */
+export const fuerWenSatz = (a: RohAnbieter) => fuerWen(a).replace(/,\s*([^,]+)$/, " und $1");
 export const kontofuehrung = (a: RohAnbieter) => (w(a, "kontofuehrung") === "0 €" ? "0 € im Monat" : `${w(a, "kontofuehrung")} im Monat`);
 export const unterkonten = (a: RohAnbieter) => {
   const u = w(a, "unterkonten");
@@ -82,15 +84,19 @@ export const unterkonten = (a: RohAnbieter) => {
 };
 
 /** „Am besten für“ je Haus (höchstens sechs Wörter), aus Rechtsform und Kosten der Daten; ohne Eintrag die Zeile „Für wen“. */
-const BEST_FUER: Record<string, string> = {
-  n26: "Freiberufler mit Unterkonten",
-  vivid: "GmbH und UG ohne Grundgebühr",
-  accountable: "Freiberufler, Gewerbe und GbR",
+const BEST_FUER: Record<string, (a: RohAnbieter) => string> = {
+  n26: () => "Freiberufler mit Unterkonten",
+  // DR35: Vivids bester Tarif ist je nach Rangfolge ein Freelance-Konto (nur Freiberufler und Gewerbe) oder ein Business-Konto (GmbH, UG); Rechtsform aus den Daten.
+  vivid: (a) => vividBestFuer(a),
+  accountable: () => "Freiberufler, Gewerbe und GbR",
   // VG24-05: bunq nennt 2,5 % fürs Einzahlen (100 € im Monat frei), „ohne Gebühr“ stimmte nicht; für GbR, UG und GmbH ist es das günstigste Konto mit Bargeld.
-  bunq: "GbR, UG und GmbH mit Bargeld",
-  ing: "OHG und KG mit Bargeld",
+  bunq: () => "GbR, UG und GmbH mit Bargeld",
+  ing: () => "OHG und KG mit Bargeld",
 };
-export const bestFuer = (a: RohAnbieter) => BEST_FUER[a.haus ?? ""] ?? fuerWen(a);
+/** Vivid: Rechtsform aus den Daten, „ohne Grundgebühr“ nur bei 0 € Kontoführung. */
+export const vividBestFuer = (a: RohAnbieter) =>
+  `${a.werte.kapitalgesellschaft === true ? "GmbH und UG" : fuerWenSatz(a)}${w(a, "kontofuehrung") === "0 €" ? " ohne Grundgebühr" : ""}`;
+export const bestFuer = (a: RohAnbieter) => BEST_FUER[a.haus ?? ""]?.(a) ?? fuerWenSatz(a);
 
 /** Häkchen je Konto, nur Werte aus der Tabelle des Vergleichs. */
 export const vorteile = (a: RohAnbieter): Array<{ text: string }> => {
@@ -187,7 +193,7 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   const f: Array<{ frage: string; antwort: string }> = [];
   f.push({
     frage: "Welches ist das beste Geschäftskonto für Muslime?",
-    antwort: `In unserem Vergleich steht ${eins ? geschaeftsName(eins) : "ein Konto ohne Zinsen"} vorn. Es ist für ${eins ? fuerWen(eins) : "Selbstständige"}. Für eine GbR, UG oder GmbH steht ${vivid ? geschaeftsName(vivid) : "ein anderes Konto"} am weitesten vorn.`,
+    antwort: `In unserem Vergleich steht ${eins ? geschaeftsName(eins) : "ein Konto ohne Zinsen"} vorn. Es ist für ${eins ? fuerWenSatz(eins) : "Selbstständige"}. Für eine GbR, UG oder GmbH steht ${vivid ? geschaeftsName(vivid) : "ein anderes Konto"} am weitesten vorn.`,
   });
   /* VG22 (SEO99, vg22/seo-vergleiche.md 1.3, Elias SEO99-14 „Geschäftskonto halal definitiv gefunden werden“): Antwort nur aus den Vergleichsdaten,
      kein eigenes Halal-Urteil. Muster wie „Was ist ein halal Girokonto?“ in giroRatgeber.ts. */
@@ -211,7 +217,7 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   f.push({
     frage: "Ist ein Geschäftskonto mit Zinsen haram?",
     antwort:
-      "Zinsen sind Riba, und Riba ist im Islam verboten. Darum stehen in unserem Vergleich zuerst Konten, deren Guthaben nicht verzinst wird. Zahlt ein Anbieter Zinsen auf das Guthaben, steht sein Konto ganz hinten.",
+      "Zinsen sind Riba, und Riba ist im Islam verboten. Darum zählen Zinsen in unserem Vergleich nie als Vorteil: Zahlt ein Anbieter Zinsen auf das Guthaben, verliert sein Konto 1,5 Punkte und kommt nie auf Platz 1.",
   });
   // SEO90 (K6, höchstens 10 Fragen): „Wie kann ich ein KT Bank Geschäftskonto eröffnen?“ fiel weg. Die Antwort (nur persönlich in einer Filiale) steht im Abschnitt
   // „Das KT Bank Geschäftskonto als Islamic-Konto“ und in Schritt 3 von „So eröffnest du dein Geschäftskonto“.

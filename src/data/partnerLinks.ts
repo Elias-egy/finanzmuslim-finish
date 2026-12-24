@@ -135,6 +135,13 @@ export const partnerLinks: PartnerLink[] = [
     notiz: "VG20 (01.12.2026): financeAds, Programm 3448 (Vivid Money - Business), Textlink Geschäftskonto 120568, 120 € je Sale (Dashboard gelesen 30.11.2026, nur Gebiet Deutschland), ohne Sub-ID (financeAds-Regel). Löst den FinanceQuality-Link ab (Programm 2036, Werbemittel 390901, 60 Euro CPO, Ziel vivid.money/de-de/business/; Zielseite wirbt mit Zinskonto-Zins, die Konten selbst sind belegt zinsfrei, Elias VG8-01 25.11.2026: Wenn die Konten keine Zinsen haben, dann ist es okay). Der Link hängt an der Startseite, nie direkt am Anbieter (Bedingung des Programms: keine direkte Weiterleitung auf eine Vivid-URL).",
   },
   {
+    kurzname: "vivid-freelance",
+    anbieter: "Vivid",
+    ziel: "/dein-investmentstart/vivid-freelance",
+    aktiv: true,
+    notiz: "DR33 (22.12.2026): financeAds, Programm 3448 (Vivid Money - Business), Textlink Freelancer-Konto 120606, 60 € je Sale (Dashboard gelesen 30.11.2026, nur Gebiet Deutschland), ohne Sub-ID (financeAds-Regel). Leitet am 22.12.2026 auf vivid.money/de-de/business/freelancers-affiliates/ (curl, 200). Trägt die vier Freelance-Tarife im Geschäftskonto-Vergleich; Elias DR33: „wir haben doch das 60-€-Modell und das 120-€-Modell, für das 60-€-Modell habe ich sogar schon Geld bekommen“. Konten belegt zinsfrei wie vivid-business (geschaeftskontoVergleich.ts, VIVID, AGB Ziffer 3.10).",
+  },
+  {
     kurzname: "bbbank",
     anbieter: "BBBank",
     ziel: "/dein-investmentstart/bbbank",
@@ -484,7 +491,7 @@ export const partnerLinks: PartnerLink[] = [
     land: "at",
   },
   {
-    // VG20 (01.12.2026): Der Kurzname „vivid-business“ trägt jetzt den financeAds-Link 120568 (Programm 3448). Dieser Eintrag bleibt als inaktive Notiz zum Programm, Textlink Freelancer-Konto 120606 (60 € je Sale) ist nicht eingebaut.
+    // VG20 (01.12.2026): Der Kurzname „vivid-business“ trägt jetzt den financeAds-Link 120568 (Programm 3448). Dieser Eintrag bleibt als inaktive Notiz zum Programm. Den Textlink Freelancer-Konto 120606 (60 € je Sale) trägt seit DR33 (22.12.2026) der Kurzname „vivid-freelance“.
     kurzname: "vivid-business-financeads",
     anbieter: "Vivid Business",
     ziel: "/dein-investmentstart/vivid-business",

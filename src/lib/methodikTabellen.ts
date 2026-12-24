@@ -17,6 +17,7 @@ import {
   KRYPTO_FINANZ_MAX,
 } from "@/data/finanzMax";
 import { depotRechenweg, type QuelleRef, type Zeile } from "@/lib/depotMethodik";
+import { GESCHAEFT_TEILER } from "@/data/geschaeftskontoKosten";
 import {
   AMPEL_GEWICHTE,
   ANTEIL_N,
@@ -30,6 +31,7 @@ import {
   kostenPunkteDepot,
   nurKosten,
   rangfolge,
+  geschaeftAbzuege,
   type RangKategorie,
 } from "@/lib/rangfolge";
 
@@ -54,6 +56,10 @@ export type AnbieterTabelle = {
   zeilen: TabellenZeile[];
   /** Der Rechenweg in Schritten, vom Halal-Teil über den Kosten-Teil zur Note. */
   schritte: string[];
+  /** Eigene Summenzeilen statt „Halal-Teil, Kosten-Teil, Note“ (Geschäftskonto: Punkte und Note). */
+  summen?: Array<{ label: string; wert: string }>;
+  /** Eigene Überschriften der beiden Gruppen. */
+  gruppenTitel?: { halal: string; kosten: string };
 };
 
 export type VergleichTabelle = {
@@ -319,6 +325,90 @@ const kontoTabelle = (
   return { id: a.id, name: a.name, produkt: a.produkt, platz, note, halal: halalTeil, kosten: kostenTeil, zeilen, schritte };
 };
 
+const GESCHAEFT_LABEL: Record<string, string> = {
+  fremdwaehrung: "Kartenzahlung in Fremdwährung",
+  freieAbhebung: "Freie Abhebung",
+  debitkarteKosten: "Kosten der Debitkarte",
+  mobilesBezahlen: "Apple Pay und Google Pay",
+  rechte: "Zugriffsrechte",
+  nutzer: "Weitere Nutzer",
+  buchhaltungstool: "Eigenes Buchhaltungstool",
+  ident: "Ident-Verfahren",
+  kontowechsel: "Kontowechselservice",
+  kundenservice: "Kundenservice",
+  app: "App-Bewertung",
+};
+
+/**
+ * Geschäftskonto (Regel 25, `geschaeftUrteil` in rangfolge.ts): Punkte für Kosten und Leistungen, Note = 5 × Punkte ÷ Teiler + 0,5 − Kontoführung ÷ 1000
+ * − Abzüge der Halal-Merkmale, dazu das Halal-Extra, angezeigt höchstens 5. Die Tabelle zeigt genau diesen Weg, ohne Halal- und Kosten-Teil zur Hälfte.
+ */
+const geschaeftTabelle = (a: RohAnbieter, platz: number, stand: string, note: number, halal: number, kosten: number): AnbieterTabelle => {
+  const zeilen: TabellenZeile[] = [];
+  const abzuege = geschaeftAbzuege(a);
+  const abzugJe: Record<string, number> = {
+    zinsfreiAbStart: abzuege.filter((x) => x.grund === "Zinsen auf das Guthaben").reduce((s, x) => s + x.abzug, 0),
+    keinDispoAbStart: abzuege.filter((x) => x.grund === "Dispo auf Antrag").reduce((s, x) => s + x.abzug, 0),
+    karteOhneKredit: abzuege.filter((x) => x.grund === "nur Kreditkarte").reduce((s, x) => s + x.abzug, 0),
+  };
+  const halalLabel: Record<string, string> = { zinsfreiAbStart: "Ohne Zinsen nutzbar", ...HALAL_LABEL };
+  for (const key of ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit"]) {
+    zeilen.push({
+      gruppe: "halal",
+      kriterium: halalLabel[key] ?? key,
+      wert: ampelText(a.werte[key]),
+      punkte: abzugJe[key] > 0 ? -abzugJe[key] : 0,
+      max: 0,
+      quelle: quelleAus(a, [key], "geschaeftskonto", stand),
+    });
+  }
+  let summe = 0;
+  let hoechst = 0;
+  for (const [k, m] of Object.entries(GESCHAEFT_FINANZ_MAX)) {
+    const p = a.finanzPunkte?.[k] ?? 0;
+    const mm = GESCHAEFT_MERKMAL[k];
+    summe += p;
+    hoechst += m;
+    zeilen.push({
+      gruppe: "kosten",
+      kriterium: mm?.label ?? GESCHAEFT_LABEL[k] ?? k,
+      wert: mm ? mm.wert(a) : "Punkte nach Finanzfluss",
+      punkte: p,
+      max: m,
+      quelle: quelleAus(a, mm?.quellen ?? [k], "geschaeftskonto", stand),
+    });
+  }
+  const preis = a.monatspreis ?? 0;
+  const abzug = abzuege.reduce((s, x) => s + x.abzug, 0);
+  const extra = halalExtraFuer("geschaeftskonto", a.id);
+  const grund = (summe / GESCHAEFT_TEILER) * 5 + 0.5;
+  const schritte = [
+    `Punkte für Kosten und Leistungen: ${de(summe, 0)} (höchstens ${de(hoechst, 0)})`,
+    `Grundnote = 5 × ${de(summe, 0)} ÷ ${GESCHAEFT_TEILER} + 0,5 = ${de(grund)}`,
+    ...(preis > 0 ? [`Kontoführung ${de(preis)} € im Monat: − ${de(preis / 1000, 3)}`] : []),
+    ...abzuege.map((x) => `${x.grund}: − ${de(x.abzug)}`),
+    ...(extra > 0 ? [`Halal-Extra: + ${de(extra, 1)}`] : []),
+    `Note = ${de(note)}${grund - preis / 1000 - abzug + extra > 5 ? " (höchstens 5)" : ""}`,
+  ];
+  return {
+    id: a.id,
+    name: a.name,
+    produkt: a.produkt,
+    platz,
+    note,
+    halal,
+    kosten,
+    zeilen,
+    schritte,
+    gruppenTitel: { halal: "Halal-Merkmale", kosten: "Kosten und Leistungen" },
+    summen: [
+      { label: "Punkte", wert: `${de(summe, 0)} von ${de(hoechst, 0)}` },
+      { label: "Note", wert: `${de(note)} von 5` },
+    ],
+  };
+};
+
+
 /* ------------------------------------------------------------------------- Zusammenbau */
 
 export type VergleichQuelle = { id: string; titel: string; to: string; kategorie: RangKategorie; liste: readonly RohAnbieter[]; max: Record<string, number> };
@@ -340,7 +430,7 @@ export const vergleichTabelle = (v: VergleichQuelle, stand: string): VergleichTa
     if (v.kategorie === "depot") return depotTabelle(a, b.platz);
     if (v.kategorie === "edelmetall") return edelmetallTabelle(a, b.platz, stand, b.note, b.halal, b.kosten ?? 0);
     if (v.kategorie === "girokonto") return kontoTabelle(a, b.platz, "girokonto", v.max, GIRO_MERKMAL, stand, b.note, b.halal, b.kosten ?? 0);
-    if (v.kategorie === "geschaeftskonto") return kontoTabelle(a, b.platz, "geschaeftskonto", v.max, GESCHAEFT_MERKMAL, stand, b.note, b.halal, b.kosten ?? 0);
+    if (v.kategorie === "geschaeftskonto") return geschaeftTabelle(a, b.platz, stand, b.note, b.halal, b.kosten ?? 0);
     return kontoTabelle(a, b.platz, "krypto", v.max, KRYPTO_MERKMAL, stand, b.note, b.halal, b.kosten ?? 0);
   });
   return { id: v.id, titel: v.titel, to: v.to, anbieter };
