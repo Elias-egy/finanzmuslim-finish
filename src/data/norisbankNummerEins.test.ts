@@ -77,7 +77,7 @@ describe("/norisbank: Warum die Norisbank meine Nummer 1 ist", () => {
 
   it("darunter klein die Nummer 2 des Vergleichs, live die BBBank BetterSmart, mit eigener Stelle", () => {
     expect(NR2.id).toBe("bbbank-bettersmart");
-    expect(NR2.link).toBe("/out/bbbank-bettersmart");
+    expect(NR2.link).toBe("/bbbank");
     expect(NR2.werte.zinsfreiAbStart).toBe("gut");
     expect(NR2.werte.keinDispoAbStart).toBe("gut");
     expect(String(NR2.werte.kontofuehrung)).toContain("1.000 €");

@@ -1,7 +1,7 @@
 import type { AnbieterSeite } from "../typ";
 
 /**
- * /at/traders-place: „Warum Traders Place meine Nummer 2 ist“ (LGA-10, 23.12.2026), Depot Österreich, Platz 2: kein Superlativ,
+ * /at/traders-place: „Warum Traders Place meine Nummer 3 ist“ (LGA-10, 23.12.2026, Platz am 24.12.2026 nach dem Abgleich mit main nachgezogen: Smartbroker+ 1, Scalable 2, Traders Place 3), Depot Österreich: kein Superlativ,
  * kein anderer Anbieter. Partnerlink `traders-place-at` (FinanceQuality, Gebiet DE und AT). KESt wird bei Traders Place nicht
  * abgeführt (Vergleich: false): nicht als Vorteil genannt, nichts dazu erfunden. Schritte: investmentStart hat für traders-place-at
  * keine eigenen, darum die drei schlichten Depot-Schritte. Kein Halal-Urteil: nur die Werte des Vergleichs, Belege je Zeile dort.

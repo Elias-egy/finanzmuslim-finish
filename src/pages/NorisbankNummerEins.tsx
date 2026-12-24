@@ -15,7 +15,6 @@ import {
   NORIS_PLATZ,
   NORIS_SCHRITTE,
   NR2,
-  NR2_SRC,
   norisKnopf,
   type Zeile,
 } from "@/data/norisbankNummerEins";
@@ -177,13 +176,11 @@ const NorisbankNummerEins = () => (
             <p className="mt-2 text-[15px] font-bold text-foreground">
               {NR2.name} {NR2.produkt}
             </p>
-            <p className="mt-4 text-[13px] leading-tight text-muted-foreground">Werbung/Affiliate-Link.</p>
             <Link
-              to={`${NR2.link}?src=${NR2_SRC}`}
-              rel="sponsored"
-              className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-5 text-[15px] font-semibold text-primary transition-colors hover:border-primary"
+              to={NR2.link}
+              className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-5 text-[15px] font-semibold text-primary transition-colors hover:border-primary"
             >
-              Zur {NR2.name}* <ArrowRight className="h-4 w-4" aria-hidden />
+              Zur Seite von {NR2.name} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </div>

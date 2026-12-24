@@ -296,8 +296,6 @@ export const nichtIndexiert: string[] = [
   // Geschäftskonto-Check (SEO89, Elias SEO89-01: „Nur diesen Funnel.“): eigene Fragerunde, Ziel von „Match finden“ auf den
   // Geschäftskonto-Seiten, vorgerendert mit noindex wie /check.
   GESCHAEFT_CHECK_PFAD,
-  // DM2 (30.11.2026): Brücke „Meine Nummer 1: Sparkassen Broker“ zum Verschicken in DMs, nicht im Hauptsystem.
-  "/sparkassen-broker",
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
   // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
@@ -371,6 +369,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/halal-anlagen/invesco-physical-gold-ii", nach: "/halal-anlagen/invesco-physical-gold-etc", seo: true },
   { von: "/wissen/was-ist-riba", nach: "/blog/zinsen-im-islam" },
   { von: "/reinigungsrechner", nach: "/bereinigungsrechner" },
+  // LGA6 (24.12.2026): Es gab zwei S-Broker-Seiten für die DMs. /s-broker ist die neue (Verkaufsseite aus dem Vergleich), die alte DM2-Brücke leitet dorthin, noindex wie bisher.
+  { von: "/sparkassen-broker", nach: "/s-broker" },
   // SEO117 R4 (08.12.2026, Elias: nichts bauen, was Haram voraussetzt): der Kreditkostenrechner ist weg, ohne noindex (seo: true) an den Halal-Gegenpart.
   { von: "/kreditkostenrechner", nach: "/sparzielrechner", seo: true },
   // RN6 (15.11.2026, Elias: „Check ersetzt Quiz“): das alte Quiz führt in den Halal-Finanz-Check.
@@ -461,7 +461,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },
   { pfad: "/weiter/:kurzname", grund: "Partner-Weiterleitung für Knöpfe, die Werbeblocker sonst verstecken" },
-  { pfad: "/sparkassen-broker", grund: "Brücke zum Verschicken in DMs (DM2), nicht im Hauptsystem, setzt noindex" },
+  { pfad: "/sparkassen-broker", grund: "Weiterleitung auf /s-broker (LGA6), die alte Brücke aus DM2 ist ersetzt, setzt noindex" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
   { pfad: "/girokonto-guide", grund: "Anmeldeseite Girokonto Guide für das YouTube-Video (GG1), setzt noindex wie /guide" },

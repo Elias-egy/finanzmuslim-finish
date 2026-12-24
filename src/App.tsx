@@ -130,7 +130,6 @@ const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVerglei
 const VorlageGirokontoBonusAt = lazy(() => import("./pages/vorlagen/at/GirokontoBonusAt.tsx"));
 const VorlageBrokerVergleichAt = lazy(() => import("./pages/vorlagen/at/BrokerVergleichAt.tsx"));
 const VorlageGeschaeftskontoVergleich = lazy(() => import("./pages/vorlagen/GeschaeftskontoVergleich.tsx"));
-const SparkassenBroker = lazy(() => import("./pages/SparkassenBroker.tsx"));
 const Newsletter = lazy(() => import("./pages/Newsletter.tsx"));
 const NewsletterArchiv = lazy(() => import("./pages/NewsletterArchiv.tsx"));
 const NewsletterAusgabe = lazy(() => import("./pages/NewsletterAusgabe.tsx"));
@@ -269,7 +268,7 @@ const App = () => (
             <Route path="/girokonto-guide" element={<GirokontoGuide />} />
             {/* VW6 (16.12.2026): Link-Seite für die Instagram-Bio (Vergleich Deutschland, Österreich, Schweiz, Impressum), noindex, nicht in der Sitemap. */}
             <Route path="/links" element={<Links />} />
-            <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
+            <Route path="/sparkassen-broker" element={<AlteAdresse />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />
             <Route path="/vergleich/screening-apps" element={<VergleichScreener />} />

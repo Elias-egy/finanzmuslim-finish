@@ -2,10 +2,10 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import AnbieterVerkaufsseite from "@/components/anbieter/AnbieterVerkaufsseite";
-import { platzDerSeite, seiteAufPlatz2 } from "@/components/anbieter/logik";
+import { anzahlFuerPlatz, platzDerSeite, seiteAufPlatz2 } from "@/components/anbieter/logik";
 import { anbieterSeiten } from "@/data/anbieterSeiten";
 import type { AnbieterSeite } from "@/data/anbieterSeiten/typ";
-import { platzImVergleich } from "@/lib/platzImVergleich";
+import { vergleichStand } from "@/lib/platzImVergleich";
 
 /** LGA6: Der Baustein rendert jede Seite aus der Liste; für die zwei Musterseiten prüft der Test Titel, Platzzeile und Knöpfe. */
 
@@ -120,17 +120,35 @@ describe("AnbieterVerkaufsseite", () => {
     }
   });
 
-  it("die Platzzeile nennt den Platz im Vergleich, der Titel die Haus-Nummer (Geschäftskonto: Vivid hat zwei Tarife vorn)", () => {
+  it("Titel und Platzzeile nennen dieselbe Nummer (Geschäftskonto: Haus-Platz, Gesamtzahl Häuser; Vivid hat zwei Tarife vorn)", () => {
     const n26 = seite("/n26-business");
     const { container } = zeige(n26);
-    const stelle = platzImVergleich(n26.art, n26.land, n26.id);
-    expect(container.querySelector("[data-platzzeile]")?.textContent).toMatch(new RegExp(`^Platz ${stelle} von \\d+ im Geschäftskonto-Vergleich`));
+    const haeuser = new Set(vergleichStand(n26.art, n26.land).reihe.map((a) => a.haus ?? a.id)).size;
+    expect(anzahlFuerPlatz(n26)).toBe(haeuser);
+    expect(container.querySelector("[data-platzzeile]")?.textContent).toMatch(new RegExp(`^Platz ${platzDerSeite(n26)} von ${haeuser} im Geschäftskonto-Vergleich`));
     expect(container.querySelector("h1")?.textContent).toContain(`Nummer ${platzDerSeite(n26)}`);
     for (const s of anbieterSeiten.filter((x) => !x.ohnePlatz)) {
       const r = zeige(s);
-      expect(r.container.querySelector("[data-platzzeile]")?.textContent, s.pfad).toMatch(new RegExp(`^Platz ${platzImVergleich(s.art, s.land, s.id)} von `));
+      const zeile = r.container.querySelector("[data-platzzeile]")?.textContent ?? "";
+      const titel = r.container.querySelector("h1")?.textContent ?? "";
+      expect(zeile, s.pfad).toMatch(new RegExp(`^Platz ${platzDerSeite(s)} von ${anzahlFuerPlatz(s)} `));
+      expect(titel, s.pfad).toContain(`Nummer ${platzDerSeite(s)}`);
       r.unmount();
     }
+  });
+
+  it("/at/traders-place steht im Depot-Vergleich Österreich auf Platz 3, /at/smartbroker (Platz 1) zeigt keine Nummer 2 (Scalable hat keine eigene Seite)", () => {
+    const tp = seite("/at/traders-place");
+    expect(platzDerSeite(tp)).toBe(3);
+    const a = zeige(tp);
+    expect(a.container.querySelector("h1")?.textContent).toContain("Nummer 3");
+    expect(a.container.querySelector("[data-platzzeile]")?.textContent).toMatch(/^Platz 3 von \d+ im Depot-Vergleich Österreich/);
+    a.unmount();
+    const sb = seite("/at/smartbroker");
+    expect(platzDerSeite(sb)).toBe(1);
+    expect(seiteAufPlatz2(sb)).toBeUndefined();
+    const b = zeige(sb);
+    expect(b.container.querySelector("[data-anbieter-nr2]")).toBeNull();
   });
 
   describe.each(anbieterSeiten.map((s) => [s.pfad, s] as const))("%s im Render", (_pfad, s) => {

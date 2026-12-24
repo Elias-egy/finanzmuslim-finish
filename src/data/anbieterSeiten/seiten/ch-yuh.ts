@@ -1,7 +1,7 @@
 import type { AnbieterSeite } from "../typ";
 
 /**
- * /ch/yuh: „Warum Yuh meine Nummer 1 ist“ (LGA6, Schweiz, 23.12.2026). Kriterien, Platz und Belege kommen aus dem
+ * /ch/yuh: „Warum Yuh meine Nummer 3 ist“ (LGA6, Schweiz, 23.12.2026; Platz 3 seit dem Abgleich mit main am 24.12.2026, Titel rechnet sich aus dem Vergleich). Kriterien, Platz und Belege kommen aus dem
  * Girokonto-Vergleich Schweiz (`yuh-konto-ch`, src/data/land/schweiz.ts). Kein Partnerlink: der Knopf geht direkt auf yuh.com.
  * Schritte schlicht gehalten, Yuh hat in src/data/investmentStart.ts keinen Eintrag. Kein Halal-Urteil: nur die Werte des Vergleichs.
  */

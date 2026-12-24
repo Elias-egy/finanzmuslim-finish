@@ -1,8 +1,8 @@
 import type { AnbieterSeite } from "../typ";
 
 /**
- * /at/smartbroker: „Warum Smartbroker+ meine Nummer 1 ist“ (LGA-10, 23.12.2026), Depot Österreich, Platz 1 (die Nummer 2,
- * /at/traders-place, zeigt die Seite von selbst klein). `ohnePartner`: Der Partnerlink `smartbroker-at` ist zurückgestellt
+ * /at/smartbroker: „Warum Smartbroker+ meine Nummer 1 ist“ (LGA-10, 23.12.2026), Depot Österreich, Platz 1 (die Nummer 2, Scalable,
+ * hat keine eigene Seite, darum kein Kasten „Meine Nummer 2“). `ohnePartner`: Der Partnerlink `smartbroker-at` ist zurückgestellt
  * (src/data/land/zurueckgestellt.ts, VG16: financeAds-Link für Österreich nicht belegt, partnerLinks.ts `aktiv` false), der Knopf
  * geht darum direkt auf die Seite des Anbieters. KESt wird bei Smartbroker+ nicht abgeführt (Vergleich: false): nicht als Vorteil
  * genannt, nichts dazu erfunden. Schritte: investmentStart hat für smartbroker-at keine eigenen, darum die drei schlichten

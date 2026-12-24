@@ -11,7 +11,7 @@ import type { AnbieterSeite, Weg } from "@/data/anbieterSeiten/typ";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
 import { aufzaehlung, anbieterDerSeite, kriterienGruppen, type KriterienZeile } from "./kriterien";
-import { platzDerSeite, platzZeileDerSeite, seiteAufPlatz2, titelDerSeite } from "./logik";
+import { anzahlFuerPlatz, platzDerSeite, seiteAufPlatz2, titelDerSeite } from "./logik";
 
 /**
  * Verkaufsseite eines Anbieters für die DMs (LGA6, Elias LGA-10, 23.12.2026). Aufbau und Look wie /norisbank
@@ -149,8 +149,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
     return m ? [m[1], m[2].trim()] : [t, ""];
   })();
   const vergleichName = `${VERGLEICH_WORT[s.art]}-Vergleich${LAND_WORT[s.land]}`;
-  const platzInReihe = platzZeileDerSeite(s);
-  const platzZeile = !s.ohnePlatz && platz > 0 && platzInReihe > 0;
+  const platzZeile = !s.ohnePlatz && platz > 0;
 
   return (
     <>
@@ -184,7 +183,7 @@ const AnbieterVerkaufsseite = ({ seite: s, liste = anbieterSeiten }: { seite: An
               </div>
               {platzZeile && (
                 <p className="mt-3 text-[15px] leading-snug text-foreground md:text-[16px]" data-platzzeile>
-                  Platz {platzInReihe} von {stand.anzahl} im {vergleichName}
+                  Platz {platz} von {anzahlFuerPlatz(s)} im {vergleichName}
                   {note !== undefined && (
                     <>
                       ,{" "}

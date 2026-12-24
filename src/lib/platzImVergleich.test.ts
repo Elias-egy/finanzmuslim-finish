@@ -2,17 +2,17 @@ import { describe, expect, it } from "vitest";
 import { hausPlatzImVergleich, platzImVergleich, vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
 
 /**
- * LGA6 (Elias LGA-10, 23.12.2026): Die Verkaufsseiten der Anbieter gibt es für die Top 3 (Deutschland) und Top 2
- * (Österreich, Schweiz) jedes Vergleichs. Diese Reihenfolge ist am 23.12.2026 auf den Vergleichsseiten selbst gelesen
- * (Dev-Server, Logos in der Reihenfolge der Seite). Wird ein Test rot, hat sich die Rangfolge geändert: dann die Seiten
+ * LGA6 (Elias LGA-10, 23.12.2026): Die Verkaufsseiten der Anbieter gibt es für Anbieter aus den ersten drei Plätzen jedes Vergleichs
+ * (nicht jeder Platz hat eine eigene Seite, z. B. Scalable in Österreich und N26 in der Schweiz nicht). Diese Reihenfolge ist
+ * am 24.12.2026 nach dem Abgleich mit main auf den Vergleichsseiten selbst gelesen (Dev-Server, Logos in der Reihenfolge der Seite). Wird ein Test rot, hat sich die Rangfolge geändert: dann die Seiten
  * und die Links der DMs nachziehen, nie die Zahl hier von Hand anpassen.
  */
 const ERWARTET: [Parameters<typeof platzImVergleich>[0], Parameters<typeof platzImVergleich>[1], string[]][] = [
   ["girokonto", "de", ["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto"]],
   ["depot", "de", ["s-broker-direkt-depot", "flatex-depot", "smartbroker-plus-depot"]],
   ["girokonto", "at", ["dkb-girokonto-at", "n26-standard-at"]],
-  ["depot", "at", ["smartbroker-plus-depot-at", "traders-place-depot-at"]],
-  ["girokonto", "ch", ["yuh-konto-ch", "zkb-privatkonto-ch"]],
+  ["depot", "at", ["smartbroker-plus-depot-at", "scalable-capital-depot-at", "traders-place-depot-at"]],
+  ["girokonto", "ch", ["zkb-privatkonto-ch", "n26-standard-ch", "yuh-konto-ch"]],
   ["depot", "ch", ["flatex-depot-ch", "degiro-depot-ch"]],
 ];
 

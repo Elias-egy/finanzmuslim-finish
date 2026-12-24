@@ -46,13 +46,13 @@ describe("Verkaufsseiten je Anbieter (LGA6)", () => {
       expect(s.pfad.startsWith("/ch/")).toBe(s.land === "ch");
     });
 
-    it("steht im Vergleich, mit Platz höchstens 3 (Deutschland) und 2 (Österreich, Schweiz), außer ohne Platz", () => {
+    it("steht im Vergleich, mit Platz höchstens 3, außer ohne Platz", () => {
       expect(anbieterDerSeite(s), "Angebot im Vergleich").toBeDefined();
       for (const w of s.wege ?? []) expect(anbieterDerSeite(s, w.id), `Weg ${w.id}`).toBeDefined();
       if (s.ohnePlatz) return;
       const platz = platzDerSeite(s);
       expect(platz).toBeGreaterThanOrEqual(1);
-      expect(platz).toBeLessThanOrEqual(s.land === "de" ? 3 : 2);
+      expect(platz).toBeLessThanOrEqual(3);
       expect(titelDerSeite(s)).toContain(`meine Nummer ${platz} ist.`);
     });
 
@@ -127,6 +127,13 @@ describe("Verkaufsseiten je Anbieter (LGA6)", () => {
           expect(`${z.zusatz ?? ""}`).not.toMatch(/^(nein|nicht möglich)$/i);
         }
     });
+  });
+
+  it("/sparkassen-broker leitet auf /s-broker (die neue Seite), ohne noindex-Umweg, nicht in der Sitemap", () => {
+    expect(weiterleitungen.find((w) => w.von === "/sparkassen-broker")?.nach).toBe("/s-broker");
+    expect(anbieterSeiten.some((x) => x.pfad === "/s-broker")).toBe(true);
+    expect(alleRouten().map((r) => r.pfad)).not.toContain("/sparkassen-broker");
+    expect(bewusstDraussen.some((b) => b.pfad === "/sparkassen-broker")).toBe(true);
   });
 
   it("alle SubIDs sind über alle Seiten eindeutig und kollidieren nicht mit den festen", () => {
