@@ -239,7 +239,8 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
       expect(Object.keys(a!).filter((k) => k.startsWith("_")), a!.id).toEqual([]);
       expect(a!.werte, a!.id).not.toHaveProperty("kontowechsel");
       expect(a!.werte, a!.id).not.toHaveProperty("ident");
-      expect(a!.finanzPunkte?.abheben, `${a!.id} abheben`).not.toBe(5);
+      // LG3 (24.12.2026): volle Punkte beim Abheben nur mit Beleg der Bank zum Abheben (Preisliste, gelesen 24.12.).
+      if (a!.finanzPunkte?.abheben === 5) expect(a!.quellen?.abhebungen?.url, `${a!.id} abheben ohne Beleg`).toMatch(/^https:\/\//);
     }
   });
 
