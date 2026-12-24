@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
 import { messungAktiv, oeffneBanner } from "@/lib/messung";
 import { Wordmark } from "@/components/Wordmark";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
@@ -19,7 +17,7 @@ const Item = ({ item }: { item: NavEntry }) =>
   item.to ? (
     <Link
       to={item.to}
-      className="flex min-h-[44px] items-center text-[14px] text-foreground hover:text-primary transition-colors"
+      className="flex min-h-[44px] items-center text-[14px] text-foreground hover:text-primary transition-colors max-lg:min-h-[40px] max-lg:py-1 max-lg:text-[15px] max-lg:leading-5 max-lg:text-muted-foreground"
     >
       {item.label}
     </Link>
@@ -80,36 +78,25 @@ const ueber: NavEntry[] = [
 ];
 
 /** Eine Linkspalte. Auf dem Handy stehen die Eintraege zweispaltig,
- *  einspaltig wird die Fusszeile endlos lang. Lange Linktexte (Spalte Vergleiche) stehen am schmalen Handy einspaltig,
- *  damit kein Eintrag umbricht und gequetscht wirkt; ab sm wieder zweispaltig.
- *  SN4d (Elias SN4c-02: „Handy … überfordert“; der Fuß lief am Handy über zwei Schirme): unter 1024 px ist jede Spalte eine Zeile zum
- *  Aufklappen, die Links bleiben im Dokument. Am Laptop steht die Spalte wie bisher offen. */
-const Column = ({ title, items, lang = false }: { title: string; items: NavEntry[]; lang?: boolean }) => {
-  const [offen, setOffen] = useState(false);
-  return (
-    <div className="max-lg:border-b max-lg:border-border">
-      <p className="mb-1 text-[18px] font-bold text-foreground max-lg:hidden lg:mb-2 lg:text-[12px] lg:font-semibold lg:uppercase lg:tracking-wide lg:text-muted-foreground">
-        {title}
-      </p>
-      <button
-        type="button"
-        aria-expanded={offen}
-        onClick={() => setOffen((o) => !o)}
-        className="flex min-h-[56px] w-full items-center justify-between text-left text-[18px] font-bold text-foreground lg:hidden"
-      >
-        {title}
-        <ChevronDown className={`h-5 w-5 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
-      </button>
-      <ul className={`grid gap-x-4 lg:grid-cols-1 ${lang ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"} ${offen ? "max-lg:pb-3" : "max-lg:hidden"}`}>
-        {items.filter((i) => i.to).map((i) => (
-          <li key={i.label}>
-            <Item item={i} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
+ *  einspaltig wird die Fusszeile endlos lang.
+ *  SN4d: unter 1024 px war jede Spalte eine Zeile zum Aufklappen.
+ *  SN4f (Elias SN4e-01, 24.12.2026: „bei Impressum, guck mal, wie es beim Finanzfluss ist. Ich glaube, da kann man auch einfach das Ganze
+ *  machen“): wie der Fuß von finanzfluss.de am Handy (angesehen 24.12.2026 bei 390 px): alles offen, je Gruppe eine fette Überschrift,
+ *  darunter die Links grau in zwei Spalten, enger gesetzt als am Laptop. Am Laptop steht die Spalte wie bisher. */
+const Column = ({ title, items }: { title: string; items: NavEntry[] }) => (
+  <div>
+    <p className="mb-1 text-[18px] font-bold text-foreground lg:mb-2 lg:text-[12px] lg:font-semibold lg:uppercase lg:tracking-wide lg:text-muted-foreground">
+      {title}
+    </p>
+    <ul className="grid grid-cols-2 gap-x-4 max-lg:gap-y-1 lg:grid-cols-1">
+      {items.filter((i) => i.to).map((i) => (
+        <li key={i.label}>
+          <Item item={i} />
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const kanaele = [
   { name: "Instagram", href: "https://instagram.com/finanz.muslim", Logo: InstagramLogo },
@@ -144,21 +131,21 @@ export const SiteFooter = () => {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-7 max-lg:gap-0 lg:mt-12 lg:grid-cols-5 lg:gap-8">
-        <div className="max-lg:mb-3">
+      <div className="mt-8 grid gap-7 max-lg:gap-6 lg:mt-12 lg:grid-cols-5 lg:gap-8">
+        {/* SN4f: am Handy ohne Wortmarke, wie bei Finanzfluss; das Logo steht im Kopf. */}
+        <div className="max-lg:hidden">
           <Wordmark className="text-xl" />
           <p className="mt-2 text-[14px] text-muted-foreground">
             Geld halal anlegen.
           </p>
         </div>
         <Column title="Blog" items={blog} />
-        <Column title="Vergleiche" items={land ? vergleicheLand(land) : vergleiche} lang />
+        <Column title="Vergleiche" items={land ? vergleicheLand(land) : vergleiche} />
         <Column title="Werkzeuge" items={werkzeuge} />
         <Column title="Über" items={ueber} />
       </div>
 
-      {/* SN4e: Unter 1024 px trägt die letzte Klappzeile schon die Linie, sonst standen zwei Linien mit Lücke untereinander. */}
-      <div className="mt-10 border-t border-border pt-6 space-y-2 max-lg:mt-0 max-lg:border-t-0 lg:mt-12">
+      <div className="mt-10 border-t border-border pt-6 space-y-2 max-lg:mt-8 lg:mt-12">
         <p className="text-[13px] text-muted-foreground">
           © 2026 finanzmuslim
           {/* SEO109 (Elias 06.12.: „Österreich … auch da bei ChatGPT angezeigt“; Bericht SEO108 Z. 17: Google kennt die /at-Seiten nicht,

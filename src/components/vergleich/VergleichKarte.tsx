@@ -42,6 +42,8 @@ type Props = {
    * Ab 640 px bleibt die Karte, wie sie ist.
    */
   zeileHandy?: boolean;
+  /** SN4f: zusätzliche Klassen, etwa eine Karte nur am Handy ausblenden. */
+  className?: string;
 };
 
 /* SN4-01 (Elias 23.12.2026: „logogs minimal kleiner“): eine Stufe kleiner, Startseite 36 / 48 px, Übersicht 40 / 48 px. */
@@ -77,6 +79,7 @@ export const VergleichKarte = ({
   aufBlau = false,
   ohneZeile = false,
   zeileHandy = false,
+  className,
 }: Props) => (
   <Link
     to={to}
@@ -88,6 +91,7 @@ export const VergleichKarte = ({
       zeileHandy && "max-sm:!min-h-[64px] max-sm:!flex-row max-sm:!items-center max-sm:!gap-3 max-sm:!rounded-[16px] max-sm:!py-3 max-sm:!pl-4 max-sm:!pr-3",
       CREME,
       TINTE,
+      className,
     )}
   >
     <span className={cn("block", zeileHandy && "max-sm:min-w-0 max-sm:flex-1")}>

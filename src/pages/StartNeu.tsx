@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calculator, Globe, HandCoins, PiggyBank, Target, TrendingDown, TrendingUp } from "lucide-react";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
@@ -64,7 +64,9 @@ const ErsterSchirm = () => {
           {/* Länder (Elias SN1: „dass man … die Sprachen immer wieder erkennt, mit Österreich, Schweiz“): je Land ein Link zu seinen Vergleichen. */}
           {/* SN4-01 (Elias: „bisschen freiheit, dass es nicht gequetscht wirkt bei den flaggen, ohne dass es unnatürlich aussieht“):
               mehr Abstand zwischen den Pillen und zu Satz und Knopf, Pillen etwas größer. */}
-          <nav aria-label="Vergleiche nach Land" className="mt-4 kurz:mt-3 lg:mt-8">
+          {/* SN4f (Elias SN4e-01: „ich würde dann vielleicht die Flaggen rausnehmen. Ist too much“): am Handy ohne Flaggen; die Länder
+              stehen im Fuß und auf „Alle Vergleiche“. Ab 640 px bleiben sie. */}
+          <nav aria-label="Vergleiche nach Land" className="mt-4 kurz:mt-3 max-sm:hidden lg:mt-8">
             <ul className="flex flex-wrap gap-2.5 lg:gap-3">
               {laender.map((land) => (
                 <li key={land}>
@@ -92,8 +94,10 @@ const ErsterSchirm = () => {
         <div>
           {/* SN4d: am Handy eine Spalte mit Zeilen statt der 2×2-Wand (umbrechende Titel, vier dunkle Pfeilkreise). */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:gap-4">
+            {/* SN4f (Elias SN4e-01: „guck, ob du vielleicht Edelmetalle rausnimmst und erstmal Depot, Girokonto, Geschäftskonto machst“):
+                am Handy drei Zeilen, Edelmetalle steht unter „Alle Vergleiche“. Ab 640 px bleiben die vier Karten. */}
             {START_KARTEN.map((k) => (
-              <VergleichKarte key={k.to} {...k} ohneZeile aufBlau zeileHandy />
+              <VergleichKarte key={k.to} {...k} ohneZeile aufBlau zeileHandy className={k.to === "/vergleich/edelmetalle" ? "max-sm:hidden" : undefined} />
             ))}
           </div>
           {/* SN2 (Elias: „Dieses ETF Sparplan, Kryptobörsen, alle Vergleiche. Ich würde nur alle Vergleiche machen“). */}
@@ -180,36 +184,41 @@ const wissenKarten: WissenKarte[] = [
 
 /**
  * Rechner als Kacheln im Cremeton (SN2, Elias: „Die Rechner, die sind ein bisschen zu klein geworden. Was kann man da machen, damit es ein
- * bisschen angenehmer aussieht?“). Am Handy fünf und „Alle Rechner“.
+ * bisschen angenehmer aussieht?“).
  *
- * SN4d (Elias SN4c-02, 23.12.2026: „da könnte ein besseres Bild hin und man könnte es auch ein bisschen mehr beschreiben … wenn man rüber
- * mit der Maus auf einem Rechner ist, dass der sich direkt öffnet als Bild links … das erste, was kommt, könnte eher so ein Bild sein,
- * was nicht zu einem Rechner passt“): je Rechner ein Satz, was er ausrechnet, und ein echtes Bildschirmfoto seiner Ergebniskarte
- * (aufgenommen 23.12.2026 am Server bei 1280 px und zweifacher Dichte, Zakat mit 12.000 € Geld, sonst die Startwerte des Rechners).
- * Das erste Bild sind drei dieser Karten als Fächer, es gehört zu keinem einzelnen Rechner.
+ * SN4d (Elias SN4c-02, 23.12.2026: „wenn man rüber mit der Maus auf einem Rechner ist, dass der sich direkt öffnet als Bild links“): je
+ * Rechner ein Satz und ein echtes Bildschirmfoto.
+ *
+ * SN4f (Elias SN4e-01, 24.12.2026, raw/2026-12-24-elias-sn4e-01-flaggen-raus-halal-anlagen-heute-drei-rechner-bild.md: „lieber nur 3
+ * Rechner … ein Bild vom Rechner sieht, so wie bei heute, aber ein bisschen kleiner … der soll durchgehend wechseln … mit seiner Maus
+ * rüberstreicht … dieses Rendite-Rechner gefällt mir als Bild … mehr Sachen eingegeben … wenn da 2 Jahre und 8 Monate steht … macht gar
+ * keinen Sinn“): kein Fächer mehr. Jedes Bild ist ein echter Ausschnitt des Rechners mit seinen Eingaben und dem Ergebnis (aufgenommen am
+ * 24.12.2026 am Server, `~/arbeit/startseite-neu/rechnerbild.mjs`; Zakat mit 12.000 € Geld und 8.000 € Depot, Rendite mit 20 Jahren,
+ * sonst die Startwerte). Das Bild wechselt von selbst, solange niemand darüberfährt; Darüberfahren zeigt sofort den Rechner unter der Maus.
+ * Am Handy drei Rechner, drei eigene Bilder im Handy-Zuschnitt, kleiner als vorher.
  */
 const RECHNER = [
-  { titel: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator, satz: "Wie viel Zakat du auf dein Geld zahlst.", bild: "zakat-rechner", b: 878, h: 344 },
-  { titel: "Renditerechner", to: "/renditerechner", icon: TrendingUp, satz: "Was aus deinem Sparplan werden kann.", bild: "", b: 1048, h: 846 },
+  { titel: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator, satz: "Wie viel Zakat du auf dein Geld zahlst.", bild: "zakat-rechner", b: 1176, h: 340, handy: { b: 676, h: 412 } },
+  { titel: "Renditerechner", to: "/renditerechner", icon: TrendingUp, satz: "Was aus deinem Sparplan werden kann.", bild: "renditerechner", b: 1264, h: 744, handy: { b: 676, h: 780 } },
   {
     titel: "Bereinigungs\u00ADrechner",
     to: "/bereinigungsrechner",
     icon: HandCoins,
     satz: "Welchen Teil deiner Erträge du weitergibst.",
     bild: "bereinigungsrechner",
-    b: 878,
-    h: 390,
+    b: 1176,
+    h: 568,
   },
-  { titel: "Sparzielrechner", to: "/sparzielrechner", icon: Target, satz: "Wann du dein Ziel erreichst, etwa die Hajj.", bild: "sparzielrechner", b: 878, h: 646 },
-  { titel: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank, satz: "Wie viel dir im Monat übrig bleibt.", bild: "budgetrechner", b: 878, h: 918 },
+  { titel: "Sparzielrechner", to: "/sparzielrechner", icon: Target, satz: "Wann du dein Ziel erreichst, etwa die Hajj.", bild: "sparzielrechner", b: 1176, h: 1067 },
+  { titel: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank, satz: "Wie viel dir im Monat übrig bleibt.", bild: "budgetrechner", b: 1176, h: 607, handy: { b: 676, h: 804 } },
   {
     titel: "Auswanderungs\u00ADrechner",
     to: "/auswanderungsrechner",
     icon: Globe,
     satz: "Wie weit dein Gehalt in einem anderen Land reicht.",
     bild: "auswanderungsrechner",
-    b: 878,
-    h: 668,
+    b: 1176,
+    h: 758,
   },
   {
     titel: "Inflations\u00ADrechner",
@@ -217,122 +226,161 @@ const RECHNER = [
     icon: TrendingDown,
     satz: "Was dein Geld in ein paar Jahren noch wert ist.",
     bild: "inflationsrechner",
-    b: 878,
-    h: 436,
+    b: 1176,
+    h: 721,
   },
-];
+] as const;
 
-const bildVon = (bild: string) => (bild ? `/bilder/start/rechner/${bild}.webp` : "/bilder/start/renditerechner-laptop.webp");
+/** Reihenfolge des Wechsels: zuerst der Renditerechner (Elias: „dieses Rendite-Rechner gefällt mir als Bild“). */
+const START = 1;
+const TAKT_MS = 3500;
+const HANDY_RECHNER = RECHNER.map((r, i) => ("handy" in r ? i : -1)).filter((i) => i >= 0);
+
+const istHandy = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
+const ruhig = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Der Rechner-Block. Laptop: Titel, ein Satz, links das Bild, rechts die Kacheln wie bisher; fährt die Maus über eine Kachel (oder steht
- * der Fokus darauf), zeigt das Bild links die Ergebniskarte dieses Rechners mit seinem Satz darunter, sonst den Fächer.
- * Handy (unter 640 px, kein Überfahren): der Fächer klein oben, darunter je Rechner eine Zeile mit dem Namen wie die Rechnerliste von
- * Finanzfluss am Handy (mit Satz wurde jede Zeile zweizeilig, der Abschnitt länger als ein Schirm); Antippen öffnet den Rechner.
+ * Der Rechner-Block. Laptop: Titel, ein Satz, links das Bild, rechts die Kacheln wie bisher; das Bild wechselt alle 3,5 Sekunden zum
+ * nächsten Rechner, fährt die Maus über eine Kachel (oder steht der Fokus darauf), zeigt es sofort diesen Rechner und bleibt stehen.
+ * Handy (unter 640 px): das Bild klein oben, darunter drei Rechner als Zeilen und „Alle Rechner“; das Bild wechselt zwischen den drei.
+ * Der Wechsel läuft nur, solange der Block im Bild ist, und nie bei „Bewegung reduzieren“.
  */
 const RechnerBlock = () => {
   const [aktiv, setAktiv] = useState<number | null>(null);
-  const a = aktiv === null ? null : RECHNER[aktiv];
+  const [lauf, setLauf] = useState(START);
+  const [sichtbar, setSichtbar] = useState(false);
+  const blockRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = blockRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setSichtbar(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!sichtbar || aktiv !== null || ruhig()) return;
+    const t = window.setInterval(() => {
+      setLauf((i) => {
+        if (istHandy()) {
+          const pos = HANDY_RECHNER.indexOf(i);
+          return HANDY_RECHNER[(pos + 1) % HANDY_RECHNER.length];
+        }
+        return (i + 1) % RECHNER.length;
+      });
+    }, TAKT_MS);
+    return () => window.clearInterval(t);
+  }, [sichtbar, aktiv]);
+
+  /* Am Handy nur die drei Rechner mit Handy-Bild; steht der Lauf am Laptop gerade auf einem anderen, zeigt das Handy den Renditerechner. */
+  const jetzt = aktiv ?? lauf;
+  const jetztHandy = HANDY_RECHNER.includes(jetzt) ? jetzt : START;
+  const a = RECHNER[jetzt];
+
   return (
     <Block abstand className="py-2 max-sm:px-0 lg:py-4">
-      <Titel>Rechner</Titel>
-      <p className="mt-3 max-w-[560px] text-[17px] leading-[26px] text-foreground/80 lg:mt-4 lg:text-[19px] lg:leading-[30px]">
-        Rechne mit deinen eigenen Zahlen, von der Zakat bis zum Sparziel. Das Ergebnis siehst du sofort.
-      </p>
-      <div className="mt-5 grid gap-5 lg:mt-8 lg:grid-cols-2 lg:items-center lg:gap-10">
-        <Link
-          to={a ? a.to : "/rechner"}
-          aria-label={a ? `${a.titel.replace("\u00AD", "")} öffnen` : "Alle Rechner ansehen"}
-          className={cn(
-            "group relative mx-auto block w-full max-w-[520px] overflow-hidden rounded-[20px] p-3 sm:p-5 lg:max-w-none lg:rounded-[28px]",
-            CREME,
-          )}
-        >
-          {/* Bühne: am Handy so hoch wie der Fächer, am Laptop feste Höhe, damit beim Wechsel nichts springt. */}
-          <div className="relative aspect-[684/500] w-full lg:aspect-auto lg:h-[440px]">
-            <picture>
-              <source media="(max-width: 639px)" srcSet="/bilder/start/rechner/faecher-handy.webp" width={684} height={500} />
-              <img
-                src="/bilder/start/rechner/faecher-laptop.webp"
-                alt="Ergebnisse von drei Rechnern von finanzmuslim: Zakat, Budget und Sparziel"
-                width={1120}
-                height={840}
-                loading="lazy"
-                className={cn(
-                  "absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none",
-                  a ? "opacity-0" : "opacity-100",
-                )}
-              />
-            </picture>
-            {RECHNER.map((r, i) => (
-              <img
-                key={r.to}
-                src={bildVon(r.bild)}
-                alt=""
-                aria-hidden
-                width={r.b}
-                height={r.h}
-                loading="lazy"
-                className={cn(
-                  "absolute inset-0 m-auto hidden max-h-[calc(100%-56px)] w-auto max-w-full rounded-[14px] object-contain transition-opacity duration-200 motion-reduce:transition-none lg:block",
-                  aktiv === i ? "opacity-100" : "opacity-0",
-                )}
-              />
+      <div ref={blockRef}>
+        <Titel>Rechner</Titel>
+        <p className="mt-3 max-w-[560px] text-[17px] leading-[26px] text-foreground/80 max-sm:hidden lg:mt-4 lg:text-[19px] lg:leading-[30px]">
+          Rechne mit deinen eigenen Zahlen, von der Zakat bis zum Sparziel. Das Ergebnis siehst du sofort.
+        </p>
+        <div className="mt-5 grid gap-4 lg:mt-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+          {/* Am Handy: das Bild des gerade gezeigten Handy-Rechners, verlinkt auf ihn. */}
+          <Link
+            to={RECHNER[jetztHandy].to}
+            aria-label={`${RECHNER[jetztHandy].titel.replace("\u00AD", "")} öffnen`}
+            className={cn("relative block h-[260px] w-full overflow-hidden rounded-[20px] p-3 sm:hidden", CREME)}
+          >
+            {HANDY_RECHNER.map((i) => {
+              const r = RECHNER[i];
+              return "handy" in r ? (
+                <img
+                  key={r.to}
+                  src={`/bilder/start/rechner/handy-${r.bild}.webp`}
+                  alt={jetztHandy === i ? `Ergebnis im ${r.titel.replace("\u00AD", "")} von finanzmuslim` : ""}
+                  aria-hidden={jetztHandy !== i}
+                  width={r.handy.b}
+                  height={r.handy.h}
+                  loading="lazy"
+                  className={cn(
+                    "absolute inset-3 m-auto max-h-[calc(100%-24px)] w-auto max-w-[calc(100%-24px)] rounded-[12px] object-contain transition-opacity duration-500 motion-reduce:transition-none",
+                    jetztHandy === i ? "opacity-100" : "opacity-0",
+                  )}
+                />
+              ) : null;
+            })}
+          </Link>
+          {/* Ab 640 px: Bühne mit fester Höhe, damit beim Wechsel nichts springt; darunter Name und Satz des gezeigten Rechners. */}
+          <Link
+            to={a.to}
+            aria-label={`${a.titel.replace("\u00AD", "")} öffnen`}
+            className={cn("group relative mx-auto hidden w-full max-w-[560px] overflow-hidden rounded-[20px] p-5 sm:block lg:max-w-none lg:rounded-[28px]", CREME)}
+          >
+            <div className="relative aspect-[684/500] w-full lg:aspect-auto lg:h-[440px]">
+              {RECHNER.map((r, i) => (
+                <img
+                  key={r.to}
+                  src={`/bilder/start/rechner/${r.bild}.webp`}
+                  alt={jetzt === i ? `Ergebnis im ${r.titel.replace("\u00AD", "")} von finanzmuslim` : ""}
+                  aria-hidden={jetzt !== i}
+                  width={r.b}
+                  height={r.h}
+                  loading="lazy"
+                  className={cn(
+                    "absolute inset-0 m-auto max-h-[calc(100%-44px)] w-auto max-w-full rounded-[14px] object-contain transition-opacity duration-300 motion-reduce:transition-none",
+                    jetzt === i ? "opacity-100" : "opacity-0",
+                  )}
+                />
+              ))}
+              <p aria-hidden className={cn("absolute inset-x-0 bottom-0 text-center text-[17px] leading-6", TINTE)}>
+                <span className="font-bold">{a.titel.replace("\u00AD", "")}</span> {a.satz}
+              </p>
+            </div>
+          </Link>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-2 lg:gap-4" onMouseLeave={() => setAktiv(null)}>
+            {RECHNER.map(({ titel, to, icon: Icon, ...r }, i) => (
+              <li key={to} className={cn(!("handy" in r) && "max-sm:hidden")}>
+                <Link
+                  to={to}
+                  onMouseEnter={() => setAktiv(i)}
+                  onFocus={() => setAktiv(i)}
+                  onBlur={() => setAktiv(null)}
+                  className={cn(
+                    "group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6",
+                    "max-sm:min-h-[60px] max-sm:flex-row max-sm:items-center max-sm:gap-3 max-sm:rounded-[16px] max-sm:px-3 max-sm:py-2.5",
+                    CREME,
+                    TINTE,
+                  )}
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-primary max-sm:h-10 max-sm:w-10 lg:h-12 lg:w-12 dark:bg-background">
+                    <Icon className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
+                  </span>
+                  <span className="min-w-0 max-sm:flex-1">
+                    <span className="block hyphens-manual text-[17px] font-bold leading-tight group-hover:underline group-hover:underline-offset-4 lg:text-[20px]">
+                      {titel}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 shrink-0 sm:hidden" aria-hidden />
+                </Link>
+              </li>
             ))}
-            <p
-              aria-hidden
-              className={cn(
-                "absolute inset-x-0 bottom-0 hidden text-center text-[17px] leading-6 transition-opacity duration-200 lg:block",
-                TINTE,
-                a ? "opacity-100" : "opacity-0",
-              )}
-            >
-              <span className="font-bold">{a?.titel.replace("\u00AD", "")}</span> {a?.satz}
-            </p>
-          </div>
-        </Link>
-        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-2 lg:gap-4" onMouseLeave={() => setAktiv(null)}>
-          {RECHNER.map(({ titel, to, icon: Icon }, i) => (
-            <li key={to} className={cn(i >= 5 && "max-sm:hidden")}>
+            <li>
               <Link
-                to={to}
-                onMouseEnter={() => setAktiv(i)}
-                onFocus={() => setAktiv(i)}
-                onBlur={() => setAktiv(null)}
+                to="/rechner"
                 className={cn(
-                  "group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6",
-                  "max-sm:min-h-[60px] max-sm:flex-row max-sm:items-center max-sm:gap-3 max-sm:rounded-[16px] max-sm:px-3 max-sm:py-2.5",
-                  CREME,
-                  TINTE,
+                  "group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] bg-primary p-4 text-white transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6",
+                  "max-sm:min-h-[56px] max-sm:flex-row max-sm:items-center max-sm:justify-center max-sm:gap-2 max-sm:rounded-full max-sm:py-3",
                 )}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-primary max-sm:h-10 max-sm:w-10 lg:h-12 lg:w-12 dark:bg-background">
-                  <Icon className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 max-sm:order-2 max-sm:h-auto max-sm:w-auto max-sm:bg-transparent lg:h-12 lg:w-12">
+                  <ArrowRight className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
                 </span>
-                <span className="min-w-0 max-sm:flex-1">
-                  <span className="block hyphens-manual text-[17px] font-bold leading-tight group-hover:underline group-hover:underline-offset-4 lg:text-[20px]">
-                    {titel}
-                  </span>
-                </span>
-                <ArrowRight className="h-5 w-5 shrink-0 sm:hidden" aria-hidden />
+                <span className="text-[17px] font-bold leading-tight lg:text-[20px]">Alle Rechner</span>
               </Link>
             </li>
-          ))}
-          <li>
-            <Link
-              to="/rechner"
-              className={cn(
-                "group flex h-full min-h-[112px] flex-col justify-between gap-4 rounded-[20px] bg-primary p-4 text-white transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none lg:min-h-[148px] lg:rounded-[24px] lg:p-6",
-                "max-sm:min-h-[56px] max-sm:flex-row max-sm:items-center max-sm:justify-center max-sm:gap-2 max-sm:rounded-full max-sm:py-3",
-              )}
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 max-sm:order-2 max-sm:h-auto max-sm:w-auto max-sm:bg-transparent lg:h-12 lg:w-12">
-                <ArrowRight className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
-              </span>
-              <span className="text-[17px] font-bold leading-tight lg:text-[20px]">Alle Rechner</span>
-            </Link>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </Block>
   );
@@ -383,14 +431,15 @@ const StartNeu = () => (
       </Block>
 
       {/* Anlagen auf Weiß zwischen zwei beigen Blöcken. SN3 (Prüfer SN2 SOLLTE): ohne Untersatz, ein Knopf, der Kursvermerk steht als Fußnote unten. */}
-      {/* SN4e: weiße Blöcke am Handy ohne zweiten Innenrand, damit sie an derselben Kante stehen wie der erste Schirm. */}
-      <Block abstand className="max-sm:px-0">
+      {/* SN4f (Elias SN4e-01: „bei den Halal-Anlagen ist heute sogar besser. Das war gut“): am Handy wieder wie heute, mit Suchfeld,
+          einzeiligen Namen und dem Innenrand. */}
+      <Block abstand>
         {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf.
             SN4 (Elias SN3-01: „Das ist so klein … Die Knöpfe können ein bisschen größer sein“): Titel und Knopf eine Stufe größer, Form bleibt. */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-6 [&>*]:min-w-0">
           <Titel className="text-[34px] leading-[1.06] lg:col-start-1 lg:row-start-2 lg:text-[56px] lg:leading-[1.04]">Geprüfte Halal-Anlagen</Titel>
           <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1">
-            <Tagesgewinner fussnoteIn="kurs-fussnote" handyRuhig />
+            <Tagesgewinner fussnoteIn="kurs-fussnote" />
           </div>
           <Aufruf to="/halal-anlagen" fokus className="block lg:col-start-1 lg:row-start-3 lg:justify-self-start">
             Alle {ANZAHL_HALAL_ANLAGEN} Anlagen ansehen
@@ -412,8 +461,10 @@ const StartNeu = () => (
 
       {/* Über mich wie in SN1 (SN3-02). SN4: dasselbe Bild schärfer, neu aus dem Original grau2.png (1600 px), 480 und 1024 px. */}
       <Block className={cn(CREME, TINTE)}>
-        {/* SN4d: am Handy Titel, Foto klein mit Name daneben, Satz, Knopf (vorher rund 1.000 px hoch). Die Social-Zeichen stehen am Handy
-            nur im Fuß, der direkt danach kommt (vorher zweimal hintereinander). Laptop unverändert. */}
+        {/* SN4d: am Handy Titel, Foto klein mit Name daneben, Satz, Knopf (vorher rund 1.000 px hoch). Laptop unverändert.
+            SN4f (Elias SN4e-01: „ich mochte, wie da die Logos eingebracht wurden … minimal kompakter … hinter Finanzmuslim steht, dann die
+            Logos und dann mein Bild“): am Handy Titel, Foto, daneben Name und darunter die vier Zeichen eine Stufe kleiner, dann Satz und
+            Knopf. Ausprobiert wurde auch Titel, Zeichen, Foto (Bilderfahrt SN4f): die Zeichen standen dort lose zwischen Titel und Foto. */}
         <div className="grid items-center gap-8 max-sm:gap-0 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
           <div className="max-sm:contents">
             <Titel className="max-sm:order-1">Wer hinter finanzmuslim steht</Titel>
@@ -454,6 +505,22 @@ const StartNeu = () => (
             <figcaption className="mt-3 max-sm:mt-0">
               <span className="block text-[18px] font-bold leading-6">Elias El-Gendy</span>
               <span className="block text-[15px] leading-6 opacity-80">Gründer von finanzmuslim</span>
+              {/* SN4f: am Handy die Zeichen unter dem Namen, dieselben Links wie die Reihe links am Laptop (dort ausgeblendet). */}
+              <ul className="mt-2.5 flex gap-1.5 sm:hidden">
+                {KANAELE.map(({ name, href, Logo }) => (
+                  <li key={name}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-background"
+                    >
+                      <Logo className="h-[22px] w-[22px]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </figcaption>
           </figure>
         </div>
