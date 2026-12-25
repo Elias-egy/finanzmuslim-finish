@@ -77,8 +77,15 @@ export const landAusCookie = (cookie: string): Land | null => {
   return null;
 };
 
-/** Der Cookie-Text für `document.cookie`. SameSite=Lax, ein Jahr, nur die Länderwahl. */
-export const landCookieText = (land: Land): string => `${LAND_COOKIE}=${land}; Path=/; Max-Age=${EIN_JAHR}; SameSite=Lax`;
+/**
+ * Der Cookie-Text für `document.cookie`. SameSite=Lax, nur die Länderwahl.
+ * SN4g-11 (Elias 25.12.2026, raw/2026-12-25-elias-sn4g-04-feedback-ganze-seite-laptop-und-handy.md: „wenn ich die Webseite starte …
+ * die Erkennung immer Deutschland ist. Also ein Deutscher wird niemals irgendwie wechseln müssen“): Deutschland merkt sich ein Jahr,
+ * Österreich und Schweiz nur bis der Browser schließt. Wer einmal neugierig „Schweiz“ antippt, startet beim nächsten Besuch wieder
+ * in Deutschland; echte Österreicher und Schweizer erkennt der Browser ohnehin (Sprache, Zeitzone). Vorher: jede Wahl ein Jahr.
+ */
+export const landCookieText = (land: Land): string =>
+  land === "de" ? `${LAND_COOKIE}=de; Path=/; Max-Age=${EIN_JAHR}; SameSite=Lax` : `${LAND_COOKIE}=${land}; Path=/; SameSite=Lax`;
 
 export const merkeLand = (land: Land): void => {
   try {

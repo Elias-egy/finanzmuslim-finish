@@ -60,21 +60,19 @@ describe("Hub /halal-anlagen", () => {
     }
   });
 
-  /* SEO118 R11 B1 (Guide D29, D30): Die Datenbank ist Zubringer, nicht Konkurrent. Oben unter der H1 steht je ein Link auf die Beiträge,
-     die „halal etf“ und „halal investieren“ tragen; Linktext ist der Name der Zielseite (Regel 27). */
-  it("oben unter der H1 führen Links auf /blog/halal-etf und /blog/halal-investieren, Linktext ist der Name der Zielseite", () => {
+  /* SEO118 R11 B1 (Guide D29, D30): Die Datenbank ist Zubringer, nicht Konkurrent; sie verlinkt die Beiträge, die „halal etf“ und
+     „halal investieren“ tragen, mit dem Namen der Zielseite (Regel 27). SN4g-05 (Elias 25.12.2026: „Das ist doch kein Blog … Das alles
+     kann eher unter der Seite, aber nicht oben“): die Links stehen unten in „Mehr dazu im Blog“, oben nur Titel, Satz und Suche. */
+  it("unten in „Mehr dazu im Blog“ führen Links auf /blog/halal-etf und /blog/halal-investieren mit dem Namen der Zielseite, oben keine", () => {
     const { container } = zeige();
-    const h1 = container.querySelector("h1")!;
-    const kopf = h1.closest("section")!;
-    for (const pfad of ["/blog/halal-etf", "/blog/halal-investieren"]) {
-      const link = kopf.querySelector(`a[href="${pfad}"]`);
+    const kopf = container.querySelector("h1")!.closest("section")!;
+    expect(kopf.querySelectorAll("a[href^='/blog/']").length).toBe(0);
+    const unten = container.querySelector("#halal-liste-blog")!.closest("section")!;
+    for (const pfad of ["/blog/halal-etf", "/blog/halal-investieren", "/blog/halal-aktien"]) {
+      const link = unten.querySelector(`a[href="${pfad}"]`);
       expect(link, pfad).not.toBeNull();
-      expect(link!.textContent).toBe(beitragName(pfad));
+      expect(link!.querySelector("span")!.textContent).toBe(beitragName(pfad));
     }
-    // Der Link steht nach der H1 (oben), nicht erst unten in der Liste
-    const alle = [...container.querySelectorAll("h1, a[href='/blog/halal-etf']")];
-    expect(alle[0]).toBe(h1);
-    expect(alle[1].closest("section")).toBe(kopf);
   });
 
   it("jedes Bild trägt width und height", () => {

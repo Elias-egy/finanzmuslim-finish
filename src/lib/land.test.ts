@@ -41,7 +41,10 @@ describe("Länderwahl merken (DACH1)", () => {
     const text = landCookieText("ch");
     expect(text.startsWith(`${LAND_COOKIE}=ch;`)).toBe(true);
     expect(text).toContain("SameSite=Lax");
-    expect(text).toContain("Max-Age=31536000");
+    /* SN4g-11: Österreich und Schweiz nur für die Sitzung, Deutschland ein Jahr. */
+    expect(text).not.toContain("Max-Age");
+    expect(landCookieText("at")).not.toContain("Max-Age");
+    expect(landCookieText("de")).toContain("Max-Age=31536000");
   });
 });
 

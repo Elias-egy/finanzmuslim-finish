@@ -104,7 +104,10 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
   },
   {
     id: "geschaeftskonto",
-    titel: "Geschäfts\u00ADkonto",
+    /* SN4g-04 (Elias 25.12.2026: „Warum heißt Geschäftskonto … nicht Halal Geschäftskonto?“): einheitlich mit Halal Depot und Halal Girokonto.
+       Suchdaten entscheiden es nicht: „halal geschäftskonto“ hat bei Ahrefs keine Zeile (02.12.), das Suchwort „Geschäftskonto Vergleich“
+       steht über `ankerZusatz` im Linktext. Edelmetalle bleibt „kaufen“: Gold und Silber sind selbst erlaubt, verglichen wird der Kauf. */
+    titel: "Halal Geschäfts\u00ADkonto",
     zeile: "Der Halal-Start für Selbstständige.",
     to: "/vergleich/geschaeftskonto",
     ankerZusatz: "Vergleich",

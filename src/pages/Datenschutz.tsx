@@ -40,7 +40,7 @@ const Datenschutz = () => (
         </p>
         {/* VG21 (01.12.2026): Länderwahl. Das Cookie ist für die gewählte Darstellung nötig (§ 25 Abs. 2 Nr. 2 TDDDG) und wird nur nach einer Wahl gesetzt. */}
         <p className="text-muted-foreground leading-relaxed mt-3">
-          Wählst du ein Land, merken wir die Wahl in einem Cookie fm_land (nur de, at oder ch, ein Jahr). Welches Land zuerst
+          Wählst du ein Land, merken wir die Wahl in einem Cookie fm_land (nur de, at oder ch; Deutschland ein Jahr, Österreich und Schweiz bis du den Browser schließt). Welches Land zuerst
           gezeigt wird, entscheidet dein Browser aus Zeitzone und Spracheinstellung; diese Angaben verlassen dein Gerät nicht.
         </p>
       </section>

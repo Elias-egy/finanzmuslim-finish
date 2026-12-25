@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Calculator, Globe, HandCoins, PiggyBank, Target, TrendingDown, TrendingUp } from "lucide-react";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import Aufruf from "@/components/Aufruf";
@@ -61,8 +61,13 @@ const LaenderHandy = ({ laender }: { laender: Land[] }) => (
   </nav>
 );
 
+/* SN4g-10 Probe (Elias 25.12.2026: „diese fünf Reihen untereinander … sieht so monoton aus“): ?v=2 eine Liste in einer Karte, ?v=3 Kacheln
+   2×2. Nur zum Vergleichen in der Bilderfahrt; nach Elias' Wahl bleibt eine Fassung fest und der Schalter fliegt raus. */
+const useFassung = (name: string) => new URLSearchParams(useLocation().search).get(name);
+
 const ErsterSchirm = () => {
   const laender = sichtbareLaender();
+  const v = useFassung("v");
   return (
     /* SN4g (Elias SN4f-01: „generell die Proportion siehst, die Höhe, in der Sachen stehen … entspricht nicht der Norm von einer
        Webseite“): am Handy steht der Inhalt oben unter dem Kopf statt senkrecht mittig, die Überschrift hat 30 px (375 px breit: 28 px)
@@ -123,10 +128,26 @@ const ErsterSchirm = () => {
         </div>
         <div>
           {/* SN4d: am Handy eine Spalte mit Zeilen statt der 2×2-Wand (umbrechende Titel, vier dunkle Pfeilkreise). */}
-          <div className="grid grid-cols-1 gap-2 max-sm:gap-[calc(8px+var(--mehr)/12)] sm:grid-cols-2 lg:gap-4">
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-2 max-sm:gap-[calc(8px+var(--mehr)/12)] sm:grid-cols-2 lg:gap-4",
+              v === "2" && "max-sm:!gap-0 max-sm:divide-y max-sm:divide-[#13233A]/10 max-sm:overflow-hidden max-sm:rounded-[20px] max-sm:bg-[#F1ECE6]",
+              v === "3" && "max-sm:grid-cols-2 max-sm:!gap-2",
+            )}
+          >
             {/* SN4g-01 (Elias: „mach auf jeden Fall 4 Vergleiche rein“): am Handy wieder vier Zeilen, ersetzt SN4f (drei Zeilen). */}
             {START_KARTEN.map((k) => (
-              <VergleichKarte key={k.to} {...k} ohneZeile aufBlau zeileHandy />
+              <VergleichKarte
+                key={k.to}
+                {...k}
+                ohneZeile
+                aufBlau
+                zeileHandy={v !== "3"}
+                className={cn(
+                  v === "2" && "max-sm:!rounded-none max-sm:!bg-transparent max-sm:!min-h-[60px]",
+                  v === "3" && "max-sm:!min-h-[116px] max-sm:[&>span:first-child>span]:!pr-0 max-sm:[&>span:last-child]:hidden",
+                )}
+              />
             ))}
           </div>
           {/* SN2 (Elias: „Dieses ETF Sparplan, Kryptobörsen, alle Vergleiche. Ich würde nur alle Vergleiche machen“). */}
@@ -415,6 +436,240 @@ const RechnerBlock = () => {
   );
 };
 
+/**
+ * SN4g-07/-12 Probe (Elias 25.12.2026, raw/2026-12-25-elias-sn4g-04-feedback-ganze-seite-laptop-und-handy.md: „zum schwächsten Teil …
+ * Rechner … geprüfte Halal Anlagen. Das sieht richtig visuell gut aus … den grünen, dann den Knopf rechts. Super simpel … Die Bilder
+ * gefallen mir nicht … schlechte Screenshots … verschiedene Größen … so wenig Dopamin … du musst da selber Pläne machen … dieses Alle
+ * Rechner kannst du genauso“). Zwei Fassungen zum Vergleichen, ?r=a und ?r=b; nach Elias' Wahl bleibt eine fest.
+ * Beide stehen im Aufbau der geprüften Halal-Anlagen: links groß der Titel, ein Satz, der Knopf „Alle Rechner“ im selben Stil wie
+ * „Alle Anlagen ansehen“; kein Beige hinter Bildern.
+ * a: rechts nur die Rechner als Kacheln mit Zeichen, kein Bild.
+ * b: rechts eine Bühne in Blau mit einer gestalteten Ergebniskarte statt eines Bildschirmfotos. Alle Zahlen sind echte Ergebnisse
+ *    unserer Rechner mit genau diesen Eingaben (aufgenommen am 24.12.2026 am Server, rechnerbild.mjs): Renditerechner 1.000 € Start,
+ *    200 € im Monat, 20 Jahre, 6 % ergibt 93.895 € (49.000 € eingezahlt); Zakat Rechner 12.000 € Geld und 8.000 € im Depot ergibt
+ *    350 € (2,5 % und 0,625 %); Inflationsrechner 10.000 €, 10 Jahre, 2,5 % ergibt 7.812 €. Die Kurven sind maßstabsgetreu.
+ */
+const BEISPIELE = [
+  {
+    i: 1,
+    eingabe: ["1.000 € Start", "200 € im Monat", "20 Jahre", "6 % im Jahr"],
+    etikett: "Dein Depot nach 20 Jahren",
+    zahl: "93.895 €",
+    farbe: "text-gain",
+    zusatz: "49.000 € eingezahlt, +44.895 € Gewinn",
+    bild: "hoch",
+  },
+  {
+    i: 0,
+    eingabe: ["12.000 € Geld", "8.000 € im Depot"],
+    etikett: "Deine Zakat",
+    zahl: "350 €",
+    farbe: "text-primary",
+    zusatz: "300 € auf dein Geld, 50 € auf dein Depot",
+    bild: "balken",
+  },
+  {
+    i: 6,
+    eingabe: ["10.000 € auf dem Konto", "10 Jahre", "2,5 % Inflation"],
+    etikett: "Was dein Geld dann noch wert ist",
+    zahl: "7.812 €",
+    farbe: "text-loss",
+    zusatz: "2.188 € weniger Kaufkraft",
+    bild: "runter",
+  },
+] as const;
+
+const KartenBild = ({ bild }: { bild: (typeof BEISPIELE)[number]["bild"] }) => {
+  if (bild === "balken")
+    return (
+      <div aria-hidden className="mt-5">
+        <div className="flex h-4 overflow-hidden rounded-full">
+          <span className="block w-[85.7%] bg-primary" />
+          <span className="block w-[14.3%] bg-[#705FF1]" />
+        </div>
+        <div className="mt-2 flex justify-between text-[13px] font-semibold text-[#13233A]/70">
+          <span>Geld 300 €</span>
+          <span>Depot 50 €</span>
+        </div>
+      </div>
+    );
+  /* 0 bis 100.000 € (hoch) bzw. 0 bis 10.000 € (runter) auf 88 px Höhe. */
+  const hoch = bild === "hoch";
+  return (
+    <svg aria-hidden viewBox="0 0 300 96" preserveAspectRatio="none" className={cn("mt-5 h-[72px] w-full lg:h-[96px]", hoch ? "text-gain" : "text-loss")}>
+      {hoch ? (
+        <>
+          <path d="M0 95 C 100 80, 200 55, 300 13 L300 96 L0 96 Z" fill="currentColor" opacity="0.12" />
+          <path d="M0 95 L300 53" stroke="#13233A" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="5 5" fill="none" vectorEffect="non-scaling-stroke" />
+          <path d="M0 95 C 100 80, 200 55, 300 13" stroke="currentColor" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke" />
+        </>
+      ) : (
+        <>
+          <path d="M0 8 C 100 13, 200 21, 300 27 L300 96 L0 96 Z" fill="currentColor" opacity="0.12" />
+          <path d="M0 8 C 100 13, 200 21, 300 27" stroke="currentColor" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke" />
+        </>
+      )}
+    </svg>
+  );
+};
+
+/** Bühne mit der Ergebniskarte, wechselt alle 3,5 Sekunden; `zeige` hält sie auf einem Beispiel fest (Maus über einer Kachel). */
+const ErgebnisBuehne = ({ zeige }: { zeige: number | null }) => {
+  const [lauf, setLauf] = useState(0);
+  const [sichtbar, setSichtbar] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setSichtbar(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!sichtbar || zeige !== null || ruhig()) return;
+    const t = window.setInterval(() => setLauf((i) => (i + 1) % BEISPIELE.length), TAKT_MS);
+    return () => window.clearInterval(t);
+  }, [sichtbar, zeige]);
+  const jetzt = zeige ?? lauf;
+  return (
+    <div ref={ref} className="rounded-[24px] bg-primary p-4 sm:p-6 lg:rounded-[32px] lg:p-10">
+      <div className="grid">
+        {BEISPIELE.map((b, n) => {
+          const r = RECHNER[b.i];
+          const Icon = r.icon;
+          return (
+            <Link
+              key={r.to}
+              to={r.to}
+              aria-hidden={jetzt !== n}
+              tabIndex={jetzt === n ? undefined : -1}
+              className={cn(
+                "col-start-1 row-start-1 block rounded-[20px] bg-white p-5 text-[#13233A] shadow-[0_12px_40px_rgba(0,30,90,0.25)] transition-opacity duration-500 motion-reduce:transition-none lg:rounded-[24px] lg:p-7",
+                jetzt === n ? "opacity-100" : "pointer-events-none opacity-0",
+              )}
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EBF2FF] text-primary">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="text-[17px] font-bold lg:text-[19px]">{r.titel.replace("\u00AD", "")}</span>
+              </span>
+              <span className="mt-4 flex flex-wrap gap-1.5">
+                {b.eingabe.map((e) => (
+                  <span key={e} className="rounded-full bg-[#EBF2FF] px-2.5 py-1 text-[13px] font-semibold text-[#13233A]/80">
+                    {e}
+                  </span>
+                ))}
+              </span>
+              <span className="mt-5 block text-[14px] font-semibold text-[#13233A]/70">{b.etikett}</span>
+              <span className={cn("block text-[40px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[56px]", b.farbe)}>{b.zahl}</span>
+              <span className="mt-1 block text-[15px] text-[#13233A]/80">{b.zusatz}</span>
+              <KartenBild bild={b.bild} />
+            </Link>
+          );
+        })}
+      </div>
+      <div aria-hidden className="mt-4 flex justify-center gap-2 lg:mt-6">
+        {BEISPIELE.map((b, n) => (
+          <span key={b.i} className={cn("h-2 rounded-full transition-all", jetzt === n ? "w-6 bg-white" : "w-2 bg-white/40")} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const RechnerProbe = ({ art }: { art: "a" | "b" }) => {
+  const [zeige, setZeige] = useState<number | null>(null);
+  const handy = art === "b" ? BEISPIELE.map((b) => b.i) : [1, 0, 4];
+  return (
+    <Block abstand>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-x-14 [&>*]:min-w-0">
+        <div>
+          <Titel className="text-[34px] leading-[1.06] lg:text-[56px] lg:leading-[1.04]">Rechner</Titel>
+          <p className="mt-3 max-w-[460px] text-[17px] leading-[26px] text-foreground/80 lg:mt-5 lg:text-[19px] lg:leading-[30px]">
+            Rechne mit deinen eigenen Zahlen, von der Zakat bis zum Sparziel.
+          </p>
+          {art === "b" && (
+            <ul className="mt-6 hidden grid-cols-2 gap-2 lg:grid" onMouseLeave={() => setZeige(null)}>
+              {RECHNER.map(({ titel, to, icon: Icon }, i) => {
+                const n = BEISPIELE.findIndex((b) => b.i === i);
+                return (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      onMouseEnter={() => setZeige(n >= 0 ? n : null)}
+                      onFocus={() => setZeige(n >= 0 ? n : null)}
+                      onBlur={() => setZeige(null)}
+                      className={cn("group flex min-h-[56px] items-center gap-3 rounded-[16px] px-3 py-2", CREME, TINTE)}
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-primary dark:bg-background">
+                        <Icon className="h-[18px] w-[18px]" aria-hidden />
+                      </span>
+                      <span className="min-w-0 flex-1 hyphens-manual text-[16px] font-bold leading-tight group-hover:underline group-hover:underline-offset-4">{titel}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <Aufruf to="/rechner" fokus className="mt-6 hidden lg:inline-block">
+            Alle {RECHNER.length} Rechner ansehen
+          </Aufruf>
+        </div>
+        <div>
+          {art === "b" ? (
+            <ErgebnisBuehne zeige={zeige} />
+          ) : (
+            <ul className="hidden grid-cols-2 gap-3 sm:grid lg:gap-4">
+              {RECHNER.map(({ titel, to, icon: Icon, satz }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className={cn("group flex h-full min-h-[128px] flex-col justify-between gap-3 rounded-[20px] p-5 transition-transform hover:-translate-y-0.5 lg:rounded-[24px]", CREME, TINTE)}
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary dark:bg-background">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block hyphens-manual text-[18px] font-bold leading-tight group-hover:underline group-hover:underline-offset-4">{titel}</span>
+                      <span className="mt-1 block text-[14px] leading-[20px] opacity-80">{satz}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {/* Handy: drei Rechner als Zeilen wie bisher, dann der Knopf im Stil von „Alle Anlagen ansehen“. */}
+          <ul className={cn("grid gap-2 sm:hidden", art === "b" && "mt-4")}>
+            {handy.map((i) => {
+              const { titel, to, icon: Icon } = RECHNER[i];
+              return (
+                <li key={to}>
+                  <Link to={to} className={cn("flex min-h-[60px] items-center gap-3 rounded-[16px] px-3 py-2.5", CREME, TINTE)}>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-primary dark:bg-background">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1 hyphens-manual text-[17px] font-bold leading-tight">{titel}</span>
+                    <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Aufruf to="/rechner" fokus className="mt-6 block lg:hidden">
+            Alle {RECHNER.length} Rechner ansehen
+          </Aufruf>
+        </div>
+      </div>
+    </Block>
+  );
+};
+
+const RechnerWahl = () => {
+  const r = useFassung("r");
+  return r === "a" || r === "b" ? <RechnerProbe art={r} /> : <RechnerBlock />;
+};
+
 const KANAELE = [
   {
     name: "Instagram",
@@ -424,7 +679,8 @@ const KANAELE = [
   {
     name: "TikTok",
     href: "https://tiktok.com/@finanz.muslim",
-    Logo: TikTokLogo,
+    /* SN4g-09: die Kreise sind auch im Dark Mode weiß, die Note bleibt schwarz. */
+    Logo: ({ className }: { className?: string }) => <TikTokLogo className={className} aufWeiss />,
   },
   {
     name: "YouTube",
@@ -477,7 +733,7 @@ const StartNeu = () => (
       </Block>
 
       {/* Rechner vor den Beiträgen (SN2: „Unsere besten Beiträge auf jeden Fall unter den Rechner“). SN4 Bild, SN4d Fächer, Satz und Bild je Rechner. */}
-      <RechnerBlock />
+      <RechnerWahl />
 
       {/* Beiträge unter den Rechnern (SN2: „Die Blogs aber da drunter“). */}
       <Block abstandHandy className="py-2 max-sm:px-0 lg:py-4">

@@ -260,34 +260,13 @@ const HalalAnlagen = () => {
           <h1 className="mt-3 text-[26px] font-bold leading-tight text-foreground md:mt-5 md:text-4xl">
             Halal Anlagen Datenbank
           </h1>
+          {/* SN4g-05 (Elias 25.12.2026, raw/2026-12-25-elias-sn4g-04-feedback-ganze-seite-laptop-und-handy.md: „Das ist doch kein Blog …
+              Das alles kann eher unter der Seite, aber nicht oben. Wenn du raufklickst, soll direkt sagen Halal Datenbank, ein kleiner
+              Satz … Name-ISM-Filter“): oben nur Titel, ein Satz und gleich darunter die Suche. Die drei Verweise auf Beiträge (einzelne
+              Aktien, Halal ETFs, Einstieg; SEO118 R11 B1, RN19) stehen jetzt unten in „Mehr dazu im Blog“. Sie bleiben auf der Seite und
+              tragen dort denselben Linktext; ob ein Link oben oder unten steht, ändert für Google wenig, für den Leser viel. */}
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:mt-3 md:text-[17px]">
-            {halalAnlagen.length} Anlagen mit ISIN (der Kennnummer, mit der du sie im Depot findest), Kosten und dem Nachweis, den wir dazu gefunden haben: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
-          </p>
-          {/* Wer nach "halal Aktien" sucht, meint oft Einzelaktien und landet
-              hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Du suchst einzelne Aktien?{" "}
-            <Link to="/blog/halal-aktien" className="font-semibold text-primary hover:underline">
-              {beitragName("/blog/halal-aktien")}
-            </Link>
-            . Die ganze Liste:{" "}
-            <Link to="/vorlagen/top-100-halal-aktien/voll-8mq4" className="font-semibold text-primary hover:underline">
-              100 bekannte Aktien, einzeln geprüft
-            </Link>
-            .
-          </p>
-          {/* SEO118 R11 B1 (Guide D29, D30): Google zeigt für „halal etf“, „islamische etfs“ und „halal investment“ diese Datenbank statt des
-              Beitrags, der das Wort trägt. Die Datenbank schickt darum oben auf die Hauptseiten (Linktext = Name der Zielseite, Regel 27). */}
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Welche Halal ETFs am besten abschneiden, steht in{" "}
-            <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-              {beitragName("/blog/halal-etf")}
-            </Link>
-            . Du fängst gerade an?{" "}
-            <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
-              {beitragName("/blog/halal-investieren")}
-            </Link>
-            .
+            {halalAnlagen.length} Anlagen mit ISIN, Kosten und Nachweis: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
           </p>
         </div>
       </section>
@@ -551,6 +530,10 @@ const HalalAnlagen = () => {
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
               { to: "/blog/halal-etf", name: beitragName("/blog/halal-etf"), text: `${etfListe.length} Halal ETFs mit Kosten und Rendite.` },
+              /* SN4g-05: von oben hierher (vorher drei Zeilen über der Suche). */
+              { to: "/blog/halal-aktien", name: beitragName("/blog/halal-aktien"), text: "Einzelne Aktien statt Fonds." },
+              { to: "/vorlagen/top-100-halal-aktien/voll-8mq4", name: "100 bekannte Aktien, einzeln geprüft", text: "Die ganze Liste mit Ampel je Aktie." },
+              { to: "/blog/halal-investieren", name: beitragName("/blog/halal-investieren"), text: "Der Einstieg, wenn du gerade anfängst." },
               { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
               { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
               { to: "/blog/halal-gold-kaufen", name: beitragName("/blog/halal-gold-kaufen"), text: "Fünf Wege von Barren bis Gold-ETC." },
