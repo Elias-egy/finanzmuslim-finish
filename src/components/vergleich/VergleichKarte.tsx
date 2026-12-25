@@ -47,7 +47,7 @@ type Props = {
 };
 
 /* SN4-01 (Elias 23.12.2026: „logogs minimal kleiner“): eine Stufe kleiner, Startseite 36 / 48 px, Übersicht 40 / 48 px. */
-const Zeichen = ({ logo, gross, zeileHandy }: { logo: KartenLogo; gross: boolean; zeileHandy: boolean }) => {
+export const Zeichen = ({ logo, gross, zeileHandy }: { logo: KartenLogo; gross: boolean; zeileHandy: boolean }) => {
   const kachel = KACHEL_ZEICHEN[logo.domain];
   const mass = cn(gross ? "h-10 w-10 lg:h-12 lg:w-12" : "h-9 w-9 lg:h-12 lg:w-12", zeileHandy && "max-sm:!h-8 max-sm:!w-8");
   return (

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Calculator, Globe, HandCoins, PiggyBank, Target, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowRight, Briefcase, Calculator, Globe, HandCoins, LayoutGrid, PiggyBank, Target, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import Aufruf from "@/components/Aufruf";
 import WissenSlider, { type WissenKarte } from "@/components/WissenSlider";
 import Seo, { startseiteJsonLd } from "@/components/Seo";
-import VergleichKarte, { CREME, TINTE } from "@/components/vergleich/VergleichKarte";
+import VergleichKarte, { CREME, TINTE, Zeichen } from "@/components/vergleich/VergleichKarte";
 import { START_KARTEN } from "@/data/vergleichKarten";
 import Tagesgewinner from "@/components/TagesgewinnerSpaeter";
 import GuideBlaettern from "@/components/optin/GuideBlaettern";
@@ -65,7 +65,255 @@ const LaenderHandy = ({ laender }: { laender: Land[] }) => (
    2×2. Nur zum Vergleichen in der Bilderfahrt; nach Elias' Wahl bleibt eine Fassung fest und der Schalter fliegt raus. */
 const useFassung = (name: string) => new URLSearchParams(useLocation().search).get(name);
 
+/* SN4g-13 Probe (Elias 25.12.2026, raw/2026-12-25-elias-sn4g-13-handy-erster-schirm-zu-ueberfuellt-probephase.md: „immer noch das Gefühl, es
+   ist zu überfüllt … zu wenig Fokus auf die Schrift … Deutschland, Österreich, Schweiz kann, glaube ich, hier erstmal weg … mindestens Halal
+   Depot, Girokonto und Geschäftskonto … der Klick zu alle Vergleiche … Laptop ist wunderschön“): fünf Fassungen nur unter 640 px, ?h=a bis
+   ?h=e. Alle ohne Länder, Titel größer, Knopf und Vergleiche unten im Daumenbereich. Nach Elias' Wahl bleibt eine fest, der Schalter fliegt raus. */
+const HANDY_IDS = ["depot", "girokonto", "geschaeftskonto"] as const;
+const HANDY_KARTEN = HANDY_IDS.map((id) => START_KARTEN.find((k) => k.id === id)!);
+const KURZNAME: Record<(typeof HANDY_IDS)[number], string> = { depot: "Depot", girokonto: "Girokonto", geschaeftskonto: "Geschäfts\u00ADkonto" };
+const HANDY_ICON = { depot: TrendingUp, girokonto: Wallet, geschaeftskonto: Briefcase } as const;
+
+const LogoStapel = ({ logos, rand = "ring-primary" }: { logos: readonly { name: string; domain: string }[]; rand?: string }) => (
+  <span aria-hidden className="isolate flex -space-x-2">
+    {/* Das erste Logo liegt oben, damit der Erste der Rangfolge ganz zu sehen ist. */}
+    {logos.map((l, i) => (
+      <span key={l.domain} style={{ zIndex: logos.length - i }} className={cn("relative rounded-[10px] ring-2", rand)}>
+        <Zeichen logo={l} gross={false} zeileHandy />
+      </span>
+    ))}
+  </span>
+);
+
+const HandyKopf = ({ gross = false }: { gross?: boolean }) => (
+  <div>
+    <h1
+      id="start-titel-handy"
+      className={cn("font-bold tracking-[-0.03em] [text-wrap:balance]", gross ? "text-[42px] leading-[1.04] max-[380px]:text-[38px]" : "text-[38px] leading-[1.06] max-[380px]:text-[34px]")}
+    >
+      Finanzen, die zu deinem Glauben passen
+    </h1>
+    <p className="mt-4 text-[17px] leading-[26px] text-white/85 [text-wrap:pretty]">
+      finanzmuslim vergleicht über {ueberZehner(ANZAHL_ANBIETER)} Anbieter nach islamischen Kriterien, von Zinsen bis Kosten.
+    </p>
+  </div>
+);
+
+const SelbsttestKnopf = ({ blau = false }: { blau?: boolean }) => (
+  <Link
+    to="/check?quelle=homepage"
+    className={cn(
+      "group inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full px-7 text-[17px] font-bold transition-colors",
+      blau ? "bg-primary text-white hover:bg-primary/90" : "bg-white text-primary hover:bg-[#EBF2FF]",
+    )}
+  >
+    Selbsttest starten
+    <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+  </Link>
+);
+
+const AlleLink = ({ className }: { className?: string }) => (
+  <Link to="/vergleiche" className={cn("inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline", className)}>
+    Alle Vergleiche
+    <ArrowRight className="h-4 w-4" aria-hidden />
+  </Link>
+);
+
+const Anker = ({ k }: { k: (typeof HANDY_KARTEN)[number] }) => (k.ankerZusatz ? <span className="sr-only"> {k.ankerZusatz}</span> : null);
+
+const HandySchirm = ({ h }: { h: string }) => (
+  <section
+    aria-labelledby="start-titel-handy"
+    className="relative z-10 flex min-h-[min(780px,calc(100lvh-132px))] flex-col rounded-b-[32px] bg-primary px-5 pb-6 pt-[clamp(28px,calc(100lvh-720px),56px)] text-white sm:hidden"
+  >
+    {h === "a" && (
+      /* A „Drei Kacheln“: Titel groß oben, unten Knopf und drei Kacheln nebeneinander statt Zeilen untereinander. */
+      <>
+        <div className="flex flex-1 flex-col justify-center">
+          <HandyKopf gross />
+        </div>
+        <div className="pt-8">
+          <SelbsttestKnopf />
+          <div className="mt-6 flex items-center justify-between">
+            <span className="text-[14px] font-semibold text-white/75">Beliebte Vergleiche</span>
+            <AlleLink className="text-white" />
+          </div>
+          <ul className="mt-1 grid grid-cols-3 gap-2">
+            {HANDY_KARTEN.map((k) => (
+              <li key={k.id}>
+                <Link to={k.to} className="flex h-full min-h-[118px] flex-col justify-between gap-3 rounded-[18px] bg-white/[0.12] p-3 transition-colors hover:bg-white/20">
+                  <LogoStapel logos={k.logos} />
+                  <span className="block">
+                    <span className="block text-[12px] font-semibold text-white/70">Halal</span>
+                    <span className="block text-[15px] font-bold leading-[1.15] [hyphens:manual]">{KURZNAME[k.id]}</span>
+                    <Anker k={k} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </>
+    )}
+    {h === "b" && (
+      /* B „Eine Karte“: Knopf unter dem Satz, die drei Vergleiche als Liste in einer Karte, „Alle Vergleiche“ als Fuß der Karte. */
+      <>
+        <HandyKopf />
+        <div className="mt-7">
+          <SelbsttestKnopf />
+        </div>
+        <div className={cn("mt-auto overflow-hidden rounded-[22px] pt-0", CREME, TINTE)}>
+          <ul className="divide-y divide-[#13233A]/10">
+            {HANDY_KARTEN.map((k) => (
+              <li key={k.id}>
+                <Link to={k.to} className="flex min-h-[60px] items-center gap-3 px-4 py-2.5 hover:bg-black/[0.03]">
+                  <span className="min-w-0 flex-1 text-[17px] font-bold leading-tight">
+                    {k.titel}
+                    <Anker k={k} />
+                  </span>
+                  <LogoStapel logos={k.logos} rand="ring-[#F1ECE6]" />
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link to="/vergleiche" className="flex min-h-[52px] items-center justify-center gap-1.5 border-t border-[#13233A]/10 text-[15px] font-bold text-primary hover:underline">
+            Alle Vergleiche
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+      </>
+    )}
+    {h === "c" && (
+      /* C „Wischen“: Titel groß, Knopf, darunter eine Reihe Karten zum seitlichen Wischen; die letzte ist „Alle Vergleiche“. */
+      <>
+        <div className="flex flex-1 flex-col justify-center">
+          <HandyKopf gross />
+        </div>
+        <div className="pt-8">
+          <SelbsttestKnopf />
+          <ul className="-mx-5 mt-5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {HANDY_KARTEN.map((k) => (
+              <li key={k.id} className="w-[46%] shrink-0 snap-start">
+                <Link to={k.to} className={cn("flex h-full min-h-[132px] flex-col justify-between gap-4 rounded-[20px] p-4", CREME, TINTE)}>
+                  <span aria-hidden className="flex gap-1">
+                    {k.logos.map((l) => (
+                      <Zeichen key={l.domain} logo={l} gross={false} zeileHandy />
+                    ))}
+                  </span>
+                  <span className="block text-[17px] font-bold leading-[1.15] [hyphens:manual]">
+                    {k.titel}
+                    <Anker k={k} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+            <li className="w-[46%] shrink-0 snap-start">
+              <Link to="/vergleiche" className="flex h-full min-h-[132px] flex-col justify-between rounded-[20px] border border-white/30 p-4 text-white hover:bg-white/10">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-primary">
+                  <ArrowRight className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="text-[17px] font-bold leading-[1.15]">Alle Vergleiche</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </>
+    )}
+    {h === "d" && (
+      /* D „Wahl-Karte“: eine weiße Karte fragt „Was suchst du?“, drei Wahlknöpfe, darunter der Selbsttest für alle, die unsicher sind. */
+      <>
+        <HandyKopf gross />
+        <div className="mt-auto pt-8">
+          <div className="rounded-[24px] bg-white p-5 text-[#13233A] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.35)]">
+            <p className="text-[17px] font-bold">Was suchst du?</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {HANDY_KARTEN.map((k) => {
+                const Icon = HANDY_ICON[k.id];
+                return (
+                  <li key={k.id}>
+                    <Link to={k.to} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#13233A]/12 px-3.5 text-[15px] font-semibold hover:border-primary hover:text-primary">
+                      <Icon className="h-[18px] w-[18px] text-primary" aria-hidden />
+                      {k.titel.replace("\u00AD", "")}
+                      <Anker k={k} />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-5 text-[14px] text-[#13233A]/65">Unsicher, was zu dir passt?</p>
+            <div className="mt-2">
+              <SelbsttestKnopf blau />
+            </div>
+          </div>
+          <AlleLink className="mt-3 text-white" />
+        </div>
+      </>
+    )}
+    {h === "e" && (
+      /* E „Mit Elias, Kurzwahl“: Titel, Elias klein als Absender wie auf finanzmuslim.com heute, unten Knopf und eine Reihe runder Kurzwahlen. */
+      <>
+        <div className="flex flex-1 flex-col justify-center">
+        <HandyKopf />
+        <div className="mt-6 flex items-center gap-3">
+          <img src="/elias-el-gendy.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-full bg-white/20 object-cover object-top ring-2 ring-white/30" />
+          <span className="block leading-tight">
+            <span className="block text-[15px] font-bold">Elias El-Gendy</span>
+            <span className="block text-[13px] text-white/75">Gründer von finanzmuslim</span>
+          </span>
+        </div>
+        </div>
+        <div className="pt-8">
+          <SelbsttestKnopf />
+          <ul className="mt-6 grid grid-cols-4 gap-1">
+            {HANDY_KARTEN.map((k) => {
+              const Icon = HANDY_ICON[k.id];
+              return (
+                <li key={k.id}>
+                  <Link to={k.to} className="flex flex-col items-center gap-2 text-center">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
+                      <Icon className="h-6 w-6" aria-hidden />
+                    </span>
+                    <span className="text-[13px] font-semibold leading-tight [hyphens:manual]">
+                      <span className="sr-only">Halal </span>
+                      {KURZNAME[k.id]}
+                      <Anker k={k} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+            <li>
+              <Link to="/vergleiche" className="flex flex-col items-center gap-2 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-primary">
+                  <LayoutGrid className="h-6 w-6" aria-hidden />
+                </span>
+                <span className="text-[13px] font-semibold leading-tight">Alle Vergleiche</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </>
+    )}
+  </section>
+);
+
 const ErsterSchirm = () => {
+  const h = useFassung("h");
+  if (h && "abcde".includes(h)) {
+    return (
+      <>
+        <HandySchirm h={h} />
+        <div className="max-sm:hidden">
+          <ErsterSchirmStandard />
+        </div>
+      </>
+    );
+  }
+  return <ErsterSchirmStandard />;
+};
+
+const ErsterSchirmStandard = () => {
   const laender = sichtbareLaender();
   const v = useFassung("v");
   return (
