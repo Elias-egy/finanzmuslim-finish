@@ -170,7 +170,15 @@ describe("Schweiz: keine offene wichtige Angabe (LG3c)", () => {
       "/vergleich/girokonto": ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit", "kontofuehrung"],
     };
     for (const [pfad, felder] of Object.entries(wichtig))
-      for (const a of landVergleich("ch", pfad)!.anbieter) for (const f of felder) expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
+      for (const a of landVergleich("ch", pfad)!.anbieter)
+        for (const f of felder) {
+          // LG3 CH (25.12.2026): Bank WIR ist nur ab 1.500 CHF Eingang gratis, den Preis bei 1.000 CHF nennt die Bank nicht. Offen mit Grund in der Quelle, darum grau.
+          if (a.id === "bank-wir-privatkonto-top-ch" && f === "kontofuehrung") {
+            expect(a.quellen?.kontofuehrung?.hinweis).toMatch(/1\.000 CHF/);
+            continue;
+          }
+          expect(a.werte[f] ?? null, `${a.id} ${f}`).not.toBeNull();
+        }
     expect(landVergleich("ch", "/vergleich/depot")!.anbieter.map((a) => a.id).sort()).toEqual(["degiro-depot-ch", "flatex-depot-ch"]); // LG3d 22.12.: Interactive Brokers zurückgestellt (Elias: kein niedriger Stern wegen fehlender Infos)
   });
 });
@@ -294,8 +302,9 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(dadat.quellen?.keinDispoAbStart?.hinweis).toMatch(/6,8%/);
     expect(dadat.quellen?.keinDispoAbStart?.hinweis).toMatch(/Verrechnungskonto des Depots/);
     const abs = SCHWEIZ.girokonto.anbieter.find((a) => a.id === "abs-privatkonto-ch")!;
-    expect(abs.werte.sepaKostenlos).toBe(false);
-    expect(abs.finanzPunkte?.sepa).toBe(0);
+    // LG3 CH (25.12.2026): in der Schweiz zählt die Inlandzahlung in CHF als Überweisung, bei der ABS kostenlos.
+    expect(abs.werte.sepaKostenlos).toBe(true);
+    expect(abs.finanzPunkte?.sepa).toBe(4);
     const degiro = SCHWEIZ.depot.anbieter.find((a) => a.id === "degiro-depot-ch")!;
     // VG17: HSBC USA Islamic ist laut HSBC-Factsheet in der Schweiz zum Vertrieb zugelassen, DEGIRO führt sechs von zehn.
     // VG27-01 (06.12.2026): DEGIRO bestätigt schriftlich (02.12.2026) drei weitere für Schweizer Konten, Royal Mint nicht.
@@ -440,7 +449,9 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
     const w = (id: string) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)!;
     for (const id of ["neon-free-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "appkb-privatkonto-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "sgkb-privatkonto-ch", "akb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
     for (const a of SCHWEIZ.girokonto.anbieter) expect(a.werte.keinDispoAbStart, a.id).not.toBe("teils");
-    for (const id of ["bcn-compte-prive-ch", "bank-avera-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
+    // LG3 CH (25.12.2026): Avera belegt („Kontoüberziehung: Nicht vorgesehen“), BCN bleibt ohne Beleg offen.
+    expect(w("bank-avera-privatkonto-ch").werte.keinDispoAbStart).toBe("gut");
+    expect(w("bcn-compte-prive-ch").werte.keinDispoAbStart).toBeNull();
     // Jede gesetzte Ampel hat Adresse und Zitat.
     for (const a of SCHWEIZ.girokonto.anbieter) {
       if (a.werte.keinDispoAbStart == null) continue;
