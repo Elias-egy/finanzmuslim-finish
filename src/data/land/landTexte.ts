@@ -9,6 +9,7 @@
  */
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import type { Land } from "@/lib/land";
+import { GIRO_FINANZ_MAX } from "@/data/finanzMax";
 
 /** Andere Beschriftung einer Zeile je Land (Schlüssel der Zeile zu neuem Wort). */
 const ZEILEN_WORT: Record<Land, Record<string, string>> = {
@@ -82,7 +83,24 @@ const ZEILEN_HINWEIS: Record<Land, Record<string, string>> = {
     halalEtfsFonds: "Gezählt werden nur Halal-ETFs aus unserem Vergleich, die in der Schweiz zum Vertrieb zugelassen sind.",
     halalEdelmetalle: "Gezählt wird nur der Royal Mint Gold-ETC: HANetf nennt die Schweiz bei den Registrierungen.",
     halalSukuk: "Gezählt wird nur der iShares USD Sukuk, der in der Schweiz zum Vertrieb zugelassen ist.",
+    /* LG3 CH (Elias 25.12.2026): Ausland in der Schweiz gestuft, Gebühr und genannter Kursaufschlag zusammen. */
+    auslandAbheben: "Gebühr pro Bargeldbezug im Euro-Ausland, mit genanntem Kursaufschlag. Wichtig für Umrah, Urlaub und Heimatbesuch: Je kleiner Gebühr und Aufschlag, desto mehr Punkte.",
+    auslandFremdAbheben: "Gebühr pro Bargeldbezug in anderer Fremdwährung, etwa in der Türkei, mit genanntem Kursaufschlag. Je kleiner, desto mehr Punkte.",
+    auslandFremdZahlen: "Gebühr und genannter Kursaufschlag für das Bezahlen mit der Karte in Fremdwährung. Je kleiner, desto mehr Punkte.",
   },
+};
+
+/**
+ * Kosten des Schweizer Privatkontos (LG3 CH, Elias 25.12.2026, raw/2026-12-25-elias-lg3-ch-03-kriterien-wie-schweizer-portale-yuh-neon-top3.md im Vault:
+ * „mach mal den Vergleich so von den Kriterien, dass es passt, wie es bei denen ist … deren Kriterien werden schon mehr Sinn machen“). Die Schweizer Portale
+ * (Moneyland, liebefinanzen, getrates, investinghero, gelesen 21. und 25.12.2026) werten zuerst die Jahreskosten für Konto und Karte, dann den Aufschlag im
+ * Ausland und die App; Bargeld, Überweisung und Handyzahlung sind bei fast allen Schweizer Konten gleich und zählen dort kaum. Darum hier: Kosten wie
+ * Deutschland (Kontoführung 15, ohne Bedingung 4, Karte 10 + 5), Ausland 22 gestuft (Kartenzahlung 14, Bezug im Euro-Ausland 4, Bezug in Fremdwährung 4),
+ * App 6, Bargeld abheben 4, einzahlen 1, Handyzahlung 4, Überweisung 4, Service 4. Die Halal-Hälfte bleibt unverändert. Die Punkte je Konto stehen in
+ * `schweiz.ts` auf dieser Skala.
+ */
+export const GIRO_FINANZ_MAX_CH: Record<string, number> = {
+  kontofuehrung: 15, bankkarte: 10, debitkarte: 5, abheben: 4, einzahlen: 1, mobilesBezahlen: 4, sepa: 4, support: 4, app: 6, ohneBedingung: 4, ausland: 22,
 };
 
 /** Die Zeilen eines Vergleichs für ein Land: gleiche Reihenfolge, andere Wörter, fehlende Zeilen raus. */
@@ -104,7 +122,7 @@ export const filterFuerLand = <F extends { key: string; label: string }>(filter:
 
 /** Höchstpunkte ohne die Zeilen, die es im Land nicht gibt, damit kein Anbieter dort Punkte „verliert“. */
 export const finanzMaxFuerLand = (finanzMax: Record<string, number>, land: Land): Record<string, number> =>
-  Object.fromEntries(Object.entries(finanzMax).filter(([k]) => !ZEILEN_WEG[land].includes(k)));
+  land === "ch" && finanzMax === GIRO_FINANZ_MAX ? GIRO_FINANZ_MAX_CH : Object.fromEntries(Object.entries(finanzMax).filter(([k]) => !ZEILEN_WEG[land].includes(k)));
 
 export type LandSprache = {
   /** Zusatz im Seitentitel und in der Beschreibung für Suchmaschinen. */
