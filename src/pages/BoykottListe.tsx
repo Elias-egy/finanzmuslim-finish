@@ -14,8 +14,8 @@ import { ereignis } from "@/lib/messung";
 /**
  * /deine-boykottliste/<schluessel>: die Boykott-Liste, das Freebie zum Wort „Boykott“ (BK1), seit BK8 (26.12.2026) länger, mit Suche,
  * Alternative direkt an der Marke und dem großen Schluss „Investieren ohne Boykott“ statt der zwei Kästen „Selbsttest starten“.
- * BK9 (26.12.2026, Elias): Einstieg mit Marken zum Antippen („Wie catche die? … ohne Bild“), dann die 10 aus Essen und Trinken, großer
- * Aufruf, Technik, Reisen und Auto, der Test für Unsichere, erst danach die fünf Tausche.
+ * BK9 (26.12.2026, Elias): Einstieg mit Marken zum Antippen („Wie catche die? … ohne Bild“), dann der große Aufruf,
+ * alle Marken, der Test für Unsichere, die fünf Tausche, der Schluss mit Depot vor Aktien.
  * Versteckt: noindex, nicht in der Sitemap, aber vorgerendert (routen.ts).
  */
 
@@ -132,14 +132,14 @@ const Einstieg = ({ sucht }: { sucht: boolean }) => {
 const GrosserAufruf = () => (
   <a
     id="ohne-boykott"
-    href="#halal-aktien"
+    href="#investieren"
     onClick={() => ereignis("vergleich_klick", { im: "boykottliste", stelle: "mitte", anbieter: "anker" })}
-    className="mt-12 block scroll-mt-20 rounded-3xl bg-primary px-5 py-8 text-primary-foreground hover:bg-primary/95 md:px-10 md:py-12"
+    className="mt-8 block scroll-mt-20 rounded-3xl bg-primary px-5 py-8 text-primary-foreground hover:bg-primary/95 md:px-10 md:py-12"
     data-investieren-mitte
   >
     <span className="block text-[36px] font-extrabold leading-[1.05] md:text-[48px]">Investiere ohne Boykott</span>
     <span className="mt-4 block text-[18px] leading-snug">
-      Du lässt die Cola stehen. Von 100 € im normalen Welt-ETF gehen trotzdem über {Math.floor(WELT_ETF_SUMME)} € an diese drei:
+      Du lässt die Cola stehen. Von 100&nbsp;€ im normalen Welt-ETF gehen trotzdem über {Math.floor(WELT_ETF_SUMME)} € an diese drei:
     </span>
     <span className="mt-5 grid grid-cols-3 gap-2">
       {WELT_ETF.map((w) => (
@@ -152,9 +152,9 @@ const GrosserAufruf = () => (
         </span>
       ))}
     </span>
-    <span className="mt-6 block text-[18px] font-bold leading-snug">Ich zeige dir {alleBoykottfrei.length} Halal-Aktien ohne Boykott-Befund und das Depot dazu.</span>
+    <span className="mt-6 block text-[18px] font-bold leading-snug">Ich zeige dir {alleBoykottfrei.length} Halal-Aktien ohne Boykott-Befund und wo du sie kaufst.</span>
     <span className="mt-5 flex min-h-[60px] items-center justify-center gap-2 rounded-full bg-white px-4 text-center text-[19px] font-bold text-[#0057FA]">
-      Aktien und Depot ansehen <ArrowDown className="h-5 w-5 shrink-0" aria-hidden />
+      Ohne Boykott investieren <ArrowDown className="h-5 w-5 shrink-0" aria-hidden />
     </span>
   </a>
 );
@@ -216,6 +216,9 @@ const BoykottListe = () => {
         )}
 
         <div hidden={Boolean(q)}>
+          {/* BK9b (Elias): Einstieg, großer Aufruf, alle Marken, Selbsttest, fünf Tausche, Schluss. */}
+          <GrosserAufruf />
+
           {plusBereiche.map((b, i) => (
             <div key={b.id}>
               <section className="mt-10" aria-labelledby={`bereich-${b.id}`}>
@@ -229,26 +232,23 @@ const BoykottListe = () => {
                   </p>
                 )}
               </section>
-              {/* BK9, Reihenfolge von Elias: 10 Marken, großer Aufruf, Technik, Reisen und Auto, dann der Test. */}
-              {b.id === "essen" && <GrosserAufruf />}
-              {b.id === "reisen" && (
-                <MatchUnten
-                  data-boykott-test
-                  className="mt-12"
-                  frage="Du bist dir nicht sicher, welches Depot?"
-                  match={
-                    <>
-                      Mach den Test: <span className="text-primary">{DEPOTS_GETESTET} Depots</span> verglichen, in wenigen Fragen siehst du, welches zu dir passt.
-                    </>
-                  }
-                  art="depot"
-                  quelle="boykottfreie-aktien"
-                  to="/check?quelle=boykottfreie-aktien&src=g0bktest"
-                  onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "boykottliste", im: "freebie", stelle: "mitte" })}
-                />
-              )}
             </div>
           ))}
+
+          <MatchUnten
+            data-boykott-test
+            className="mt-12"
+            frage="Du bist dir nicht sicher, welches Depot?"
+            match={
+              <>
+                Mach den Test: <span className="text-primary">{DEPOTS_GETESTET} Depots</span> verglichen, in wenigen Fragen siehst du, welches zu dir passt.
+              </>
+            }
+            art="depot"
+            quelle="boykottfreie-aktien"
+            to="/check?quelle=boykottfreie-aktien&src=g0bktest"
+            onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "boykottliste", im: "freebie", stelle: "mitte" })}
+          />
 
           <section className="mt-12" aria-labelledby="tausch">
             <h2 id="tausch" className="text-[26px] font-extrabold text-foreground">Fang mit diesen fünf an</h2>

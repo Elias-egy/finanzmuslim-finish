@@ -4,22 +4,20 @@ import { ArrowRight, Check } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import KursZeile from "@/components/vorlagen/KursZeile";
 import { alleBoykottfrei, BF_STAND } from "@/data/boykottfreieAktien";
-import { WELT_ETF, WELT_ETF_SUMME } from "@/data/boykottListePlus";
 import { TOP3 } from "@/data/depotTop3";
 import { FLATEX_RISIKO, FLATEX_VERWAHR, istFlatexDepot } from "@/data/flatexHinweise";
 import { ereignis } from "@/lib/messung";
 
 /**
  * BK8 (26.12.2026): der große Schluss der Boykott-Liste statt „Selbsttest starten“ (Elias: „Unten die Selbsttest starten ist nicht so
- * gut. Vielleicht investiere ohne Boykott als große Session und dann halt Werbung für wo du am besten“). Erst das Problem im
- * Welt-ETF, dann die geprüften Aktien, dann das Depot. Reihenfolge der Depots wie im Depot-Vergleich, nie nach Provision.
+ * gut. Vielleicht investiere ohne Boykott als große Session und dann halt Werbung für wo du am besten“). BK9b: Welt-ETF nur noch oben im
+ * großen Aufruf, hier erst das Depot, dann die geprüften Aktien. Reihenfolge der Depots wie im Depot-Vergleich, nie nach Provision.
  * Kennung: g0bkinvest1 (Nummer 1), g0bkinvest2 (die zwei anderen), g0bkinvestalle (Vergleich).
  */
 const ZUERST = ["ADBE", "TSM", "ZAL", "GRMN", "RBLX", "CROX"];
 const oben = ZUERST.map((t) => alleBoykottfrei.find((a) => a.ticker === t)).filter((a) => a !== undefined);
 const rest = alleBoykottfrei.filter((a) => !ZUERST.includes(a.ticker));
 
-const komma = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const mitSrc = (ziel: string, src: string) => `${ziel}${ziel.includes("?") ? "&" : "?"}src=${src}`;
 const klick = (stelle: string, anbieter: string) => ereignis("vergleich_klick", { im: "boykottliste", stelle, anbieter });
 
@@ -48,41 +46,9 @@ const InvestierenOhneBoykott = () => {
       <h2 id="investieren-titel" className="text-[30px] font-extrabold leading-[1.1] text-foreground md:text-[38px]">
         Investieren ohne Boykott
       </h2>
-      <p className="mt-3 text-[17px] leading-snug text-foreground/80">
-        Von 100 € in einem normalen Welt-ETF gehen über {Math.floor(WELT_ETF_SUMME)} € allein an diese drei Firmen von der Liste:
-      </p>
-      <ul className="mt-4 grid grid-cols-3 gap-2">
-        {WELT_ETF.map((w) => (
-          <li key={w.name} className="rounded-lg bg-loss-soft p-3 text-center ring-1 ring-loss/20">
-            <span className="flex justify-center">
-              <AnbieterLogo name={w.name} domain={`${w.name.toLowerCase()}.com`} />
-            </span>
-            <p className="mt-2 text-[20px] font-extrabold tabular-nums leading-none text-loss">{komma(w.prozent)} €</p>
-            <p className="mt-1 text-[13px] text-foreground/80">{w.name}</p>
-          </li>
-        ))}
-      </ul>
+      <p className="mt-3 text-[17px] leading-snug text-foreground/80">Erst das Depot, dann suchst du dir unten eine der {alleBoykottfrei.length} Aktien aus.</p>
 
-      <h3 id="halal-aktien" className="mt-10 scroll-mt-24 text-[24px] font-extrabold leading-tight text-foreground">
-        {alleBoykottfrei.length} Halal-Aktien ohne Boykott-Befund
-      </h3>
-      <p className="mt-2 text-[16px] leading-snug text-foreground/80">Alle einzeln geprüft: halal bei Musaffa, keine eigene Firma in Israel.</p>
-      <div className="card-surface mt-4 overflow-hidden p-0">
-        {[...oben, ...(alle ? rest : [])].map((z) => (
-          <KursZeile key={z.ticker} name={z.name} ticker={z.ticker} bekanntFuer={z.text} />
-        ))}
-      </div>
-      {!alle && (
-        <button
-          type="button"
-          onClick={() => setAlle(true)}
-          className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-lg border border-border bg-card text-[16px] font-bold text-primary hover:bg-accent"
-        >
-          Alle {alleBoykottfrei.length} Aktien zeigen
-        </button>
-      )}
-
-      <div className="mt-10 rounded-2xl border-2 border-primary bg-card p-5 md:p-8" data-depot-nr1>
+      <div className="mt-6 rounded-2xl border-2 border-primary bg-card p-5 md:p-8" data-depot-nr1>
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-[24px] font-extrabold leading-tight text-foreground">Hier kaufst du sie</h3>
           <span className="shrink-0 text-[12px] text-muted-foreground">Werbung</span>
@@ -146,6 +112,25 @@ const InvestierenOhneBoykott = () => {
           * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.
         </p>
       </div>
+
+      <h3 id="halal-aktien" className="mt-10 scroll-mt-24 text-[24px] font-extrabold leading-tight text-foreground">
+        {alleBoykottfrei.length} Halal-Aktien ohne Boykott-Befund
+      </h3>
+      <p className="mt-2 text-[16px] leading-snug text-foreground/80">Alle einzeln geprüft: halal bei Musaffa, keine eigene Firma in Israel.</p>
+      <div className="card-surface mt-4 overflow-hidden p-0">
+        {[...oben, ...(alle ? rest : [])].map((z) => (
+          <KursZeile key={z.ticker} name={z.name} ticker={z.ticker} bekanntFuer={z.text} />
+        ))}
+      </div>
+      {!alle && (
+        <button
+          type="button"
+          onClick={() => setAlle(true)}
+          className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-lg border border-border bg-card text-[16px] font-bold text-primary hover:bg-accent"
+        >
+          Alle {alleBoykottfrei.length} Aktien zeigen
+        </button>
+      )}
       <p className="mt-3 text-[12px] leading-snug text-muted-foreground">
         Aktien geprüft am {BF_STAND.nach}. Einzelne Aktien schwanken stark. Der Boykott-Befund gilt für die Aktien, nicht für die Depot-Anbieter.
       </p>
