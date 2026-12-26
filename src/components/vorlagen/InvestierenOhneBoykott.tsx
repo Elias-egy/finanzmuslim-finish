@@ -33,7 +33,7 @@ const InvestierenOhneBoykott = () => {
     const io = new IntersectionObserver(
       (e) => {
         if (!e.some((x) => x.isIntersecting)) return;
-        ereignis("freebie_ende", { wort: "boykott", seite: window.location.pathname, fassung: "bk8" });
+        ereignis("freebie_ende", { wort: "boykott", seite: window.location.pathname, fassung: "bk9" });
         io.disconnect();
       },
       { threshold: 0 },
@@ -49,7 +49,7 @@ const InvestierenOhneBoykott = () => {
         Investieren ohne Boykott
       </h2>
       <p className="mt-3 text-[17px] leading-snug text-foreground/80">
-        Von 100 € in einem normalen Welt-ETF gehen fast {Math.round(WELT_ETF_SUMME)} € allein an diese drei Firmen von der Liste:
+        Von 100 € in einem normalen Welt-ETF gehen über {Math.floor(WELT_ETF_SUMME)} € allein an diese drei Firmen von der Liste:
       </p>
       <ul className="mt-4 grid grid-cols-3 gap-2">
         {WELT_ETF.map((w) => (
@@ -63,7 +63,7 @@ const InvestierenOhneBoykott = () => {
         ))}
       </ul>
 
-      <h3 className="mt-10 text-[24px] font-extrabold leading-tight text-foreground">
+      <h3 id="halal-aktien" className="mt-10 scroll-mt-24 text-[24px] font-extrabold leading-tight text-foreground">
         {alleBoykottfrei.length} Halal-Aktien ohne Boykott-Befund
       </h3>
       <p className="mt-2 text-[16px] leading-snug text-foreground/80">Alle einzeln geprüft: halal bei Musaffa, keine eigene Firma in Israel.</p>
@@ -110,10 +110,11 @@ const InvestierenOhneBoykott = () => {
         </ul>
         <Link
           to={mitSrc(nr1.link, "g0bkinvest1")}
+          rel={nr1.partner ? "sponsored" : undefined}
           onClick={() => klick("nr1", nr1.name)}
           className="mt-6 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[18px] font-bold text-primary-foreground hover:bg-primary/90"
         >
-          Depot bei {nr1.name} öffnen*
+          Depot bei {nr1.name} öffnen{nr1.partner && "*"}
           <ArrowRight className="h-5 w-5" aria-hidden />
         </Link>
         {istFlatexDepot(nr1.id) && <p className="mt-2 text-center text-[17px]">{FLATEX_RISIKO}</p>}
@@ -122,10 +123,10 @@ const InvestierenOhneBoykott = () => {
         <ul className="mt-2 divide-y divide-border">
           {andere.map((d) => (
             <li key={d.id} className="py-3">
-              <Link to={mitSrc(d.link, "g0bkinvest2")} onClick={() => klick("nr2", d.name)} className="flex min-h-[44px] items-center gap-3">
+              <Link to={mitSrc(d.link, "g0bkinvest2")} rel={d.partner ? "sponsored" : undefined} onClick={() => klick("nr2", d.name)} className="flex min-h-[44px] items-center gap-3">
                 <AnbieterLogo name={d.name} domain={d.domain} rand />
                 <span className="min-w-0 flex-1 text-[16px] leading-tight">
-                  <span className="font-bold text-foreground">{d.name}*</span>
+                  <span className="font-bold text-foreground">{d.name}{d.partner && "*"}</span>
                   <span className="block text-[14px] text-muted-foreground">Order {d.punkte.find((p) => p.text.startsWith("Kosten"))?.wert}</span>
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden />

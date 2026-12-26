@@ -5,7 +5,7 @@
  * erhöhen kannst und ein bisschen geiler machst“, „wie du die Liste noch qualitativ hochwertiger machen kannst“, „Investiere ohne
  * Boykott als große Session“. Der Blogbeitrag /blog/boykott-liste liest weiter `boykottListe.ts` mit 29 Firmen.
  *
- * Belege der zehn neuen Firmen: AFSC Investigate, je Firma am 26.12.2026 gelesen (docs/freebies/quellen/bk8-afsc-2026-12-26.md),
+ * Belege der zehn neuen Firmen: AFSC Investigate, je Firma am 26.12.2026 gelesen (voller Text docs/freebies/quellen/bk9-afsc-voll-2026-12-26.md),
  * Hadiklaim und Ahava aus der gesicherten UN-Datenbank 2025. Alle neuen sind „starker Befund“, nicht BDS-Seite.
  * Geschärfte Gründe: Vault data/conversion/dr29/infos-boykott.md (21.12.2026).
  */
@@ -58,7 +58,6 @@ const NEUE_ALTERNATIVEN: Record<string, Alternative[]> = {
     { name: "Otto", domain: "otto.de", statt: "Amazon" },
     { name: "Asus", domain: "asus.com", statt: "Dell und HP" },
   ],
-  haushalt: [{ name: "Asics", domain: "asics.com", statt: "Reebok-Schuhen" }],
 };
 
 const TITEL: Record<string, string> = { reisen: "Reisen, Auto, Tanken, Wohnen" };
@@ -77,11 +76,16 @@ export const neueAlternativen = Object.values(NEUE_ALTERNATIVEN).flat();
 /** Die Alternativen direkt an der Firma, statt in einem Kasten am Ende des Bereichs. */
 export const alternativenFuer = (b: BoykottBereich, name: string): Alternative[] => b.alternativen.filter((a) => a.statt.includes(name));
 
-/** Fünf Marken, die man heute ohne Aufwand tauscht. */
-export const TAUSCH = ["Coca-Cola", "McDonald's", "Amazon", "Booking.com", "Reebok"].map((name) => {
+const tauschFuer = (name: string) => {
   const b = plusBereiche.find((x) => x.firmen.some((f) => f.name === name))!;
   return { firma: b.firmen.find((f) => f.name === name)!, statt: alternativenFuer(b, name)[0] };
-});
+};
+
+/** Fünf Marken, die man heute ohne Aufwand tauscht. */
+export const TAUSCH = ["Coca-Cola", "McDonald's", "Amazon", "Booking.com", "Reebok"].map(tauschFuer);
+
+/** BK9: neun bekannte Marken groß im Einstieg zum Antippen, jede mit Alternative. */
+export const EINSTIEG = ["Coca-Cola", "McDonald's", "Amazon", "Burger King", "Microsoft", "Booking.com", "Domino's", "Airbnb", "Reebok"].map(tauschFuer);
 
 /** Marken, nach denen viele suchen und die nicht auf der Liste stehen. */
 export const OFT_GEFRAGT: { name: string; domain: string; satz: string }[] = [
@@ -93,11 +97,11 @@ export const OFT_GEFRAGT: { name: string; domain: string; satz: string }[] = [
   { name: "Motorola", domain: "motorola.com", satz: "Die Handys kommen von Lenovo. Der Vorwurf trifft Motorola Solutions, eine andere Firma." },
 ];
 
-/** MSCI World, Datenblatt 30.09.2026 (docs/freebies/quellen/msci-world-2026-09-30.txt): Gewicht in Prozent. */
+/** MSCI World, Datenblatt 30.09.2026 (docs/freebies/quellen/msci-world-2026-09-30.txt): Gewicht in Prozent. Google = Alphabet A 2,23 + C 1,76. */
 export const WELT_ETF = [
-  { name: "Microsoft", prozent: 3.61 },
-  { name: "Google", prozent: 3.6 },
-  { name: "Amazon", prozent: 2.41 },
+  { name: "Microsoft", prozent: 4.0 },
+  { name: "Google", prozent: 3.99 },
+  { name: "Amazon", prozent: 2.67 },
 ] as const;
 export const WELT_ETF_SUMME = WELT_ETF.reduce((s, w) => s + w.prozent, 0);
 
