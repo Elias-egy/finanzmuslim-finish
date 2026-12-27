@@ -98,17 +98,17 @@ describe("Check in Österreich (VG21)", () => {
     await lade();
     expect(titel()).toMatch(/^Dein Ergebnis: ein Depot bei /);
     // LG3e (Elias 22.12.2026: „alles wo wir keinen Partnerlink haben, auch nicht dahinführen“): Match und „Passt auch gut“ führen nur über einen aktiven
-    // österreichischen Partnerlink. Smartbroker+ und Trade Republic haben in Österreich keinen, darum stehen sie nicht im Check, kein normaler Link.
+    // österreichischen Partnerlink. Smartbroker+ hat seit LG3b (27.12.2026) einen, Trade Republic keinen und steht darum nicht im Check, kein normaler Link.
     const alle = screen.getAllByRole("link");
     const out = alle.map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
     expect(out.length).toBeGreaterThanOrEqual(1);
     for (const h of out) expect(h).toMatch(/^\/out\/[a-z0-9-]+-at\?src=fchpat(z)?a$/);
     expect(alle.filter((a) => a.hasAttribute("data-normaler-link"))).toHaveLength(0);
-    expect(container.querySelector("h1")?.textContent).not.toMatch(/Smartbroker\+|Trade Republic/);
+    expect(container.querySelector("h1")?.textContent).not.toMatch(/Trade Republic/);
     expect(container.querySelector(".hc-auch-h")?.textContent).toBe("Passt auch gut");
     expect(container.querySelector(".hc-auch-fit")).toBeNull();
     expect(container.textContent).not.toMatch(/%|Prozent/);
-    expect(screen.queryByRole("link", { name: /Smartbroker\+/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Trade Republic/ })).toBeNull();
   });
 
   it("Deutschland wählen (?land=de) zeigt wieder den deutschen Check mit der Bank-Frage", async () => {

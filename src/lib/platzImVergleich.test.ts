@@ -12,7 +12,7 @@ const ERWARTET: [Parameters<typeof platzImVergleich>[0], Parameters<typeof platz
   ["depot", "de", ["s-broker-direkt-depot", "flatex-depot", "smartbroker-plus-depot"]],
   ["girokonto", "at", ["dkb-girokonto-at", "n26-standard-at"]],
   ["depot", "at", ["smartbroker-plus-depot-at", "scalable-capital-depot-at", "traders-place-depot-at"]],
-  ["girokonto", "ch", ["zkb-privatkonto-ch", "n26-standard-ch", "yuh-konto-ch"]],
+  ["girokonto", "ch", ["n26-standard-ch", "yuh-konto-ch", "neon-free-ch"]],
   ["depot", "ch", ["flatex-depot-ch", "degiro-depot-ch"]],
 ];
 

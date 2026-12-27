@@ -43,8 +43,8 @@ describe("Freebies Österreich (VG26/VG27)", () => {
   it("Broker: Knopf zum Anbieter nur mit Partnerweg, sonst in den Vergleich; kein Selbsttest, kein Kreditrahmen", () => {
     const { container } = zeige("/at/vorlagen/broker-vergleich", <BrokerVergleichAt />);
     const hrefs = [...container.querySelectorAll("[data-broker-karte] a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(["/at/vergleich/depot", "/out/scalable-at?src=atbv2", "/out/traders-place-at?src=atbv3"]);
-    expect(container.textContent).toContain("Smartbroker+ im Vergleich ansehen");
+    expect(hrefs).toEqual(["/out/smartbroker-at?src=atbv1", "/out/scalable-at?src=atbv2", "/out/traders-place-at?src=atbv3"]);
+    expect(container.textContent).not.toContain("Smartbroker+ im Vergleich ansehen");
     expect(container.textContent).not.toMatch(/Kreditrahmen|Match|Selbsttest/);
     expect(container.querySelector("[data-broker-regeln]")!.textContent).toContain("Einen Wertpapierkredit beantragst du nicht.");
     // LG3e (24.12.2026): Das Freebie rechnet wie die Seite; seit Scalables Beleg vom 23.12. steht flatex auf 4, sein Hinweis fällt mit ihm aus den Top 3.
