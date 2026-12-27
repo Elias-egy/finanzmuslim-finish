@@ -140,6 +140,8 @@ import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
  *    Aufgehoben für Österreich (Elias, 08.12.2026, SEO117-02: „Smart Broker muss auf 1 anhand der 4 Kriterien, Flatex auf 2, Trader Space auf 3. Das muss auch geändert
  *    werden“, dazu Trading 212 raus): Mit `opt.land = "at"` rechnen Depot und ETF-Sparplan nach Regel 22 und Edelmetalle nach Regel 24, mit den Papieren des Landes (6, 1, 8)
  *    und den Anbieter-Belegen des deutschen Depots derselben Bank. Die Schweiz bleibt wie live; `src/lib/landUnveraendert.test.ts` hält sie gegen origin/main.
+ * 26. Festgelegter Gleichstand (Elias, 27.12.2026, LG3B-03: „Pack mal neon vor Yuh. Beides ist ja eh mit einer 4,4.“): Trägt ein Anbieter einer Länderliste `gleichstandVor`,
+ *    steht er direkt vor dem genannten, aber nur solange beide dieselbe angezeigte Note haben. Das ändert nur die Reihenfolge, nie eine Note.
  * 25. Länderlisten, Methodik und Gleichstand (Elias, 22.12.2026, Sitzung LG3e; Vault raw/2026-12-22-elias-lg3e-02-methodik-nach-elias-prioritaeten-nicht-staendig-wechseln.md und
  *    raw/2026-12-22-elias-lg3e-01-easybank-gleichstand-vorn-trade-republic-zu-weit-vorn.md, Rechnung in data/vergleiche-ausbau/lg3e/methodik-depot-at.md): Wer `opt.land` ("at" oder "ch")
  *    setzt, rechnet Depot, ETF-Sparplan und Gold (Edelmetall) mit der Methodik der Länderlisten (`LAENDER_METHODIK` in `src/lib/depotMethodik.ts`): Halal-Teil 60 %, Kosten 40 %, ein
@@ -904,6 +906,13 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
     // Regel 21: In Depot, ETF-Sparplan und Edelmetall entscheiden App-Bewertung und Service-Wege nie, auch nicht bei Gleichstand.
     (!liveKern && (kategorie === "depot" || kategorie === "edelmetall") ? 0 : feinwert(q.anbieter) - feinwert(p.anbieter));
   bewertet.sort((p, q) => gleichauf(p, q) || nachName(p.anbieter, q.anbieter));
+  // Regel 26: festgelegter Gleichstand, nur in Länderlisten und nur bei gleicher angezeigter Note.
+  if (laender)
+    for (const b of [...bewertet]) {
+      const von = bewertet.indexOf(b);
+      const ziel = bewertet.findIndex((x) => x.anbieter.id === b.anbieter.gleichstandVor);
+      if (ziel >= 0 && ziel < von && anzeigeNote(bewertet[ziel].note) === anzeigeNote(b.note)) bewertet.splice(ziel, 0, ...bewertet.splice(von, 1));
+    }
   // Regel 6: Platz 1 bekommt nur, wer ohne Einschränkung ist (Zins-Tor grün, keine rote Grundlage, Edelmetall ohne Kredit ab Start). Ob wir zu
   // diesem Anbieter einen Partnerlink haben, spielt seit 07.12.2026 keine Rolle (Regel 20). Alle anderen behalten ihre Reihenfolge nach Formel.
   const ersterFrei = bewertet.findIndex((b) => b.uneingeschraenkt);

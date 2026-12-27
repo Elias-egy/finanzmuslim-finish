@@ -1152,6 +1152,7 @@ export const SCHWEIZ: LandDaten = {
         "produkt": "free",
         "domain": "neon-free.ch",
         "haus": "neon",
+        "gleichstandVor": "yuh-konto-ch",
         "werte": {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",

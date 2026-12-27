@@ -57,6 +57,8 @@ export type RohAnbieter = {
   haus?: string;
   /** Herkunft im Finanzfluss-Vergleich, für Abgleich und Partnerliste. */
   finanzfluss?: { produkt: string; partnerlink: string | null; rang?: number };
+  /** Regel 26: Bei gleicher angezeigter Note steht dieser Anbieter direkt vor dem genannten (ID). Nur Reihenfolge, nie die Note. */
+  gleichstandVor?: string;
   /** Finanzpunkte je Kriterium nach der Punktetabelle von Finanzfluss. */
   finanzPunkte?: Record<string, number>;
   /** Geschäftskonto (DR32): Kontoführung im Monat in Euro, für die Note nach Finanzfluss (minus Monatspreis ÷ 1000). */

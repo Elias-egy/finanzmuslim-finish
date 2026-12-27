@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GIRO_FINANZ_MAX as GIRO_MAX_DER_SEITE } from "@/data/girokontoVergleich";
 import { finanzMaxFuerLand, GIRO_FINANZ_MAX_CH } from "@/data/land/landTexte";
+import { anzeigeNote } from "@/lib/anzeigeNote";
 import { hausPlatzImVergleich, platzImVergleich, vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
 
 /**
@@ -14,7 +15,7 @@ const ERWARTET: [Parameters<typeof platzImVergleich>[0], Parameters<typeof platz
   ["depot", "de", ["s-broker-direkt-depot", "flatex-depot", "smartbroker-plus-depot"]],
   ["girokonto", "at", ["dkb-girokonto-at", "n26-standard-at"]],
   ["depot", "at", ["smartbroker-plus-depot-at", "scalable-capital-depot-at", "traders-place-depot-at"]],
-  ["girokonto", "ch", ["n26-standard-ch", "yuh-konto-ch", "neon-free-ch"]],
+  ["girokonto", "ch", ["n26-standard-ch", "neon-free-ch", "yuh-konto-ch"]],
   ["depot", "ch", ["flatex-depot-ch", "degiro-depot-ch"]],
 ];
 
@@ -41,6 +42,11 @@ describe("platzImVergleich", () => {
 
   it("die Vergleichsseite rechnet die Schweiz mit der Schweizer Skala, auch mit ihrer eigenen Kopie der Höchstpunkte (LG3b)", () => {
     expect(finanzMaxFuerLand(GIRO_MAX_DER_SEITE, "ch")).toBe(GIRO_FINANZ_MAX_CH);
+  });
+
+  it("neon steht vor Yuh nur bei gleicher angezeigter Note (Regel 26)", () => {
+    const st = vergleichStand("girokonto", "ch");
+    expect(anzeigeNote(st.note.get("neon-free-ch")!)).toBe(anzeigeNote(st.note.get("yuh-konto-ch")!));
   });
 
   it("Adressen der Vergleiche je Land", () => {
