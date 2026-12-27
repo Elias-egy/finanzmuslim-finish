@@ -505,10 +505,14 @@ describe("Österreich VG17: neue Partnerlinks", () => {
     expect(kurznameZurueckgestellt("easybank-depot-at")).toBe(true);
   });
 
-  it("Scalable Österreich läuft seit VW5 über cpid 6, Smartbroker+ ruht weiter, Vivid Business läuft seit VG20 über financeAds 3448 (Textlink 120568 unter dem Kurznamen vivid-business), der Eintrag vivid-business-financeads bleibt inaktive Notiz", () => {
+  it("Scalable Österreich läuft seit VW5 über cpid 6, Smartbroker+ seit LG3b (Programm 2968, Gebiet DE und AT), Vivid Business läuft seit VG20 über financeAds 3448 (Textlink 120568 unter dem Kurznamen vivid-business), der Eintrag vivid-business-financeads bleibt inaktive Notiz", () => {
     expect(kurznameZurueckgestellt("scalable-at")).toBe(false);
     expect(START_LINKS["scalable-at"]).toContain("cpid=6");
-    expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
+    expect(kurznameZurueckgestellt("smartbroker-at")).toBe(false);
+    expect(partnerLinks.find((p) => p.kurzname === "smartbroker-at")).toMatchObject({ aktiv: true, land: "at" });
+    for (const [liste, id] of [[OESTERREICH.depot, "smartbroker-plus-depot-at"], [OESTERREICH.edelmetalle, "smartbroker-plus-depot-gold-at"], [OESTERREICH["etf-sparplan"], "smartbroker-plus-sparplan-at"]] as const) {
+      expect(eintrag(liste, id).link, id).toBe("/out/smartbroker-at");
+    }
     expect(partnerLinks.find((p) => p.kurzname === "scalable-at")?.aktiv).toBe(true);
     const v = partnerLinks.find((p) => p.kurzname === "vivid-business-financeads");
     expect(v?.aktiv).toBe(false);

@@ -290,6 +290,7 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Depot",
         "domain": "smartbrokerplus.de",
         "haus": "smartbroker",
+        "link": "/out/smartbroker-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "6 von 6",
@@ -4887,6 +4888,7 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Depot",
         "domain": "smartbrokerplus.de",
         "haus": "smartbroker",
+        "link": "/out/smartbroker-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "6 von 6",
@@ -5852,6 +5854,7 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Depot",
         "domain": "smartbrokerplus.de",
         "haus": "smartbroker",
+        "link": "/out/smartbroker-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "6 von 6",
