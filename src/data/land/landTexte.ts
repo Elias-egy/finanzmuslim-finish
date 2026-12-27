@@ -120,9 +120,18 @@ export const filterFuerLand = <F extends { key: string; label: string }>(filter:
     .filter((f) => !ZEILEN_WEG[land].includes(f.key))
     .map((f) => (ZEILEN_WORT[land][f.key] ? { ...f, label: ZEILEN_WORT[land][f.key] } : f));
 
+/**
+ * Girokonto-Skala am Inhalt erkannt, nicht am Objekt: Die Vergleichsseite nimmt `GIRO_FINANZ_MAX` aus `girokontoVergleich.ts`, der Rest aus `finanzMax.ts`.
+ * Mit `===` rechnete die Seite /ch/vergleich/girokonto mit der deutschen Skala und zeigte Clientis auf 2 (LG3b, 27.12.2026).
+ */
+const istGiroSkala = (m: Record<string, number>): boolean => {
+  const k = Object.keys(GIRO_FINANZ_MAX);
+  return Object.keys(m).length === k.length && k.every((x) => m[x] === GIRO_FINANZ_MAX[x]);
+};
+
 /** Höchstpunkte ohne die Zeilen, die es im Land nicht gibt, damit kein Anbieter dort Punkte „verliert“. */
 export const finanzMaxFuerLand = (finanzMax: Record<string, number>, land: Land): Record<string, number> =>
-  land === "ch" && finanzMax === GIRO_FINANZ_MAX ? GIRO_FINANZ_MAX_CH : Object.fromEntries(Object.entries(finanzMax).filter(([k]) => !ZEILEN_WEG[land].includes(k)));
+  land === "ch" && istGiroSkala(finanzMax) ? GIRO_FINANZ_MAX_CH : Object.fromEntries(Object.entries(finanzMax).filter(([k]) => !ZEILEN_WEG[land].includes(k)));
 
 export type LandSprache = {
   /** Zusatz im Seitentitel und in der Beschreibung für Suchmaschinen. */

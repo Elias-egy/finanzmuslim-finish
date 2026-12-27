@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { GIRO_FINANZ_MAX as GIRO_MAX_DER_SEITE } from "@/data/girokontoVergleich";
+import { finanzMaxFuerLand, GIRO_FINANZ_MAX_CH } from "@/data/land/landTexte";
 import { hausPlatzImVergleich, platzImVergleich, vergleichPfad, vergleichStand } from "@/lib/platzImVergleich";
 
 /**
@@ -35,6 +37,10 @@ describe("platzImVergleich", () => {
       const noten = st.reihe.slice(0, 3).map((a) => st.note.get(a.id));
       expect(noten[0]).toBeGreaterThan(0);
     }
+  });
+
+  it("die Vergleichsseite rechnet die Schweiz mit der Schweizer Skala, auch mit ihrer eigenen Kopie der Höchstpunkte (LG3b)", () => {
+    expect(finanzMaxFuerLand(GIRO_MAX_DER_SEITE, "ch")).toBe(GIRO_FINANZ_MAX_CH);
   });
 
   it("Adressen der Vergleiche je Land", () => {
