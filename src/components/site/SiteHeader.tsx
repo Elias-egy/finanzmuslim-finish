@@ -8,6 +8,7 @@ import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
 import { ereignis } from "@/lib/messung";
+import { istVerkaufsseite } from "@/data/anbieterSeiten/pfade";
 import { GESCHAEFT_BLOG_PFAD, geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
@@ -183,9 +184,10 @@ export const SiteHeader = () => {
           VG24-05 (Elias: „das Gelb sehr, sehr leicht, wie bei Finanzfluss … ein weicher Hintergrund“): Grund --leiste-gelb, sehr helles Gelb statt Creme. */}
       {/* SEO85 (Elias SEO84-03: „mein Halal Starter Guide ist da kostenlos holen, macht in den Blogs keinen Sinn, weil es zu viel
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
+      {/* LGA6 (Elias LGA-10, 23.12.2026; Prüfer): Auf den Verkaufsseiten je Anbieter (Liste in src/data/anbieterSeiten/, dazu /norisbank) entfällt die Leiste wie auf den Vergleichsseiten: Der erste Bildschirm gehört dem Knopf. */}
       {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
           ist es auch nicht.“): auf allen Vergleichsseiten (/vergleiche, /vergleich/…, auch mit Länderkürzel) entfällt sie. */}
-      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && (
+      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && !istVerkaufsseite(pathname) && (
         <Link
           to="/guide"
           className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"

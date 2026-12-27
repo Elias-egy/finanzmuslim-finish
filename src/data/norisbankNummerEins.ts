@@ -56,8 +56,8 @@ export const NR2 = {
   name: zweiter?.anbieter.name ?? "",
   produkt: zweiter?.anbieter.produkt ?? "",
   domain: zweiter?.anbieter.domain ?? "",
-  /** /out/<kurzname> wie im Vergleich. */
-  link: zweiter?.anbieter.link ?? "",
+  /** LGA6: eigene Seite der Nummer 2 (interner Link ohne Partnerlink, wie auf den anderen Verkaufsseiten), nicht der /out-Weg. */
+  link: "/bbbank",
   note: `${noteWort(zweiter?.note?.gesamt ?? null)} (${noteZahl(zweiter?.note?.gesamt ?? null)})`,
   noteWert: zweiter?.note?.gesamt ?? null,
   werte: zweiterWerte,
