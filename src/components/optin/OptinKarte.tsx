@@ -455,7 +455,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
 /** Für Wiederkehrer: welche Adresse gemerkt ist, und der Weg, sie zu löschen. */
 const Bekannt = ({ adresse, andereAdresse }: { adresse: string; andereAdresse: () => void }) => (
   <p className="mt-3 text-center text-[13px] text-muted-foreground">
-    <span className="[overflow-wrap:anywhere]">{adresse}</span>{" "}
+    <span className="ph-no-capture ph-mask [overflow-wrap:anywhere]">{adresse}</span>{" "}
     <button type="button" onClick={andereAdresse} className="min-h-[44px] underline underline-offset-2 hover:text-foreground">
       Andere Adresse
     </button>
