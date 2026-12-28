@@ -205,4 +205,4 @@ export const euro = (n: number) => `${n.toLocaleString("de-DE", { minimumFractio
  * Kennung der Fassung dieser Seite (VK1, 05.12.2026): hängt als Eigenschaft `fassung` an partner_klick, freebie_ende und
  * freebie_check_klick. Ohne Eigenschaft ist es die Fassung davor (GB1). So lassen sich vorher und nachher trennen.
  */
-export const GIRO_BONUS_FASSUNG = "vk1";
+export const GIRO_BONUS_FASSUNG = "lgt4";

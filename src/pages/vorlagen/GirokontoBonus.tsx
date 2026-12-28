@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import Seo from "@/components/Seo";
@@ -113,7 +113,58 @@ const Ueberschrift = ({ children }: { children: ReactNode }) => (
   <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-tight text-foreground">{children}</h2>
 );
 
+/** Vergleich für Selbstständige. */
+const GESCHAEFT_PFAD = "/vergleich/geschaeftskonto";
+
+type Wofuer = "alltag" | "selbststaendig" | null;
+
+/**
+ * „Wofür brauchst du das Konto?“ (LGT4, Elias 28.12.2026: jemand ist selbstständig und bricht bei der norisbank ab). Die Antwort
+ * ändert nur diese Karte. Sie wird nicht gespeichert und nicht gesendet: kein Ereignis, `ph-no-capture` hält sie aus der
+ * automatischen Klick-Erfassung und aus den Aufnahmen heraus, der Klick selbst erreicht die Klickkarte nicht. Beleg: norisbank.de, Ratgeber „Girokonto eröffnen“ (27.12.2026):
+ * „Der Kontobesitzer muss eine nicht selbstständige Privatperson sein“.
+ */
+const KontoFrage = ({ wahl, setze }: { wahl: Wofuer; setze: (w: Wofuer) => void }) => {
+  // Die Klickkarte von PostHog hört am Dokument mit und kennt `ph-no-capture` nicht. Darum nimmt das Fenster den Klick vorher ab.
+  useEffect(() => {
+    const nimm = (e: MouseEvent) => {
+      const w = (e.target as Element | null)?.closest?.("[data-lgt4-antwort]")?.getAttribute("data-lgt4-antwort");
+      if (w !== "alltag" && w !== "selbststaendig") return;
+      e.stopPropagation();
+      setze(w);
+    };
+    window.addEventListener("click", nimm, true);
+    return () => window.removeEventListener("click", nimm, true);
+  }, [setze]);
+  return (
+  <fieldset className="ph-no-capture mt-4" data-lgt4-frage>
+    <legend className="text-[18px] font-extrabold leading-tight text-foreground">Wofür brauchst du das Konto?</legend>
+    <div className="mt-3 grid grid-cols-2 gap-2">
+      {(
+        [
+          ["alltag", "Gehalt und Alltag"],
+          ["selbststaendig", "Ich bin selbstständig"],
+        ] as const
+      ).map(([w, text]) => (
+        <button
+          key={w}
+          type="button"
+          aria-pressed={wahl === w}
+          data-lgt4-antwort={w}
+          className={`min-h-[48px] rounded-lg border-2 px-2 text-[15px] font-bold leading-tight transition-colors ${
+            wahl === w ? "border-primary bg-accent text-primary" : "border-border bg-background text-foreground hover:border-primary"
+          }`}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+  </fieldset>
+  );
+};
+
 const GirokontoBonus = () => {
+  const [wofuer, setWofuer] = useState<Wofuer>(null);
   const ende = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ende.current;
@@ -164,7 +215,7 @@ const GirokontoBonus = () => {
               Meine Top 3 Girokonten für Muslime
             </h1>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
-              So schneiden die drei im Vergleich ab. Darunter siehst du, woran ich messe und welches meine Nummer 1 ist.
+              So schneiden die drei im Vergleich ab. Darunter siehst du meine Nummer 1.
             </p>
           </header>
 
@@ -210,7 +261,42 @@ const GirokontoBonus = () => {
             </p>
           </section>
 
-          {/* 3. Woran ich messe, wie der Vergleich auf finanzmuslim.com */}
+          {/* 3. Nummer 1 direkt nach der Tabelle (LGT4, 29.12.2026): erst die Frage, dann der Knopf, dann die Gründe. */}
+          <section className="mt-6" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
+            <div className="rounded-2xl border-2 border-primary bg-card p-5">
+              <div className="flex items-center justify-between gap-3">
+                <AnbieterLogo name={norisbank.name} domain={norisbank.domain} gross />
+                <p className="shrink-0 rounded bg-primary px-2.5 py-1 text-[13px] font-extrabold text-primary-foreground">Meine Nummer 1</p>
+              </div>
+              <KontoFrage wahl={wofuer} setze={setWofuer} />
+              {wofuer === "selbststaendig" ? (
+                <div className="mt-4" data-lgt4-selbststaendig>
+                  <p className="text-[17px] leading-snug text-foreground">
+                    Die norisbank nimmt nur Privatpersonen, die nicht selbstständig sind. Für dich gibt es eigene Konten.
+                  </p>
+                  <Link to={GESCHAEFT_PFAD} className={`${HAUPT} mt-4`}>
+                    Geschäftskonten ansehen
+                    <ArrowRight className="h-5 w-5" aria-hidden />
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <div className="mt-4" data-vk1-hauptknopf>
+                    {norisKnopf(GIRO_BONUS_SRC.vk1Noris)}
+                  </div>
+                  <GiroKnopfHinweis anbieter={norisbank.out} className="mt-4" />
+                  <ul className="mt-5 grid gap-3.5 text-[17px] leading-snug text-foreground">
+                    <Haken>Keine Zinsen auf dein Guthaben</Haken>
+                    <Haken>Ein Dispo nur, wenn du ihn beantragst</Haken>
+                    <Haken>0 € Kontoführung, seit dem 1. Dezember für jeden und ohne Bedingung</Haken>
+                    <Haken>Kostenlose Mastercard Debitkarte</Haken>
+                  </ul>
+                </>
+              )}
+            </div>
+          </section>
+
+          {/* 4. Woran ich messe, wie der Vergleich auf finanzmuslim.com */}
           <section className="mt-14" data-vk1-mass>
             <Ueberschrift>Daran messe ich jedes Konto</Ueberschrift>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
@@ -223,27 +309,6 @@ const GirokontoBonus = () => {
               <Haken>Filialen, wenn du Bargeld einzahlen willst</Haken>
               <Haken>Bargeld abheben ohne Gebühr</Haken>
             </ul>
-          </section>
-
-          {/* 4. Nummer 1 mit dem einen Hauptknopf */}
-          <section className="mt-14" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
-            <div className="rounded-2xl border-2 border-primary bg-card p-5">
-              <p className="inline-block rounded bg-primary px-2.5 py-1 text-[13px] font-extrabold text-primary-foreground">Meine Nummer 1</p>
-              <div className="mt-4 flex items-center gap-4">
-                <AnbieterLogo name={norisbank.name} domain={norisbank.domain} gross />
-                {!ANBIETER_LOGOS[norisbank.domain] && <p className="text-[26px] font-extrabold leading-tight text-foreground">{norisbank.name}</p>}
-              </div>
-              <ul className="mt-5 grid gap-3.5 text-[17px] leading-snug text-foreground">
-                <Haken>Keine Zinsen auf dein Guthaben</Haken>
-                <Haken>Ein Dispo nur, wenn du ihn beantragst</Haken>
-                <Haken>0 € Kontoführung, seit dem 1. Dezember für jeden und ohne Bedingung</Haken>
-                <Haken>Kostenlose Mastercard Debitkarte</Haken>
-              </ul>
-              <GiroKnopfHinweis anbieter={norisbank.out} className="mt-5" />
-              <div className="mt-4" data-vk1-hauptknopf>
-                {norisKnopf(GIRO_BONUS_SRC.vk1Noris)}
-              </div>
-            </div>
           </section>
 
           {/* 5. Einwand „Wechseln dauert lange“ */}
