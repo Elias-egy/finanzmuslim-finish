@@ -223,19 +223,22 @@ const GirokontoBonus = () => {
           <section className="mt-8" data-vk1-tabelle>
             <div data-bonus-tabelle>
               <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
-                <table className="w-full min-w-[340px] border-collapse">
+                <table className="w-full table-fixed border-collapse">
                   <thead>
                     <tr className="border-b border-border">
-                      <th scope="col" className="w-[28%] px-2 py-3"><span className="sr-only">Merkmal</span></th>
+                      <th scope="col" className="w-[26%] px-2 py-3"><span className="sr-only">Merkmal</span></th>
                       {BONUS_KONTEN.map((k, i) => (
-                        <th key={k.id} scope="col" className="px-1 pb-3 pt-2 text-center align-top">
+                        <th key={k.id} scope="col" className="px-0.5 pb-3 pt-2 text-center align-top">
+                          {/* LGT4: 23 people tapped these labels in three weeks and nothing happened. Now they lead to the bank's card. */}
+                          <a href={`#konto-${k.id}`} className="block rounded no-underline" aria-label={`Nr. ${i + 1}, ${k.name}: zur Karte`}>
                           <span className={`mb-2 flex min-h-[36px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-bold leading-tight ${i === 0 ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
                             Nr. {i + 1}
                           </span>
                           <span className="mx-auto flex w-fit flex-col items-center gap-1.5">
                             <AnbieterLogo name={k.name} domain={k.domain} rand />
-                            <span className="text-[14px] font-extrabold leading-tight text-foreground">{k.name}</span>
+                            <span className="text-[13px] font-extrabold leading-tight tracking-tight text-foreground">{k.name}</span>
                           </span>
+                          </a>
                         </th>
                       ))}
                     </tr>
@@ -262,7 +265,7 @@ const GirokontoBonus = () => {
           </section>
 
           {/* 3. Nummer 1 direkt nach der Tabelle (LGT4, 29.12.2026): erst die Frage, dann der Knopf, dann die Gründe. */}
-          <section className="mt-6" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
+          <section id={`konto-${norisbank.id}`} className="mt-6 scroll-mt-20" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
             <div className="rounded-2xl border-2 border-primary bg-card p-5">
               <div className="flex items-center justify-between gap-3">
                 <AnbieterLogo name={norisbank.name} domain={norisbank.domain} gross />
@@ -330,7 +333,7 @@ const GirokontoBonus = () => {
             <p className="text-[20px] font-extrabold leading-tight text-foreground">Lieber eine Alternative?</p>
             <ul className="mt-4 grid gap-4">
               {alternativen.map((k, i) => (
-                <li key={k.id} className="rounded-xl border border-border bg-card p-4" data-bonus-karte={k.out}>
+                <li key={k.id} id={`konto-${k.id}`} className="scroll-mt-20 rounded-xl border border-border bg-card p-4" data-bonus-karte={k.out}>
                   <div className="flex items-center gap-3">
                     <AnbieterLogo name={k.name} domain={k.domain} gross />
                     {!ANBIETER_LOGOS[k.domain] && <p className="text-[20px] font-extrabold leading-tight text-foreground">{k.name}</p>}

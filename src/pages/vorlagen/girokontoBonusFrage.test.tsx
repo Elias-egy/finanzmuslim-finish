@@ -41,4 +41,10 @@ describe("Frage vor dem Bank-Knopf (LGT4)", () => {
     expect(gesendet).not.toHaveBeenCalled();
     expect(localStorage.length + sessionStorage.length).toBe(vorher);
   });
+
+  it("jedes Schild in der Tabelle führt zu einer Karte, die es gibt", () => {
+    const ziele = [...ort.querySelectorAll("[data-bonus-tabelle] thead a")].map((a) => a.getAttribute("href") ?? "");
+    expect(ziele).toHaveLength(3);
+    for (const z of ziele) expect(ort.querySelector(z)).not.toBeNull();
+  });
 });
