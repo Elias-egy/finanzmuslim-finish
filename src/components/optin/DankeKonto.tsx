@@ -11,7 +11,7 @@ const gross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
  * Glückwunsch-Seite nach dem Absenden des Girokonto Guide (GG1, 20.12.2026). Gleiche Form wie /danke/guide (DankeGuide, AG4-08):
- * groß bestätigen, „schau in dein Postfach“, drei kurze Schritte (mit dem Hinweis auf den Bestätigungslink), genau ein nächster
+ * groß bestätigen, „schau in dein Postfach“, drei kurze Schritte, genau ein nächster
  * Schritt (der Selbsttest). Seit YT178 (Elias 29.12.2026) öffnet der Knopf das PDF sofort, wie bei seinen Vorbildern; die Mail bringt es
  * noch einmal. Weiß, kein Menü. Das Bild ist nur das Dreier-Mockup, nie das Titelblatt mit Foto.
  */
@@ -59,7 +59,7 @@ const DankeKonto = ({ vorname }: { vorname?: string }) => {
             {[
               {
                 t: "Öffne die Mail von Elias",
-                x: "Da findest du den Guide später wieder. Nichts da? Schau bei Gmail unter „Werbung“ und im Spam-Ordner. Steht dort ein Bestätigungslink, tippe einmal darauf.",
+                x: "Da findest du den Guide später wieder. Nichts da? Schau bei Gmail unter „Werbung“ und im Spam-Ordner.",
               },
               { t: "Tippe auf den Link zum PDF", x: m.pdfZeile },
               { t: "Hast du eine Frage?", x: "Antworte einfach auf die Mail. Ich lese jede einzeln." },

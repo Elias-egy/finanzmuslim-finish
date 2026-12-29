@@ -90,11 +90,15 @@ const Datenschutz = () => (
           Einstellungen deines Browsers löschst du ihn jederzeit.
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          Nach der Anmeldung auf dieser Website bekommst du eine E-Mail mit einem Bestätigungslink. Erst wenn du ihn
-          anklickst, bist du eingetragen (Double-Opt-in). Wir speichern den Zeitpunkt der Anmeldung
-          und der Bestätigung sowie die dabei verwendete IP-Adresse, um deine Einwilligung
-          nachweisen zu können (Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes Interesse an diesem
-          Nachweis).
+          Forderst du auf dieser Website einen Guide oder eine Vorlage an, bekommst du sie und
+          danach unsere E-Mails direkt, ohne eine Bestätigungsmail. Zum Nachweis speichern wir den
+          Zeitpunkt der Anmeldung, die Seite und die Fassung des Hinweises am Formular. Meldest du
+          dich nur für den Newsletter an, bekommst du zuerst eine E-Mail mit einem
+          Bestätigungslink. Erst wenn du ihn anklickst, bist du eingetragen (Double-Opt-in). Dabei
+          speichern wir den Zeitpunkt der Anmeldung und der Bestätigung sowie die verwendete
+          IP-Adresse. Beides dient dazu, deine Einwilligung nachweisen zu können (Art. 6 Abs. 1
+          lit. f DSGVO, unser berechtigtes Interesse an diesem Nachweis). Ein Abmeldelink steht in
+          jeder E-Mail.
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           Schreibst du deine E-Mail-Adresse im Instagram-Chat in den automatischen Ablauf, bekommst
