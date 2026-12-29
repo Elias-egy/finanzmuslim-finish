@@ -25,7 +25,7 @@ import { ereignis } from "@/lib/messung";
  * Test für Unsichere. Vorher (GB1, 20.11.2026): Vergleich zuerst und drei gleich große Knöpfe in der „freien Wahl“.
  * Bleibt von GB1: Vergleich vor dem ersten Knopf („Am Anfang muss erstmal das Versprechen eingehalten werden“).
  * Zahlen und Belege: `src/data/girokontoBonus.ts` und `girokontoAnzeige` (dieselben Daten wie /vergleich/girokonto).
- * Messung: jedes Ereignis trägt `fassung: "vk1"`.
+ * Messung: jedes Ereignis trägt `fassung: "lgt4"` (davor "vk1").
  */
 
 /** Seite der ganzen Rangliste, direkt, ohne Umweg (wie `DEPOT_VERGLEICH_PFAD` im Broker-Freebie). */

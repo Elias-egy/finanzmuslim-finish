@@ -35,11 +35,11 @@ describe("Girokonto-Bonus: Messung (S6)", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("zählt freebie_ende mit der Fassung vk1, wenn die Top 3 ins Bild kommen", () => {
+  it("zählt freebie_ende mit der Fassung lgt4, wenn die Top 3 ins Bild kommen", () => {
     zeige();
     expect(ereignis).not.toHaveBeenCalledWith("freebie_ende", expect.anything());
     melden?.([{ isIntersecting: true }]);
-    expect(ereignis).toHaveBeenCalledWith("freebie_ende", expect.objectContaining({ wort: "girokonto", fassung: "vk1" }));
+    expect(ereignis).toHaveBeenCalledWith("freebie_ende", expect.objectContaining({ wort: "girokonto", fassung: "lgt4" }));
   });
 
   it("partner_klick nennt Konto und Stelle statt des Netzwerk-Servers", () => {
@@ -49,20 +49,20 @@ describe("Girokonto-Bonus: Messung (S6)", () => {
     fireEvent.click(knopf);
     const klick = ereignis.mock.calls.find(([n]) => n === "partner_klick");
     if (knopf.getAttribute("href")?.startsWith("http")) {
-      expect(klick?.[1]).toMatchObject({ anbieter: "bbbank-bettersmart", knopf: "vk1bb", weg: "direkt", von: "girokonto-bonus", fassung: "vk1" });
+      expect(klick?.[1]).toMatchObject({ anbieter: "bbbank-bettersmart", knopf: "vk1bb", weg: "direkt", von: "girokonto-bonus", fassung: "lgt4" });
     } else {
       expect(knopf.getAttribute("href")).toContain("/out/bbbank-bettersmart");
     }
   });
 
-  it("partner_klick der norisbank trägt Stelle vk1noris und die Fassung vk1", () => {
+  it("partner_klick der norisbank trägt Stelle vk1noris und die Fassung lgt4", () => {
     zeige();
     const knopf = screen.getAllByRole("link", { name: /Bei norisbank eröffnen/ })[0];
     knopf.addEventListener("click", (e) => e.preventDefault());
     fireEvent.click(knopf);
     const klick = ereignis.mock.calls.find(([n]) => n === "partner_klick");
     if (klick) {
-      expect(klick[1]).toMatchObject({ anbieter: "norisbank", knopf: "vk1noris", weg: "direkt", von: "girokonto-bonus", fassung: "vk1" });
+      expect(klick[1]).toMatchObject({ anbieter: "norisbank", knopf: "vk1noris", weg: "direkt", von: "girokonto-bonus", fassung: "lgt4" });
     } else {
       expect(knopf.getAttribute("href")).toMatch(/\/(out|weiter)\/norisbank/);
     }

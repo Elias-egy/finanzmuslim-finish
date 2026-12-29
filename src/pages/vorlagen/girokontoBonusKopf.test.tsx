@@ -24,7 +24,7 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     expect(container.textContent).not.toMatch(/Starter Guide|Klartext Guide|Newsletter/i);
   });
 
-  it("zeigt direkt nach dem Kopf die Top-3-Tabelle (Elias 06.12.), danach woran gemessen wird, dann Nummer 1, dann der Einwand „Du musst nichts wechseln“", () => {
+  it("zeigt direkt nach dem Kopf die Top-3-Tabelle (Elias 06.12.), danach Nummer 1 mit dem Knopf (Entwurf LGT4, Elias 28.12.: Knopf höher), dann woran gemessen wird, dann der Einwand „Du musst nichts wechseln“", () => {
     const { container } = zeige();
     const nach = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const kopf = container.querySelector("[data-gb-versprechen]")!;
@@ -33,8 +33,8 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     const nr1 = container.querySelector("[data-vk1-nummer-eins]")!;
     expect(container.querySelectorAll("table").length).toBe(1);
     expect(nach(kopf, tabelle)).toBe(true);
-    expect(nach(tabelle, container.querySelector("[data-vk1-mass]")!)).toBe(true);
-    expect(nach(container.querySelector("[data-vk1-mass]")!, nr1)).toBe(true);
+    expect(nach(tabelle, nr1)).toBe(true);
+    expect(nach(nr1, container.querySelector("[data-vk1-mass]")!)).toBe(true);
     expect(container.querySelector("[data-vk1-warum]")).toBeNull();
     expect(container.textContent).not.toMatch(/Darum passt nicht jedes Konto/);
     expect(nach(nr1, container.querySelector("[data-vk1-wechsel]")!)).toBe(true);
@@ -85,9 +85,9 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     expect(container.querySelector("[data-vk1-top3]")!.compareDocumentPosition(test) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("kennzeichnet die Seite mit der Fassung vk1", () => {
+  it("kennzeichnet die Seite mit der Fassung lgt4", () => {
     const { container } = zeige();
-    expect(container.querySelector("[data-vorlage='girokonto-bonus']")!.getAttribute("data-fassung")).toBe("vk1");
+    expect(container.querySelector("[data-vorlage='girokonto-bonus']")!.getAttribute("data-fassung")).toBe("lgt4");
     expect(GIRO_BONUS_SRC.vk1Noris).toBe("vk1noris");
     expect(istGueltigeQuelle(GIRO_BONUS_SRC.vk1Noris2)).toBe(true);
   });
