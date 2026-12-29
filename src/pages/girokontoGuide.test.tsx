@@ -88,7 +88,10 @@ describe("Danke-Seite Girokonto Guide", () => {
   it("bestätigt groß, nennt den Bestätigungslink und genau einen nächsten Schritt", () => {
     const { container } = zeige("/danke/girokonto-guide");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Glückwunsch!");
-    expect(container.textContent).toContain("Dein Girokonto Guide kommt per Mail. Schau jetzt in dein Postfach.");
+    expect(container.textContent).toContain("Dein Girokonto Guide ist da. Öffne ihn gleich hier.");
+    // YT178: der Guide geht sofort auf, auch ohne Bestätigung.
+    expect(screen.getByRole("link", { name: /^Guide öffnen$/ }).getAttribute("href")).toBe(KONTO_LEAD["girokonto-guide"].pdf);
+    expect(container.textContent).toContain("Schau bei Gmail unter „Werbung“");
     expect(container.textContent).toContain("Steht dort ein Bestätigungslink, tippe einmal darauf.");
     expect(container.textContent).toContain(KONTO_LEAD["girokonto-guide"].pdfZeile);
     expect(screen.getAllByRole("link", { name: /Selbsttest starten/ })).toHaveLength(1);
