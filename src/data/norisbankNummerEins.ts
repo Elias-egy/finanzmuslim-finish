@@ -189,6 +189,6 @@ export const NORIS_GRUPPEN: Gruppe[] = [
 /** So eröffnest du: wortgleich aus src/data/investmentStart.ts (norisbank, schritte). */
 export const NORIS_SCHRITTE: { titel: string; text: string }[] = [
   { titel: "Antrag online ausfüllen", text: "Das Top-Girokonto ist ein Online-Konto, du eröffnest es ohne Filiale." },
-  { titel: "Per Video- oder Post-Ident bestätigen", text: "Ausweis in die Kamera halten oder in der Postfiliale vorzeigen." },
+  { titel: "Per Video- oder Post-Ident bestätigen", text: "Personalausweis oder Reisepass in die Kamera halten oder in der Postfiliale vorzeigen." },
   { titel: "Loslegen", text: "Die Karte kommt per Post, danach Apple Pay einrichten." },
 ];

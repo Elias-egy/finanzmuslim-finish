@@ -1803,7 +1803,7 @@ export const startPartner: StartPartner[] = [
     chips: ["Debitkarte 0 €", "Girocard 0 €", "Apple Pay", "Online-Konto"],
     schritte: [
       { titel: "Antrag online ausfüllen", text: "Das Top-Girokonto ist ein Online-Konto, du eröffnest es ohne Filiale." },
-      { titel: "Per Video- oder Post-Ident bestätigen", text: "Ausweis in die Kamera halten oder in der Postfiliale vorzeigen." },
+      { titel: "Per Video- oder Post-Ident bestätigen", text: "Personalausweis oder Reisepass in die Kamera halten oder in der Postfiliale vorzeigen." },
       { titel: "Loslegen", text: "Die Karte kommt per Post, danach Apple Pay einrichten." },
     ],
     fakten: [
@@ -1833,6 +1833,10 @@ export const startPartner: StartPartner[] = [
     ],
     faqs: [
       allgemeineFaq,
+      {
+        q: "Kann ich als Selbstständiger das Top-Girokonto eröffnen?",
+        a: "Nein. Die norisbank nimmt nur Privatpersonen, die nicht selbstständig sind. Konten für Selbstständige stehen im Geschäftskonto-Vergleich.",
+      },
       {
         q: "Warum Top-Girokonto und nicht Girokonto plus?",
         a: "Das Girokonto plus verzinst Guthaben, deshalb raten wir davon ab. Der Link führt direkt auf das Top-Girokonto.",

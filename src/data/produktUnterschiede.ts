@@ -150,12 +150,12 @@ export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, P
     },
     "norisbank-top-girokonto": {
       titel: "Top-Girokonto oder Girokonto Plus",
-      satz: "Kostet 0 € im Monat, ohne Bedingung und für jedes Alter. Die Mastercard direkt gibt es nur mit Bonitätsvoraussetzung.",
-      beleg: "norisbank/98-preisaushang-2026-12-01.txt (Preisaushang 01.12.2026, Top-Girokonto Grundgebühr 0,00 EUR), norisbank/99-startseite-norisbank-2026-12-05.txt Z. 81-84; Mastercard: norisbank/95-kontopreis-2026-09-27-top-girokonto.txt Z. 21-25 (Entgeltinformation 15.07.2026)",
+      satz: "Für Privatpersonen, die nicht selbstständig sind: 0 € im Monat, ohne Bedingung und für jedes Alter. Die Mastercard direkt gibt es nur mit Bonitätsvoraussetzung.",
+      beleg: "norisbank/98-preisaushang-2026-12-01.txt (Preisaushang 01.12.2026, Top-Girokonto Grundgebühr 0,00 EUR), norisbank/99-startseite-norisbank-2026-12-05.txt Z. 81-84; Mastercard: norisbank/95-kontopreis-2026-09-27-top-girokonto.txt Z. 21-25 (Entgeltinformation 15.07.2026); für wen: norisEignung.ts (Fragen zum Konto, 29.12.2026)",
     },
     "norisbank-girokonto-plus": {
       titel: "Top-Girokonto oder Girokonto Plus",
-      satz: "Kostet 7,90 € im Monat. Die Mastercard direkt gibt es hier ohne Bonitätsvoraussetzung.",
+      satz: "Für Privatpersonen, die nicht selbstständig sind: 7,90 € im Monat. Die Mastercard direkt gibt es hier ohne Bonitätsvoraussetzung.",
       beleg: "norisbank/96-kontopreis-2026-09-27-girokonto-plus.txt Z. 21-22, 30-31 (Entgeltinformation 15.07.2026)",
     },
     "revolut-standard": {

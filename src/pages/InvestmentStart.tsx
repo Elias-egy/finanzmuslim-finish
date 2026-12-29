@@ -6,6 +6,7 @@ import { Award, CheckCircle2, ChevronDown, Download, HelpCircle, Plus, ShieldChe
 import AnbieterCheck from "@/components/AnbieterCheck";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import Seo from "@/components/Seo";
+import NorisEignung from "@/components/NorisEignung";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { findStartPartner, istLeerQuelle, LEER_FASSUNG, leerSchritte, STARTVIDEO, type StartPartner } from "@/data/investmentStart";
 import { startHinweise } from "@/data/startHinweise";
@@ -368,6 +369,7 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
             ) : (
               <CtaBlock partner={partner} href={partnerLink(partner, `${subId}h`)} onCtaClick={zumAnbieter("h")} />
             )}
+            {partner.kurzname === "norisbank" && <NorisEignung className="mx-auto mt-4 max-w-[380px]" />}
           </div>
 
           {/* Ausnahmen des Angebots unter dem Knopf beim Video, erst nach dem Druck auf das Zeichen (Elias, 13.10.2026): Warnung gelb mit „!“, Vorteil mit „?“ (seit VG23-02 blau statt violett). */}

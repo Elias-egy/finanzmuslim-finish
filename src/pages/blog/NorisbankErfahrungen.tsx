@@ -29,6 +29,7 @@ import { TITLE_TAG as KT_SEITE_ANKER } from "./KtBankHalal";
 import { type QuellenEintrag, quellenVon } from "@/data/beitragQuellen";
 import { NORIS_BEWERTUNGEN } from "@/data/norisbankBewertungen";
 import { GIRO_TOP3_RECHTS, GIRO_TOP3_TITEL, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
+import { NORIS_EIGNUNG, NORIS_EIGNUNG_QUELLEN } from "@/data/norisEignung";
 
 /**
  * /blog/norisbank-erfahrungen (SEO107 Nacht, Bau-Helfer N1, 06.12.2026), Zeile N04 der Bauliste, Art „Anbieter-Beitrag: Erfahrungen“ (05-system.md 3.3).
@@ -596,6 +597,7 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.eroeffnen.id}>{H.eroeffnen.text}</H2>
         <Fliesstext>
           <p>Du eröffnest das Top-Girokonto online oder in der App. Zur Bestätigung deiner Person gibt es Video-Ident oder Post-Ident.</p>
+          <p>Halte deinen {extern(NORIS_EIGNUNG_QUELLEN.unterlagen, "Personalausweis oder Reisepass")} bereit. Du brauchst eine Meldeadresse in Deutschland und darfst nicht selbstständig sein.</p>
           {noris.werte.kontowechsel === true ? <p>Einen Kontowechselservice gibt es. Kunden loben ihn bei Finanztip.</p> : null}
           <p>Wie lange es bis zum fertigen Zugang dauert, nennt die Bank nicht. Kunden berichten von mehreren Briefen und von zwei bis drei Wochen. Mehr steht oben unter „{H.kritik.text}“.</p>
         </Fliesstext>
@@ -667,6 +669,9 @@ const NorisbankErfahrungen = () => (
             Die Norisbank passt zu dir, wenn du als Muslim ein Hauptkonto für den Alltag ohne Zinsen willst. Karte und Bargeld kosten nichts, und du zahlst mit Apple Pay oder Google Pay.
           </p>
           <p>Hast du bisher ein Konto mit Zinsen oder Dispo, ist der Wechsel kurz: Den Umzug der Daueraufträge übernimmt der Kontowechselservice, das Tagesgeld lässt du leer.</p>
+          <p>
+            Für Selbstständige ist sie nicht gemacht: Sie nimmt nur {extern(NORIS_EIGNUNG_QUELLEN.fragen, "Privatpersonen, die nicht selbstständig sind")}. Konten für dich stehen dann im <TL to={NORIS_EIGNUNG.ziel}>Geschäftskonto-Vergleich</TL>.
+          </p>
           <p>Weniger passt sie, wenn du Beratung vor Ort willst. Eine eigene Filiale hat sie nicht.</p>
           <p>Wenn du das Konto zu einem festen Termin brauchst, fang früh an. Kunden berichten von zwei bis drei Wochen, bis alle Briefe mit den Zugangsdaten da sind.</p>
         </Fliesstext>

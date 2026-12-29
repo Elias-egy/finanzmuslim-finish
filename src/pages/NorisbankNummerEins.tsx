@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
+import NorisEignung from "@/components/NorisEignung";
 import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import {
@@ -44,6 +45,8 @@ const Angebot = ({ stelle, id }: { stelle: "oben" | "mitte" | "ende"; id?: strin
       Bei norisbank eröffnen →<sup className="ml-0.5 text-[12px]">*</sup>
     </Link>
     {stelle === "oben" && <GiroKnopfHinweis anbieter={NORIS_OUT} className="mt-1 w-full" />}
+    {/* LGB9: für wen das Konto ist und was man bereithält, unter dem Knopf, damit er im ersten Bildschirm bleibt. */}
+    {stelle === "oben" && <NorisEignung className="w-full px-1" />}
   </div>
 );
 

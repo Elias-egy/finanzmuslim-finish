@@ -128,7 +128,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(k.textContent).toBe("Ich möchte starten");
     expect(k.getAttribute("href")).toBe("/out/norisbank");
     expect(k.getAttribute("rel")).toBe("sponsored nofollow");
-    expect(nb(c.querySelector('[data-vorlage="platz-eins-grund"]')!.textContent)).toMatch(/^In meinem Vergleich für Muslime: keine Zinsen, kein Dispo, für jeden kostenlos\. Die App hat im App Store 4,6 von 5 Sternen aus 35\.945 Bewertungen, und per Video bist du in rund 5 Minuten legitimiert\.$/);
+    expect(nb(c.querySelector('[data-vorlage="platz-eins-grund"]')!.textContent)).toMatch(/^In meinem Vergleich für Muslime: keine Zinsen, kein Dispo, für jeden kostenlos\. Die App hat im App Store 4,6 von 5 Sternen aus 35\.945 Bewertungen, und per Video bist du in rund 5 Minuten legitimiert\. Die Norisbank nimmt nur Privatpersonen, die nicht selbstständig sind\.$/);
     const hinweis = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweis.length).toBe(1);
     expect(folgt(hinweis[0], c.querySelector(`#${H.fragen.id}`)!)).toBe(true);
