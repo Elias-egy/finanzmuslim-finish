@@ -59,7 +59,7 @@ const DankeKonto = ({ vorname }: { vorname?: string }) => {
             {[
               {
                 t: "Öffne die Mail von Elias",
-                x: "Dort bekommst du den Guide auch per Mail. Nichts da? Schau bei Gmail unter „Werbung“ und im Spam-Ordner. Steht dort ein Bestätigungslink, tippe einmal darauf.",
+                x: "Da findest du den Guide später wieder. Nichts da? Schau bei Gmail unter „Werbung“ und im Spam-Ordner. Steht dort ein Bestätigungslink, tippe einmal darauf.",
               },
               { t: "Tippe auf den Link zum PDF", x: m.pdfZeile },
               { t: "Hast du eine Frage?", x: "Antworte einfach auf die Mail. Ich lese jede einzeln." },
