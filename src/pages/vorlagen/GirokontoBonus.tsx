@@ -42,7 +42,7 @@ const link = (out: string, stelle: string) => {
 const HAUPT = "btn-spark w-full";
 /** Zweiter Rang: weiß mit blauem Rand, damit der Hauptknopf der einzige gefüllte bleibt. */
 const ZWEIT =
-  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-6 text-[17px] font-bold text-primary transition-colors hover:bg-accent";
+  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-3 text-[17px] font-bold text-primary transition-colors hover:bg-accent";
 
 const Knopf = ({
   to,
@@ -236,7 +236,7 @@ const GirokontoBonus = () => {
                           </span>
                           <span className="mx-auto flex w-fit flex-col items-center gap-1.5">
                             <AnbieterLogo name={k.name} domain={k.domain} rand />
-                            <span className="text-[13px] font-extrabold leading-tight tracking-tight text-foreground">{k.name}</span>
+                            <span className="text-[11.5px] font-extrabold leading-tight tracking-tight text-foreground min-[390px]:text-[12px] sm:text-[13px]">{k.name}</span>
                           </span>
                           </a>
                         </th>
