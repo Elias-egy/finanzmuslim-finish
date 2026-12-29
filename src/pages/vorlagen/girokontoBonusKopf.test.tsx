@@ -48,7 +48,7 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     expect(mass.textContent).not.toMatch(/Dispo|Tagesgeld|Sparkonto/);
     expect(container.querySelector("[data-vk1-wechsel]")!.textContent).toMatch(/Du öffnest in 10 Minuten ein neues Konto\./);
     const erster = container.querySelector("a[rel~='sponsored'], [data-bonus-karte] a")!;
-    expect(mass.compareDocumentPosition(erster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(nach(erster, mass)).toBe(true);
   });
 
   it("hat genau einen gefüllten Hauptknopf je Stelle: norisbank (Karte und nach dem Einwand), BBBank und Consorsbank nur im zweiten Rang", () => {
