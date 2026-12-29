@@ -14,6 +14,12 @@ describe("Partnerwege", () => {
     }
   });
 
+  it("der direkte Girokonto-Guide-Weg zur BBBank behält die feste Quellen-SubID", () => {
+    const w = weiterleitungen.filter((x) => x.von === "/weiter/guide-bbbank");
+    expect(w).toHaveLength(1);
+    expect(w[0].nach).toBe(START_LINKS["bbbank-bettersmart"].replace("{SUBID}", "ggbbd"));
+  });
+
   it("/out/<kurzname> gibt es nur für aktive Partner", () => {
     for (const p of partnerLinks) {
       expect(weiterleitungen.some((x) => x.von === `/out/${p.kurzname}`), p.kurzname).toBe(p.aktiv);
