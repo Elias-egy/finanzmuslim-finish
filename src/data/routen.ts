@@ -404,6 +404,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // versteckt (src/lib/direktLink.ts). Ohne Datei antwortete ein direkter Aufruf mit 404, nur das Skript der Fehlerseite
   // leitete weiter. Ziel ist der echte Partnerlink, {SUBID} wie in src/pages/Weiter.tsx als „startw“.
   ...Object.entries(START_LINKS).map(([kurzname, link]) => ({ von: `/weiter/${kurzname}`, nach: link.replace("{SUBID}", "startw") })),
+  // Direkter Weg aus dem Girokonto-Guide zum bestehenden BBBank-Werbemittel, ohne Website-Zwischenseite; Quelle als feste SubID.
+  { von: "/weiter/guide-bbbank", nach: START_LINKS["bbbank-bettersmart"].replace("{SUBID}", "ggbbd") },
   // Kurze Adresse der Nummer 1 aus den Guide-PDFs: ohne eigene Datei antwortete der Hoster mit 404, nur das Skript der
   // Fehlerseite leitete weiter (Hermes ASSETS-URTEIL, CV15F 06.11.2026). Ziel beim Bau aus der Rangfolge.
   { von: "/depot-nummer-1", nach: depotNummerEinsZiel() },
