@@ -62,7 +62,7 @@ const DankeGuide = ({ vorname }: { vorname?: string }) => {
             {[
               {
                 t: "Öffne die Mail von Elias",
-                x: "Sie kommt in wenigen Minuten. Nichts da? Schau im Spam-Ordner nach. Steht dort ein Bestätigungslink, tippe einmal darauf.",
+                x: "Sie kommt in wenigen Minuten. Nichts da? Schau im Spam-Ordner nach.",
               },
               {
                 t: "Tippe auf den Link zum PDF",
