@@ -13,7 +13,7 @@ import { istGueltigeQuelle } from "@/lib/attribution";
  */
 const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit Safari/604.1";
 const setzeBrowser = (zeitzone: string) => {
-  Object.defineProperty(window.navigator, "languages", { value: ["de-DE"], configurable: true });
+  Object.defineProperty(window.navigator, "languages", { value: [zeitzone === "Europe/Vienna" ? "de-AT" : zeitzone === "Europe/Zurich" ? "de-CH" : "de-DE"], configurable: true });
   Object.defineProperty(window.navigator, "userAgent", { value: SAFARI, configurable: true });
   const echt = Intl.DateTimeFormat;
   vi.spyOn(Intl, "DateTimeFormat").mockImplementation(((l?: string | string[], o?: Intl.DateTimeFormatOptions) => echt(l, { ...o, timeZone: zeitzone })) as never);

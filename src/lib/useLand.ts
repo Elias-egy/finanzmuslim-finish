@@ -10,4 +10,7 @@ export const useLand = (): Land => landAusPfad(useLocation().pathname);
  * `besucherLand` in `land.ts`). Rechnet bei jedem Aufruf neu, ohne Sitzungs-Merkzettel. Nicht dasselbe wie `useLand`: Das
  * sagt, welche Fassung die Adresse zeigt, dieses, welche der Besucher bekommt.
  */
-export const useBesucherLand = (): Land => besucherLandJetzt(useLocation().search);
+export const useBesucherLand = (): Land => {
+  const { search, pathname } = useLocation();
+  return besucherLandJetzt(search, pathname);
+};

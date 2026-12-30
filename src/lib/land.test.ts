@@ -46,14 +46,15 @@ describe("Länderwahl merken (DACH1)", () => {
 });
 
 describe("Land erkennen (DACH1)", () => {
-  it("nimmt zuerst die Region der Sprache", () => {
-    expect(erkenneLand(["de-AT", "de"], "Europe/Berlin")).toBe("at");
-    expect(erkenneLand(["de-CH"], "Europe/Berlin")).toBe("ch");
-    expect(erkenneLand(["en-US", "de-AT"], null)).toBe("at");
-  });
-  it("nimmt sonst die Zeitzone", () => {
-    expect(erkenneLand(["de-DE"], "Europe/Vienna")).toBe("at");
-    expect(erkenneLand(["de"], "Europe/Zurich")).toBe("ch");
+  it("erkennt AT/CH nur bei übereinstimmender primärer Browsersprache und Zeitzone", () => {
+    expect(erkenneLand(["de-AT", "de"], "Europe/Vienna")).toBe("at");
+    expect(erkenneLand(["de-CH"], "Europe/Zurich")).toBe("ch");
+    expect(erkenneLand(["de-AT"], "Europe/Berlin")).toBe("de");
+    expect(erkenneLand(["de-CH"], "Europe/Berlin")).toBe("de");
+    expect(erkenneLand(["de-DE", "de-CH"], "Europe/Berlin")).toBe("de");
+    expect(erkenneLand(["en-US", "de-AT"], "Europe/Vienna")).toBe("de");
+    expect(erkenneLand(["de-DE"], "Europe/Vienna")).toBe("de");
+    expect(erkenneLand(["de"], "Europe/Zurich")).toBe("de");
   });
   it("bleibt bei Deutschland, wenn nichts eindeutig ist (auch für Crawler aus den USA)", () => {
     expect(erkenneLand(["en-US"], "America/Los_Angeles")).toBe("de");
@@ -78,9 +79,9 @@ describe("Besucherland (VG21)", () => {
   const land = (o: Partial<typeof basis> & { webdriver?: boolean } = {}) => besucherLand({ ...basis, ...o } as Parameters<typeof besucherLand>[0]);
 
   it.each([
-    ["Wien, deutsche Sprache", { zeitzone: "Europe/Vienna" }, "at"],
+    ["Wien, deutsche Sprache", { zeitzone: "Europe/Vienna", sprachen: ["de-AT"] }, "at"],
     ["Berlin", {}, "de"],
-    ["de-AT in Berliner Zeitzone", { sprachen: ["de-AT"] }, "at"],
+    ["de-AT in Berliner Zeitzone", { sprachen: ["de-AT"] }, "de"],
     ["Zürich, Schweiz ist Entwurf", { zeitzone: "Europe/Zurich" }, "de"],
     ["de-CH, Schweiz ist Entwurf", { sprachen: ["de-CH"] }, "de"],
     ["keine Angabe", { zeitzone: null, sprachen: [] }, "de"],
@@ -92,8 +93,20 @@ describe("Besucherland (VG21)", () => {
     expect(land({ suche: "?land=de", zeitzone: "Europe/Vienna", cookie: "fm_land=at" })).toBe("de");
     expect(land({ suche: "?land=at" })).toBe("at");
     expect(land({ cookie: "fm_land=de", zeitzone: "Europe/Vienna" })).toBe("de");
-    expect(land({ cookie: "fm_land=at" })).toBe("at");
-    expect(land({ suche: "?land=xx", zeitzone: "Europe/Vienna" })).toBe("at");
+    expect(land({ cookie: "fm_land=at" })).toBe("de");
+    expect(land({ suche: "?land=xx", zeitzone: "Europe/Vienna", sprachen: ["de-AT"] })).toBe("at");
+  });
+
+  it("generischer YouTube-Einstieg bleibt Deutschland trotz altem CH-Cookie oder Nebensprache", () => {
+    const frei = () => true;
+    expect(besucherLand({ ...basis, suche: "?src=yt", cookie: "fm_land=ch", hatFreigegebenes: frei })).toBe("de");
+    expect(besucherLand({ ...basis, suche: "?src=yt", sprachen: ["de-DE", "de-CH"], hatFreigegebenes: frei })).toBe("de");
+    expect(besucherLand({ ...basis, suche: "?src=yt", cookie: "fm_land=ch", pfad: "/ch/vergleich/depot", hatFreigegebenes: frei })).toBe("ch");
+    expect(besucherLand({ ...basis, suche: "?land=ch", hatFreigegebenes: frei })).toBe("ch");
+    expect(besucherLand({ ...basis, cookie: "fm_land=de", sprachen: ["de-CH"], zeitzone: "Europe/Zurich", hatFreigegebenes: frei })).toBe("de");
+    expect(besucherLand({ ...basis, ausgangspfad: "/vergleich/girokonto", pfad: "/out/norisbank", sprachen: ["de-CH"], zeitzone: "Europe/Zurich", hatFreigegebenes: frei })).toBe("de");
+    expect(besucherLand({ ...basis, ausgangspfad: "/ch/vergleich/depot", pfad: "/out/scalable", hatFreigegebenes: frei })).toBe("ch");
+    expect(besucherLand({ ...basis, suche: "?land=de", pfad: "/at/vergleich/depot", hatFreigegebenes: frei })).toBe("at");
   });
 
   it("die Schweiz bleibt still, auch mit Cookie oder ?land=ch, solange kein Vergleich fertig ist", () => {

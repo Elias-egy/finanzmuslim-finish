@@ -19,7 +19,7 @@ const Out = () => {
     if (!eintrag || !eintrag.aktiv) return;
     // VG21: Ein Besucher aus Österreich kommt von einem deutschen Vergleichs-Link in den Österreich-Vergleich (sonst fängt
     // das schon `LandWeiche` vor der Seite ab; dies sichert den Fall ohne Weiche).
-    const land = besucherLandJetzt();
+    const land = besucherLandJetzt(search, `/out/${kurzname ?? ""}`, vorigeSeite());
     const umstellung = land !== "de" ? landZiel(`/out/${kurzname ?? ""}`, land, vorigeSeite()) : null;
     if (umstellung) {
       navigate(`${umstellung}${search}`, { replace: true });

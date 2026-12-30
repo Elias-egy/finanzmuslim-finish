@@ -36,7 +36,7 @@ export const partnerKlick = (e: MouseEvent): void => {
   // VG21: Ein deutscher Vergleichs-Link führt einen Besucher aus Österreich nicht zum deutschen Anbieter, sondern in den
   // Österreich-Vergleich (`landZiel`). Das gilt auch für einen einfachen Link (ein Laden von /out/<name> ginge über die statische
   // Weiterleitungsseite und umginge die Weiche), darum wechselt der Knopf selbst, mit der Abfrage (?src=) im Gepäck.
-  const land = besucherLandJetzt();
+  const land = besucherLandJetzt(window.location.search, window.location.pathname, window.location.pathname);
   if (land !== "de") {
     const umstellung = landZiel(url.pathname, land, window.location.pathname);
     if (umstellung) {
