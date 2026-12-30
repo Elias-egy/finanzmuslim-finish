@@ -10,6 +10,7 @@ import {
   ohneLandPraefix,
   besucherLand,
   landAusAbfrage,
+  partnerLinkMitLand,
 } from "./land";
 
 describe("Länderadressen (DACH1)", () => {
@@ -107,6 +108,11 @@ describe("Besucherland (VG21)", () => {
     expect(besucherLand({ ...basis, ausgangspfad: "/vergleich/girokonto", pfad: "/out/norisbank", sprachen: ["de-CH"], zeitzone: "Europe/Zurich", hatFreigegebenes: frei })).toBe("de");
     expect(besucherLand({ ...basis, ausgangspfad: "/ch/vergleich/depot", pfad: "/out/scalable", hatFreigegebenes: frei })).toBe("ch");
     expect(besucherLand({ ...basis, suche: "?land=de", pfad: "/at/vergleich/depot", hatFreigegebenes: frei })).toBe("at");
+  });
+
+  it("trägt Land nur an internen Partnerlinks, ohne Src oder externe URLs zu verändern", () => {
+    expect(partnerLinkMitLand("/out/norisbank?src=abc", "de")).toBe("/out/norisbank?src=abc&land=de");
+    expect(partnerLinkMitLand("https://example.com/?src=abc", "de")).toBe("https://example.com/?src=abc");
   });
 
   it("die Schweiz bleibt still, auch mit Cookie oder ?land=ch, solange kein Vergleich fertig ist", () => {

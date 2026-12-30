@@ -140,6 +140,14 @@ export const landAusAbfrage = (search: string): Land | null => {
   return istLand(wert) ? wert : null;
 };
 
+/** Nur interne Partnerwege erhalten die ausdrücklich gewählte Landkennung; nie den externen Werbemittellink verändern. */
+export const partnerLinkMitLand = (link: string, land: Land): string => {
+  if (!link.startsWith("/out/")) return link;
+  const url = new URL(link, "https://finanzmuslim.com");
+  url.searchParams.set("land", land);
+  return `${url.pathname}${url.search}${url.hash}`;
+};
+
 /**
  * Abfrage für den Wechsel in ein Land (VG21): Deutschland trägt `?land=de`, damit die stille Erkennung nicht zurückstellt, auch
  * wenn Cookies gesperrt sind. Ein anderes Land trägt kein `?land=`. `fuerRoboter` lässt `?land=` immer weg (siehe unten).

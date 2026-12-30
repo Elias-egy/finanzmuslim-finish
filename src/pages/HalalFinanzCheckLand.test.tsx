@@ -119,6 +119,19 @@ describe("Check in Österreich (VG21)", () => {
     expect(titel()).toBe("Bei welcher Bank bist du heute?");
   });
 
+  it("DE-Auswahl aus CH-Browser trägt land=de am tatsächlichen Match-Link für neue Tabs", async () => {
+    setzeBrowser("Europe/Zurich");
+    document.cookie = "fm_land=ch; Path=/";
+    zeige("/check?art=konto&schritt=fragen&land=de");
+    await tippeText("Neues Bankkonto");
+    await tippeText("Fast nur mit Karte");
+    await tippeText("Noch kein Konto");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
+    const links = screen.getAllByRole("link").map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.every((h) => h.includes("land=de") && h.includes("src="))).toBe(true);
+  });
+
   it("Berlin: der deutsche Check wie bisher", async () => {
     setzeBrowser("Europe/Berlin");
     zeige("/check?art=konto&schritt=fragen");
