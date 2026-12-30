@@ -374,6 +374,13 @@ export const partnerLinks: PartnerLink[] = [
     notiz: "financeAds, Programm 5710, Textlink 135756 (leitet am 04.10.2026 auf finst.com/de/). Angenommen, im Portal gesehen 04.10.2026. Teilnahmebedingungen: deutlich sichtbarer Risikohinweis (AFM), keine direkte Weiterleitung auf finst.com.",
   },
   {
+    kurzname: "finom",
+    anbieter: "FINOM",
+    ziel: "/dein-investmentstart/finom",
+    aktiv: true,
+    notiz: "financeAds, Programm 3542 (FINOM), Textlink Solo https://www.financeads.net/tc.php?t=87591C354266780T (Portal-Abzug 25.12.2026). Angenommen, 40 € je Onlineidentifizierung, Gebiet Deutschland und Österreich, 30 Tage Cookie, ohne Sub-ID (financeAds-Regel). Leitet am 30.12.2026 auf die allgemeine Geschäftskonto-Anmeldung app.finom.co/de/signup (curl, 302), darum tragen Solo, Basic und Smart denselben Link.",
+  },
+  {
     kurzname: "commerzbank-girokonto",
     anbieter: "Commerzbank",
     ziel: "/dein-investmentstart/commerzbank-girokonto",

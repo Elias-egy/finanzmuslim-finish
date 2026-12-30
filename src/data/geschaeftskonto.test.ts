@@ -277,10 +277,19 @@ describe("Geschäftskonto: Partnerlinks", () => {
     }
     // Ein Tarif hat genau dann einen Link, wenn sein Partner aktiv ist (Tide: "tide", Vivid: "vivid-business" und "vivid-freelance", Accountable: "accountable").
     const aktiv = new Set(partnerLinks.filter((p) => p.aktiv).map((p) => p.kurzname));
-    const partner: Record<string, string> = { tide: "tide", vivid: "vivid-business", accountable: "accountable", n26: "n26-business", bunq: "bunq", postbank: "postbank-business", "deutsche-bank": "deutsche-bank-business" };
+    const partner: Record<string, string> = { tide: "tide", vivid: "vivid-business", accountable: "accountable", n26: "n26-business", bunq: "bunq", postbank: "postbank-business", "deutsche-bank": "deutsche-bank-business", finom: "finom" };
     // DR33: Die Freelance-Tarife von Vivid laufen über den Freelancer-Textlink („vivid-freelance“).
     const partnerVon = (a: (typeof geschaeftskontoVergleich)[number]) => (a.haus === "vivid" && a.produkt?.startsWith("Freelance") ? "vivid-freelance" : partner[a.haus!]);
     for (const a of geschaeftskontoVergleich) expect(Boolean(a.link), a.id).toBe(Boolean(partnerVon(a)) && aktiv.has(partnerVon(a)));
+  });
+
+  it("führt FINOM (financeAds 3542, Solo-Textlink, ohne Sub-ID) auf die eigene Startseite (LGB9, 30.12.2026)", () => {
+    expect(partnerLinks.find((x) => x.kurzname === "finom")?.ziel).toBe("/dein-investmentstart/finom");
+    expect(START_LINKS.finom).toBe("https://www.financeads.net/tc.php?t=87591C354266780T");
+    expect(findStartPartner("finom")?.link).toBe(START_LINKS.finom);
+    const finom = geschaeftskontoVergleich.filter((x) => x.haus === "finom");
+    expect(finom.length).toBe(3);
+    for (const a of finom) expect(a.link, a.id).toBe("/out/finom");
   });
 
   it("gibt Grenke, Lexware, EthikBank und ING nie einen Link", () => {
