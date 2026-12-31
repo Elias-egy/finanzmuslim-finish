@@ -49,7 +49,7 @@ describe("Girokonto-Bonus: Messung (S6)", () => {
     fireEvent.click(knopf);
     const klick = ereignis.mock.calls.find(([n]) => n === "partner_klick");
     if (knopf.getAttribute("href")?.startsWith("http")) {
-      expect(klick?.[1]).toMatchObject({ anbieter: "bbbank-bettersmart", knopf: "vk1bb", weg: "direkt", von: "girokonto-bonus", fassung: "vk1" });
+      expect(klick?.[1]).toMatchObject({ anbieter: "bbbank-bettersmart", knopf: "vk1bb", weg: "direkt", ziel: "anbieter", von: "girokonto-bonus", fassung: "vk1" });
     } else {
       expect(knopf.getAttribute("href")).toContain("/out/bbbank-bettersmart");
     }
@@ -62,7 +62,7 @@ describe("Girokonto-Bonus: Messung (S6)", () => {
     fireEvent.click(knopf);
     const klick = ereignis.mock.calls.find(([n]) => n === "partner_klick");
     if (klick) {
-      expect(klick[1]).toMatchObject({ anbieter: "norisbank", knopf: "vk1noris", weg: "direkt", von: "girokonto-bonus", fassung: "vk1" });
+      expect(klick[1]).toMatchObject({ anbieter: "norisbank", knopf: "vk1noris", weg: "direkt", ziel: "anbieter", von: "girokonto-bonus", fassung: "vk1" });
     } else {
       expect(knopf.getAttribute("href")).toMatch(/\/(out|weiter)\/norisbank/);
     }

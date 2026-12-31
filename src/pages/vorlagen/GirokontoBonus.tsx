@@ -64,7 +64,7 @@ const Knopf = ({
       rel="sponsored noopener"
       className={rang === "haupt" ? HAUPT : ZWEIT}
       onClick={(e) => {
-        ereignis("partner_klick", { anbieter, knopf: stelle, weg: "direkt", von: "girokonto-bonus", fassung: GIRO_BONUS_FASSUNG });
+        ereignis("partner_klick", { anbieter, knopf: stelle, weg: "direkt", ziel: "anbieter", von: "girokonto-bonus", fassung: GIRO_BONUS_FASSUNG });
         blockerFest(anbieter, to, false).oeffnen?.(e);
       }}
     >

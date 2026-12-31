@@ -79,9 +79,7 @@ const Partnerknopf = ({ a, stelle, rang = "haupt", children }: { a: RohAnbieter;
     href={`${a.link}?src=${stelle}`}
     rel="sponsored noopener"
     className={rang === "haupt" ? HAUPT : ZWEIT}
-    onClick={() =>
-      ereignis("partner_klick", { anbieter: partnerVon(a), knopf: stelle, weg: "out", von: "geschaeftskonto-vergleich", fassung: FASSUNG })
-    }
+    data-fassung={FASSUNG}
   >
     {children}
     <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />

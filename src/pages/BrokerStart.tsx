@@ -99,6 +99,7 @@ const BrokerStartSeite = ({ partner, start }: { partner: StartPartner; start: Br
     ereignis("partner_klick", {
       anbieter: partner.kurzname,
       weg: "start",
+      ziel: "anbieter",
       knopf: "h",
       video_sekunde: v ? Math.round(v.currentTime) : -1,
     });

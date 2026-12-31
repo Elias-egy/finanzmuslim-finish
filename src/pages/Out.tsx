@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { findPartnerLink } from "@/data/partnerLinks";
+import { knopfAus } from "@/lib/attribution";
 import { besucherLandJetzt } from "@/lib/besucherLand";
 import { landZiel } from "@/lib/landWeiche";
 import { ereignis, vorigeSeite } from "@/lib/messung";
@@ -29,13 +30,15 @@ const Out = () => {
     // wer im neuen Tab öffnet oder tippt, bevor die Tabelle für den Sofort-Sprung geladen ist (src/lib/partnerKlick.ts).
     // PH4: Ziel aus src/lib/partnerSprung.ts, ohne die 98 KB von investmentStart.ts.
     const ergebnis = outZiel(kurzname, search);
+    const knopf = knopfAus(search);
+    const stelle = knopf ? { knopf } : {};
     if (ergebnis) {
-      ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", ...(ergebnis.direkt ? { direkt: true } : {}), land, von: vorigeSeite() });
+      ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", ziel: "anbieter", ...stelle, ...(ergebnis.direkt ? { direkt: true } : {}), land, von: vorigeSeite() });
       window.location.replace(ergebnis.ziel);
       return;
     }
     // Ziel ist eine Seite bei uns (Startseite, „Depot da, noch leer“): Abfrageparameter unverändert mitnehmen.
-    ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", land, von: vorigeSeite() });
+    ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", ziel: "intern", ...stelle, land, von: vorigeSeite() });
     const params = search.startsWith("?") ? search.slice(1) : search;
     const trenner = eintrag.ziel.includes("?") ? "&" : "?";
     navigate(params ? `${eintrag.ziel}${trenner}${params}` : eintrag.ziel, { replace: true });

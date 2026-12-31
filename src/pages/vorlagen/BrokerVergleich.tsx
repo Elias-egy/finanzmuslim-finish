@@ -48,8 +48,6 @@ const grund = (k: BrokerKarte) => {
   return `${k.etfs} Islamic ETFs und Fonds.`;
 };
 
-const klick = (k: BrokerKarte) => ereignis("partner_klick", { anbieter: k.out, knopf: k.src, weg: "out", von: "broker-vergleich" });
-
 const ZEILEN: [string, (k: BrokerKarte) => string][] = [
   ["Islamic ETFs und Fonds", (k) => k.etfs],
   ["Gold und Edelmetalle", (k) => k.gold],
@@ -171,7 +169,7 @@ const BrokerVergleich = () => {
                   </div>
                   <p className="mt-2 text-[16px] leading-snug text-foreground">{grund(k)}</p>
                   {k.out ? (
-                    <a href={brokerLink(k.out, k.src)} rel="sponsored noopener" onClick={() => klick(k)} className="btn-spark mt-3 w-full">
+                    <a href={brokerLink(k.out, k.src)} rel="sponsored noopener" className="btn-spark mt-3 w-full">
                       Bei {k.name} eröffnen*
                       <ArrowRight className="h-5 w-5" aria-hidden />
                     </a>

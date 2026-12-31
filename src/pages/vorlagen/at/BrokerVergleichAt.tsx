@@ -68,7 +68,7 @@ const Knopf = ({ k, i }: { k: AtBroker; i: number }) => {
     <a
       href={`/out/${k.out}?src=${stelle}`}
       rel="sponsored noopener"
-      onClick={() => ereignis("partner_klick", { anbieter: k.out!, knopf: stelle, weg: "out", von: "broker-vergleich-at", fassung: FASSUNG })}
+      data-fassung={FASSUNG}
       className="btn-spark mt-3 w-full"
     >
       Bei {k.name} eröffnen*

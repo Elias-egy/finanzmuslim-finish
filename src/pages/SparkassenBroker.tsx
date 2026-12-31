@@ -15,7 +15,6 @@ import {
   sbLink,
   type Merkmal,
 } from "@/data/sparkassenBroker";
-import { ereignis } from "@/lib/messung";
 
 /**
  * /sparkassen-broker: „Warum der S Broker meine Nummer 1 ist“ (DM2, Elias 30.11.2026), eine kleine Brücke zum Verschicken,
@@ -38,7 +37,6 @@ const Angebot = ({ stelle }: { stelle: keyof typeof STELLE }) => (
     <a
       href={sbLink(NR1.out, STELLE[stelle])}
       rel="sponsored noopener"
-      onClick={() => ereignis("partner_klick", { anbieter: NR1.out, knopf: STELLE[stelle], weg: "out", von: "sparkassen-broker" })}
       className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary px-8 py-4 text-[17px] font-bold tracking-normal text-primary-foreground transition-colors hover:bg-primary-hover md:text-[18px]"
     >
       Beim S Broker eröffnen →<sup className="ml-0.5 text-[12px]">*</sup>
@@ -226,7 +224,6 @@ const SparkassenBroker = () => (
             <a
               href={sbLink(NR2.out, SB_SRC.nr2)}
               rel="sponsored noopener"
-              onClick={() => ereignis("partner_klick", { anbieter: NR2.out, knopf: SB_SRC.nr2, weg: "out", von: "sparkassen-broker" })}
               className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-5 text-[15px] font-semibold text-primary transition-colors hover:border-primary"
               data-sb-knopf={SB_SRC.nr2}
             >
