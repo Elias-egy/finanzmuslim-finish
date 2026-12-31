@@ -43,6 +43,7 @@ import { findPartnerLink } from "@/data/partnerLinks";
 import { LandZeile } from "@/components/land/LandZeile";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { landVergleich } from "@/data/land/kern";
+import { LESE_FLUSS } from "@/config/leseFluss";
 import {
   freigegebeneLaenderSchlank as freigegebeneLaender,
   hatLandVersionSchlank as hatLandVersion,
@@ -85,6 +86,9 @@ export const registerKarten = (...pfade: string[]): Array<{ to: string; name: st
   });
 
 const MIT_ASSISTENT = ["/vergleich/krypto"];
+
+/** Entwurf l1 (src/config/leseFluss.ts): Antwort auf die erste Frage des Selbsttests je Vergleich. */
+const TEST_NACH_PLATZ_3: Record<string, string> = { "/vergleich/girokonto": "konto", "/vergleich/depot": "invest" };
 
 /** Jeder Vergleich verlinkt auf seine Punkte-Tabelle in der Methodik (Release 2, 08.12.2026): Adresse der Methodik-Seite mit dem Anker der Tabelle. */
 const METHODIK_TABELLE: Record<string, string> = {
@@ -429,6 +433,20 @@ export const VergleichsSeite = ({
   const meisteHalalId =
     auszeichnungen?.meisteHalal && platz ? meisteHalalVon(anbieter, zeilen, new Set(platz.keys()), sieger?.id) : null;
   const zweiter = auszeichnungen?.zweiNummerEins && meisteHalalId ? (anbieter.find((a) => a.id === meisteHalalId) ?? null) : null;
+  const testAntwort = LESE_FLUSS.testNachPlatz3 && land === "de" ? TEST_NACH_PLATZ_3[pfad] : undefined;
+  const testZeile = testAntwort ? (
+    <Link
+      to={`/check?quelle=quiz&start=2&a1=${testAntwort}&src=platz3`}
+      data-test-nach-platz-3
+      className="flex min-h-[64px] items-center justify-between gap-3 rounded-lg bg-accent px-4 py-3 text-[16px] leading-snug text-foreground"
+    >
+      <span>
+        <span className="block font-bold">{anbieter.length} {einheit}, welches ist deins?</span>
+        Ein paar Fragen, dann siehst du es.
+      </span>
+      <ArrowRight className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+    </Link>
+  ) : undefined;
   /** Kopf wie Finanzfluss am breiten Laptop (ab `xl`): Kennzahlen, Autor und schmaler Kasten rechts. */
   const kopfFF = stil && !zweiter && (Boolean(sieger) || ohneNummerEins);
   /* VG3: Ohne Nummer 1 (Geschäftskonto, solange kein Link vorn steht) bleibt der Kopf wie Finanzfluss, nur ohne den
@@ -797,6 +815,7 @@ export const VergleichsSeite = ({
                 zuerst={SEITE - (sieger ? 1 : 0) - (zweiter && sieger ? 1 : 0)}
                 giro={giro}
                 depot={depot}
+                zwischen={testZeile && { nach: 3 - (sieger ? 1 : 0) - (zweiter && sieger ? 1 : 0), inhalt: testZeile }}
               />
             </div>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
@@ -8,7 +8,7 @@ import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import NorisEignung from "@/components/NorisEignung";
 import EigeneBank from "@/components/konto/EigeneBank";
-import RueckkehrKarte from "@/components/konto/RueckkehrKarte";
+import { RueckkehrRahmen, RueckkehrStelle } from "@/components/konto/RueckkehrKarte";
 import { AUFBAU_KONTO, aufbauKennung } from "@/config/aufbauKonto";
 import eliasAutor from "@/assets/elias-autor.webp";
 import { LandWahl } from "@/components/land/LandWahl";
@@ -71,7 +71,7 @@ const Knopf = ({
       className={rang === "haupt" ? HAUPT : ZWEIT}
       onClick={(e) => {
         ereignis("partner_klick", { anbieter, knopf: stelle, weg: "direkt", ziel: "anbieter", von: "girokonto-bonus", fassung: GIRO_BONUS_FASSUNG, ...aufbauKennung() });
-        if (AUFBAU_KONTO.rueckkehr) merkeBankTipp(anbieter);
+        if (AUFBAU_KONTO.rueckkehr) merkeBankTipp(anbieter, stelle);
         blockerFest(anbieter, to, false).oeffnen?.(e);
       }}
     >
@@ -98,14 +98,14 @@ const Haken = ({ children }: { children: ReactNode }) => (
 const norisbank = BONUS_KONTEN[0];
 const alternativen = BONUS_KONTEN.slice(1);
 
-/** Sprungziele der Bankkarten (`#bank-bbbank`), nur gesetzt, solange ein Entwurf dorthin führt (a1 und a3). Abstand für den klebenden Kopf. */
+/** Sprungziele der Bankkarten (`#bank-bbbank`), nur gesetzt, solange ein Entwurf dorthin führt (a1). Abstand für den klebenden Kopf. */
 const SPRUNG: Record<string, string> = {
   norisbank: "bank-norisbank",
   "bbbank-bettersmart": "bank-bbbank",
   "consorsbank-girokonto": "bank-consorsbank",
 };
 const SPRUNG_ABSTAND = "scroll-mt-[72px] md:scroll-mt-[84px]";
-const sprungAn = () => AUFBAU_KONTO.kontoOben || AUFBAU_KONTO.rueckkehr;
+const sprungAn = () => AUFBAU_KONTO.kontoOben;
 /** Zählkennung des Knopfs in „Bei welcher Bank bist du gerade?“ (a2). */
 const STELLE_EIGENE_BANK = "vk1bank";
 
@@ -169,15 +169,21 @@ const GirokontoBonus = () => {
     return () => b.disconnect();
   }, []);
 
-  const norisKnopf = (stelle: string) => (
+  const [bank, setBank] = useState<string | null>(null);
+  const norisLink = (stelle: string, text: string) => (
     <Knopf to={link(norisbank.out, stelle)} anbieter={norisbank.out} stelle={stelle}>
-      Bei {norisbank.name} eröffnen*
+      {text}*
       <ArrowRight className="h-5 w-5" aria-hidden />
     </Knopf>
   );
+  const norisKnopf = (stelle: string) => (
+    <RueckkehrStelle stelle={stelle} weiter={norisLink(stelle, `Weiter zur ${norisbank.name}`)}>
+      {norisLink(stelle, `Bei ${norisbank.name} eröffnen`)}
+    </RueckkehrStelle>
+  );
 
   return (
-    <>
+    <RueckkehrRahmen ident={norisbank.ident} bank={bank} konten={KONTEN_VERGLICHEN} stellen={[GIRO_BONUS_SRC.vk1Noris, GIRO_BONUS_SRC.vk1Noris2]}>
       <Seo
         /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
         noindex
@@ -291,6 +297,7 @@ const GirokontoBonus = () => {
             <EigeneBank
               knopf={norisKnopf(STELLE_EIGENE_BANK)}
               hinweis={norisbank.out}
+              onBank={setBank}
               zumSelbsttest={`/check?start=2&a1=konto&src=${STELLE_EIGENE_BANK}`}
               onSelbsttest={() => ereignis("freebie_check_klick", { check: true, quelle: "girokonto-bonus", im: "freebie", stelle: "eigene-bank", wort: "konto", fassung: GIRO_BONUS_FASSUNG, ...aufbauKennung() })}
             />
@@ -361,15 +368,8 @@ const GirokontoBonus = () => {
             * Werbung: Über meine Links bekomme ich eine Provision, für dich kostet es nichts extra. Angaben am {GIRO_BONUS_STAND} bei den Banken gelesen, Aktionen können sich ändern.
           </p>
         </div>
-        {/* Entwurf a3: nach der Rückkehr von der norisbank */}
-        {AUFBAU_KONTO.rueckkehr && (
-          <RueckkehrKarte
-            ident={norisbank.ident}
-            bar={{ satz: GRUND["bbbank-bettersmart"](alternativen[0]), name: alternativen[0].name, ziel: `#${SPRUNG["bbbank-bettersmart"]}` }}
-          />
-        )}
       </main>
-    </>
+    </RueckkehrRahmen>
   );
 };
 

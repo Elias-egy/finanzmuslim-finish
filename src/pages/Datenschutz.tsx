@@ -279,7 +279,7 @@ const Datenschutz = () => (
             {AUFBAU_KONTO.rueckkehr && (
               <p>
                 Mit deiner Einwilligung merkt sich der Browser außerdem im Eintrag „fm-rueckkehr“, dass du auf den Knopf
-                zu einer Bank getippt hast. Kommst du zurück, können wir dich fragen, ob etwas nicht gepasst hat. Der
+                zu einer Bank getippt hast und wann. Kommst du zurück, können wir dich fragen, ob etwas nicht gepasst hat. Der
                 Eintrag endet, wenn du den Tab schließt.
               </p>
             )}

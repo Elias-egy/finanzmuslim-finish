@@ -55,6 +55,8 @@ export type Ereignis =
   // LGT4 (29.12.2026, Elias: „hinter dem Antrag noch tracken … guck mal, was da machbar ist“): Rückkehr auf unsere Seite nach einem
   // Partnerklick, mit anbieter und sekunden. Den Antrag selbst sehen wir nie, nur wie lange jemand weg war.
   | "bank_zurueck"
+  // 31.12.2026 (Entwurf r1): Rückfrage am Bankknopf gezeigt oder beantwortet, mit was, dauer, stelle. „Selbstständig“ wird nie gemeldet.
+  | "rueckkehr_karte"
   // 31.12.2026: großer Vergleich zum Selbsttest, nur die Art (konto, depot), nie eine Antwort oder Bank.
   | "dokument_angefordert"
   | "dokument_offen"

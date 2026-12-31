@@ -8,7 +8,7 @@
  *
  * - kontoOben (a1): neuer Vorspann, Bankname in der Tabelle springt zur Karte der Bank. /vorlagen/girokonto-bonus
  * - eigeneBank (a2): „Bei welcher Bank bist du gerade?“ unter der Nummer 1. /vorlagen/girokonto-bonus
- * - rueckkehr (a3): Karte „Hat etwas nicht gepasst?“ nach der Rückkehr von der norisbank. /vorlagen/girokonto-bonus
+ * - rueckkehr (a3, seit 31.12.2026 abends als r1): Der angetippte Knopf der norisbank fragt nach der Rückkehr an seiner Stelle nach. /vorlagen/girokonto-bonus
  * - kontoFertig (a4): eigene Seite „Girokonto fertig eröffnen“ (KONTO_FERTIG_PFAD), aus = keine Route, keine Datei, kein Link.
  */
 export const AUFBAU_KONTO: { kontoOben: boolean; eigeneBank: boolean; rueckkehr: boolean; kontoFertig: boolean } = {

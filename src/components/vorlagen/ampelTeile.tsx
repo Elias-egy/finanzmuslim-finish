@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /**
  * Farben, Legende und Pille des Halal Vertrags-Checks. Enthält keine Bewertung eines Vertrags, deshalb
  * darf die offene Seite es laden.
@@ -77,7 +79,7 @@ export const WarumGelb = () => (
 );
 
 /** Ein Vertrag als Karte, auf dem Handy und in der offenen Seite. */
-export const AmpelKarte = ({ z }: { z: { vertrag: string; unter: string; farbe: Farbe; woran: string } }) => (
+export const AmpelKarte = ({ z, weg }: { z: { vertrag: string; unter: string; farbe: Farbe; woran: string }; weg?: ReactNode }) => (
   <div className="card-surface p-5">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
@@ -87,6 +89,7 @@ export const AmpelKarte = ({ z }: { z: { vertrag: string; unter: string; farbe: 
       <Pille farbe={z.farbe} />
     </div>
     <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">{z.woran}</p>
+    {weg}
   </div>
 );
 
