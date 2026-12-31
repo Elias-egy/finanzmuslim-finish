@@ -256,6 +256,19 @@ const HalalFinanzCheck = () => {
     setVerlauf([]);
   };
 
+  /** Vom Konto-Ergebnis in den Depot-Weg: „Depot zum Investieren“ ist damit beantwortet, der Chat geht bei Frage 2 weiter. */
+  const zumDepot = () => {
+    ereignis("check_klick", { quelle, stelle: ergebnis?.art === "konto" ? "ergebnis-depot" : "ergebnis", fassung });
+    setAntworten({ ziel: "invest" });
+    setVerlauf(["ziel"]);
+  };
+  /** Weg unter dem Ergebnis: dieselben Antworten, nur anders bezahlt. */
+  const mitZahlung = (z: "karte" | "bar") => {
+    ereignis("check_klick", { quelle, stelle: `ergebnis-${z}`, fassung });
+    setAntworten((a) => ({ ...a, zahlung: z }));
+    window.scrollTo?.(0, 0);
+  };
+
   const titel =
     artAdresse === "konto"
       ? "Bankkonto-Check: Welches Konto passt zu dir? | finanzmuslim"
@@ -315,6 +328,8 @@ const HalalFinanzCheck = () => {
               onNeu={neu}
               bereit={laden !== "an"}
               kurz={ausbau.kurz}
+              onDepot={ausbau.weiter ? zumDepot : undefined}
+              onZahlung={ausbau.wege ? mitZahlung : undefined}
               angebot={
                 ausbau.dokument ? (
                   <Suspense fallback={null}>
@@ -327,7 +342,7 @@ const HalalFinanzCheck = () => {
         </div>
       )}
       {gestartet && !geschaeft && ergebnis && laden !== "aus" && (
-        <CheckLaden text={land !== "de" && landCheck ? landCheck.landLadenTexte(antworten, land) : ladenTexte(antworten)} onFertig={ladenFertig} zu={laden === "zu"} />
+        <CheckLaden text={land !== "de" && landCheck ? landCheck.landLadenTexte(antworten, land) : ladenTexte(antworten, ausbau.weiter && ergebnis.schonDa)} onFertig={ladenFertig} zu={laden === "zu"} />
       )}
     </div>
   );

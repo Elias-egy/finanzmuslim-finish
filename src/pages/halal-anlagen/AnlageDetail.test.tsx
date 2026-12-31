@@ -2,6 +2,7 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import AnlageDetail from "./AnlageDetail";
+import { anlageZusatz, kaufKurz } from "@/data/anlageSeo";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { kursStand } from "@/lib/kurse";
 import { PERSON_ID } from "@/components/Seo";
@@ -214,7 +215,7 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     expect(q.some((n) => /Schüttet|Fondsvolumen|Sparplan/.test(n))).toBe(false);
   });
 
-  it("SEO117 Runde 8: Antwort mit Art, Kosten und Nachweis, darunter Kaufen mit Zahl und Platz 1 als Link auf den passenden Vergleich", () => {
+  it("SEO117 Runde 8: Antwort mit Art, Kosten und Nachweis, Kaufen mit Zahl und Platz 1 als Link auf den passenden Vergleich", () => {
     const faelle: [string, string, RegExp][] = [
       [WORLD, "/vergleich/depot", /^Für den iShares MSCI World Islamic UCITS ETF, einen Aktien-ETF von iShares mit 0,30 % laufenden Kosten im Jahr, haben wir diesen Nachweis gefunden: /],
       ["wisdomtree-physical-gold", "/vergleich/edelmetalle", /^Für den WisdomTree Physical Gold, einen Gold-ETC von WisdomTree mit 0,39 % laufenden Kosten im Jahr, haben wir diesen Nachweis gefunden: Prüfbericht 2026, Al-Qalam\./],
@@ -229,15 +230,37 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
       expect(kauf.textContent, slug).toContain("Platz 1 in unserem ");
       expect(kauf.textContent, slug).not.toContain("](");
       expect(kauf.querySelector(`a[href="${pfad}"]`), slug).not.toBeNull();
-      // Reihenfolge im Kopf: H1, Antwort, Kaufen, danach erst die ISIN
-      const kopf = container.querySelector("section")!.textContent ?? "";
-      expect(kopf.indexOf(a.textContent!), slug).toBeLessThan(kopf.indexOf(kauf.textContent!));
       unmount();
     }
     const w = zeige(WORLD);
     expect(w.container.querySelector('[data-testid="anlage-kauf-kurz"]')!.textContent).toMatch(/^Kaufen kannst du den iShares MSCI World Islamic UCITS ETF bei \d+ Depots, einen Sparplan darauf gibt es bei DKB\./);
     expect(w.container.textContent).toContain("Was ist der iShares MSCI World Islamic UCITS ETF?");
     expect(w.container.textContent).toContain("Wo kann ich den iShares MSCI World Islamic UCITS ETF kaufen?");
+  });
+
+  /* L34-03 (Elias 28.12.2026): Jede Anlagenseite zeigt zuerst die Anlage. Im Kopf steht genau ein Antwortabsatz, die beiden
+     SEO-Absätze stehen weiter unten, und keiner fällt weg. */
+  it("L34-03: bei jeder Anlage steht im Kopf nur die Antwort, Kaufen und Zusatz stehen weiter unten", () => {
+    let zusaetze = 0;
+    for (const anlage of halalAnlagen) {
+      const { container, unmount } = zeige(anlage.slug);
+      const kopf = container.querySelector("section")!;
+      expect(kopf.querySelector('[data-testid="anlage-antwort"]'), anlage.slug).not.toBeNull();
+      expect(kopf.querySelector('[data-testid="anlage-zusatz"]'), anlage.slug).toBeNull();
+      expect(kopf.querySelector('[data-testid="anlage-kauf-kurz"]'), anlage.slug).toBeNull();
+      if (kaufKurz(anlage)) {
+        const ziel = container.querySelector("#kaufen") ? "#kaufen" : "#basisinfos";
+        expect(container.querySelectorAll('[data-testid="anlage-kauf-kurz"]'), anlage.slug).toHaveLength(1);
+        expect(container.querySelector(`${ziel} [data-testid="anlage-kauf-kurz"]`), anlage.slug).not.toBeNull();
+      }
+      if (anlageZusatz(anlage)) {
+        zusaetze++;
+        expect(container.querySelector('#basisinfos [data-testid="anlage-zusatz"]'), anlage.slug).not.toBeNull();
+      }
+      unmount();
+    }
+    expect(halalAnlagen.length).toBeGreaterThanOrEqual(30);
+    expect(zusaetze).toBeGreaterThan(0);
   });
 
   it("keine Gedankenstriche und keine Doppelpunkte in den neuen Überschriften", () => {

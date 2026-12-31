@@ -889,11 +889,12 @@ const LADEN_ANLAGE: Record<Anlage, string> = {
  * Elias RN9-01: „passender Ersatz für Sparkasse wird gesucht“; RN9-02: personalisiert, Trommelwirbel, kostet sichtbar Zeit.
  * Die Zeilen nennen nur, worauf die Empfehlung wirklich beruht (Zahlungsart, Halal oder Kosten, gewählte Anlage), der Zähler läuft
  * bis zur Zahl der getesteten Konten (54) oder Depots (35).
+ * `schonDa` (Entwurf e2): Wer schon beim Ergebnis ist, für den wird kein Ersatz gesucht, sondern verglichen, wie bei RN18-05.
  */
-export const ladenTexte = (a: Antworten): LadenTexte => {
+export const ladenTexte = (a: Antworten, schonDa = false): LadenTexte => {
   if (artVon(a) === "konto") {
     const b = a.bank;
-    const titel = b && b.kind !== "keine" && b.name ? `Passender Ersatz für ${b.name} wird gesucht` : "Dein passendes Girokonto wird gesucht";
+    const titel = b && b.kind !== "keine" && b.name ? schonDa ? `${b.name} wird mit ${KONTEN_GETESTET} Girokonten verglichen` : `Passender Ersatz für ${b.name} wird gesucht` : "Dein passendes Girokonto wird gesucht";
     return {
       oben: "Danke für deine Antworten!",
       titel,
@@ -912,7 +913,7 @@ export const ladenTexte = (a: Antworten): LadenTexte => {
     // RN18-05: Scalable darf bleiben, dort wird nichts ersetzt, sondern verglichen. Die Zahl der Depots kommt aus dem Depot-Vergleich (Prüfung SEO116 S5).
     titel:
       h && h.name
-        ? h.kind === "depot" && DEPOT_BLEIBEN.includes(h.id)
+        ? schonDa || (h.kind === "depot" && DEPOT_BLEIBEN.includes(h.id))
           ? `${h.name} wird mit ${DEPOTS_VERGLICHEN} Depots verglichen`
           : `Passender Ersatz für ${h.name} wird gesucht`
         : "Dein passendes Halal-Depot wird gesucht",

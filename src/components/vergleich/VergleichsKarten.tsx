@@ -1,5 +1,5 @@
 import { NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
-import { useId, useState } from "react";
+import { Fragment, useId, useState, type ReactNode } from "react";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import { Check, ChevronDown, Minus, X } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
@@ -355,9 +355,12 @@ export const VergleichsKarten = ({
   platzZeilen,
   giro,
   depot,
+  zwischen,
 }: {
   zeilen: VergleichsZeile[];
   spalten: VergleichsSpalte[];
+  /** Eine Zeile nach so vielen Karten (Entwurf l1, src/config/leseFluss.ts). */
+  zwischen?: { nach: number; inhalt: ReactNode };
   /** Steht die Nummer 1 als eigener Kasten darüber, zählt sie mit: dann eine Karte weniger. */
   zuerst?: number;
   /** Nur Ansicht A3 (Localhost, `?ansicht=a3`): Zeilen „So entsteht der Platz“. */
@@ -374,8 +377,11 @@ export const VergleichsKarten = ({
     <>
       {/* Tablet: zwei Karten nebeneinander, sonst laufen Liste und Knopf über die ganze Breite. */}
       <ul className="space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
-        {zeigen.map((s) => (
-          <Karte key={s.id} spalte={s} zeilen={zeilen} platzZeilen={platzZeilen} giro={giro} depot={depot} />
+        {zeigen.map((s, i) => (
+          <Fragment key={s.id}>
+            {zwischen && i === zwischen.nach && <li className="md:col-span-2">{zwischen.inhalt}</li>}
+            <Karte spalte={s} zeilen={zeilen} platzZeilen={platzZeilen} giro={giro} depot={depot} />
+          </Fragment>
         ))}
       </ul>
 

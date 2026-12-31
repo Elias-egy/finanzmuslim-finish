@@ -408,7 +408,11 @@ export const Video = ({ id, titel, bild, kapitel }: { id: string; titel: string;
         )}
       </div>
       <figcaption className="mt-2 text-[15px] leading-snug text-foreground/75">
-        Erst beim Abspielen lädt YouTube. Auf YouTube:{" "}
+        Erst beim Abspielen lädt YouTube, dann gehen Daten an Google (
+        <Link to="/datenschutz" className="underline">
+          Datenschutz
+        </Link>
+        ). Auf YouTube:{" "}
         <a href={`https://www.youtube.com/watch?v=${id}`} className="underline" target="_blank" rel="noopener noreferrer">
           {titel}
         </a>

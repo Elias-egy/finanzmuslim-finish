@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import NorisEignung from "@/components/NorisEignung";
@@ -20,6 +21,7 @@ import {
   type Ergebnis,
   type VergleichZelle,
 } from "@/data/halalFinanzCheck";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { followerGesamt } from "@/data/beweise";
 import { leuteBilder } from "@/data/checkStimmen";
 import "@/styles/checkErgebnis.css";
@@ -48,6 +50,10 @@ type Props = {
   kurz?: boolean;
   /** Das Angebot des großen Vergleichs, direkt nach der Empfehlung. */
   angebot?: ReactNode;
+  /** Schalter `weiter` (Entwurf e2): führt aus „schon da“ in die Fragen zum Depot. Ohne Angabe bleibt der Bildschirm wie früher. */
+  onDepot?: () => void;
+  /** Schalter `wege` (Entwurf e1): zeigt das Ergebnis mit einer anderen Antwort auf „Wie bezahlst du?“. Ohne Angabe gibt es die Wege nicht. */
+  onZahlung?: (z: "karte" | "bar") => void;
 };
 
 /** Ring wie im Original (seit RN15 r 44, Strich 9: Elias RN14-02 „die Übereinstimmung ist ein bisschen dicker bei ihm“; füllt sich 1,2 s ab 0,3 s) mit der gerechneten Passung (Depot passungProzent, Konto kontoPassung, Elias RN12-01).
@@ -196,8 +202,70 @@ const PasstAuchGut = ({ g }: { g: AuchGut }) => (
   </section>
 );
 
-/** Wenn das Match schon das eigene Konto oder Depot ist: freundlicher Satz, kein Knopf. */
-const SchonDa = ({ e, antworten, onNeu, bereit }: Props) => (
+/** Nächster Schritt, wenn Konto oder Depot schon stimmt (Entwurf e2, Vault data/conversion/profis-2026-12-31/vorschlaege.md Nr. 3). */
+const Weiter = ({ art, onDepot }: { art: Ergebnis["art"]; onDepot: () => void }) =>
+  art === "konto" ? (
+    <section className="hc-weiter" data-weiter="depot">
+      <h2>Willst du auch anlegen?</h2>
+      <p>Im Depot kaufst du Halal-ETFs und Aktien. Ein paar Fragen, dann siehst du, welches zu dir passt.</p>
+      <button type="button" onClick={onDepot} className="hc-btn">
+        Halal Depot finden
+        <ArrowRight className="hc-pfeil" aria-hidden />
+      </button>
+      <Link to="/halal-anlagen">Erst die Halal-Anlagen ansehen</Link>
+    </section>
+  ) : (
+    <section className="hc-weiter" data-weiter="anlagen">
+      <h2>Was kommt ins Depot?</h2>
+      <p>Sieh dir an, welche Anlagen halal sind, mit dem Nachweis dazu.</p>
+      <Link to="/halal-anlagen" className="hc-btn">
+        Halal-Anlagen ansehen
+        <ArrowRight className="hc-pfeil" aria-hidden />
+      </Link>
+    </section>
+  );
+
+/** „Passt etwas nicht?“ (Entwurf e1): ein gefüllter Knopf bleibt oben, hier nur leise Zeilen. „Selbstständig“ bleibt aus der Messung wie bei `NorisEignung`. */
+const Wege = ({ e, onZahlung }: { e: Ergebnis; onZahlung: (z: "karte" | "bar") => void }) => {
+  const noris = e.anbieter.kurz === "no";
+  return (
+    <section className="hc-wege" aria-labelledby="hc-wege-titel">
+      <h2 id="hc-wege-titel">Passt etwas nicht?</h2>
+      <ul>
+        <li>
+          <button type="button" onClick={() => onZahlung(noris ? "bar" : "karte")} data-weg={noris ? "bar" : "karte"}>
+            <span>
+              <b>{noris ? "Ich will Bargeld in der Filiale einzahlen" : "Ich zahle doch fast nur mit Karte"}</b>
+              <span>{noris ? "Dann ist es die BBBank" : "Dann ist es die norisbank"}</span>
+            </span>
+            <ArrowRight aria-hidden />
+          </button>
+        </li>
+        <li>
+          <Link to="/vergleich/geschaeftskonto" className="ph-no-capture" data-weg="selbst">
+            <span>
+              <b>Ich bin selbstständig</b>
+              <span>Geschäftskonten vergleichen</span>
+            </span>
+            <ArrowRight aria-hidden />
+          </Link>
+        </li>
+        <li>
+          <Link to="/vergleich/girokonto" data-weg="alle">
+            <span>
+              <b>Ich will alle nebeneinander sehen</b>
+              <span>{girokontoAnzeige.length} Girokonten im Vergleich</span>
+            </span>
+            <ArrowRight aria-hidden />
+          </Link>
+        </li>
+      </ul>
+    </section>
+  );
+};
+
+/** Wenn das Match schon das eigene Konto oder Depot ist: freundlicher Satz, kein Knopf zum Anbieter. */
+const SchonDa = ({ e, antworten, onNeu, bereit, onDepot }: Props) => (
   <section
     className={`hc-erg${bereit ? " hc-erg--bereit" : ""}`}
     aria-live="polite"
@@ -216,6 +284,7 @@ const SchonDa = ({ e, antworten, onNeu, bereit }: Props) => (
         <Ring e={e} />
       </div>
     </div>
+    {onDepot && <Weiter art={e.art} onDepot={onDepot} />}
     <Leute />
     <Fuss onNeu={onNeu} />
   </section>
@@ -340,7 +409,7 @@ const Ueberzug = ({ e }: { e: Ergebnis }) =>
  * Haken-Tabelle (Gegenueber) nach der Match-Karte; danach „Aus der Community“ mit 22.000 und zwei Stimmen, dann Überzug und der offene
  * Block „Jetzt bei … eröffnen“ mit zweitem Knopf.
  */
-const FassungA = ({ e, antworten, onNeu, bereit, kurz, angebot }: Props) => {
+const FassungA = ({ e, antworten, onNeu, bereit, kurz, angebot, onDepot, onZahlung }: Props) => {
   const satz = matchSatz(e, antworten);
   return (
     <section className={`hc-erg hc-erg--a${kurz ? " hc-kurz" : ""}${bereit ? " hc-erg--bereit" : ""}`} aria-live="polite" data-ergebnis="a">
@@ -400,6 +469,8 @@ const FassungA = ({ e, antworten, onNeu, bereit, kurz, angebot }: Props) => {
         </section>
       )}
 
+      {onZahlung && e.art === "konto" && <Wege e={e} onZahlung={onZahlung} />}
+
       <section className="hc-erg-community" aria-label="Aus der Community" data-e="6">
         <p className="hc-erg-kicker">Aus der Community</p>
         <Leute />
@@ -411,6 +482,16 @@ const FassungA = ({ e, antworten, onNeu, bereit, kurz, angebot }: Props) => {
 
       <Ueberzug e={e} />
       <Eroeffnen e={e} />
+      {onZahlung && onDepot && e.art === "konto" && (
+        <section className="hc-danach" data-weiter="depot">
+          <h2>Willst du dein Geld auch anlegen?</h2>
+          <p>Noch ein paar Fragen, dann siehst du, welches Halal Depot zu dir passt.</p>
+          <button type="button" onClick={onDepot}>
+            Halal Depot finden
+            <ArrowRight aria-hidden />
+          </button>
+        </section>
+      )}
       <Fuss onNeu={onNeu} werbung={!(istNormal(e) && (e.art !== "depot" || !e.auchGut || !e.auchGut.partner))} />
     </section>
   );

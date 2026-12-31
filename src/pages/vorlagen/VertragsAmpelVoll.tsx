@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import NaechsterTeil from "@/components/NaechsterTeil";
 import CheckEinstieg from "@/components/CheckEinstieg";
@@ -13,6 +15,7 @@ import {
 import { vorlageBySlug } from "@/data/vorlagen";
 import { optinFreebie, vollPfad } from "@/data/optin";
 import { zeilen } from "@/data/vertragsAmpel";
+import { LESE_FLUSS } from "@/config/leseFluss";
 
 /**
  * Der volle Halal Vertrags-Check, das Freebie zum Wort „Vertrag“, nur über die Danke-Seite und den Link aus der Mail
@@ -31,6 +34,14 @@ const freebie = optinFreebie("vertrags-ampel")!;
 const pfad = vollPfad(freebie);
 const farben: Farbe[] = ["gruen", "gelb", "rot"];
 
+/** Entwurf l2 (src/config/leseFluss.ts): der Weg steht direkt am Vertrag, um den es gerade geht. */
+const ZUM_KONTO = (
+  <Link to="/vergleich/girokonto" data-vertrag-weg className="mt-3 flex min-h-[48px] items-center justify-between gap-3 rounded-lg bg-accent px-4 py-2 text-[16px] font-bold leading-snug text-primary">
+    Welche Girokonten das sind
+    <ArrowRight className="h-[18px] w-[18px] shrink-0" aria-hidden />
+  </Link>
+);
+
 const Gruppe = ({ farbe }: { farbe: Farbe }) => {
   const gruppe = zeilen.filter((z) => z.farbe === farbe);
   const b = bewertung[farbe];
@@ -43,7 +54,7 @@ const Gruppe = ({ farbe }: { farbe: Farbe }) => {
       <p className="mt-1 text-[16px] leading-snug text-foreground/80">{legende.find((l) => l.farbe === farbe)!.text}</p>
       <div className="mt-4 grid gap-2">
         {gruppe.map((z) => (
-          <AmpelKarte key={z.vertrag} z={z} />
+          <AmpelKarte key={z.vertrag} z={z} weg={LESE_FLUSS.vertragZumKonto && z.vertrag === "Girokonto ohne Zinsen" ? ZUM_KONTO : undefined} />
         ))}
       </div>
     </section>

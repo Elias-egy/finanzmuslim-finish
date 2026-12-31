@@ -299,3 +299,118 @@
     align-self: start;
   }
 }
+
+/* ---------- Nächster Schritt, wenn Konto oder Depot schon stimmt (e2) ---------- */
+.hc .hc-weiter {
+  margin: 24px 0 32px;
+  padding: 24px 20px 16px;
+  border-radius: 24px;
+  background: #ebf2ff;
+  color: #13233a;
+  text-align: left;
+}
+.hc .hc-weiter h2,
+.hc .hc-wege h2,
+.hc .hc-danach h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+}
+.hc .hc-weiter p,
+.hc .hc-danach p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.hc .hc-weiter .hc-btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+}
+.hc .hc-weiter > a:not(.hc-btn) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: #0057fa;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- „Passt etwas nicht?“ und der Weg zum Depot (e1) ---------- */
+.hc .hc-wege {
+  margin-top: 36px;
+  text-align: left;
+}
+.hc .hc-wege ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hc .hc-wege li + li {
+  border-top: 1px solid hsl(var(--border));
+}
+.hc .hc-wege li > * {
+  display: grid;
+  grid-template-columns: 1fr 18px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 0;
+  text-align: left;
+}
+.hc .hc-wege b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.hc .hc-wege li span span {
+  display: block;
+  color: hsl(var(--primary));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.hc .hc-wege svg,
+.hc .hc-danach svg {
+  width: 18px;
+  height: 18px;
+  color: hsl(var(--primary));
+}
+.hc .hc-danach {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid hsl(var(--border));
+  text-align: left;
+}
+.hc .hc-danach button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 4px;
+  color: hsl(var(--primary));
+  font-size: 16px;
+  font-weight: 700;
+}
+.hc .hc-weiter :focus-visible,
+.hc .hc-wege :focus-visible,
+.hc .hc-danach :focus-visible {
+  outline: 3px solid var(--blau);
+  outline-offset: 2px;
+}
+@media (min-width: 900px) {
+  .hc .hc-weiter {
+    padding: 32px;
+  }
+  .hc .hc-weiter .hc-btn {
+    width: auto;
+  }
+  .hc .hc-weiter > a:not(.hc-btn) {
+    justify-content: flex-start;
+  }
+}

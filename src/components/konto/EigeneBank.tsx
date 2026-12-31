@@ -28,7 +28,7 @@ const Wert = ({ zelle }: { zelle: { text: string; ja?: boolean; nein?: boolean }
   </span>
 );
 
-const EigeneBank = ({ knopf, hinweis, zumSelbsttest, onSelbsttest }: { knopf: ReactNode; hinweis: string; zumSelbsttest: string; onSelbsttest?: () => void }) => {
+const EigeneBank = ({ knopf, hinweis, zumSelbsttest, onSelbsttest, onBank }: { knopf: ReactNode; hinweis: string; zumSelbsttest: string; onSelbsttest?: () => void; onBank?: (name: string) => void }) => {
   const [offen, setOffen] = useState<string | null>(null);
   const [vergleich, setVergleich] = useState<EigeneBankVergleich | null>(null);
   const zuletzt = useRef<string | null>(null);
@@ -48,7 +48,7 @@ const EigeneBank = ({ knopf, hinweis, zumSelbsttest, onSelbsttest }: { knopf: Re
   };
 
   return (
-    <section className="mt-8" data-eigene-bank>
+    <section id="eigene-bank" className="mt-8 scroll-mt-[72px] md:scroll-mt-[84px]" data-eigene-bank>
       <h2 className="text-[22px] font-extrabold leading-[1.2] tracking-tight text-foreground">Bei welcher Bank bist du gerade?</h2>
       <div className="mt-3.5 grid grid-cols-3 gap-2" onPointerEnter={lautlosLaden} onTouchStart={lautlosLaden} onFocus={lautlosLaden}>
         {EIGENE_BANKEN.map((b) => (
@@ -57,7 +57,10 @@ const EigeneBank = ({ knopf, hinweis, zumSelbsttest, onSelbsttest }: { knopf: Re
             type="button"
             aria-pressed={offen === b.id}
             data-eigene-bank-wahl={b.id}
-            onClick={() => void waehle(b.id)}
+            onClick={() => {
+              onBank?.(b.name);
+              void waehle(b.id);
+            }}
             className={`${CHIP} ${offen === b.id ? "border-2 border-primary bg-accent text-primary" : "border border-border bg-background text-foreground hover:bg-accent"}`}
           >
             {b.name}

@@ -154,64 +154,118 @@ describe("a2: Bei welcher Bank bist du gerade?", () => {
   });
 });
 
-describe("a3: Karte nach der Rückkehr", () => {
-  beforeEach(() => void (AUFBAU_KONTO.rueckkehr = true));
-  const zurueck = (c: HTMLElement, knopf = "[data-vk1-hauptknopf] a") => {
+describe("a3 (r1): der Bankknopf fragt nach der Rückkehr", () => {
+  let jetzt = 1_800_000_000_000;
+  beforeEach(() => {
+    AUFBAU_KONTO.rueckkehr = true;
+    vi.spyOn(Date, "now").mockImplementation(() => jetzt);
+  });
+  const zurueck = (c: HTMLElement, sekunden = 40, knopf = "[data-vk1-hauptknopf] a") => {
     tippe(c, knopf);
     setzeSicht("hidden");
+    jetzt += sekunden * 1000;
     setzeSicht("visible");
   };
+  const karte = (c: HTMLElement) => c.querySelector<HTMLElement>("[data-rueckkehr]");
+  const waehle = (c: HTMLElement, a: string) => {
+    fireEvent.click(c.querySelector(`[data-rueckkehr-wahl='${a}']`)!);
+    return karte(c)!;
+  };
 
-  it("kommt nur nach einem Tipp auf die norisbank, nicht beim bloßen Tabwechsel und nicht nach BBBank", () => {
+  it("steht am angetippten Knopf, sagt, wo man war, und lässt die anderen Knöpfe stehen", () => {
     const c = zeige();
-    setzeSicht("hidden");
-    setzeSicht("visible");
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
-    zurueck(c, "[data-bonus-karte='bbbank-bettersmart'] a");
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
     zurueck(c);
-    expect(c.querySelector("[data-rueckkehr]")!.textContent).toContain("Hat etwas nicht gepasst?");
+    expect(karte(c)!.closest("[data-vk1-hauptknopf]")).not.toBeNull();
+    expect(karte(c)!.textContent).toContain("Du warst gerade bei der norisbank");
+    expect(karte(c)!.textContent).toContain("Ist noch etwas offen?");
+    expect(c.querySelectorAll("[data-rueckkehr]").length).toBe(1);
+    expect(c.querySelector("[data-vk1-hauptknopf]")!.textContent).not.toContain("Bei norisbank eröffnen");
+    expect(c.querySelector("[data-vk1-zweiter-knopf]")!.textContent).toContain("Bei norisbank eröffnen*");
+    // „Weiter zur norisbank“ ist derselbe Partnerlink mit Stern.
+    const weiter = karte(c)!.querySelector("a[rel~='sponsored']")!;
+    expect(weiter.textContent).toContain("Weiter zur norisbank*");
+    expect(weiter.getAttribute("href")).toBe(zeige().querySelector("[data-vk1-zweiter-knopf] a")!.getAttribute("href")!.replace("vk1noris2", "vk1noris"));
   });
 
-  it("die drei Antworten zeigen belegte Sätze und bestehende Wege", () => {
+  it("nicht beim bloßen Tabwechsel, nicht nach der BBBank, nicht unter 10 Sekunden", () => {
+    const c = zeige();
+    setzeSicht("hidden");
+    jetzt += 60_000;
+    setzeSicht("visible");
+    expect(karte(c)).toBeNull();
+    zurueck(c, 60, "[data-bonus-karte='bbbank-bettersmart'] a");
+    expect(karte(c)).toBeNull();
+    zurueck(c, 5);
+    expect(karte(c)).toBeNull();
+    setzeSicht("hidden");
+    jetzt += 60_000;
+    setzeSicht("visible");
+    expect(karte(c)).toBeNull();
+  });
+
+  it("nach mehr als zwei Minuten und beim zweiten Mal fragt sie nach dem Antrag, ohne etwas zu behaupten", () => {
+    const c = zeige();
+    zurueck(c, 300);
+    expect(karte(c)!.textContent).toContain("Hast du den Antrag abgeschickt?");
+    expect(karte(c)!.textContent).toContain("Das sehe ich von hier aus nicht.");
+    const ja = waehle(c, "ja");
+    expect(ja.textContent).toContain("Ausweisen, falls das noch offen ist");
+    expect(ja.querySelector("a")!.getAttribute("href")).toBe("/check?quelle=quiz&start=2&a1=invest&src=rueckkehr");
+    vergissSpeicher();
+    const d = zeige();
+    zurueck(d, 40);
+    expect(karte(d)!.dataset.rueckkehr).toBe("kurz");
+    zurueck(d, 40, "[data-rueckkehr] a[rel~='sponsored']");
+    expect(karte(d)!.textContent).toContain("Hast du den Antrag abgeschickt?");
+    expect(waehle(d, "offen").textContent).toContain("Was ist noch offen?");
+  });
+
+  it("die Antworten zeigen belegte Sätze und bestehende Wege; „selbstständig“ wird nie gemeldet", () => {
     const c = zeige();
     zurueck(c);
-    const waehle = (a: string) => {
-      fireEvent.click(c.querySelector(`[data-rueckkehr-wahl='${a}']`)!);
-      return c.querySelector(`[data-rueckkehr-antwort='${a}']`)!;
-    };
-    const selbst = waehle("selbst");
+    ereignis.mockClear();
+    const selbst = waehle(c, "selbst");
     expect(selbst.textContent).toContain("Die Norisbank nimmt nur Privatpersonen, die nicht selbstständig sind.");
     expect(selbst.querySelector("a")!.getAttribute("href")).toBe("/vergleich/geschaeftskonto");
-    // Sagt etwas über den Beruf: Knopf und Antwort bleiben aus der Messung.
-    expect(selbst.classList.contains("ph-no-capture")).toBe(true);
+    expect(selbst.querySelector("a")!.closest(".ph-no-capture")).not.toBeNull();
+    expect(ereignis).not.toHaveBeenCalled();
+    fireEvent.click([...selbst.querySelectorAll("button")].find((b) => b.textContent === "Etwas anderes")!);
     expect(c.querySelector("[data-rueckkehr-wahl='selbst']")!.classList.contains("ph-no-capture")).toBe(true);
-    const ausweis = waehle("ausweis");
+    const ausweis = waehle(c, "ausweis");
     expect(ausweis.textContent).toContain("Video-Ident oder Post-Ident");
-    expect(ausweis.querySelector("a")).toBeNull(); // Abhakliste (a4) ist aus
-    const bar = waehle("bar");
-    expect(bar.textContent).toMatch(/50\s€ Startprämie/);
-    const ziel = bar.querySelector("a")!;
-    expect(c.querySelector(ziel.getAttribute("href")!)!.getAttribute("data-bonus-karte")).toBe("bbbank-bettersmart");
-    fireEvent.click(ziel);
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
+    expect(ausweis.querySelector("a[href='/vorlagen/girokonto-fertig']")).toBeNull(); // Abhakliste (a4) ist aus
+    expect(ereignis).toHaveBeenCalledWith("rueckkehr_karte", { was: "ausweis", dauer: "kurz", stelle: "vk1noris" });
+    fireEvent.click([...ausweis.querySelectorAll("button")].find((b) => b.textContent === "Etwas anderes")!);
+    const zinsen = waehle(c, "zinsen");
+    // Regel RN21: die grüne Meldung zum Tagesgeld steht direkt über dem Knopf.
+    expect(zinsen.querySelector("[data-giro-knopf-hinweis='norisbank']")).not.toBeNull();
+  });
+
+  it("kennt die Bank, die man vorher angetippt hat", () => {
+    AUFBAU_KONTO.eigeneBank = true;
+    const c = zeige();
+    fireEvent.click(c.querySelector("[data-eigene-bank-wahl='grp-sparkasse']")!);
+    zurueck(c);
+    expect(waehle(c, "schaue").textContent).toContain("Weiter unten steht Sparkasse neben der norisbank.");
+    expect(c.querySelector("[data-rueckkehr] a[href='#eigene-bank']")).not.toBeNull();
+    expect(c.querySelector("#eigene-bank")).not.toBeNull();
   });
 
   it("verweist auf die Abhakliste, sobald a4 an ist", () => {
     AUFBAU_KONTO.kontoFertig = true;
     const c = zeige();
     zurueck(c);
-    fireEvent.click(c.querySelector("[data-rueckkehr-wahl='ausweis']")!);
-    expect(c.querySelector("[data-rueckkehr-antwort='ausweis'] a")!.getAttribute("href")).toBe("/vorlagen/girokonto-fertig");
+    expect(waehle(c, "ausweis").querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-fertig");
   });
 
-  it("einmal weggetippt bleibt sie weg", () => {
+  it("einmal weggetippt ist der alte Knopf wieder da und bleibt", () => {
     const c = zeige();
     zurueck(c);
     fireEvent.click(c.querySelector("[data-rueckkehr-zu]")!);
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
+    expect(karte(c)).toBeNull();
+    expect(c.querySelector("[data-vk1-hauptknopf]")!.textContent).toContain("Bei norisbank eröffnen*");
     zurueck(c);
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
+    expect(karte(c)).toBeNull();
   });
 
   it("ohne Cookie-Ja kommt nichts aufs Gerät, mit Ja übersteht der Merker ein neues Laden", () => {
@@ -222,22 +276,23 @@ describe("a3: Karte nach der Rückkehr", () => {
     vergissSpeicher();
     wahl = "ja";
     const c = zeige();
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
+    expect(karte(c)).toBeNull();
     tippe(c, "[data-vk1-hauptknopf] a");
     act(() => void window.dispatchEvent(new Event("pagehide")));
     vergissSpeicher();
-    expect(zeige().querySelector("[data-rueckkehr]")).not.toBeNull();
+    jetzt += 40_000;
+    expect(karte(zeige())).not.toBeNull();
     // Widerruf: der alte Merker zählt nicht mehr.
     wahl = "nein";
     vergissSpeicher();
-    expect(zeige().querySelector("[data-rueckkehr]")).toBeNull();
+    expect(karte(zeige())).toBeNull();
     expect(sessionStorage.getItem("fm-rueckkehr")).toBeNull();
   });
 
-  it("aus Österreich keine Karte", () => {
+  it("aus Österreich keine Rückfrage", () => {
     land = "at";
     const c = zeige();
     zurueck(c);
-    expect(c.querySelector("[data-rueckkehr]")).toBeNull();
+    expect(karte(c)).toBeNull();
   });
 });
