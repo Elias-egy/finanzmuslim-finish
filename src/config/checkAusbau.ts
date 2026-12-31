@@ -13,11 +13,7 @@
  */
 export type CheckAusbau = { start: boolean; kurz: boolean; weiter: boolean; wege: boolean; dokument: boolean; mail: boolean };
 
-<<<<<<< HEAD
 export const CHECK_AUSBAU: CheckAusbau = { start: true, kurz: true, weiter: true, wege: true, dokument: false, mail: false };
-=======
-export const CHECK_AUSBAU: CheckAusbau = { start: true, kurz: true, weiter: false, wege: false, dokument: false, mail: false };
->>>>>>> aufbau-live
 
 /** Das Angebot verspricht eine Mail, darum erscheint es live nur zusammen mit dem Versand. Nur im Entwicklungsmodus: `?neu=1` zeigt den Ausbau zum Ansehen. Der Mailversand bleibt dabei immer, wie er oben steht. */
 export const checkAusbau = (abfrage: string = "", dev: boolean = import.meta.env.DEV): CheckAusbau =>
