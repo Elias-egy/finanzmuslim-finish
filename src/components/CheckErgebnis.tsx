@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import NorisEignung from "@/components/NorisEignung";
@@ -43,6 +44,10 @@ type Props = {
   antworten: Antworten;
   onNeu: () => void;
   bereit: boolean;
+  /** Hinter dem Schalter (src/config/checkAusbau.ts): dichter Kopf und der Satz unter dem Knopf. */
+  kurz?: boolean;
+  /** Das Angebot des großen Vergleichs, direkt nach der Empfehlung. */
+  angebot?: ReactNode;
 };
 
 /** Ring wie im Original (seit RN15 r 44, Strich 9: Elias RN14-02 „die Übereinstimmung ist ein bisschen dicker bei ihm“; füllt sich 1,2 s ab 0,3 s) mit der gerechneten Passung (Depot passungProzent, Konto kontoPassung, Elias RN12-01).
@@ -335,10 +340,10 @@ const Ueberzug = ({ e }: { e: Ergebnis }) =>
  * Haken-Tabelle (Gegenueber) nach der Match-Karte; danach „Aus der Community“ mit 22.000 und zwei Stimmen, dann Überzug und der offene
  * Block „Jetzt bei … eröffnen“ mit zweitem Knopf.
  */
-const FassungA = ({ e, antworten, onNeu, bereit }: Props) => {
+const FassungA = ({ e, antworten, onNeu, bereit, kurz, angebot }: Props) => {
   const satz = matchSatz(e, antworten);
   return (
-    <section className={`hc-erg hc-erg--a${bereit ? " hc-erg--bereit" : ""}`} aria-live="polite" data-ergebnis="a">
+    <section className={`hc-erg hc-erg--a${kurz ? " hc-kurz" : ""}${bereit ? " hc-erg--bereit" : ""}`} aria-live="polite" data-ergebnis="a">
       <div className="hc-erg-kopf">
         <div className="hc-erg-kopf-text">
           <h1 className="hc-erg-h1" data-e="1">
@@ -373,11 +378,14 @@ const FassungA = ({ e, antworten, onNeu, bereit }: Props) => {
           <div className="hc-erg-knopfzeile">
             <Knopf e={e} />
           </div>
+          {kurz && e.links && <p className="hc-behalten">Dein altes {e.art === "konto" ? "Girokonto" : "Depot"} kannst du behalten</p>}
           {/* LGB9: Der Check fragt nicht nach dem Beruf, darum steht am Match, für wen die norisbank ist. */}
           {e.art === "konto" && e.anbieter.kurz === "no" && <NorisEignung kurz />}
           {e.pflicht && !(e.art === "konto" && giroKnopfHinweis(e.anbieter.kurz)) && <p className="hc-erg-pflicht">{e.pflicht}</p>}
         </div>
       </article>
+
+      {angebot}
 
       {e.art === "depot" && e.auchGut && (
         <div data-e="5">

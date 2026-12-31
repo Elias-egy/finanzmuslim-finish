@@ -1,3 +1,5 @@
+import { CHECK_AUSBAU } from "@/config/checkAusbau";
+import { VERGLEICH_PFAD } from "@/lib/vergleichAdresse";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { optinAdressen } from "@/data/optin";
 import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
@@ -296,6 +298,8 @@ export const nichtIndexiert: string[] = [
   // Geschäftskonto-Check (SEO89, Elias SEO89-01: „Nur diesen Funnel.“): eigene Fragerunde, Ziel von „Match finden“ auf den
   // Geschäftskonto-Seiten, vorgerendert mit noindex wie /check.
   GESCHAEFT_CHECK_PFAD,
+  // Großer Vergleich zum Selbsttest (31.12.2026): Ziel des Links in der Mail, eigene Datei erst mit dem Schalter (src/config/checkAusbau.ts).
+  ...(CHECK_AUSBAU.dokument ? [VERGLEICH_PFAD] : []),
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
   // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
@@ -472,6 +476,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
+  { pfad: VERGLEICH_PFAD, grund: "persönlicher großer Vergleich zum Selbsttest, hinter dem Schalter in checkAusbau.ts, setzt noindex" },
   { pfad: "/kreditkostenrechner", grund: "Weiterleitung auf /sparzielrechner (SEO117 R4), ohne noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/girokonto/umrah-und-urlaub", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },

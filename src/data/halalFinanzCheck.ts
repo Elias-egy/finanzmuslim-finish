@@ -794,9 +794,11 @@ const QUELLE_KURZ: Record<CheckQuelle, string> = {
   // AG4: Link aus dem Halal Starter Guide (gd) und dem Halal Klartext Guide (kt).
   guide: "gd",
   klartext: "kt",
+  // Der große Vergleich /check/vergleich.
+  vergleich: "gv",
 };
 // VG21: „at“ steht für die Empfehlungen im Österreich-Match (src/data/landCheck.ts), ein Anbieter-Kürzel für alle; welcher Anbieter, sagt /out/<kurzname>.
-export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
+export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt|gv)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
 export const checkSrc = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `fc${QUELLE_KURZ[quelle]}${anbieter.kurz}${zusatz ?? ""}${fassung}`;
 /** Kennung und Link im Österreich-Match: gleiche Form wie `checkSrc`, Anbieter-Kürzel „at“; der Kurzname ist ein Link aus der Österreich-Liste. */
@@ -1095,7 +1097,10 @@ const euroAus = (v: unknown): number | null => {
 };
 const euroText = (n: number) => euro(n).replace(/\u00a0/g, " ");
 const abhebenText = (v: unknown) => (typeof v === "string" && /unbegrenzt/i.test(v) ? "unbegrenzt" : `${String(v)} im Monat`);
+/** „möglich“ ohne Preis (Hamburger Sparkasse im Girokonto-Vergleich): Eine Gebühr ist dort nicht belegt, also steht das Wort der Quelle ohne Wertung (T-006 B6). */
+const ohnePreis = (v: unknown) => v === "möglich";
 const einzahlenText = (v: unknown) => {
+  if (ohnePreis(v)) return "möglich";
   const t = einzahlenAnteil(v);
   return t === 0 ? "nicht möglich" : t >= 0.8 ? "kostenlos" : "mit Gebühr";
 };
@@ -1136,10 +1141,13 @@ const alltagZeilen = (e: KontoErgebnis, k: BonusKonto): { zeile: VergleichZeile;
     const lBesser = la > ra;
     const nachrangig = Boolean(p.nurMitBar) && !mitBar;
     if (nachrangig && lBesser) continue;
+    // T-006 B6: Ohne belegten Preis steht kein Haken und kein Kreuz. Bei „Sparkasse“ setzt jedes Haus den Preis selbst.
+    const offen = p.key === "bargeldEinzahlen" && ohnePreis(lv);
+    const jeSparkasse = offen && e.heuteBank?.kind === "bank" && e.heuteBank.id === "grp-sparkasse";
     zeilen.push({
       zeile: {
         label: p.label,
-        links: { text: p.text(lv), ja: lBesser, nein: !lBesser },
+        links: offen ? { text: jeSparkasse ? "je nach Sparkasse" : p.text(lv) } : { text: p.text(lv), ja: lBesser, nein: !lBesser },
         rechts: { text: p.text(rv), ja: !lBesser, nein: lBesser },
       },
       nachrangig,
