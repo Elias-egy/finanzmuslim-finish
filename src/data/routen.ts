@@ -1,5 +1,6 @@
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { optinAdressen } from "@/data/optin";
+import { AUFBAU_KONTO, KONTO_FERTIG_PFAD } from "@/config/aufbauKonto";
 import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 import { partnerLinks } from "@/data/partnerLinks";
@@ -304,6 +305,8 @@ export const nichtIndexiert: string[] = [
   ...anbieterSeiten.map((s) => s.pfad),
   // VW6 (16.12.2026, Elias): schlanke Link-Seite für die Instagram-Bio, noindex, nicht in der Sitemap.
   "/links",
+  // Aufbau a4 (31.12.2026): Abhakliste „Girokonto fertig eröffnen“, nur mit Schalter (src/config/aufbauKonto.ts); aus = keine Datei, der Hoster antwortet mit 404.
+  ...(AUFBAU_KONTO.kontoFertig ? [KONTO_FERTIG_PFAD] : []),
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
   // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf, noindex und nicht in der Sitemap.
@@ -432,6 +435,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/dein-investmentstart/:partner", grund: "Startseite je Partner, setzt noindex" },
   ...FREEBIES_AUS.map((pfad) => ({ pfad, grund: "Freebie bei Google aus, setzt noindex, follow (SEO92)" })),
   { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
+  ...(AUFBAU_KONTO.kontoFertig ? [{ pfad: KONTO_FERTIG_PFAD, grund: "Abhakliste zum Antrag bei der norisbank (Aufbau a4), setzt noindex" }] : []),
   { pfad: "/links", grund: "Link-Seite für die Instagram-Bio (VW6, Elias 16.12.2026), setzt noindex" },
   ...ERFAHRUNG_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Erfahrungsseite geht nicht live (Elias SEO108-01: erst mit eigenem Test; Traders Place nie), setzt noindex" })),
   ...RATGEBER_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Guide geht mit dem ersten Release nicht live (Elias, Rückmeldung 06.12.2026), setzt noindex" })),
