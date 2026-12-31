@@ -334,7 +334,7 @@ export const partnerLinks: PartnerLink[] = [
   {
     kurzname: "norisbank",
     anbieter: "norisbank",
-    ziel: "/dein-investmentstart/norisbank",
+    ziel: "/norisbank",
     aktiv: true,
     notiz: "financeAds, Programm 127, Textlink 132812 (Top-Giro, leitet am 04.10.2026 auf norisbank.de/girokonto/kampagne/dein-neues-girokonto.html). Angenommen, im Portal gesehen 04.10.2026. Teilnahmebedingungen: kein Newsletter ohne Freigabe, kein Direktlink aus Social Media, Konditionen aktuell halten, Vertragsstrafe 5.000 Euro je Verstoss.",
   },

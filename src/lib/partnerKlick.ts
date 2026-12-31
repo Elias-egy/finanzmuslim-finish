@@ -15,6 +15,9 @@ import { ereignis, jetzigeSeite } from "@/lib/messung";
  *
  * T-006 A1 (31.12.2026): Darum meldet ein Knopf zu /out/ den Klick nie selbst, sonst zählt ein Tipp doppelt. `partner_klick` kommt nur von
  * hier und aus src/pages/Out.tsx, mit `knopf` (die Stelle aus ?src) und `ziel`: anbieter oder intern. Trägt der Link `data-fassung`, geht sie mit.
+ *
+ * LGC 14 (31.12.2026): Auf /norisbank zeigt der Knopf auf /weiter/norisbank und trägt seine Stelle in `data-partner-src`. /out/norisbank führt als
+ * feste Datei auf /norisbank zurück: ein neuer Tab oder ein Tippen, bevor die Seite fertig ist, liefe sonst im Kreis statt zur Bank.
  */
 let sprung: typeof import("@/lib/partnerSprung") | null = null;
 
@@ -34,27 +37,30 @@ export const partnerKlick = (e: MouseEvent): void => {
     return;
   }
   if (url.origin !== window.location.origin) return;
-  const treffer = url.pathname.match(/^\/out\/([^/]+)\/?$/);
+  const stelle = a.dataset.partnerSrc;
+  const treffer = url.pathname.match(/^\/out\/([^/]+)\/?$/) ?? (stelle ? url.pathname.match(/^\/weiter\/([^/]+)\/?$/) : null);
   if (!treffer) return;
+  const pfad = `/out/${treffer[1]}`;
+  const abfrage = stelle ? `?src=${stelle}` : url.search;
   const kurzname = decodeURIComponent(treffer[1]);
   // VG21: Ein deutscher Vergleichs-Link führt einen Besucher aus Österreich nicht zum deutschen Anbieter, sondern in den
   // Österreich-Vergleich (`landZiel`). Das gilt auch für einen einfachen Link (ein Laden von /out/<name> ginge über die statische
   // Weiterleitungsseite und umginge die Weiche), darum wechselt der Knopf selbst, mit der Abfrage (?src=) im Gepäck.
   const land = besucherLandJetzt(window.location.search, window.location.pathname, window.location.pathname);
   if (land !== "de") {
-    const umstellung = landZiel(url.pathname, land, window.location.pathname);
+    const umstellung = landZiel(pfad, land, window.location.pathname);
     if (umstellung) {
       e.preventDefault();
       ereignis("land_umstellung", { land, quelle: "knopf", von: jetzigeSeite(), ziel: umstellung });
-      window.location.assign(`${umstellung}${url.search}`);
+      window.location.assign(`${umstellung}${abfrage}`);
       return;
     }
   }
   if (!sprung) return;
-  const ergebnis = sprung.outZiel(kurzname, url.search);
+  const ergebnis = sprung.outZiel(kurzname, abfrage);
   if (!ergebnis) return;
   e.preventDefault();
-  const knopf = knopfAus(url.search);
+  const knopf = knopfAus(abfrage);
   ereignis("partner_klick", {
     anbieter: kurzname,
     weg: "out",

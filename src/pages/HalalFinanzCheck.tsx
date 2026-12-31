@@ -346,7 +346,7 @@ const HalalFinanzCheck = () => {
           <Link to={landOhne.pfad} className="hc-btn hc-erg-btn mt-6">
             {landOhne.knopf}
           </Link>
-          <button type="button" onClick={neu} className="hc-neu hc-neu--klein">
+          <button type="button" onClick={neu} className="hc-neu hc-neu--klein !ml-0">
             Check neu starten
           </button>
         </section>
