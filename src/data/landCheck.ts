@@ -13,7 +13,7 @@
  */
 import { DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
 import { GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
-import { landVergleich } from "@/data/land";
+import { landFreigegeben, landVergleich } from "@/data/land";
 import { finanzMaxFuerLand } from "@/data/land/landTexte";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { findPartnerLink } from "@/data/partnerLinks";
@@ -61,13 +61,16 @@ export type LandErgebnis = {
 
 type Wahl = { pfad: string; kategorie: RangKategorie; wort: string; vergleichText: string; knopf: string };
 
+/** „in Österreich“, „in der Schweiz“. */
+const wohnsitz = (land: Land): string => (land === "ch" ? "in der Schweiz" : `in ${LAENDER[land].name}`);
+
 /** Welche Länderliste zu den Antworten gehört: Konto zum Girokonto, Depot zum Depot-Vergleich, bei Gold zu den Edelmetallen. */
-const wahlAus = (a: Antworten): Wahl =>
+const wahlAus = (a: Antworten, land: Exclude<Land, "de">): Wahl =>
   artVon(a) === "konto"
-    ? { pfad: "/vergleich/girokonto", kategorie: "girokonto", wort: "Girokonto", vergleichText: "Alle Girokonten für Österreich ansehen", knopf: "Konto eröffnen" }
+    ? { pfad: "/vergleich/girokonto", kategorie: "girokonto", wort: "Girokonto", vergleichText: `Alle Girokonten für ${LAENDER[land].mitArtikel} ansehen`, knopf: "Konto eröffnen" }
     : a.anlage === "gold"
-      ? { pfad: "/vergleich/edelmetalle", kategorie: "edelmetall", wort: "Depot", vergleichText: "Alle Depots für Gold in Österreich ansehen", knopf: "Depot eröffnen" }
-      : { pfad: "/vergleich/depot", kategorie: "depot", wort: "Depot", vergleichText: "Alle Depots für Österreich ansehen", knopf: "Depot eröffnen" };
+      ? { pfad: "/vergleich/edelmetalle", kategorie: "edelmetall", wort: "Depot", vergleichText: `Alle Depots für Gold ${wohnsitz(land)} ansehen`, knopf: "Depot eröffnen" }
+      : { pfad: "/vergleich/depot", kategorie: "depot", wort: "Depot", vergleichText: `Alle Depots für ${LAENDER[land].mitArtikel} ansehen`, knopf: "Depot eröffnen" };
 
 const kurznameAus = (link: string | undefined): string | null => link?.match(/^\/out\/([^/?]+)/)?.[1] ?? null;
 
@@ -81,7 +84,7 @@ const aktiverKurzname = (a: RohAnbieter, land: Land): string | null => {
 
 /** Haken nur aus Werten der Liste: Zins belegt aus oder abschaltbar, Halal-Papiere „x von y“, nie ein Wert ohne Beleg. */
 export const landVorteile = (a: RohAnbieter, land: Land): string[] => {
-  const z = [`Eröffnung mit Wohnsitz in ${LAENDER[land].name}`];
+  const z = [`Eröffnung mit Wohnsitz ${wohnsitz(land)}`];
   if (a.werte.zinsfreiAbStart === "gut") z.push("Ohne Zinsen nutzbar");
   const etf = typeof a.werte.halalEtfsFonds === "string" ? a.werte.halalEtfsFonds.match(/^(\d+) von (\d+)$/) : null;
   if (etf && Number(etf[1]) > 0) z.push(`${etf[1]} von ${etf[2]} Halal-ETFs und Fonds`);
@@ -129,7 +132,7 @@ export const landErgebnis = (
   fassung: Fassung,
   land: Exclude<Land, "de">,
 ): LandErgebnis | null => {
-  const wahl = wahlAus(a);
+  const wahl = wahlAus(a, land);
   const [erster, zweiter] = landKandidaten(land, wahl);
   if (!erster) return null;
   const sieger = zuAnbieter(erster.a, erster.out);
@@ -138,7 +141,7 @@ export const landErgebnis = (
     art: artVon(a) === "konto" ? "konto" : "depot",
     anbieter: sieger,
     ueberschrift: `Dein Ergebnis: ein ${wahl.wort} bei ${sieger.name}`,
-    satz: `Eröffne es mit Wohnsitz in ${LAENDER[land].name}.`,
+    satz: `Eröffne es mit Wohnsitz ${wohnsitz(land)}.`,
     kartenTitel: wahl.wort,
     vorteile: landVorteile(erster.a, land),
     knopf: wahl.knopf,
@@ -159,17 +162,33 @@ export const landErgebnis = (
   };
 };
 
+/**
+ * Kein Anbieter für diese Antworten (Schweiz: Depot und Gold, Stand 31.12.2026): Überschrift, ein Satz und der Weg zum fertigen Vergleich
+ * im Land, sonst zur Übersicht der Vergleiche. Nie ein Ersatz-Match, nie eine Entwurfsliste.
+ */
+export const landOhneMatch = (a: Antworten, land: Exclude<Land, "de">): { ueberschrift: string; satz: string; pfad: string; knopf: string } => {
+  const wahl = wahlAus(a, land);
+  const fertig = landFreigegeben(land, wahl.pfad);
+  const ort = wohnsitz(land);
+  return {
+    ueberschrift: fertig ? `Depots für ${LAENDER[land].mitArtikel} im Vergleich` : `Unsere Vergleiche für ${LAENDER[land].mitArtikel}`,
+    satz: `Für deine Auswahl empfehlen wir ${ort} noch keinen Anbieter. ${fertig ? "Im Vergleich siehst du, was wir bei jedem schon geprüft haben." : "Diese Vergleiche sind schon fertig."}`,
+    pfad: landPfad(fertig ? wahl.pfad : "/vergleiche", land),
+    knopf: fertig ? "Zum Depot-Vergleich" : "Vergleiche ansehen",
+  };
+};
+
 /** Texte des Ladescreens im Land: gleiche Form wie `ladenTexte`, der Zähler läuft bis zur Zahl der Anbieter der Länderliste. */
 export const landLadenTexte = (a: Antworten, land: Exclude<Land, "de">): LadenTexte => {
-  const wahl = wahlAus(a);
+  const wahl = wahlAus(a, land);
   const konto = artVon(a) === "konto";
   const n = landVergleich(land, wahl.pfad)?.anbieter.length ?? 0;
   return {
     oben: "Danke für deine Antworten!",
-    titel: konto ? `Dein passendes Girokonto für ${LAENDER[land].name} wird gesucht` : `Dein passendes Halal-Depot für ${LAENDER[land].name} wird gesucht`,
+    titel: konto ? `Dein passendes Girokonto für ${LAENDER[land].mitArtikel} wird gesucht` : `Dein passendes Halal-Depot für ${LAENDER[land].mitArtikel} wird gesucht`,
     schritte: [
       konto ? "Konten ohne Zinsen auf dein Guthaben filtern" : "Depots ohne Zinsen auf dein Guthaben filtern",
-      `Anbieter mit Wohnsitz in ${LAENDER[land].name} prüfen`,
+      `Anbieter mit Wohnsitz ${wohnsitz(land)} prüfen`,
       konto ? "{n} von {max} Girokonten verglichen" : "{n} von {max} Depots verglichen",
       "Dein Ergebnis berechnen",
     ],

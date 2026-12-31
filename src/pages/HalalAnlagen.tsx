@@ -171,16 +171,23 @@ const HalalAnlagen = () => {
 
   const liste = useMemo(() => {
     const q = suche.trim().toLowerCase();
+    // Vollständige ISINs werden ausschließlich gegen die Kennnummer gesucht.
+    // Kopierte Leerzeichen (auch geschützte) dürfen eine exakte ISIN nicht verstecken.
+    const isinOhneLeerzeichen = q.replace(/\s+/g, "");
+    const exakteIsin = /^[a-z]{2}[a-z0-9]{9}\d$/.test(isinOhneLeerzeichen) ? isinOhneLeerzeichen : undefined;
     const gefiltert = halalAnlagen.filter(
       (a) =>
         (kategorie === "alle" || a.kategorie === kategorie) &&
         (!nurAusschuettend || a.ertrag === "ausschuettend") &&
         (!nurPassiv || a.bauart === "passiv") &&
         (q === "" ||
-          a.name.toLowerCase().includes(q) ||
-          a.anbieter.toLowerCase().includes(q) ||
-          (a.kuerzel ?? "").toLowerCase().includes(q) ||
-          (a.isin ?? "").toLowerCase().includes(q)),
+          (exakteIsin !== undefined
+            ? a.isin?.toLowerCase() === exakteIsin
+            : a.name.toLowerCase().includes(q) ||
+              suchname(a).toLowerCase().includes(q) ||
+              a.anbieter.toLowerCase().includes(q) ||
+              (a.kuerzel ?? "").toLowerCase().includes(q) ||
+              (a.isin ?? "").toLowerCase().includes(q))),
     );
     const sortiert = [...gefiltert];
     if (sortierung === "kosten") sortiert.sort((x, y) => x.kosten - y.kosten);
