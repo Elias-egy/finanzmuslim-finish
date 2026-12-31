@@ -6,7 +6,7 @@ import { CHECK_AUSBAU } from "@/config/checkAusbau";
 import { LESE_FLUSS } from "@/config/leseFluss";
 import VergleichsKarten from "@/components/vergleich/VergleichsKarten";
 import { bankNachId } from "@/data/bankSuche";
-import { ergebnisAus, type Antworten } from "@/data/halalFinanzCheck";
+import { ergebnisAus, ladenTexte, type Antworten } from "@/data/halalFinanzCheck";
 
 vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
 
@@ -59,5 +59,10 @@ describe("Wege im Ergebnis des Selbsttests (Entwürfe e1 und e2, 31.12.2026)", (
     );
     const li = [...container.querySelectorAll("ul > li")];
     expect(li.findIndex((x) => x.querySelector("[data-zeile]"))).toBe(2);
+  });
+
+  it("die Ladeanzeige sucht keinen Ersatz, wenn man schon beim Ergebnis ist", () => {
+    expect(ladenTexte(konto("norisbank"), true).titel).toMatch(/^norisbank wird mit \d+ Girokonten verglichen$/);
+    expect(ladenTexte(konto("norisbank")).titel).toBe("Passender Ersatz für norisbank wird gesucht");
   });
 });
