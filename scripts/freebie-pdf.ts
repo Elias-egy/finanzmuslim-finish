@@ -25,7 +25,17 @@ try {
     if (!pdf) throw new Error(`Unbekanntes Freebie: ${wort}`);
     const page = await browser.newPage();
     await page.setViewport({ width: BREITE, height: HOEHE, deviceScaleFactor: 2 });
+    // Grafiken, die sich beim Scrollen aufbauen, müssen fertig sein: Am 31.12.2026 fehlte in der Gold-PDF ein ganzer Schritt.
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.goto(BASIS + pdf.seite, { waitUntil: "networkidle0" });
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 300) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      window.scrollTo(0, 0);
+    });
+    await new Promise((r) => setTimeout(r, 3500));
     await page.evaluate(async (basis) => {
       document.documentElement.setAttribute("data-druck", "");
       document.querySelectorAll("details").forEach((d) => (d.open = true));

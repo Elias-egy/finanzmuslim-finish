@@ -24,7 +24,7 @@ export type StartArt = "depot" | "girokonto" | "krypto" | "steuer" | "app";
  * als YouTube). Auch im Depot-Aufruf der Freebies unter der Nummer 1 (Elias, 31.10.2026, MC7d13d: „wenn es direkt
  * eingebaut ist“).
  */
-export const STARTVIDEO = { src: "/videos/investmentstart.mp4", poster: "/videos/investmentstart-poster.jpg" };
+export const STARTVIDEO = { src: "/videos/investmentstart.mp4", poster: "/videos/investmentstart-poster.webp" };
 
 export type StartPartner = {
   kurzname: string;

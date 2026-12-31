@@ -90,7 +90,7 @@ export const ANBIETER_LOGOS: Record<string, LogoEintrag> = {
   "lynxbroker.de": { datei: "/logos/lynxbroker.de.svg" },
   "maxblue.de": { datei: "/logos/maxblue.de.svg" },
   "monese.com": { datei: "/logos/monese.com.svg" },
-  "pax-bank.de": { datei: "/logos/pax-bank.de.png" },
+  "pax-bank.de": { datei: "/logos/pax-bank.de.webp" },
   "psd-nuernberg.de": { datei: "/logos/psd-nuernberg.de.png", ausschnitt: [0.006, 0.012, 0.228, 0.992] },
   "revolut.com": { datei: "/logos/revolut.com.svg", hoehe: 15.6 },
   "targobank.de": { datei: "/logos/targobank.de.svg" },
