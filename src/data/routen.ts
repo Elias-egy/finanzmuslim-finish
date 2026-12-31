@@ -431,6 +431,7 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
 ];
 
 export const bewusstDraussen: { pfad: string; grund: string }[] = [
+  { pfad: "/start-alt", grund: "bisherige Startseite, nur im Entwurf zum Vergleichen (SN1), fliegt vor dem Livegang raus" },
   ...landEntwuerfe().map((pfad) => ({ pfad, grund: "Länderversion ohne fertige Liste, in Vorbereitung, setzt noindex (DACH1)" })),
   ...(deals.length === 0 ? [{ pfad: "/deals", grund: "keine belegten Angebote, setzt noindex" }] : []),
   { pfad: "/zakatrechner", grund: "Zweitschreibweise von /zakat-rechner" },
