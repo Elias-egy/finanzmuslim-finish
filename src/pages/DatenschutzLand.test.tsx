@@ -14,7 +14,7 @@ describe("Datenschutz: Länderwahl (VG21, Plan Schritt 11)", () => {
       </HelmetProvider>,
     );
     const text = container.textContent ?? "";
-    expect(text).toContain("Wählst du ein Land, merken wir die Wahl in einem Cookie fm_land (nur de, at oder ch, ein Jahr).");
+    expect(text).toContain("Wählst du ein Land, merken wir die Wahl in einem Cookie fm_land (nur de, at oder ch; Deutschland ein Jahr, Österreich und Schweiz bis du den Browser schließt).");
     expect(text).toContain("entscheidet dein Browser aus Zeitzone und Spracheinstellung; diese Angaben verlassen dein Gerät nicht.");
   });
 });

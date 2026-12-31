@@ -74,7 +74,7 @@ const rechner = (pfad: string, datei: string): Route => ({
 
 /** Alles außer den Anlagen-Detailseiten. Reihenfolge = Reihenfolge im XML. */
 export const festeRouten: Route[] = [
-  { pfad: "/", quelle: ["src/pages/Index.tsx"], changefreq: "weekly", prioritaet: "1.0" },
+  { pfad: "/", quelle: ["src/pages/StartNeu.tsx"], changefreq: "weekly", prioritaet: "1.0" },
   // /guide steht nicht mehr hier: noindex seit SEO92 (Elias 30.11.2026: „Nein, ich würde mal sagen nicht.“), siehe nichtIndexiert.
 
   { pfad: "/halal-anlagen", quelle: ["src/pages/HalalAnlagen.tsx", "src/data/halalAnlagen.ts"], changefreq: "weekly", prioritaet: "0.9" },

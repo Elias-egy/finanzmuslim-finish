@@ -16,6 +16,7 @@ import { beitragBySlug, beitragPfad } from "@/data/wissenBeitraege";
 import { ANZAHL_ANBIETER, ANZAHL_HALAL_ANLAGEN, ueberZehner } from "@/data/anzahlen";
 import { DIENST_META } from "@/data/dienstleistung";
 import { LAENDER, type Land } from "@/lib/land";
+import { useBesucherLand } from "@/lib/useLand";
 import { cn } from "@/lib/utils";
 
 /**
@@ -29,7 +30,26 @@ import { cn } from "@/lib/utils";
  * SN2 (Elias 22.12.2026, raw/2026-12-22-elias-sn2-01-startseite-urteil-too-much-titel-top3-beige.md, „ein bisschen too much“): neue H1,
  * Karten mit Satz in seinen Worten und den Top 3 als Logos ohne Namen (`src/data/vergleichKarten.ts`), unter den Karten nur „Alle
  * Vergleiche“, ein Beige statt Grau, Rechner als größere Kacheln vor den Beiträgen, schärferes Foto.
+ *
+ * Entschieden am 31.12.2026 (Elias am selben Tag: „wir haben bei SN4 auch schon die ganzen neuen Website-Designs“, „viel mehr in den
+ * Selbsttest führen … viel schneller“): Handy A „Drei Kacheln“ und Rechner B „Bühne“ sind fest eingebaut. Die anderen Fassungen bleiben bis zu
+ * seinem Blick hinter Schaltern und fliegen vor dem Livegang raus:
+ *   ?h=b bis ?h=e andere erste Schirme am Handy, ?h=alt der alte mit vier Zeilen (dazu ?v=2, ?v=3)
+ *   ?r=a Rechner als Kacheln ohne Bild, ?r=alt Rechner mit Bildschirmfotos
+ *   ?f=hell das helle Blau der Marke statt Beige
  */
+
+/**
+ * Wege in den Selbsttest. „schritt=fragen“ lässt die Verkaufsseite von /check aus und zeigt sofort die erste Frage: 61 von 76 Geräten ohne
+ * Antwort haben dort den Startknopf nie angetippt (Website-Plan b1-test-start, 31.12.2026). Mit „start=2“ ist die erste Frage schon beantwortet.
+ */
+const TEST_START = "/check?quelle=homepage&schritt=fragen";
+const TEST_ANTWORTEN = [
+  { text: "Girokonto", to: "/check?quelle=homepage&start=2&a1=konto" },
+  { text: "Halal Depot", to: "/check?quelle=homepage&start=2&a1=invest" },
+  { text: "Geschäftskonto", to: "/check?quelle=homepage&a1=geschaeft" },
+  { text: "Noch unsicher", to: "/check?quelle=homepage&start=2&a1=unsicher" },
+] as const;
 
 const LAND_ZIEL: Record<Land, string> = {
   de: "/vergleiche",
@@ -62,13 +82,14 @@ const LaenderHandy = ({ laender }: { laender: Land[] }) => (
 );
 
 /* SN4g-10 Probe (Elias 25.12.2026: „diese fünf Reihen untereinander … sieht so monoton aus“): ?v=2 eine Liste in einer Karte, ?v=3 Kacheln
-   2×2. Nur zum Vergleichen in der Bilderfahrt; nach Elias' Wahl bleibt eine Fassung fest und der Schalter fliegt raus. */
+   2×2, beide nur noch zusammen mit ?h=alt. */
 const useFassung = (name: string) => new URLSearchParams(useLocation().search).get(name);
 
 /* SN4g-13 Probe (Elias 25.12.2026, raw/2026-12-25-elias-sn4g-13-handy-erster-schirm-zu-ueberfuellt-probephase.md: „immer noch das Gefühl, es
    ist zu überfüllt … zu wenig Fokus auf die Schrift … Deutschland, Österreich, Schweiz kann, glaube ich, hier erstmal weg … mindestens Halal
    Depot, Girokonto und Geschäftskonto … der Klick zu alle Vergleiche … Laptop ist wunderschön“): fünf Fassungen nur unter 640 px, ?h=a bis
-   ?h=e. Alle ohne Länder, Titel größer, Knopf und Vergleiche unten im Daumenbereich. Nach Elias' Wahl bleibt eine fest, der Schalter fliegt raus. */
+   ?h=e. Alle ohne Länder, Titel größer, Knopf und Vergleiche unten im Daumenbereich. A ist seit dem 31.12.2026 fest eingebaut
+   (`ErsterSchirmStandard`), B bis E bleiben hier, bis Elias sie gesehen hat. */
 const HANDY_IDS = ["depot", "girokonto", "geschaeftskonto"] as const;
 const HANDY_KARTEN = HANDY_IDS.map((id) => START_KARTEN.find((k) => k.id === id)!);
 const KURZNAME: Record<(typeof HANDY_IDS)[number], string> = { depot: "Depot", girokonto: "Girokonto", geschaeftskonto: "Geschäfts\u00ADkonto" };
@@ -101,7 +122,7 @@ const HandyKopf = ({ gross = false }: { gross?: boolean }) => (
 
 const SelbsttestKnopf = ({ blau = false }: { blau?: boolean }) => (
   <Link
-    to="/check?quelle=homepage"
+    to={TEST_START}
     className={cn(
       "group inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full px-7 text-[17px] font-bold transition-colors",
       blau ? "bg-primary text-white hover:bg-primary/90" : "bg-white text-primary hover:bg-[#EBF2FF]",
@@ -121,40 +142,60 @@ const AlleLink = ({ className }: { className?: string }) => (
 
 const Anker = ({ k }: { k: (typeof HANDY_KARTEN)[number] }) => (k.ankerZusatz ? <span className="sr-only"> {k.ankerZusatz}</span> : null);
 
+/* Handy A: „Alle Vergleiche“ und drei Kacheln nebeneinander statt Zeilen untereinander. Erkannte Österreicher und Schweizer landen beim Tippen
+   in der Fassung ihres Landes, darum zeigen die Kacheln dort auch deren erste drei. */
+const HandyKacheln = () => {
+  const land = useBesucherLand();
+  return (
+  <div className="pt-6 sm:hidden">
+    <div className="flex items-center justify-between">
+      <span className="text-[14px] font-semibold text-white/80">Beliebte Vergleiche</span>
+      <AlleLink className="text-white" />
+    </div>
+    <ul className="mt-1 grid grid-cols-3 gap-2">
+      {HANDY_KARTEN.map((k) => (
+        <li key={k.id}>
+          <Link to={k.to} className="flex h-full min-h-[118px] flex-col justify-between gap-3 rounded-[18px] bg-white/[0.12] p-3 transition-colors hover:bg-white/20">
+            <LogoStapel logos={(land !== "de" && k.logosLand?.[land]) || k.logos} />
+            <span className="block">
+              <span className="block text-[12px] font-semibold text-white/80">Halal</span>
+              <span className="block text-[15px] font-bold leading-[1.15] [hyphens:manual]">{KURZNAME[k.id]}</span>
+              <Anker k={k} />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
+  );
+};
+
+/**
+ * Nur für erkannte Besucher aus Österreich und der Schweiz und nur am Handy (Website-Plan c5-land, 31.12.2026): ein Tipp zu den Vergleichen
+ * ihres Landes. Deutsche und Roboter sehen nichts, damit der erste Schirm ohne Länder bleibt (Elias SN4g-13: „Deutschland, Österreich,
+ * Schweiz kann, glaube ich, hier erstmal weg“). Ab 640 px stehen die Länder schon als Pillen unter dem Satz.
+ */
+const LandHinweisHandy = () => {
+  const land = useBesucherLand();
+  if (land === "de") return null;
+  return (
+    <Link
+      to={LAND_ZIEL[land]}
+      data-start-land={land}
+      className="mb-6 inline-flex min-h-[44px] items-center gap-2 self-start rounded-full bg-white/15 px-4 text-[15px] font-semibold text-white transition-colors hover:bg-white/25 sm:hidden"
+    >
+      <Flagge land={land} />
+      Vergleiche für {LAENDER[land].mitArtikel}
+      <ArrowRight className="h-4 w-4" aria-hidden />
+    </Link>
+  );
+};
+
 const HandySchirm = ({ h }: { h: string }) => (
   <section
     aria-labelledby="start-titel-handy"
     className="relative z-10 flex min-h-[min(780px,calc(100lvh-132px))] flex-col rounded-b-[32px] bg-primary px-5 pb-6 pt-[clamp(28px,calc(100lvh-720px),56px)] text-white sm:hidden"
   >
-    {h === "a" && (
-      /* A „Drei Kacheln“: Titel groß oben, unten Knopf und drei Kacheln nebeneinander statt Zeilen untereinander. */
-      <>
-        <div className="flex flex-1 flex-col justify-center">
-          <HandyKopf gross />
-        </div>
-        <div className="pt-8">
-          <SelbsttestKnopf />
-          <div className="mt-6 flex items-center justify-between">
-            <span className="text-[14px] font-semibold text-white/75">Beliebte Vergleiche</span>
-            <AlleLink className="text-white" />
-          </div>
-          <ul className="mt-1 grid grid-cols-3 gap-2">
-            {HANDY_KARTEN.map((k) => (
-              <li key={k.id}>
-                <Link to={k.to} className="flex h-full min-h-[118px] flex-col justify-between gap-3 rounded-[18px] bg-white/[0.12] p-3 transition-colors hover:bg-white/20">
-                  <LogoStapel logos={k.logos} />
-                  <span className="block">
-                    <span className="block text-[12px] font-semibold text-white/70">Halal</span>
-                    <span className="block text-[15px] font-bold leading-[1.15] [hyphens:manual]">{KURZNAME[k.id]}</span>
-                    <Anker k={k} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </>
-    )}
     {h === "b" && (
       /* B „Eine Karte“: Knopf unter dem Satz, die drei Vergleiche als Liste in einer Karte, „Alle Vergleiche“ als Fuß der Karte. */
       <>
@@ -300,7 +341,7 @@ const HandySchirm = ({ h }: { h: string }) => (
 
 const ErsterSchirm = () => {
   const h = useFassung("h");
-  if (h && "abcde".includes(h)) {
+  if (h && "bcde".includes(h)) {
     return (
       <>
         <HandySchirm h={h} />
@@ -310,10 +351,12 @@ const ErsterSchirm = () => {
       </>
     );
   }
-  return <ErsterSchirmStandard />;
+  return <ErsterSchirmStandard handyAlt={h === "alt"} />;
 };
 
-const ErsterSchirmStandard = () => {
+/* Laptop unverändert (Elias SN4g-13: „Laptop ist wunderschön“). Am Handy Fassung A mit derselben H1, demselben Satz und demselben Knopf, nur
+   unter 640 px anders gesetzt; `handyAlt` zeigt den Stand vor dem 31.12.2026. */
+const ErsterSchirmStandard = ({ handyAlt = false }: { handyAlt?: boolean }) => {
   const laender = sichtbareLaender();
   const v = useFassung("v");
   return (
@@ -325,30 +368,57 @@ const ErsterSchirmStandard = () => {
        Block darunter), der Inhalt steht senkrecht mittig; Obergrenze für hohe Schirme. Am Handy groß gemessen (lvh), Inhalt geht vor. */
     <section
       aria-labelledby="start-titel"
-      className="relative z-10 flex min-h-[min(880px,calc(100lvh-132px))] items-center max-sm:items-start max-sm:[--mehr:clamp(0px,calc(100lvh-844px),120px)] rounded-b-[32px] bg-primary text-white md:min-h-[min(940px,calc(100svh-148px))] lg:rounded-b-[40px]"
+      className={cn(
+        "relative z-10 flex min-h-[min(880px,calc(100lvh-132px))] items-center rounded-b-[32px] bg-primary text-white md:min-h-[min(940px,calc(100svh-148px))] lg:rounded-b-[40px]",
+        handyAlt ? "max-sm:items-start max-sm:[--mehr:clamp(0px,calc(100lvh-844px),120px)]" : "max-sm:min-h-[min(780px,calc(100lvh-132px))] max-sm:items-stretch",
+      )}
     >
-      <div className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 kurz:gap-4 kurz:pb-4 kurz:pt-4 max-sm:!pt-[calc(clamp(24px,calc(100lvh-640px),40px)+var(--mehr)/4)] max-sm:!gap-[calc(clamp(16px,calc(100lvh-676px),24px)+var(--mehr)/4)] sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10">
-        <div>
+      <div
+        className={cn(
+          "mx-auto grid w-full max-w-[1200px] gap-6 px-4 pb-6 pt-5 kurz:gap-4 kurz:pb-4 kurz:pt-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10",
+          handyAlt
+            ? "max-sm:!pt-[calc(clamp(24px,calc(100lvh-640px),40px)+var(--mehr)/4)] max-sm:!gap-[calc(clamp(16px,calc(100lvh-676px),24px)+var(--mehr)/4)]"
+            : "max-sm:flex max-sm:flex-col max-sm:!gap-0 max-sm:px-5 max-sm:!pb-6 max-sm:!pt-[clamp(20px,calc(100lvh-720px),56px)]",
+        )}
+      >
+        <div className={cn(!handyAlt && "max-sm:flex max-sm:flex-1 max-sm:flex-col")}>
+          {/* Am Handy steht der Text in der Mitte des freien Blaus, Knopf und Kacheln darunter im Daumenbereich. Solange das Cookie-Fenster
+              offen ist, rückt der Text nach oben und der Knopf direkt darunter, sonst läge er beim ersten Besuch unter dem Fenster. */}
+          <div className={cn(!handyAlt && "max-sm:my-auto max-sm:flex max-sm:flex-col max-sm:[.einwilligung-offen_&]:my-0")}>
+            {!handyAlt && <LandHinweisHandy />}
           {/* SN4-01 (Elias 23.12.2026, gewählt): „Finanzen, die zu deinem Glauben passen“. */}
-          <h1
+            <h1
             id="start-titel"
-            className="text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] kurz:text-[36px] max-sm:!text-[30px] max-sm:!leading-[1.15] max-sm:!tracking-[-0.02em] max-[380px]:!text-[28px] sm:text-[52px] lg:text-[56px] xl:text-[60px]"
+            className={cn(
+              "text-[42px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] kurz:text-[36px] sm:text-[52px] lg:text-[56px] xl:text-[60px]",
+              handyAlt
+                ? "max-sm:!text-[30px] max-sm:!leading-[1.15] max-sm:!tracking-[-0.02em] max-[380px]:!text-[28px]"
+                : "max-sm:!text-[42px] max-sm:!leading-[1.04] max-[380px]:!text-[38px]",
+            )}
           >
             Finanzen, die zu deinem Glauben passen
           </h1>
-          <p className="mt-3 max-w-[440px] text-[17px] leading-[26px] text-white/90 kurz:mt-2 kurz:text-[16px] kurz:leading-[23px] lg:mt-6 lg:text-[19px] lg:leading-[30px]">
+          <p
+            className={cn(
+              "mt-3 max-w-[440px] text-[17px] leading-[26px] text-white/90 kurz:mt-2 kurz:text-[16px] kurz:leading-[23px] lg:mt-6 lg:text-[19px] lg:leading-[30px]",
+              !handyAlt && "max-sm:!mt-4 max-sm:[text-wrap:pretty]",
+            )}
+          >
             {/* SN4-01 (Elias: „finanzmuslim vergleicht über 120 anbieter auf islamische kriterien … sowas wie zinsen kosten“): gezählt sind es
                 93 einzelne Anbieter, darum die echte Zahl abgerundet (ANZAHL_ANBIETER, Test in vergleiche.test.ts). */}
             finanzmuslim vergleicht über {ueberZehner(ANZAHL_ANBIETER)} Anbieter nach islamischen Kriterien, von Zinsen bis Kosten.
           </p>
+          </div>
           {/* Länder (Elias SN1: „dass man … die Sprachen immer wieder erkennt, mit Österreich, Schweiz“): je Land ein Link zu seinen Vergleichen. */}
           {/* SN4-01 (Elias: „bisschen freiheit, dass es nicht gequetscht wirkt bei den flaggen, ohne dass es unnatürlich aussieht“):
               mehr Abstand zwischen den Pillen und zu Satz und Knopf, Pillen etwas größer. */}
           {/* SN4f (Elias SN4e-01: „ich würde dann vielleicht die Flaggen rausnehmen. Ist too much“): am Handy ohne Flaggen; die Länder
               stehen im Fuß und auf „Alle Vergleiche“. Ab 640 px bleiben sie. */}
-          <div className="mt-4 sm:hidden">
-            <LaenderHandy laender={laender} />
-          </div>
+          {handyAlt && (
+            <div className="mt-4 sm:hidden">
+              <LaenderHandy laender={laender} />
+            </div>
+          )}
           <nav aria-label="Vergleiche nach Land" className="mt-4 kurz:mt-3 max-sm:hidden lg:mt-8">
             <ul className="flex flex-wrap gap-2.5 lg:gap-3">
               {laender.map((land) => (
@@ -367,14 +437,18 @@ const ErsterSchirmStandard = () => {
             </ul>
           </nav>
           <Link
-            to="/check?quelle=homepage"
-            className="group mt-5 inline-flex min-h-[52px] w-full kurz:mt-4 kurz:min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-10"
+            to={TEST_START}
+            className={cn(
+              "group mt-5 inline-flex min-h-[52px] w-full kurz:mt-4 kurz:min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-10",
+              !handyAlt && "max-sm:!mt-8 max-sm:!min-h-[54px] kurz:max-sm:!mt-6",
+            )}
           >
             Selbsttest starten
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
-        <div>
+        {!handyAlt && <HandyKacheln />}
+        <div className={cn(!handyAlt && "max-sm:hidden")}>
           {/* SN4d: am Handy eine Spalte mit Zeilen statt der 2×2-Wand (umbrechende Titel, vier dunkle Pfeilkreise). */}
           <div
             className={cn(
@@ -425,6 +499,7 @@ const Block = ({
   id,
   abstand = false,
   abstandHandy = false,
+  aussen,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -432,6 +507,8 @@ const Block = ({
   abstand?: boolean;
   /** SN4d: derselbe Abstand nur unter 1024 px (Beiträge: am Handy standen sie 40 px unter den Rechnern, am Laptop bleibt alles). */
   abstandHandy?: boolean;
+  /** Klassen am äußeren Abschnitt, etwa die Reihenfolge am Handy. */
+  aussen?: string;
 }) => (
   <section
     id={id}
@@ -439,6 +516,7 @@ const Block = ({
       "px-4 sm:px-6",
       abstand && "!mt-[max(88px,calc((100lvh-770px)/2))] lg:!mt-[max(120px,calc((100svh-724px)/2))]",
       abstandHandy && "max-lg:!mt-[88px]",
+      aussen,
     )}
   >
     <div className={cn("mx-auto w-full max-w-[1200px] rounded-[28px] px-5 py-8 sm:px-8 lg:rounded-[32px] lg:px-14 lg:py-14", className)}>{children}</div>
@@ -577,7 +655,7 @@ const RechnerBlock = () => {
   const a = RECHNER[jetzt];
 
   return (
-    <Block abstand className="py-2 max-sm:px-0 lg:py-4">
+    <Block abstand aussen="max-sm:order-2" className="py-2 max-sm:px-0 lg:py-4">
       <div ref={blockRef}>
         <Titel>Rechner</Titel>
         <p className="mt-3 max-w-[560px] text-[17px] leading-[26px] text-foreground/80 max-sm:hidden lg:mt-4 lg:text-[19px] lg:leading-[30px]">
@@ -688,7 +766,7 @@ const RechnerBlock = () => {
  * SN4g-07/-12 Probe (Elias 25.12.2026, raw/2026-12-25-elias-sn4g-04-feedback-ganze-seite-laptop-und-handy.md: „zum schwächsten Teil …
  * Rechner … geprüfte Halal Anlagen. Das sieht richtig visuell gut aus … den grünen, dann den Knopf rechts. Super simpel … Die Bilder
  * gefallen mir nicht … schlechte Screenshots … verschiedene Größen … so wenig Dopamin … du musst da selber Pläne machen … dieses Alle
- * Rechner kannst du genauso“). Zwei Fassungen zum Vergleichen, ?r=a und ?r=b; nach Elias' Wahl bleibt eine fest.
+ * Rechner kannst du genauso“). Seit dem 31.12.2026 ist b fest eingebaut, ?r=a und ?r=alt bleiben bis zu Elias' Blick.
  * Beide stehen im Aufbau der geprüften Halal-Anlagen: links groß der Titel, ein Satz, der Knopf „Alle Rechner“ im selben Stil wie
  * „Alle Anlagen ansehen“; kein Beige hinter Bildern.
  * a: rechts nur die Rechner als Kacheln mit Zeichen, kein Bild.
@@ -830,7 +908,7 @@ const RechnerProbe = ({ art }: { art: "a" | "b" }) => {
   const [zeige, setZeige] = useState<number | null>(null);
   const handy = art === "b" ? BEISPIELE.map((b) => b.i) : [1, 0, 4];
   return (
-    <Block abstand>
+    <Block abstand aussen="max-sm:order-2">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-x-14 [&>*]:min-w-0">
         <div>
           <Titel className="text-[34px] leading-[1.06] lg:text-[56px] lg:leading-[1.04]">Rechner</Titel>
@@ -915,7 +993,7 @@ const RechnerProbe = ({ art }: { art: "a" | "b" }) => {
 
 const RechnerWahl = () => {
   const r = useFassung("r");
-  return r === "a" || r === "b" ? <RechnerProbe art={r} /> : <RechnerBlock />;
+  return r === "alt" ? <RechnerBlock /> : <RechnerProbe art={r === "a" ? "a" : "b"} />;
 };
 
 const KANAELE = [
@@ -942,14 +1020,16 @@ const KANAELE = [
   },
 ];
 
-const StartNeu = () => (
-  <main className="pb-6 lg:pb-10">
+const StartNeu = () => {
+  const hell = useFassung("f") === "hell";
+  return (
+  <main className="pb-6 lg:pb-10" style={hell ? ({ "--fm-karte": "#EBF2FF" } as React.CSSProperties) : undefined}>
     <Seo title="finanzmuslim: Finanzvergleich für Muslime (Depot, Girokonto)" description={DIENST_META} path="/" jsonLd={startseiteJsonLd} />
     <ErsterSchirm />
 
     {/* SN2 (Elias: „wir haben zu viele verschiedene Töne. Dieses Beige ist gut“): Blau, Weiß und ein Beige, im Wechsel. Gelb bleibt nur der Kopfknopf. */}
     {/* SN4: rund 2 cm Weiß unter dem Blau (72 / 80 px), so beginnt der Guide erst unter der Kante. SN4c: der Guide steht ohne eigene Schirmhöhe, das Weiß ist damit genau diese 2 cm. */}
-    <div className="mt-[72px] space-y-4 md:mt-20 lg:space-y-8">
+    <div className="mt-[72px] space-y-4 max-sm:flex max-sm:flex-col md:mt-20 lg:space-y-8">
       {/* Guide: derselbe blätternde Guide und derselbe Knopf wie bisher (AG4-06, GG2-07), jetzt im Beige statt Grau. */}
       <Block className={cn("relative overflow-hidden pt-16 text-center lg:pt-20", CREME, TINTE)}>
         {/* SN3 (Prüfer SN2 MUSS 1, Elias SN2: „zu viele verschiedene Töne“): Etikett blau statt gelb. */}
@@ -966,7 +1046,7 @@ const StartNeu = () => (
       {/* Anlagen auf Weiß zwischen zwei beigen Blöcken. SN3 (Prüfer SN2 SOLLTE): ohne Untersatz, ein Knopf, der Kursvermerk steht als Fußnote unten. */}
       {/* SN4f (Elias SN4e-01: „bei den Halal-Anlagen ist heute sogar besser. Das war gut“): am Handy wieder wie heute, mit Suchfeld,
           einzeiligen Namen und dem Innenrand. */}
-      <Block abstand>
+      <Block abstand aussen="max-sm:order-2">
         {/* Am Laptop stehen Titel und Knopf mittig neben der Liste (Zeilen 1fr, auto, auto, 1fr), am Handy Titel, Liste, Knopf.
             SN4 (Elias SN3-01: „Das ist so klein … Die Knöpfe können ein bisschen größer sein“): Titel und Knopf eine Stufe größer, Form bleibt. */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_500px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-6 [&>*]:min-w-0">
@@ -984,7 +1064,7 @@ const StartNeu = () => (
       <RechnerWahl />
 
       {/* Beiträge unter den Rechnern (SN2: „Die Blogs aber da drunter“). */}
-      <Block abstandHandy className="py-2 max-sm:px-0 lg:py-4">
+      <Block abstandHandy aussen="max-sm:order-2" className="py-2 max-sm:px-0 lg:py-4">
         <Titel>Unsere besten Beiträge</Titel>
         {/* SN4e: Die Spur des Sliders rastet 8 px links der Kante ein; am Handy 8 px Innenrand, damit die erste Karte unter dem Titel steht. */}
         <div className="mt-6 max-sm:px-2 lg:mt-10">
@@ -993,7 +1073,7 @@ const StartNeu = () => (
       </Block>
 
       {/* Über mich wie in SN1 (SN3-02). SN4: dasselbe Bild schärfer, neu aus dem Original grau2.png (1600 px), 480 und 1024 px. */}
-      <Block className={cn(CREME, TINTE)}>
+      <Block aussen="max-sm:order-2" className={cn(CREME, TINTE)}>
         {/* SN4d: am Handy Titel, Foto klein mit Name daneben, Satz, Knopf (vorher rund 1.000 px hoch). Laptop unverändert.
             SN4f (Elias SN4e-01: „ich mochte, wie da die Logos eingebracht wurden … minimal kompakter … hinter Finanzmuslim steht, dann die
             Logos und dann mein Bild“): am Handy Titel, Foto, daneben Name und darunter die vier Zeichen eine Stufe kleiner, dann Satz und
@@ -1059,8 +1139,10 @@ const StartNeu = () => (
         </div>
       </Block>
 
-      {/* Band zum Selbsttest am Ende, wie „New to this?“ auf financemuslim.com. */}
-      <Block className="bg-primary text-white">
+      {/* Band zum Selbsttest am Ende, wie „New to this?“ auf financemuslim.com. Am Handy steht es seit dem 31.12.2026 schon hinter dem Guide
+          und fragt gleich „Was suchst du gerade?“, wie die erste Frage im Test: ein Tipp auf die Antwort führt zur zweiten Frage (Elias:
+          „viel mehr in den Selbsttest führen … viel schneller“). Laptop unverändert. */}
+      <Block aussen="max-sm:order-1" className="bg-primary text-white">
         <div className="lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div>
             {/* SN4c-01 (Elias 23.12.2026, gewählt): statt „Unsicher, was zu dir passt?“ (nah am Nie „Finde, was zu dir passt“). */}
@@ -1070,12 +1152,26 @@ const StartNeu = () => (
             </p>
           </div>
           <Link
-            to="/check?quelle=homepage-band"
-            className="group mt-5 inline-flex min-h-[52px] w-full kurz:mt-4 kurz:min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] sm:w-auto lg:mt-0"
+            to={TEST_START}
+            className="group mt-5 inline-flex min-h-[52px] w-full kurz:mt-4 kurz:min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[17px] font-bold text-primary transition-colors hover:bg-[#EBF2FF] max-sm:hidden sm:w-auto lg:mt-0"
           >
             Selbsttest starten
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
+          <nav aria-labelledby="start-testfrage" className="mt-6 sm:hidden">
+            <p id="start-testfrage" className="text-[17px] font-bold">
+              Was suchst du gerade?
+            </p>
+            <ul className="mt-3 grid grid-cols-2 gap-2">
+              {TEST_ANTWORTEN.map((a) => (
+                <li key={a.text}>
+                  <Link to={a.to} className="flex min-h-[52px] items-center justify-center rounded-full bg-white px-3 text-center text-[16px] font-bold leading-tight text-primary transition-colors hover:bg-[#EBF2FF]">
+                    {a.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </Block>
     </div>
@@ -1084,6 +1180,7 @@ const StartNeu = () => (
         SN4c: kurz unter die Liste gezogen (Prüfer 1 KANN), zurück ans Ende nach Prüfer 2 (Regelbuch Nie graue Kleinzeilen). */}
     <p id="kurs-fussnote" className="mx-auto mt-6 w-full max-w-[1200px] px-4 text-[13px] leading-5 text-muted-foreground empty:hidden sm:px-6 lg:mt-8" />
   </main>
-);
+  );
+};
 
 export default StartNeu;

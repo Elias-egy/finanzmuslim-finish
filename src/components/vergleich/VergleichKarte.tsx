@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils";
  * SN3 (Prüfer SN2): Der Satz steht auch am Handy (14 px auf der Startseite). `gross` ist die Übersicht /vergleiche: am Handy eine
  * Spalte, Titel 22 px, Satz 16 px, wie die Karten auf financemuslim.com.
  */
-export const CREME = "bg-[#F1ECE6] dark:bg-card";
+/* Der Ton kommt aus `--fm-karte`, ohne Angabe das Beige. Probe 31.12.2026: die Startseite setzt mit ?f=hell das helle Blau der Marke (#EBF2FF),
+   weil Elias am 27.12.2026 sagte: „dieses Beige … Das gehört nicht zu unserer Platte. Das kann raus“ (raw/2026-12-31-dot-chat-elias-roh.md, Nr. 028). */
+export const CREME = "bg-[color:var(--fm-karte,#F1ECE6)] dark:bg-card";
 export const TINTE = "text-[#13233A] dark:text-foreground";
 
 /**
