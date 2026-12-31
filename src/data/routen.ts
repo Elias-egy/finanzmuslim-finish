@@ -461,6 +461,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/danke/:freebie", grund: "Danke-Seite nach der Anmeldung, setzt noindex" },
   { pfad: "/vorlagen/:slug/:schluessel", grund: "volle Fassung nur ueber den Link aus der Mail, setzt noindex" },
   { pfad: "/dein-investment-start", grund: "Zweitschreibweise, setzt noindex" },
+  { pfad: "/dein-investmentstart/norisbank", grund: "Weiterleitung auf /norisbank (LGC 14)" },
   { pfad: "/newsletter/archiv", grund: "Liste der Ausgaben, setzt noindex" },
   { pfad: "/newsletter/:slug", grund: "eine Ausgabe der Halal-News, setzt noindex" },
   { pfad: "/wissen", grund: "Weiterleitung auf /blog (SEO43), ohne noindex" },
