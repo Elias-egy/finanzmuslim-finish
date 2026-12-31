@@ -51,10 +51,24 @@ describe("Gerät", () => {
   it("speichert nur Code, Tag und Häkchen und löscht alles auf Wunsch", () => {
     expect(vergleichLesen()).toBeNull();
     vergleichMerken("k1.karte.-", ["ausweis"], new Date("2026-12-31T10:00:00Z"));
-    expect(JSON.parse(window.localStorage.getItem(VERGLEICH_SCHLUESSEL)!)).toEqual({ code: "k1.karte.-", seit: "2026-12-31", erledigt: ["ausweis"] });
+    expect(JSON.parse(window.localStorage.getItem(VERGLEICH_SCHLUESSEL)!)).toEqual([{ code: "k1.karte.-", seit: "2026-12-31", erledigt: ["ausweis"] }]);
     expect(vergleichMerken("k1.bar.-").erledigt).toEqual([]);
     vergleichVergessen();
     expect(window.localStorage.getItem(VERGLEICH_SCHLUESSEL)).toBeNull();
+  });
+});
+
+describe("Beide Tests auf einem Gerät", () => {
+  it("merkt sich Girokonto und Depot getrennt, je Art nur den neuesten", () => {
+    vergleichMerken("k1.karte.-", ["ausweis"]);
+    vergleichMerken(codeAus(DEPOT)!);
+    expect(vergleichLesen("konto")).toMatchObject({ code: "k1.karte.-", erledigt: ["ausweis"] });
+    expect(vergleichLesen("depot")?.code).toBe(codeAus(DEPOT));
+    expect(vergleichLesen()?.code).toBe(codeAus(DEPOT));
+    vergleichMerken("k1.bar.-");
+    expect(JSON.parse(window.localStorage.getItem(VERGLEICH_SCHLUESSEL)!)).toHaveLength(2);
+    vergleichVergessen();
+    expect([vergleichLesen("konto"), vergleichLesen("depot")]).toEqual([null, null]);
   });
 });
 

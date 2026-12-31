@@ -232,7 +232,7 @@ export const FRAGEN: Record<FrageId, Frage> = {
     warum: `Assalamu alaikum! Ich habe ${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.`,
     titel: "Was suchst du gerade?",
     optionen: [
-      { wert: "konto", titel: "Neues Bankkonto", etikett: ETIKETT },
+      { wert: "konto", titel: "Neues Girokonto", etikett: ETIKETT },
       { wert: "invest", titel: "Depot zum Investieren" },
       // VG24-02 (Elias: „du hast nur ein Selbsttest. Der sagt neues Bankkonto, Depot zum Investieren oder Geschäftskonto. Und dann kann noch
       // unsicher raus“): ein Selbsttest für alles, Geschäftskonto führt im selben Chat in die Geschäftskonto-Runde.

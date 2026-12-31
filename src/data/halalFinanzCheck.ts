@@ -822,7 +822,7 @@ export const ergebnisAus = (a: Antworten, quelle: CheckQuelle, fassung: Fassung 
 /** „Deine Antworten“ im Depot-Ergebnis: je gegebene Antwort ein kurzes Häkchen. */
 export const antwortZeilen = (a: Antworten): string[] => {
   const z: string[] = [];
-  if (a.ziel) z.push({ konto: "Neues Bankkonto", invest: "Depot zum Investieren", geschaeft: "Geschäftskonto", unsicher: "Noch unsicher", beides: "Konto und Depot" }[a.ziel]);
+  if (a.ziel) z.push({ konto: "Neues Girokonto", invest: "Depot zum Investieren", geschaeft: "Geschäftskonto", unsicher: "Noch unsicher", beides: "Konto und Depot" }[a.ziel]);
   if (a.zahlung) z.push({ karte: "Fast nur mit Karte", "karte-bar": "Karte und Bargeld", bar: "Viel Bargeld" }[a.zahlung]);
   if (a.hatDepot) z.push(a.hatDepot === "ja" ? "Schon ein Depot" : "Noch kein Depot");
   if (a.depotHeute) z.push(`Depot bei ${a.depotHeute.name}`);

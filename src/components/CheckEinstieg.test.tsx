@@ -29,16 +29,16 @@ describe("Werbung für den Check im Freebie (RN16-09): ein Knopf, kleine Vorscha
 
   it("oben kein Foto, nur der Satz „selbst getestet und die gesucht, die du als Muslim am besten nehmen kannst“, je Art mit der richtigen Zahl", () => {
     const k = zeige("boykottliste");
-    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("54 Bankkonten, 35 Depots. Ich habe sie alle getestet.");
-    expect(k.container.textContent).toContain("Viele Muslime wissen nicht, dass ihr Bankkonto ihnen Zinsen zahlt oder einen Dispo einräumt. Deshalb habe ich fast 90 Anbieter verglichen und einen Test gebaut");
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("54 Girokonten, 35 Depots. Ich habe sie alle getestet.");
+    expect(k.container.textContent).toContain("Viele Muslime wissen nicht, dass ihr Girokonto ihnen Zinsen zahlt oder einen Dispo einräumt. Deshalb habe ich fast 90 Anbieter verglichen und einen Test gebaut");
   });
 
   it("die Vorschau zeigt die echte erste Frage mit „beliebt“ am Bankkonto und aus Anlagen-Freebies orange „passt zu …“ am Depot (RN16-08)", () => {
     const k = zeige("boykottliste");
-    expect(pillen(k.container).textContent).toBe("Neues BankkontobeliebtDepot zum Investieren");
+    expect(pillen(k.container).textContent).toBe("Neues GirokontobeliebtDepot zum Investieren");
     k.unmount();
     const d = zeige("aktienliste");
-    expect(pillen(d.container).textContent).toBe("Neues BankkontobeliebtDepot zum Investierenpasst zu deiner Liste");
+    expect(pillen(d.container).textContent).toBe("Neues GirokontobeliebtDepot zum Investierenpasst zu deiner Liste");
   });
 
   it("das Match in der Vorschau ist gerechnet und trägt eine Prozentzahl", () => {
