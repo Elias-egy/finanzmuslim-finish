@@ -8,6 +8,7 @@ import { leseWahl } from "@/lib/messung";
 const ph = vi.hoisted(() => ({
   init: vi.fn(),
   register: vi.fn(),
+  unregister: vi.fn(),
   capture: vi.fn(),
   opt_out_capturing: vi.fn(),
   opt_in_capturing: vi.fn(),
