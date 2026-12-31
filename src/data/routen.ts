@@ -268,7 +268,7 @@ export const nichtIndexiert: string[] = [
   ...landEntwuerfe(),
   ...(deals.length === 0 ? ["/deals"] : []),
   "/dein-investmentstart",
-  ...startPartner.filter((p) => p.kurzname !== "scalable" && startSeiteOffen(p)).map((p) => p.pfad),
+  ...startPartner.filter((p) => p.kurzname !== "scalable" && p.kurzname !== "norisbank" && startSeiteOffen(p)).map((p) => p.pfad),
   // Halal-Portfolio-Plan zum Wort „Invest“ (MC3), nur über den Link aus dem Instagram-Chat
   PLAN_PFAD,
   // Persönlicher Portfolioplan, die Belohnung auf FERTIG (CV26P), nur über den Link aus der Antwort-Mail
@@ -370,6 +370,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/zakatrechner", nach: "/zakat-rechner" },
   { von: "/tools", nach: "/rechner" },
   { von: "/dein-investment-start", nach: "/dein-investmentstart" },
+  // LGC 14 (Elias 29.12.2026: „die alte Seite ist nur noch Ballast“): eine norisbank-Seite statt zwei. Alte Links aus DMs und PDFs gehen weiter.
+  { von: "/dein-investmentstart/norisbank", nach: "/norisbank" },
   // Invesco Physical Gold II hat noch kein Shariah-Zertifikat (aufgelegt 16.06.2026, das Zertifikat vom 01.06.2026
   // nennt nur Gold ETC und Silver ETC). Raus aus der Datenbank am 21.09.2026, die alte Adresse zeigt auf Gold ETC.
   // SEO90: ohne noindex (seo: true), damit Google die Signale der alten Adresse an das Ziel weitergibt; noindex auf einer Weiterleitung sagt das Gegenteil.

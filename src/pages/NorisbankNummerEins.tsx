@@ -32,18 +32,18 @@ const Haken = ({ className = "h-5 w-5" }: { className?: string }) => (
   <Check className={`${className} shrink-0 text-gain`} strokeWidth={3} aria-label="ja" />
 );
 
-/** Knopf zum Angebot wie CtaBlock der Brückenseiten, Ziel /out/norisbank wie im Vergleich. Grüne Meldung zum Tagesgeld (RN21). */
+/** Knopf zum Angebot wie CtaBlock der Brückenseiten, Sofort-Sprung zur Bank wie im Vergleich. Grüne Meldung zum Tagesgeld (RN21). */
 const Angebot = ({ stelle, id }: { stelle: "oben" | "mitte" | "ende"; id?: string }) => (
   <div id={id} className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-3 scroll-mt-24" data-noris-knopf={stelle}>
     {/* LGA7 (Elias LGA-19): Die grüne Meldung (Einwand zum Tagesgeld auf der Startseite der Bank) steht einmal, oben unter dem Knopf, damit der Knopf am Handy im ersten Bildschirm bleibt. */}
     <p className="text-[14px] leading-tight text-muted-foreground">Werbung/Affiliate-Link. Gleiche Konditionen, keine Mehrkosten.</p>
-    <Link
-      to={norisKnopf(stelle)}
+    <a
+      {...norisKnopf(stelle)}
       rel="sponsored"
       className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary px-8 py-4 text-[17px] font-bold tracking-normal text-primary-foreground transition-colors hover:bg-primary-hover md:text-[18px]"
     >
       Bei norisbank eröffnen →<sup className="ml-0.5 text-[12px]">*</sup>
-    </Link>
+    </a>
     {stelle === "oben" && <GiroKnopfHinweis anbieter={NORIS_OUT} className="mt-1 w-full" />}
     {/* LGB9: für wen das Konto ist und was man bereithält, unter dem Knopf, damit er im ersten Bildschirm bleibt. */}
     {stelle === "oben" && <NorisEignung className="w-full px-1" />}

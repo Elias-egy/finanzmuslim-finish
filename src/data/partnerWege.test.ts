@@ -20,6 +20,14 @@ describe("Partnerwege", () => {
     expect(w[0].nach).toBe(START_LINKS["bbbank-bettersmart"].replace("{SUBID}", "ggbbd"));
   });
 
+  it("LGC 14: eine norisbank-Seite. Alte Adresse und /out führen auf /norisbank, der Knopf dort zur Bank, nichts läuft im Kreis", () => {
+    const nach = (von: string) => weiterleitungen.find((w) => w.von === von)?.nach;
+    expect(nach("/dein-investmentstart/norisbank")).toBe("/norisbank");
+    expect(nach("/out/norisbank")).toBe("/norisbank");
+    expect(nach("/norisbank")).toBeUndefined();
+    expect(nach("/weiter/norisbank")).toMatch(/^https:\/\//);
+  });
+
   it("/out/<kurzname> gibt es nur für aktive Partner", () => {
     for (const p of partnerLinks) {
       expect(weiterleitungen.some((x) => x.von === `/out/${p.kurzname}`), p.kurzname).toBe(p.aktiv);

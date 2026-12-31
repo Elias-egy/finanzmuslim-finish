@@ -30,7 +30,8 @@ export const NORIS_OUT = "norisbank";
 /** Stellen der drei Knöpfe für die SubID (src/lib/attribution.ts VALID_SRC). */
 export const NORIS_SRC = { oben: "nr1noris1", mitte: "nr1noris2", ende: "nr1noris3" } as const;
 
-export const norisKnopf = (stelle: keyof typeof NORIS_SRC) => `/out/${NORIS_OUT}?src=${NORIS_SRC[stelle]}`;
+/** Der Knopf: Adresse, die auch in einem neuen Tab zur Bank führt, und die Stelle für den Sofort-Sprung (src/lib/partnerKlick.ts, LGC 14). */
+export const norisKnopf = (stelle: keyof typeof NORIS_SRC) => ({ href: `/weiter/${NORIS_OUT}`, "data-partner-src": NORIS_SRC[stelle] });
 
 const ergebnis = werteAus(girokontoAnzeige, "girokonto", GIRO_FINANZ_MAX, { wuensche: [], gewichte: [] });
 const treffer = ergebnis.passt.find((t) => t.anbieter.id === NORIS_ID);

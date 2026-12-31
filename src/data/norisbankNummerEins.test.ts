@@ -64,9 +64,10 @@ describe("/norisbank: Warum die Norisbank meine Nummer 1 ist", () => {
     }
   });
 
-  it("alle drei Knöpfe gehen über /out/norisbank mit eigener Stelle direkt zur norisbank", () => {
+  it("alle drei Knöpfe führen mit eigener Stelle direkt zur norisbank, auch in einem neuen Tab", () => {
     for (const stelle of ["oben", "mitte", "ende"] as const) {
-      expect(norisKnopf(stelle)).toBe(`/out/${NORIS_OUT}?src=${NORIS_SRC[stelle]}`);
+      // LGC 14: nie /out/norisbank, dessen feste Datei führt auf diese Seite zurück (Kreis).
+      expect(norisKnopf(stelle)).toEqual({ href: `/weiter/${NORIS_OUT}`, "data-partner-src": NORIS_SRC[stelle] });
       expect(istGueltigeQuelle(NORIS_SRC[stelle])).toBe(true);
       expect(istHerkunft(NORIS_SRC[stelle])).toBe(false);
       const ziel = outZiel(NORIS_OUT, `?src=${NORIS_SRC[stelle]}`);

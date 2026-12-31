@@ -74,6 +74,23 @@ describe("Ein Tipp, ein Ereignis (T-006 A1)", () => {
     await waitFor(() => expect(klicks()).toHaveLength(1));
   };
 
+  it("LGC 14, /norisbank: jeder Knopf meldet genau einmal mit seiner Stelle und führt zur Bank", async () => {
+    const { default: Seite } = await import("./NorisbankNummerEins");
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter initialEntries={["/norisbank"]}>
+          <Seite />
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+    const knoepfe = [...container.querySelectorAll<HTMLAnchorElement>("a[data-partner-src]")];
+    expect(knoepfe).toHaveLength(3);
+    knoepfe.forEach((k) => fireEvent.click(k));
+    expect(klicks().map((k) => [k.anbieter, k.knopf, k.ziel])).toEqual(["nr1noris1", "nr1noris2", "nr1noris3"].map((s) => ["norisbank", s, "anbieter"]));
+    expect(assign).toHaveBeenCalledTimes(3);
+    for (const [ziel] of assign.mock.calls) expect(ziel).toMatch(/^https:\/\/www\.financeads\.net\//);
+  });
+
   it("/out zum Anbieter: ziel anbieter und die Stelle", async () => {
     await out("/out/norisbank?src=gbnoris");
     expect(klicks()[0]).toMatchObject({ anbieter: "norisbank", knopf: "gbnoris", ziel: "anbieter", von: "/davor" });
