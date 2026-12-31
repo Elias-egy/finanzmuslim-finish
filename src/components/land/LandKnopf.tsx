@@ -3,7 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { Flagge } from "@/components/land/Flagge";
 import { landFreigegebenSchlank } from "@/data/land/freigabe";
 import { LAENDER, landPfad } from "@/lib/land";
-import { useBesucherLand } from "@/lib/useLand";
+import { ereignis } from "@/lib/messung";
+import { useBesucherLand, useHinweisLand } from "@/lib/useLand";
 
 /**
  * Knöpfe und Zeilen für Besucher aus Österreich auf Seiten und in Kästen mit deutschen Anbietern (VG21, 01.12.2026, Plan Schritt 8a,
@@ -50,9 +51,13 @@ export const LandKnopf = ({ kategorie, ziel: adresse, className = "" }: { katego
 /**
  * Zeile oben auf Seiten, die nur für Deutschland gelten (Depot-Nummer-1, norisbank, Sparkassen-Broker, Startseiten je Broker):
  * „Dieses Angebot gilt mit Wohnsitz in Deutschland · Deine Depots für Österreich“, das Zweite ist der Link in den Vergleich.
+ * Seit LGB11 (31.12.2026) reicht dafür die Zeitzone (`useHinweisLand`), umgestellt wird niemand. `ohneAngebot` für Seiten mit mehreren Banken:
+ * „Du bist in Österreich · Deine Girokonten für Österreich“ (Satz wie auf der Startseite).
  */
-export const NurDeutschlandZeile = ({ kategorie, className = "" }: { kategorie: LandKategorie; className?: string }) => {
-  const land = useBesucherLand();
+const ORT = { at: "in Österreich", ch: "in der Schweiz" } as const;
+
+export const NurDeutschlandZeile = ({ kategorie, ohneAngebot = false, className = "" }: { kategorie: LandKategorie; ohneAngebot?: boolean; className?: string }) => {
+  const land = useHinweisLand();
   if (land === "de" || !landFreigegebenSchlank(land, `/vergleich/${kategorie}`)) return null;
   return (
     <p
@@ -60,11 +65,15 @@ export const NurDeutschlandZeile = ({ kategorie, className = "" }: { kategorie: 
       className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border bg-accent px-3 py-2 text-[14px] text-foreground ${className}`}
     >
       <Flagge land={land} />
-      <span>Dieses Angebot gilt mit Wohnsitz in {LAENDER.de.name}</span>{" "}
-      <span aria-hidden="true" className="text-muted-foreground">
+      <span>{ohneAngebot ? `Du bist ${ORT[land]}` : `Dieses Angebot gilt mit Wohnsitz in ${LAENDER.de.name}`}</span>{" "}
+      <span aria-hidden="true" className="hidden text-muted-foreground sm:inline">
         ·
       </span>{" "}
-      <Link to={ziel(kategorie, land)} className="inline-flex min-h-[44px] items-center font-semibold text-primary underline-offset-2 hover:underline sm:min-h-0">
+      <Link
+        to={ziel(kategorie, land)}
+        onClick={() => ereignis("land_wechsel", { von: "de", nach: land, stelle: "nur-deutschland" })}
+        className="inline-flex min-h-[44px] items-center font-semibold text-primary underline-offset-2 hover:underline sm:min-h-0"
+      >
         {WORT[kategorie].zeile} für {LAENDER[land].mitArtikel}
       </Link>
     </p>

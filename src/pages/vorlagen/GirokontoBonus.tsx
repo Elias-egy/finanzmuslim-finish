@@ -11,6 +11,7 @@ import EigeneBank from "@/components/konto/EigeneBank";
 import { RueckkehrRahmen, RueckkehrStelle } from "@/components/konto/RueckkehrKarte";
 import { AUFBAU_KONTO, aufbauKennung } from "@/config/aufbauKonto";
 import eliasAutor from "@/assets/elias-autor.webp";
+import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { LandWahl } from "@/components/land/LandWahl";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BONUS_KONTEN, BBBANK_PRAEMIE, GIRO_BONUS_FASSUNG, GIRO_BONUS_SRC, GIRO_BONUS_STAND, euro, type BonusKonto } from "@/data/girokontoBonus";
@@ -195,6 +196,8 @@ const GirokontoBonus = () => {
       />
       <main className="bg-background" data-vorlage="girokonto-bonus" data-fassung={GIRO_BONUS_FASSUNG}>
         <div className="mx-auto w-full max-w-[640px] px-5 pb-20 pt-8 md:pt-12">
+          {/* LGB11: Wer in Österreich oder der Schweiz ist und nicht umgestellt wurde, sieht den Weg zu seinen Konten. Deutsche sehen nichts. */}
+          <NurDeutschlandZeile kategorie="girokonto" ohneAngebot className="mb-6" />
           {/* 1. Vertrauen und Versprechen, noch kein Knopf; oben rechts die Länderwahl (VG27, Elias VG26-01: „oben rechts, wie auf meiner Hauptseite“) */}
           <header data-gb-versprechen>
             <div className="flex items-center justify-between gap-3">
