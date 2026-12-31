@@ -244,7 +244,7 @@ const HalalAnlagen = () => {
           Kacheln und zwei Sätze, zusammen fast ein halber Bildschirm, bevor
           die erste Anlage kam. Die Anzahl steht jetzt einmal über der Liste. */}
       <section className="border-b border-border bg-background">
-        <div className="container py-5 md:py-12">
+        <div className="container pb-4 pt-5 md:py-12">
           <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
             <Link to="/" className="hover:text-primary">
               <StartAnker />
@@ -262,32 +262,6 @@ const HalalAnlagen = () => {
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:mt-3 md:text-[17px]">
             {halalAnlagen.length} Anlagen mit ISIN (der Kennnummer, mit der du sie im Depot findest), Kosten und dem Nachweis, den wir dazu gefunden haben: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
-          </p>
-          {/* Wer nach "halal Aktien" sucht, meint oft Einzelaktien und landet
-              hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Du suchst einzelne Aktien?{" "}
-            <Link to="/blog/halal-aktien" className="font-semibold text-primary hover:underline">
-              {beitragName("/blog/halal-aktien")}
-            </Link>
-            . Die ganze Liste:{" "}
-            <Link to="/vorlagen/top-100-halal-aktien/voll-8mq4" className="font-semibold text-primary hover:underline">
-              100 bekannte Aktien, einzeln geprüft
-            </Link>
-            .
-          </p>
-          {/* SEO118 R11 B1 (Guide D29, D30): Google zeigt für „halal etf“, „islamische etfs“ und „halal investment“ diese Datenbank statt des
-              Beitrags, der das Wort trägt. Die Datenbank schickt darum oben auf die Hauptseiten (Linktext = Name der Zielseite, Regel 27). */}
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Welche Halal ETFs am besten abschneiden, steht in{" "}
-            <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-              {beitragName("/blog/halal-etf")}
-            </Link>
-            . Du fängst gerade an?{" "}
-            <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
-              {beitragName("/blog/halal-investieren")}
-            </Link>
-            .
           </p>
         </div>
       </section>
@@ -467,6 +441,37 @@ const HalalAnlagen = () => {
 
           </>
         )}
+
+        {/* Website-Plan c2-anlagen-suche (31.12.2026): Die beiden Absätze standen vor der Suche und schoben die erste Anlage aus dem ersten
+            Schirm. Sie stehen jetzt wortgleich und mit allen Links direkt unter der Liste. */}
+        <div data-testid="verweise-unter-liste">
+          {/* Wer nach "halal Aktien" sucht, meint oft Einzelaktien und landet
+              hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
+          <p className="mt-8 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
+            Du suchst einzelne Aktien?{" "}
+            <Link to="/blog/halal-aktien" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-aktien")}
+            </Link>
+            . Die ganze Liste:{" "}
+            <Link to="/vorlagen/top-100-halal-aktien/voll-8mq4" className="font-semibold text-primary hover:underline">
+              100 bekannte Aktien, einzeln geprüft
+            </Link>
+            .
+          </p>
+          {/* SEO118 R11 B1 (Guide D29, D30): Google zeigt für „halal etf“, „islamische etfs“ und „halal investment“ diese Datenbank statt des
+              Beitrags, der das Wort trägt. Die Datenbank schickt darum auf die Hauptseiten (Linktext = Name der Zielseite, Regel 27). */}
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
+            Welche Halal ETFs am besten abschneiden, steht in{" "}
+            <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-etf")}
+            </Link>
+            . Du fängst gerade an?{" "}
+            <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-investieren")}
+            </Link>
+            .
+          </p>
+        </div>
 
         {/* SEO92, Plan 3.1 und 3.6: Die Frage, die der Katalog-Suche („aktien katalog die man nach dem islam kaufen kann“, Search Console
             Platz 9 für den Hub) entspricht. Kurze Antwort, Zahl je Gruppe aus den Daten, nichts hart geschrieben. Steht unter der Liste,
