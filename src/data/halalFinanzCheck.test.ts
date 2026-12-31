@@ -850,6 +850,21 @@ describe("Passung in Prozent (RN8-03), berechnet und nie fest", () => {
     }
   });
 
+  it("Das empfohlene Depot steht nie mit einer kleineren Zahl da als „Passt auch gut“, bei keiner Antwort", () => {
+    let gezaehlt = 0;
+    for (const praef of ["halal", "kosten", "mix"] as const)
+      for (const anlage of ["etf", "aktien", "gold", "offen"] as const)
+        for (const betrag of ["unter50", "50bis200", "ueber200", undefined] as const)
+          for (const hatDepot of ["ja", "nein"] as const)
+            for (const fassung of ["a", "b"] as const) {
+              const e = ergebnisAus({ art: "depot", praef, anlage, betrag, hatDepot } as Antworten, "homepage", fassung) as DepotErgebnis | null;
+              if (!e?.auchGut) continue;
+              gezaehlt++;
+              expect(e.passung, JSON.stringify({ praef, anlage, betrag, hatDepot })).toBeGreaterThanOrEqual(e.auchGut.passung);
+            }
+    expect(gezaehlt).toBeGreaterThan(40);
+  });
+
   it("passungAusWerten rechnet die Werte eines fremden Depots wie die einer Karte, höchstens 98", () => {
     const w = depotWerte(heuteDepot("trade-republic-depot"))!;
     const p = passungAusWerten(w, a("halal", { hatDepot: "ja", anlage: "etf" }));
