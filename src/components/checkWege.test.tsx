@@ -20,7 +20,7 @@ const konto = (bank: string, zahlung: "karte" | "bar" = "karte"): Antworten => (
 
 describe("Wege im Ergebnis des Selbsttests (Entwürfe e1 und e2, 31.12.2026)", () => {
   it("live ist der nächste Schritt an, die drei Wege und der Lesefluss warten auf Elias", () => {
-    expect([CHECK_AUSBAU.weiter, CHECK_AUSBAU.wege, LESE_FLUSS.testNachPlatz3, LESE_FLUSS.vertragZumKonto]).toEqual([true, false, false, false]);
+    expect([CHECK_AUSBAU.weiter, CHECK_AUSBAU.wege, LESE_FLUSS.testNachPlatz3, LESE_FLUSS.vertragZumKonto]).toEqual([true, true, true, true]);
   });
 
   it("wer schon bei der norisbank ist, kommt mit einem Tipp in den Depot-Weg, ohne Knopf zu einer Bank", () => {

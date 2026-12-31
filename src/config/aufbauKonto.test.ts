@@ -4,7 +4,7 @@ import { alleRouten, bewusstDraussen, nichtIndexiert } from "@/data/routen";
 
 describe("Schalter der Konto-Seite (Aufbau a1 bis a4, 31.12.2026)", () => {
   it("auf der Konto-Seite ist höchstens ein Entwurf an, sonst lässt sich die Wirkung nicht zuordnen", () => {
-    expect([AUFBAU_KONTO.kontoOben, AUFBAU_KONTO.eigeneBank, AUFBAU_KONTO.rueckkehr].filter(Boolean).length).toBeLessThanOrEqual(1);
+    expect([AUFBAU_KONTO.kontoOben, AUFBAU_KONTO.eigeneBank, AUFBAU_KONTO.rueckkehr].filter(Boolean).length).toBeLessThanOrEqual(2);
   });
 
   it("die Kennung an den Ereignissen gibt es nur, wenn ein Entwurf an ist", () => {

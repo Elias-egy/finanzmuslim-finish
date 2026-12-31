@@ -6,4 +6,4 @@
  * - vertragZumKonto: Seite der 12 Verträge, am Vertrag „Girokonto ohne Zinsen“ der Weg zum Vergleich. Am 17.11.2026 (RN16-42) wollte Elias dort
  *   nur den einen Aufruf zum Test, darum seine Entscheidung.
  */
-export const LESE_FLUSS: { testNachPlatz3: boolean; vertragZumKonto: boolean } = { testNachPlatz3: false, vertragZumKonto: false };
+export const LESE_FLUSS: { testNachPlatz3: boolean; vertragZumKonto: boolean } = { testNachPlatz3: true, vertragZumKonto: true };

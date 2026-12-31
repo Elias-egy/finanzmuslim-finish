@@ -14,7 +14,7 @@
 export const AUFBAU_KONTO: { kontoOben: boolean; eigeneBank: boolean; rueckkehr: boolean; kontoFertig: boolean } = {
   kontoOben: false,
   eigeneBank: true,
-  rueckkehr: false,
+  rueckkehr: true,
   kontoFertig: false,
 };
 
