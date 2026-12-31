@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, type ComponentType } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { checkZielAusVorhaben } from "@/lib/checkZiel";
 import { captureSrc } from "@/lib/attribution";
@@ -8,6 +8,8 @@ import Einwilligung from "@/components/site/Einwilligung";
 import { LandWeiche } from "@/components/land/LandWeiche";
 import { merkeHerkunft, merkeSeite } from "@/lib/messung";
 import { ladePartnerSprung, partnerKlick } from "@/lib/partnerKlick";
+import { vorabInhaltErsetzt, vorabInhaltSteht } from "@/lib/vorabInhalt";
+import { ladeLandPaket } from "@/components/vergleich/landPaket";
 import { BF_VOLL_PFAD } from "@/data/boykottfreiPfad";
 import { AUFBAU_KONTO, KONTO_FERTIG_PFAD } from "@/config/aufbauKonto";
 import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
@@ -141,7 +143,37 @@ const Gratis = lazy(() => import("./pages/Gratis.tsx"));
 const Danke = lazy(() => import("./pages/Danke.tsx"));
 const VorlageVoll = lazy(() => import("./pages/VorlageVoll.tsx"));
 
-const routeFallback = <div className="min-h-screen bg-background" aria-hidden />;
+/** Länderseite eines Vergleichs (LGB9, 31.12.2026): dieselbe Seite, die zusätzlich auf Liste und Text ihres Landes wartet. */
+const landSeite = (land: "at" | "ch", seite: () => Promise<{ default: ComponentType }>) =>
+  lazy(() => Promise.all([seite(), ladeLandPaket(land)]).then(([m]) => m));
+const VergleichDepotAt = landSeite("at", () => import("./pages/VergleichDepot.tsx"));
+const VergleichGirokontoAt = landSeite("at", () => import("./pages/VergleichGirokonto.tsx"));
+const VergleichKryptoAt = landSeite("at", () => import("./pages/VergleichKrypto.tsx"));
+const VergleichEdelmetalleAt = landSeite("at", () => import("./pages/VergleichEdelmetalle.tsx"));
+const VergleichEtfSparplanAt = landSeite("at", () => import("./pages/VergleichAbgeleitet.tsx").then((m) => ({ default: m.VergleichEtfSparplan })));
+const VergleichDepotCh = landSeite("ch", () => import("./pages/VergleichDepot.tsx"));
+const VergleichGirokontoCh = landSeite("ch", () => import("./pages/VergleichGirokonto.tsx"));
+const VergleichKryptoCh = landSeite("ch", () => import("./pages/VergleichKrypto.tsx"));
+const VergleichEdelmetalleCh = landSeite("ch", () => import("./pages/VergleichEdelmetalle.tsx"));
+const VergleichEtfSparplanCh = landSeite("ch", () => import("./pages/VergleichAbgeleitet.tsx").then((m) => ({ default: m.VergleichEtfSparplan })));
+
+/** Wird nie fertig: Das Nachladen der Seite selbst stößt das nächste Zeichnen an. */
+const NIE = new Promise<never>(() => {});
+
+/**
+ * Platzhalter, solange eine Seite nachlädt. Beim ersten Aufruf wartet er mit: Dann zeichnet React gar nichts, und der vorgerenderte
+ * Inhalt bleibt stehen, statt kurz weiß zu werden (`src/lib/vorabInhalt.ts`).
+ */
+const RouteFallback = () => {
+  if (vorabInhaltSteht()) throw NIE;
+  return <div className="min-h-screen bg-background" aria-hidden />;
+};
+
+/** Meldet das erste Zeichnen. */
+const ErstesZeichnen = () => {
+  useLayoutEffect(vorabInhaltErsetzt, []);
+  return null;
+};
 
 // F3: captured ?src auf jeder Route (nicht nur InvestmentStart), damit die
 // Attributionskette Bio/DM -> Guide -> Investmentstart nicht reißt.
@@ -174,7 +206,13 @@ const PartnerSprung = () => {
 // Bei jedem Routenwechsel oben starten — außer wenn ein Anker (#…) angesprungen wird.
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  // LGB9: Steht der vorgerenderte Inhalt, kann der Leser schon gescrollt haben. Das erste Zeichnen wirft ihn nicht nach oben.
+  const bleibt = useRef(vorabInhaltSteht());
   useEffect(() => {
+    if (bleibt.current) {
+      bleibt.current = false;
+      return;
+    }
     if (hash) return;
     window.scrollTo(0, 0);
   }, [pathname, hash]);
@@ -190,9 +228,10 @@ const App = () => (
         <SrcCapture />
         <PartnerSprung />
         <ScrollToTop />
+        <ErstesZeichnen />
         <Einwilligung />
         <Layout>
-        <Suspense fallback={routeFallback}>
+        <Suspense fallback={<RouteFallback />}>
           <LandWeiche>
           <Routes>
             {/* Öffentlich zugängliche Seiten (Launch: 23.7.26) */}
@@ -287,17 +326,17 @@ const App = () => (
             <Route path="/vergleiche/methodik" element={<VergleichMethodik />} />
             {/* DACH1 (23.11.2026): Länderversionen. Ohne fertige Liste zeigen sie „in Vorbereitung“ (noindex). */}
             <Route path="/at/vergleiche" element={<Vergleiche />} />
-            <Route path="/at/vergleich/depot" element={<VergleichDepot />} />
-            <Route path="/at/vergleich/girokonto" element={<VergleichGirokonto />} />
-            <Route path="/at/vergleich/krypto" element={<VergleichKrypto />} />
-            <Route path="/at/vergleich/edelmetalle" element={<VergleichEdelmetalle />} />
-            <Route path="/at/vergleich/etf-sparplan" element={<VergleichEtfSparplan />} />
+            <Route path="/at/vergleich/depot" element={<VergleichDepotAt />} />
+            <Route path="/at/vergleich/girokonto" element={<VergleichGirokontoAt />} />
+            <Route path="/at/vergleich/krypto" element={<VergleichKryptoAt />} />
+            <Route path="/at/vergleich/edelmetalle" element={<VergleichEdelmetalleAt />} />
+            <Route path="/at/vergleich/etf-sparplan" element={<VergleichEtfSparplanAt />} />
             <Route path="/ch/vergleiche" element={<Vergleiche />} />
-            <Route path="/ch/vergleich/depot" element={<VergleichDepot />} />
-            <Route path="/ch/vergleich/girokonto" element={<VergleichGirokonto />} />
-            <Route path="/ch/vergleich/krypto" element={<VergleichKrypto />} />
-            <Route path="/ch/vergleich/edelmetalle" element={<VergleichEdelmetalle />} />
-            <Route path="/ch/vergleich/etf-sparplan" element={<VergleichEtfSparplan />} />
+            <Route path="/ch/vergleich/depot" element={<VergleichDepotCh />} />
+            <Route path="/ch/vergleich/girokonto" element={<VergleichGirokontoCh />} />
+            <Route path="/ch/vergleich/krypto" element={<VergleichKryptoCh />} />
+            <Route path="/ch/vergleich/edelmetalle" element={<VergleichEdelmetalleCh />} />
+            <Route path="/ch/vergleich/etf-sparplan" element={<VergleichEtfSparplanCh />} />
             {/* Nicht verlinkt, noindex, nicht in der Sitemap. Freigeschaltet
                 wird ueber Instagram und die bestehende Mailkette. */}
             <Route path="/dein-plan/:schluessel" element={<PortfolioPlan />} />

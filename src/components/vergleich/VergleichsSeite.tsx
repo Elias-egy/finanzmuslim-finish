@@ -42,9 +42,14 @@ import { LandWahl } from "@/components/land/LandWahl";
 import { findPartnerLink } from "@/data/partnerLinks";
 import { LandZeile } from "@/components/land/LandZeile";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
-import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
+import { landVergleich } from "@/data/land/kern";
+import {
+  freigegebeneLaenderSchlank as freigegebeneLaender,
+  hatLandVersionSchlank as hatLandVersion,
+  landFreigegebenSchlank as landFreigegeben,
+} from "@/data/land/freigabe";
 import { BEISPIEL_EINTRAG } from "@/data/land/beispiel";
-import { beschreibungLand, beschreibungLandFragen } from "./BeschreibungLand";
+import { landBeschreibung } from "./landBeschreibung";
 import { filterFuerLand, finanzMaxFuerLand, LAND_SPRACHE, zeilenFuerLand } from "@/data/land/landTexte";
 import { aktiverLandPartner } from "@/data/land/partnerAktiv";
 import { LAENDER, landPfad } from "@/lib/land";
@@ -342,7 +347,7 @@ export const VergleichsSeite = ({
   /* Der freie Abschnitt unter der Tabelle ist deutscher Text (Edelmetalle: Händler in Deutschland, deutsches Steuerrecht). */
   const zusatz = land === "de" ? zusatzDe : undefined;
   const kriterien = (!beispiel && eigeneListe?.kriterien) || kriterienDe;
-  const faq = land === "de" ? faqDe : beispiel ? [] : beschreibungLandFragen(land, pfad);
+  const faq = land === "de" ? faqDe : beispiel ? [] : landBeschreibung().fragen(land, pfad);
   const landSeite = land !== "de" ? LAND_SPRACHE[land] : null;
   /* Feste Rangfolge eines Landes: der Satz über der Liste sagt, wonach sie geordnet ist, nicht der deutsche Notensatz. */
   const sortiertNach =
@@ -420,7 +425,7 @@ export const VergleichsSeite = ({
   const noteVon =
     rang && (!fest || fest.noteZeigen) ? new Map(rang.gerankt.map((b) => [b.anbieter.id, b.note])) : null;
   const nummerEinsText = auszeichnungen?.nummerEins ?? "Unsere Nummer 1";
-  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : beschreibungLand(land, pfad, sieger, nummerEinsText);
+  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : landBeschreibung().block(land, pfad, sieger, nummerEinsText);
   const meisteHalalId =
     auszeichnungen?.meisteHalal && platz ? meisteHalalVon(anbieter, zeilen, new Set(platz.keys()), sieger?.id) : null;
   const zweiter = auszeichnungen?.zweiNummerEins && meisteHalalId ? (anbieter.find((a) => a.id === meisteHalalId) ?? null) : null;

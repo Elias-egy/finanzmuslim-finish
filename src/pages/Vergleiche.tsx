@@ -14,7 +14,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
-import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
+import { hatLandVersionSchlank as hatLandVersion, landFreigegebenSchlank as landFreigegeben, landHatFreigegebenesSchlank as landHatFreigegebenes } from "@/data/land/freigabe";
 import { vergleicheMeta } from "@/data/dienstleistung";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";

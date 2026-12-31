@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { hatLandVersion, landFreigegeben } from "@/data/land";
+import { hatLandVersionSchlank as hatLandVersion, landFreigegebenSchlank as landFreigegeben } from "@/data/land/freigabe";
 import { landPfad, type Land } from "@/lib/land";
 
 /**
