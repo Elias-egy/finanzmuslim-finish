@@ -82,6 +82,29 @@ describe("Hinweise für Österreich (VG21)", () => {
     expect(container.querySelector("a")!.getAttribute("href")).toBe("/at/vergleich/girokonto");
   });
 
+  it("LGB11: Handy in Wien auf „de-DE“ sieht die Zeile, wird aber nicht umgestellt; Berlin, gewähltes Deutschland und Roboter sehen nichts", () => {
+    const zeile = (pfad = "/vorlagen/girokonto-bonus") => zeige(<NurDeutschlandZeile kategorie="girokonto" ohneAngebot />, pfad).container.textContent;
+    const deutsch = () => Object.defineProperty(window.navigator, "languages", { value: ["de-DE"], configurable: true });
+    setzeBrowser("Europe/Vienna");
+    deutsch();
+    expect(zeile()).toBe("Du bist in Österreich · Deine Girokonten für Österreich");
+    expect(zeige(<LandKnopf kategorie="girokonto" />).container.textContent).toBe("");
+    expect(zeile("/vorlagen/girokonto-bonus?land=de")).toBe("");
+    document.cookie = "fm_land=de; Path=/";
+    expect(zeile()).toBe("");
+    document.cookie = "fm_land=; Max-Age=0; Path=/";
+    vi.restoreAllMocks();
+    setzeBrowser("Europe/Zurich");
+    deutsch();
+    expect(zeile()).toBe("Du bist in der Schweiz · Deine Girokonten für die Schweiz");
+    vi.restoreAllMocks();
+    setzeBrowser("Europe/Berlin");
+    expect(zeile()).toBe("");
+    vi.restoreAllMocks();
+    setzeBrowser("Europe/Vienna", "Mozilla/5.0 (compatible; Googlebot/2.1)");
+    expect(zeile()).toBe("");
+  });
+
   it("kategorieAusZiel", () => {
     expect(kategorieAusZiel("/vergleich/etf-sparplan")).toBe("depot");
     expect(kategorieAusZiel("/vergleich/depot#tabelle")).toBe("depot");

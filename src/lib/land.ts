@@ -133,6 +133,13 @@ export const erkenneLand = (sprachen: readonly string[], zeitzone: string | null
 };
 
 /**
+ * Wo das Gerät gerade steht, nur nach der Zeitzone (LGB11, 31.12.2026). Schwächer als `erkenneLand`, darum nur für eine Zeile mit Link, nie für
+ * eine Umstellung: Viele Handys in Österreich stehen auf „de-DE“ oder einer anderen Sprache und gelten sonst als Deutschland.
+ */
+export const landAusZeitzone = (zeitzone: string | null | undefined): Land =>
+  zeitzone === "Europe/Vienna" ? "at" : zeitzone === "Europe/Zurich" || zeitzone === "Europe/Vaduz" ? "ch" : "de";
+
+/**
  * Merkzettel „diese Sitzung wurde automatisch umgestellt“. Seit VG21 (01.12.2026) unbenutzt: Die Erkennung rechnet bei jedem
  * Aufruf neu und braucht keinen Sitzungs-Merkzettel mehr (`fm_land_geprueft` ist weg).
  */
