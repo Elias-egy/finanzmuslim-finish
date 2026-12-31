@@ -2,7 +2,8 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import DokumentAngebot from "@/components/dokument/DokumentAngebot";
+import DokumentAngebot, { angebotSatz } from "@/components/dokument/DokumentAngebot";
+import { dokumentAus } from "@/data/vergleichsDokument";
 import { antwortenAus, vergleichLesen, vergleichMerken } from "@/lib/meinVergleich";
 import { gemerktLesen } from "@/lib/merken";
 import MeinVergleich from "@/pages/MeinVergleich";
@@ -46,6 +47,18 @@ describe("Angebot unter dem kleinen Ergebnis", () => {
     // Der Versand ist aus, bis Make und MailerLite die Kennung kennen.
     expect(senden).not.toHaveBeenCalled();
   });
+  it("verspricht Schritte nur, wenn das Dokument welche zeigt", () => {
+    let schon = 0;
+    for (const code of [CODE, "k1.karte.-", "k1.karte.norisbank", "k1.bar.norisbank", "k1.karte.grp-norisbank", "d1.nein.etf.mix.-.-", "d1.ja.etf.mix.scalable.-", "d1.ja.etf.mix.smartbroker.-", "d1.ja.offen.kosten.scalable.-"]) {
+      const a = antwortenAus(code);
+      const d = a && dokumentAus(a);
+      if (!d) continue;
+      if (d.schonDa) schon++;
+      expect([code, /jeder Schritt/.test(angebotSatz(d))]).toEqual([code, !d.schonDa]);
+      expect(angebotSatz(d)).toMatch(/^[A-ZÄÖÜ]|^[a-z]+bank/);
+    }
+    expect(schon).toBeGreaterThan(0);
+  });
   it("lässt eine falsche Adresse nicht durch und speichert dann nichts", () => {
     zeige("/check");
     fireEvent.change(screen.getByLabelText("E-Mail-Adresse"), { target: { value: "elif" } });
@@ -75,6 +88,13 @@ describe("/check/vergleich", () => {
     fireEvent.click(screen.getByRole("button", { name: "Von diesem Gerät löschen" }));
     expect(vergleichLesen()).toBeNull();
     expect(screen.queryByRole("button", { name: "Von diesem Gerät löschen" })).toBeNull();
+  });
+  it("öffnet aus der Mail zum Girokonto das Girokonto, auch wenn danach der Depot-Test kam", () => {
+    vergleichMerken(CODE);
+    vergleichMerken("d1.nein.etf.mix.-.50bis200");
+    zeige("/check/vergleich?art=konto");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Girokonto-Vergleich/);
+    expect(within(document.querySelector(".vd-tabelle") as HTMLElement).getAllByText("Heute").length).toBeGreaterThan(0);
   });
   it("ein geteilter Link schreibt nichts auf das Gerät", () => {
     zeige({ pathname: "/check/vergleich", state: { code: CODE } });

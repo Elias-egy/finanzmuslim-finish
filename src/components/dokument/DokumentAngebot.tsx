@@ -56,10 +56,14 @@ const Ausschnitt = ({ d }: { d: VergleichsDokument }) => {
   );
 };
 
-export const angebotSatz = (d: VergleichsDokument): string =>
-  d.art === "konto"
-    ? `${d.heute ? `${d.heute.name} und ` : ""}fünf Girokonten in ${d.punkte} Punkten nebeneinander. Dazu ${d.heute ? "was du im Jahr sparst und " : ""}jeder Schritt bis zum fertigen Konto.`
-    : `${d.spalten.length === 5 ? "Fünf" : "Sechs"} Depots in ${d.punkte} Punkten nebeneinander. Dazu die Halal-ETFs, die es dort gibt, und jeder Schritt bis zum ersten Sparplan.`;
+/** Wer schon bei der Empfehlung ist, bekommt im Dokument keine Schritte; dann verspricht der Satz auch keine. */
+export const angebotSatz = (d: VergleichsDokument): string => {
+  if (d.art === "konto") {
+    const dazu = [...(d.heute ? ["was du im Jahr sparst"] : []), ...(d.schonDa ? [] : ["jeder Schritt bis zum fertigen Konto"])];
+    return `${d.heute ? `${d.heute.name} und fünf` : "Fünf"} Girokonten in ${d.punkte} Punkten nebeneinander.${dazu.length ? ` Dazu ${dazu.join(" und ")}.` : ""}`;
+  }
+  return `${d.spalten.length === 5 ? "Fünf" : "Sechs"} Depots in ${d.punkte} Punkten nebeneinander. Dazu die Halal-ETFs, die es dort gibt${d.schonDa ? "" : ", und jeder Schritt bis zum ersten Sparplan"}.`;
+};
 
 const DokumentAngebot = ({ antworten }: { antworten: Antworten }) => {
   const navigate = useNavigate();

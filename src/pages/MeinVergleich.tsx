@@ -4,7 +4,7 @@ import Seo from "@/components/Seo";
 import VergleichsDokument from "@/components/dokument/VergleichsDokument";
 import { CHECK_AUSBAU } from "@/config/checkAusbau";
 import { dokumentAus, startRate } from "@/data/vergleichsDokument";
-import { CODE_OHNE_ANTWORTEN, antwortenAus, vergleichLesen, vergleichLink, vergleichMerken, vergleichVergessen } from "@/lib/meinVergleich";
+import { CODE_OHNE_ANTWORTEN, antwortenAus, artVon, vergleichLesen, vergleichLink, vergleichMerken, vergleichVergessen } from "@/lib/meinVergleich";
 import { gemerktLesen } from "@/lib/merken";
 import { ereignis } from "@/lib/messung";
 import { VERGLEICH_PFAD } from "@/lib/vergleichAdresse";
@@ -12,7 +12,7 @@ import { VERGLEICH_PFAD } from "@/lib/vergleichAdresse";
 /**
  * /check/vergleich: das persönliche Dokument. Woher die Antworten kommen, in dieser Reihenfolge:
  *  1. gerade abgeschickt oder aus einem geteilten Link (Verlaufseintrag, siehe vergleichAdresse.ts),
- *  2. auf diesem Gerät gemerkt (Weg aus der Mail auf demselben Gerät),
+ *  2. auf diesem Gerät gemerkt, bei `?art=` nur der Vergleich dieser Art (Weg aus der Mail auf demselben Gerät),
  *  3. unbekannt: dann steht der Vergleich allgemein da und der Knopf führt in den Selbsttest. Nie eine leere Seite.
  */
 type Status = { code?: string; vorname?: string } | null;
@@ -20,11 +20,12 @@ type Status = { code?: string; vorname?: string } | null;
 const MeinVergleich = ({ an = CHECK_AUSBAU.dokument || import.meta.env.DEV }: { an?: boolean }) => {
   const status = useLocation().state as Status;
   const [params] = useSearchParams();
-  const [gemerkt, setGemerkt] = useState(() => vergleichLesen());
+  const gefragt = params.get("art") === "depot" ? "depot" : params.get("art") === "konto" ? "konto" : undefined;
+  const [gemerkt, setGemerkt] = useState(() => vergleichLesen(antwortenAus(status?.code) ? artVon(status!.code!) : gefragt));
   const [weg, setWeg] = useState(false);
   const [lose, setLose] = useState<string[]>([]);
   const eigener = !weg && status?.code && antwortenAus(status.code) ? status.code : null;
-  const code = eigener ?? gemerkt?.code ?? CODE_OHNE_ANTWORTEN[params.get("art") === "depot" ? "depot" : "konto"];
+  const code = eigener ?? gemerkt?.code ?? CODE_OHNE_ANTWORTEN[gefragt ?? "konto"];
   const allgemein = !eigener && !gemerkt;
   const antworten = useMemo(() => antwortenAus(code), [code]);
   const d = useMemo(() => dokumentAus(antworten), [antworten]);

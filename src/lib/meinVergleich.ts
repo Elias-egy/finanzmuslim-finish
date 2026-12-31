@@ -74,36 +74,51 @@ const geraet = (): Speicher | null => {
   }
 };
 
-export const vergleichLesen = (s: Speicher | null = geraet()): GemerkterVergleich | null => {
+/** Girokonto und Depot stehen nebeneinander, der zuletzt angeforderte zuerst: Sonst öffnet die Mail zum Girokonto den Depot-Vergleich, sobald jemand beide Tests macht. */
+const alleLesen = (s: Speicher | null): GemerkterVergleich[] => {
   try {
-    const d = JSON.parse(s?.getItem(VERGLEICH_SCHLUESSEL) ?? "null") as Partial<GemerkterVergleich> | null;
-    if (!d || typeof d.code !== "string" || !antwortenAus(d.code)) return null;
-    return {
-      code: d.code,
-      seit: typeof d.seit === "string" ? d.seit : "",
-      erledigt: Array.isArray(d.erledigt) ? d.erledigt.filter((x): x is string => typeof x === "string") : [],
-    };
+    const liste: unknown = JSON.parse(s?.getItem(VERGLEICH_SCHLUESSEL) ?? "null");
+    if (!Array.isArray(liste)) return [];
+    return (liste as (Partial<GemerkterVergleich> | null)[]).flatMap((d) =>
+      d && typeof d.code === "string" && antwortenAus(d.code)
+        ? [
+            {
+              code: d.code,
+              seit: typeof d.seit === "string" ? d.seit : "",
+              erledigt: Array.isArray(d.erledigt) ? d.erledigt.filter((x): x is string => typeof x === "string") : [],
+            },
+          ]
+        : [],
+    );
   } catch {
-    return null;
+    return [];
   }
 };
 
+export const artVon = (code: string): DokumentArt => (code.startsWith("d1.") ? "depot" : "konto");
+
+/** Mit `art` nur der Vergleich dieser Art, sonst der zuletzt angeforderte. */
+export const vergleichLesen = (art?: DokumentArt, s: Speicher | null = geraet()): GemerkterVergleich | null =>
+  alleLesen(s).find((v) => !art || artVon(v.code) === art) ?? null;
+
 /** Erst nach der Anforderung des Dokuments. Neue Antworten fangen mit leeren Häkchen an. */
 export const vergleichMerken = (code: string, erledigt?: string[], heute: Date = new Date(), s: Speicher | null = geraet()): GemerkterVergleich => {
-  const alt = vergleichLesen(s);
+  const alle = alleLesen(s);
+  const alt = alle.find((v) => v.code === code);
   const g: GemerkterVergleich = {
     code,
-    seit: alt?.code === code && alt.seit ? alt.seit : heute.toISOString().slice(0, 10),
-    erledigt: erledigt ?? (alt?.code === code ? alt.erledigt : []),
+    seit: alt?.seit || heute.toISOString().slice(0, 10),
+    erledigt: erledigt ?? alt?.erledigt ?? [],
   };
   try {
-    s?.setItem(VERGLEICH_SCHLUESSEL, JSON.stringify(g));
+    s?.setItem(VERGLEICH_SCHLUESSEL, JSON.stringify([g, ...alle.filter((v) => artVon(v.code) !== artVon(code))]));
   } catch {
     /* gesperrter Speicher: Das Dokument ist trotzdem offen, nur nicht gemerkt. */
   }
   return g;
 };
 
+/** Löscht beide Vergleiche: Wer „Von diesem Gerät löschen“ tippt, erwartet, dass nichts liegen bleibt. */
 export const vergleichVergessen = (s: Speicher | null = geraet()): void => {
   try {
     s?.removeItem(VERGLEICH_SCHLUESSEL);
