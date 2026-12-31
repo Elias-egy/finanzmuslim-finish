@@ -310,7 +310,7 @@ export const FRAGEN: Frage[] = [
       "Als klar haram gelten sie nicht. Die Gebühr ist kein Prozentsatz deines Guthabens, sondern bezahlt Leistungen wie die Karte.",
       "Am besten nimmst du trotzdem ein Konto ohne Kontoführungsgebühr.",
       <>
-        Alle Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
+        Alle Preise siehst du unter <TL to={GIRO}>Girokonto für Muslime</TL>.
       </>,
     ],
   },
@@ -635,7 +635,7 @@ const GirokontoOhneZinsen = () => (
         <Base44AppBilder bilder={TOP3_APP_BILDER} />
         <Fliesstext>
           <p>
-            Alle {giroAnzahl} Konten mit Kosten, Karten und Bargeld nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Welches <TL to={GIRO}>halal Girokonto</TL> zu dir passt, siehst du bei allen {giroAnzahl} Konten mit Kosten, Karten und Bargeld.
           </p>
           {/* SEO118 R10 B4c (Muster Runde 8, /blog/trade-republic-alternative): Weg nach Österreich, Linktext gleich H1 der Seite (ANKER_OESTERREICH, ankertexte.ts). */}
           <p>
@@ -689,7 +689,7 @@ const GirokontoOhneZinsen = () => (
           <p>Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet.</p>
           <p>Sie gehört zur türkischen Kuveyt Türk und baut ihr Islamic Banking seit 2015 in Deutschland auf.</p>
           <p>
-            Was ihr Konto kostet und wem es im Alltag reicht, steht unter <TL to={BANK_SEITE}>{beitragName(BANK_SEITE)}</TL>.
+            Was das Konto der KT Bank kostet und wem es im Alltag reicht, steht im Beitrag über die <TL to={BANK_SEITE}>islamische Bank in Deutschland</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -587,7 +587,7 @@ const IslamischeBankDeutschland = () => (
             </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Girokonten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Suchst du ein <TL to={GIRO}>islamisches Girokonto</TL>, siehst du alle {giroAnzahl} Konten nebeneinander.
           </p>
         </Fliesstext>
       </section>
@@ -858,8 +858,8 @@ const IslamischeBankDeutschland = () => (
         <H3 id={H.alternative.id}>{H.alternative.text}</H3>
         <Fliesstext>
           <p>
-            Als KT Bank Alternative passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Girokonten im{" "}
-            <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Als KT Bank Alternative passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Konten im Vergleich{" "}
+            <TL to={GIRO}>Girokonto für Muslime</TL>.
           </p>
           {/* SEO117 R1: „bank für muslime“ 20 (Landkarte 1a, 4; „beste“ ist auf dieser Seite gesperrt, Test Regeln); Beleg Elias SEO110-01 („Muss ich als Muslim zur KT Bank? Nein“). */}
           <p>Eine Bank für Muslime muss also nicht die KT Bank sein.</p>
