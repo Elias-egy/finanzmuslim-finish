@@ -1,3 +1,5 @@
+import { AUFBAU_KONTO } from "@/config/aufbauKonto";
+import { CHECK_AUSBAU } from "@/config/checkAusbau";
 import Seo from "@/components/Seo";
 import { messungAktiv } from "@/lib/messung";
 import { MIT_OS } from "@/config/phase";
@@ -160,6 +162,33 @@ const Datenschutz = () => (
             Celonis-Firmen in der EU. Stand der Angaben: 24.09.2026. */}
       </section>
 
+      {/* Website-Aufbau 31.12.2026: Jeder Absatz erscheint mit dem Schalter der Sache, die er beschreibt (checkAusbau.ts, aufbauKonto.ts). */}
+      {(CHECK_AUSBAU.dokument || AUFBAU_KONTO.kontoFertig) && (
+        <section id="auf-deinem-geraet" className="mb-10 scroll-mt-24">
+          <h2 className="text-xl font-semibold mb-4">4a. Was nur dein Gerät sich merkt</h2>
+          <div className="space-y-3 text-muted-foreground leading-relaxed">
+            {CHECK_AUSBAU.dokument && (
+              <p>
+                Forderst du nach dem Selbsttest deinen großen Vergleich an, bekommen wir deine E-Mail-Adresse, deinen
+                Vornamen und ob es um ein Girokonto oder ein Depot geht. Deine Antworten und deine Bank stehen nicht in
+                der Anforderung. Dein Browser baut den Vergleich selbst und legt dafür den Eintrag „fm-mein-vergleich“
+                ab: deine Antworten als kurzer Code, den Tag und die Schritte, die du abhakst. Wir brauchen ihn, damit
+                der Link aus der E-Mail auf diesem Gerät wieder deinen Vergleich öffnet (§ 25 Abs. 2 Nr. 2 TDDDG). Mit
+                „Von diesem Gerät löschen“ im Vergleich entfernst du ihn. Schickst du den Link weiter, sieht der
+                Empfänger deinen Vergleich mit deinen Antworten.
+              </p>
+            )}
+            {AUFBAU_KONTO.kontoFertig && (
+              <p>
+                Hakst du auf der Seite „Girokonto fertig eröffnen“ einen Schritt ab, merkt sich dein Browser die Haken im
+                Eintrag „fm-konto-fertig“, damit sie beim nächsten Öffnen noch da sind (§ 25 Abs. 2 Nr. 2 TDDDG). An uns
+                geht davon nichts.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
       <section className="mb-10">
         <h2 className="text-xl font-semibold mb-4">5. Umfragen</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -247,6 +276,13 @@ const Datenschutz = () => (
               Frankfurt am Main (EU). Mit PostHog besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
               Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
             </p>
+            {AUFBAU_KONTO.rueckkehr && (
+              <p>
+                Mit deiner Einwilligung merkt sich der Browser außerdem im Eintrag „fm-rueckkehr“, dass du auf den Knopf
+                zu einer Bank getippt hast. Kommst du zurück, können wir dich fragen, ob etwas nicht gepasst hat. Der
+                Eintrag endet, wenn du den Tab schließt.
+              </p>
+            )}
             <p>
               Ohne Einwilligung lädt PostHog nicht. Du kannst deine Wahl jederzeit über „Cookie-Einstellungen“ unten
               auf jeder Seite ändern; ein Widerruf gilt ab dann. Aufzeichnungen werden nach 30 Tagen gelöscht,
