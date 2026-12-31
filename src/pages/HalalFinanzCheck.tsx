@@ -337,7 +337,7 @@ const HalalFinanzCheck = () => {
         </div>
       )}
       {gestartet && !geschaeft && ergebnis && laden !== "aus" && (
-        <CheckLaden text={land !== "de" && landCheck ? landCheck.landLadenTexte(antworten, land) : ladenTexte(antworten)} onFertig={ladenFertig} zu={laden === "zu"} />
+        <CheckLaden text={land !== "de" && landCheck ? landCheck.landLadenTexte(antworten, land) : ladenTexte(antworten, ausbau.weiter && ergebnis.schonDa)} onFertig={ladenFertig} zu={laden === "zu"} />
       )}
     </div>
   );

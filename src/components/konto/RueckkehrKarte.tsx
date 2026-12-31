@@ -48,7 +48,8 @@ export const RueckkehrRahmen = ({ ident, bank, konten, stellen, children }: { id
   return <Kontext.Provider value={{ r, zu, ident, bank, konten }}>{children}</Kontext.Provider>;
 };
 
-const ZEILE = "flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl bg-background px-3.5 py-2 text-left text-[16px] font-semibold leading-tight text-foreground";
+const FLAECHE = "flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-background px-3.5 py-2 text-[16px] font-semibold leading-tight text-foreground";
+const ZEILE = `${FLAECHE} justify-between text-left`;
 const LEISE = "mt-1 flex min-h-[44px] w-full items-center justify-center text-[15px] font-semibold text-primary";
 const Pfeil = () => <ArrowRight className="h-[18px] w-[18px] shrink-0 text-primary" aria-hidden />;
 
@@ -120,8 +121,8 @@ const Rueckfrage = ({ z, weiter }: { z: Zustand & { r: Rueckkehr }; weiter: Reac
             {kopf("Hast du den Antrag abgeschickt?")}
             {satz("Das sehe ich von hier aus nicht.")}
             <div className="mb-2 mt-3.5 grid grid-cols-2 gap-2">
-              <button type="button" data-rueckkehr-wahl="ja" onClick={() => geh("ja")} className={`${ZEILE} justify-center`}>Ja</button>
-              <button type="button" data-rueckkehr-wahl="offen" onClick={() => geh("offen")} className={`${ZEILE} justify-center`}>Noch nicht</button>
+              <button type="button" data-rueckkehr-wahl="ja" onClick={() => geh("ja")} className={`${FLAECHE} justify-center`}>Ja</button>
+              <button type="button" data-rueckkehr-wahl="offen" onClick={() => geh("offen")} className={`${FLAECHE} justify-center`}>Noch nicht</button>
             </div>
           </>
         )}
