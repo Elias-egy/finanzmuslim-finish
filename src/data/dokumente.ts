@@ -406,7 +406,7 @@ export const EINRICHTUNGSVIDEOS: DokVideo[] = [
     titel: "Depot bei Scalable Capital",
     anbieter: { name: "Scalable Capital", domain: "scalable.capital" },
     src: "/videos/investmentstart.mp4",
-    poster: "/videos/investmentstart-poster.jpg",
+    poster: "/videos/investmentstart-poster.webp",
     knopf: videoKnopf("scalable", "Scalable Capital", "scalable", DOKUMENTE_SRC.scalable),
   },
 ];

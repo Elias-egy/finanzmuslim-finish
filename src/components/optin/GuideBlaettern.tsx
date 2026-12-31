@@ -33,8 +33,8 @@ const GuideBlaettern = ({ seiten, alt, erstWennSichtbar = false }: Props) => {
           key={s}
           src={s}
           alt=""
-          width={1320}
-          height={1868}
+          width={660}
+          height={934}
           draggable={false}
           {...(erstWennSichtbar ? { loading: "lazy" as const } : i === 0 ? { fetchPriority: "high" as const } : {})}
           className={`guide-blatt guide-blatt-${i + 1} absolute inset-0 h-full w-full rounded-md bg-white`}
