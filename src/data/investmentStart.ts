@@ -1130,11 +1130,11 @@ export const startPartner: StartPartner[] = [
     checkliste: [
       {
         titel: "Keinen Dispo beantragen.",
-        text: "Die eingeräumte Überziehung kostet laut Postbank 11,04 % Zinsen im Jahr. Einfach nicht beantragen.",
+        text: "Die eingeräumte Überziehung kostet 11,29 % Zinsen im Jahr. Einfach nicht beantragen.",
       },
       {
         titel: "Nicht ins Minus rutschen.",
-        text: "Auch ohne Dispo kostet ein geduldetes Minus 12,85 % Zinsen. Behalte deinen Kontostand im Blick, bevor Lastschriften abgehen.",
+        text: "Auch ohne Dispo kostet ein geduldetes Minus 13,10 % Zinsen. Behalte deinen Kontostand im Blick, bevor Lastschriften abgehen.",
       },
     ],
     faqs: [
