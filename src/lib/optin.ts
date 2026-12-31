@@ -13,6 +13,9 @@
  * Felder und nur, wenn der Schlüssel zur Adresse passt. Ein zweites „Create/Update“ würde bei
  * unbestätigten Adressen eine zweite Bestätigungsmail auslösen (getestet 27.09.2026).
  *
+ * Seit 29.12.2026 (YT178, Elias) setzt Make den Status gleich auf „active“: kein Double Opt-in mehr
+ * bei Guides und Vorlagen. Der MailerLite-Schalter bleibt an, er gilt noch für den Newsletter-Kasten.
+ *
  * Die zwei alten Szenarien (6105836 Guide, 7427792 Vorlagen) laufen bis zum Launch weiter,
  * sie bedienen die Live-Seite.
  */

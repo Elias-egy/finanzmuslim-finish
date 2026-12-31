@@ -1803,7 +1803,7 @@ export const startPartner: StartPartner[] = [
     chips: ["Debitkarte 0 €", "Girocard 0 €", "Apple Pay", "Online-Konto"],
     schritte: [
       { titel: "Antrag online ausfüllen", text: "Das Top-Girokonto ist ein Online-Konto, du eröffnest es ohne Filiale." },
-      { titel: "Per Video- oder Post-Ident bestätigen", text: "Ausweis in die Kamera halten oder in der Postfiliale vorzeigen." },
+      { titel: "Per Video- oder Post-Ident bestätigen", text: "Personalausweis oder Reisepass in die Kamera halten oder in der Postfiliale vorzeigen." },
       { titel: "Loslegen", text: "Die Karte kommt per Post, danach Apple Pay einrichten." },
     ],
     fakten: [
@@ -1833,6 +1833,10 @@ export const startPartner: StartPartner[] = [
     ],
     faqs: [
       allgemeineFaq,
+      {
+        q: "Kann ich als Selbstständiger das Top-Girokonto eröffnen?",
+        a: "Nein. Die norisbank nimmt nur Privatpersonen, die nicht selbstständig sind. Konten für Selbstständige stehen im Geschäftskonto-Vergleich.",
+      },
       {
         q: "Warum Top-Girokonto und nicht Girokonto plus?",
         a: "Das Girokonto plus verzinst Guthaben, deshalb raten wir davon ab. Der Link führt direkt auf das Top-Girokonto.",
@@ -2167,6 +2171,55 @@ export const startPartner: StartPartner[] = [
         a: "Ein Konto ohne Zinsen und ohne genutzten Kredit ist nach den gängigen Gelehrten-Standards erlaubt. Entscheidend sind die 2 Regeln aus der Checkliste.",
       },
     ],
+  },
+  {
+    kurzname: "finom",
+    anbieter: "FINOM",
+    kurz: "FINOM",
+    domain: "finom.co",
+    markenfarbe: "#0057FA",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/finom",
+    link: START_LINKS["finom"],
+    titel: ["Dein zinsfreies", "Geschäftskonto."],
+    knopf: "Bei FINOM eröffnen →",
+    videoHinweis: false,
+    chips: ["Solo 0 € im Monat", "Visa Debit", "Apple Pay", "Ohne Filiale"],
+    schritte: [
+      { titel: "Online registrieren", text: "Du wählst, ob du als Freelancer oder mit einem Unternehmen startest." },
+      { titel: "Identität bestätigen", text: "Per Videoanruf oder mit Selfie und einer Überweisung über 0,10 €, ohne Filiale." },
+      { titel: "Loslegen", text: "Danach richtest du Karte und Apple Pay in der App ein." },
+    ],
+    fakten: [
+      {
+        titel: "Guthaben ohne Zinsen",
+        text: "In den Tarifen Solo, Basic und Smart zahlt FINOM auf dem Geschäftskonto keine Zinsen. Zinsen gibt es dort nur im Interest Wallet, in das du selbst Geld überträgst.",
+      },
+      {
+        titel: "Kein Dispo ab Start",
+        text: "Im Tarif Solo gibt es keinen Dispo. Ab Basic schaltet FINOM ihn nie ohne deine Bestätigung frei.",
+      },
+      {
+        titel: "Für Selbstständige und Firmen",
+        text: "Freelancer und Unternehmen wie GmbH, UG oder GbR können ein Konto eröffnen. Solo für 0 € gibt es für Freiberufler und neu eingetragene Unternehmen.",
+      },
+    ],
+    checklisteTitel: ["3 Regeln halten dein FINOM-Konto", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Solo, Basic oder Smart wählen.",
+        text: "Im Tarif Core zahlt FINOM Zinsen aufs Guthaben. Lass ihn weg.",
+      },
+      {
+        titel: "Kein Geld ins Interest Wallet übertragen.",
+        text: "Dort gibt es Zinsen. Dein Geschäftskonto funktioniert ohne.",
+      },
+      {
+        titel: "Keinen Dispo aktivieren.",
+        text: "Ein Dispo kostet Zinsen. Er erscheint in der App nur als Angebot, aktiviere ihn nicht.",
+      },
+    ],
+    faqs: [allgemeineFaq],
   },
   {
     kurzname: "commerzbank-girokonto",

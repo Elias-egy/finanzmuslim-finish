@@ -7,9 +7,9 @@ import { LandWeiche } from "@/components/land/LandWeiche";
 /** Alle Adressen, die je gezeichnet wurden: Die deutsche Seite darf für Wien nie dabei sein (kein Aufblitzen). */
 let gezeichnet: string[] = [];
 const Ort = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   gezeichnet.push(pathname);
-  return <p data-testid="ort">{pathname}</p>;
+  return <p data-testid="ort" data-search={search}>{pathname}</p>;
 };
 
 let geheZu: (pfad: string) => void = () => {};
@@ -35,7 +35,7 @@ const sitzung = (start: string) =>
 
 const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit Safari/604.1";
 /** Browser in einer Zeitzone und Sprache (Zeitzone über Intl, wie die Seite sie liest). */
-const setzeBrowser = (zeitzone: string, sprachen: string[] = ["de-DE"], ua = SAFARI) => {
+const setzeBrowser = (zeitzone: string, sprachen: string[] = [zeitzone === "Europe/Vienna" ? "de-AT" : zeitzone === "Europe/Zurich" ? "de-CH" : "de-DE"], ua = SAFARI) => {
   Object.defineProperty(window.navigator, "languages", { value: sprachen, configurable: true });
   Object.defineProperty(window.navigator, "userAgent", { value: ua, configurable: true });
   const echt = Intl.DateTimeFormat;
@@ -102,19 +102,57 @@ describe("Stille Ländererkennung (VG21)", () => {
     expect(getByTestId("ort").textContent).toBe("/vergleich/depot");
   });
 
-  it("gemerktes Deutschland bleibt, gemerktes Österreich gilt auch in Berlin", () => {
+  it("gemerktes Deutschland bleibt, altes Österreich-Cookie gilt nicht in Berlin", () => {
     setzeBrowser("Europe/Vienna");
     document.cookie = "fm_land=de; Path=/";
     expect(sitzung("/vergleich/depot").getByTestId("ort").textContent).toBe("/vergleich/depot");
     document.cookie = "fm_land=at; Path=/";
     vi.restoreAllMocks();
     setzeBrowser("Europe/Berlin");
-    expect(sitzung("/vergleich/girokonto").getAllByTestId("ort").pop()?.textContent).toBe("/at/vergleich/girokonto");
+    expect(sitzung("/vergleich/girokonto").getAllByTestId("ort").pop()?.textContent).toBe("/vergleich/girokonto");
   });
 
-  it("Sprache de-AT genügt, auch in einer deutschen Zeitzone", () => {
+  it("Sprache de-AT allein genügt in einer deutschen Zeitzone nicht", () => {
     setzeBrowser("Europe/Berlin", ["de-AT"]);
-    expect(sitzung("/vergleich/depot").getByTestId("ort").textContent).toBe("/at/vergleich/depot");
+    expect(sitzung("/vergleich/depot").getByTestId("ort").textContent).toBe("/vergleich/depot");
+  });
+
+  it("generischer YouTube-Einstieg bleibt DE trotz alter CH-Präferenz und sekundärer CH-Sprache", () => {
+    setzeBrowser("Europe/Berlin", ["de-DE", "de-CH"]);
+    document.cookie = "fm_land=ch; Path=/";
+    const { getByTestId } = sitzung("/vergleich/girokonto?src=yt");
+    expect(getByTestId("ort").textContent).toBe("/vergleich/girokonto");
+    expect(getByTestId("ort").getAttribute("data-search")).toBe("?src=yt");
+    expect(document.cookie).toContain("fm_land=ch");
+  });
+
+  it("explizite CH-Adresse bzw. AT-Parameter bleiben gültig trotz deutscher Erkennung", () => {
+    setzeBrowser("Europe/Berlin");
+    const { getByTestId } = sitzung("/ch/vergleich/depot?src=yt");
+    expect(getByTestId("ort").textContent).toBe("/ch/vergleich/depot");
+    act(() => geheZu("/vergleich/girokonto?src=yt&land=at"));
+    expect(getByTestId("ort").textContent).toBe("/at/vergleich/girokonto");
+    expect(getByTestId("ort").getAttribute("data-search")).toBe("?src=yt&land=at");
+  });
+
+  it.each(["at", "ch"] as const)("bewusste Länderadresse %s bleibt im internen Selbsttest auf deutschem Browser", (land) => {
+    setzeBrowser("Europe/Berlin");
+    const { getByTestId } = sitzung(`/${land}/vergleich/depot`);
+    act(() => geheZu("/check?src=pdf"));
+    expect(getByTestId("ort").textContent).toBe("/check");
+    expect(getByTestId("ort").getAttribute("data-search")).toBe(`?src=pdf&land=${land}`);
+    act(() => geheZu("/vergleich/girokonto?src=yt"));
+    expect(getByTestId("ort").textContent).toBe(`/${land}/vergleich/girokonto`);
+  });
+
+  it("bewusstes DE bleibt auch ohne Cookie im internen Vergleich und Selbsttest", () => {
+    setzeBrowser("Europe/Zurich", ["de-CH"]);
+    const { getByTestId } = sitzung("/vergleich/depot?land=de");
+    act(() => geheZu("/vergleich/girokonto?src=yt"));
+    expect(getByTestId("ort").textContent).toBe("/vergleich/girokonto");
+    expect(getByTestId("ort").getAttribute("data-search")).toBe("?src=yt&land=de");
+    act(() => geheZu("/check"));
+    expect(getByTestId("ort").getAttribute("data-search")).toBe("?land=de");
   });
 
   it("Crawler und Vorschauen sehen nie etwas anderes als Deutschland", () => {
@@ -161,6 +199,6 @@ describe("Knopf-Weiche zu /out (VG21)", () => {
     const { getByTestId } = sitzung("/out/bunq");
     expect(getByTestId("ort").textContent).toBe("/out/bunq");
     merkeSeite("/vergleich/girokonto");
-    expect(sitzung("/out/bunq").getAllByTestId("ort").pop()?.textContent).toBe("/at/vergleich/girokonto");
+    expect(sitzung("/out/bunq").getAllByTestId("ort").pop()?.textContent).toBe("/out/bunq");
   });
 });

@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { istSeiteOhnePartner } from "@/data/anbieterSeiten/pfade";
 import { messungAktiv, oeffneBanner } from "@/lib/messung";
 import { Wordmark } from "@/components/Wordmark";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
@@ -168,10 +169,13 @@ export const SiteFooter = () => {
             </>
           )}
         </p>
-        <p className="text-[13px] text-muted-foreground">
-          Mit * markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt,
-          erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
-        </p>
+        {/* LGA6: Verkaufsseiten ohne Partnerlink (`ohnePartner`) haben kein Sternchen, der Hinweis entfällt dort. */}
+        {!istSeiteOhnePartner(pathname) && (
+          <p className="text-[13px] text-muted-foreground">
+            Mit * markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt,
+            erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
+          </p>
+        )}
         <p className="text-[13px] text-muted-foreground">
           Keine Anlageberatung.
         </p>

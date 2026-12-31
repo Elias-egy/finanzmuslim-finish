@@ -90,11 +90,15 @@ const Datenschutz = () => (
           Einstellungen deines Browsers löschst du ihn jederzeit.
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          Nach der Anmeldung auf dieser Website bekommst du eine E-Mail mit einem Bestätigungslink. Erst wenn du ihn
-          anklickst, bist du eingetragen (Double-Opt-in). Wir speichern den Zeitpunkt der Anmeldung
-          und der Bestätigung sowie die dabei verwendete IP-Adresse, um deine Einwilligung
-          nachweisen zu können (Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes Interesse an diesem
-          Nachweis).
+          Forderst du auf dieser Website einen Guide oder eine Vorlage an, bekommst du sie und
+          danach unsere E-Mails direkt, ohne eine Bestätigungsmail. Zum Nachweis speichern wir den
+          Zeitpunkt der Anmeldung, die Seite und die Fassung des Hinweises am Formular. Meldest du
+          dich nur für den Newsletter an, bekommst du zuerst eine E-Mail mit einem
+          Bestätigungslink. Erst wenn du ihn anklickst, bist du eingetragen (Double-Opt-in). Dabei
+          speichern wir den Zeitpunkt der Anmeldung und der Bestätigung sowie die verwendete
+          IP-Adresse. Beides dient dazu, deine Einwilligung nachweisen zu können (Art. 6 Abs. 1
+          lit. f DSGVO, unser berechtigtes Interesse an diesem Nachweis). Ein Abmeldelink steht in
+          jeder E-Mail.
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           Schreibst du deine E-Mail-Adresse im Instagram-Chat in den automatischen Ablauf, bekommst
@@ -225,10 +229,12 @@ const Datenschutz = () => (
           <h2 className="text-xl font-semibold mb-4">Messung mit deiner Einwilligung</h2>
           <div className="space-y-3 text-muted-foreground leading-relaxed">
             <p>
-              Wenn du im Banner auf „Akzeptieren“ tippst, nutzen wir PostHog, um zu sehen, welche Seiten
-              gelesen werden, worauf geklickt wird, woher Besucher kommen und an welcher Stelle sie aufhören.
-              Dazu gehören aufgezeichnete Abläufe der Seite und Klickkarten. Eingaben in Formularfeldern werden
-              dabei verdeckt und nicht übertragen.
+              Wenn du im Banner auf „Alles erlauben“ tippst, nutzen wir PostHog, um zu sehen, welche Seiten
+              gelesen werden, wie lange und wie weit, worauf geklickt wird, woher Besucher kommen und an welcher
+              Stelle sie aufhören. Dazu gehören aufgezeichnete Abläufe der Seite, Klickkarten, die Antworten, die du im
+              Selbsttest antippst, und nach einem Klick auf einen Partnerlink die Zeit, bis du auf unsere Seite
+              zurückkommst. Was du beim Anbieter eingibst, sehen wir nicht. Eingaben in Formularfeldern werden dabei
+              verdeckt und nicht übertragen.
             </p>
             <p>
               PostHog setzt dafür Cookies und Einträge im Speicher deines Browsers mit einer zufälligen Kennung.
@@ -296,7 +302,7 @@ const Datenschutz = () => (
           <br />
           E-Mail: elias@finanzmuslim.com
         </p>
-        <p className="mt-3 text-[13px] text-muted-foreground">Stand: 9. Oktober 2026</p>
+        <p className="mt-3 text-[13px] text-muted-foreground">Stand: 29. Dezember 2026</p>
       </section>
 
     </main>

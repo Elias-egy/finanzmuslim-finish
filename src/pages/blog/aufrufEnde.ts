@@ -1,3 +1,4 @@
+import { NORIS_EIGNUNG, NORIS_EIGNUNG_SATZ } from "@/data/norisEignung";
 import { depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { giroAnzahl, giroReihe } from "./bankDaten";
 import { kontofuehrungGratis } from "@/data/giroRatgeber";
@@ -42,7 +43,7 @@ export const PLATZ_EINS_GRUND_GIRO = (() => {
   const teile = giroEinsGrundTeile(a);
   const erster = teile.length > 0 ? `In meinem Vergleich für Muslime: ${teile.join(", ")}.` : `Platz 1 in meinem Vergleich für Muslime.`;
   const noris = a.id === "norisbank-top-girokonto"
-    ? ` Die App hat im App Store ${NORIS_BEWERTUNGEN.appStore.note} von 5 Sternen aus ${NORIS_BEWERTUNGEN.appStore.anzahl} Bewertungen, und per Video bist du in rund ${NORIS_LEGITIMATION.minuten} Minuten legitimiert.`
+    ? ` Die App hat im App Store ${NORIS_BEWERTUNGEN.appStore.note} von 5 Sternen aus ${NORIS_BEWERTUNGEN.appStore.anzahl} Bewertungen, und per Video bist du in rund ${NORIS_LEGITIMATION.minuten} Minuten legitimiert. ${NORIS_EIGNUNG_SATZ}`
     : "";
   return `${erster}${noris}`;
 })();
@@ -100,7 +101,7 @@ const giroEinsTeile = [
 export const GIRO_EINS_AUFRUF = {
   form: "eins" as const,
   titel: `Platz 1 von ${giroAnzahl} Girokonten: ${giroEins.name}`,
-  satz: giroEinsTeile.length > 0 ? `${giroEinsTeile.join(", ").replace(/^./, (b) => b.toUpperCase())}.` : undefined,
+  satz: giroEinsTeile.length > 0 ? `${giroEinsTeile.join(", ").replace(/^./, (b) => b.toUpperCase())}.${giroEins.id === "norisbank-top-girokonto" ? ` ${NORIS_EIGNUNG.titel}.` : ""}` : undefined,
   knopfText: `Zur ${giroEins.name}`,
   ziel: giroEins.link ?? "/vergleich/girokonto",
   partner: Boolean(giroEins.link),

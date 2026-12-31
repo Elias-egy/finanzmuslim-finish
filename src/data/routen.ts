@@ -16,6 +16,7 @@ import { ETF_PFAD } from "./etfPlan";
 import { SUKUK_PFAD } from "./sukukPlan";
 import { ERFAHRUNG_NICHT_LIVE, RATGEBER_NICHT_LIVE } from "./zurueckgestellt";
 import { ausgaben, ausgabePfad } from "./newsletterAusgaben";
+import { anbieterSeiten } from "./anbieterSeiten";
 import { depotNummerEinsZiel } from "@/lib/depotNummerEins";
 import { LAND_VERGLEICHE, landFreigegeben, landHatFreigegebenes } from "@/data/land";
 import { landPfad, type Land } from "@/lib/land";
@@ -295,12 +296,12 @@ export const nichtIndexiert: string[] = [
   // Geschäftskonto-Check (SEO89, Elias SEO89-01: „Nur diesen Funnel.“): eigene Fragerunde, Ziel von „Match finden“ auf den
   // Geschäftskonto-Seiten, vorgerendert mit noindex wie /check.
   GESCHAEFT_CHECK_PFAD,
-  // DM2 (30.11.2026): Brücke „Meine Nummer 1: Sparkassen Broker“ zum Verschicken in DMs, nicht im Hauptsystem.
-  "/sparkassen-broker",
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
   // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
   "/girokonto-guide",
+  // LGA6 (LGA-10, 23.12.2026): Verkaufsseiten je Anbieter für die DMs, eine Route je Datei in src/data/anbieterSeiten/seiten/.
+  ...anbieterSeiten.map((s) => s.pfad),
   // VW6 (16.12.2026, Elias): schlanke Link-Seite für die Instagram-Bio, noindex, nicht in der Sitemap.
   "/links",
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
@@ -368,6 +369,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/halal-anlagen/invesco-physical-gold-ii", nach: "/halal-anlagen/invesco-physical-gold-etc", seo: true },
   { von: "/wissen/was-ist-riba", nach: "/blog/zinsen-im-islam" },
   { von: "/reinigungsrechner", nach: "/bereinigungsrechner" },
+  // LGA6 (24.12.2026): Es gab zwei S-Broker-Seiten für die DMs. /s-broker ist die neue (Verkaufsseite aus dem Vergleich), die alte DM2-Brücke leitet dorthin, noindex wie bisher.
+  { von: "/sparkassen-broker", nach: "/s-broker" },
   // SEO117 R4 (08.12.2026, Elias: nichts bauen, was Haram voraussetzt): der Kreditkostenrechner ist weg, ohne noindex (seo: true) an den Halal-Gegenpart.
   { von: "/kreditkostenrechner", nach: "/sparzielrechner", seo: true },
   // RN6 (15.11.2026, Elias: „Check ersetzt Quiz“): das alte Quiz führt in den Halal-Finanz-Check.
@@ -401,6 +404,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // versteckt (src/lib/direktLink.ts). Ohne Datei antwortete ein direkter Aufruf mit 404, nur das Skript der Fehlerseite
   // leitete weiter. Ziel ist der echte Partnerlink, {SUBID} wie in src/pages/Weiter.tsx als „startw“.
   ...Object.entries(START_LINKS).map(([kurzname, link]) => ({ von: `/weiter/${kurzname}`, nach: link.replace("{SUBID}", "startw") })),
+  // Direkter Weg aus dem Girokonto-Guide zum bestehenden BBBank-Werbemittel, ohne Website-Zwischenseite; Quelle als feste SubID.
+  { von: "/weiter/guide-bbbank", nach: START_LINKS["bbbank-bettersmart"].replace("{SUBID}", "ggbbd") },
   // Kurze Adresse der Nummer 1 aus den Guide-PDFs: ohne eigene Datei antwortete der Hoster mit 404, nur das Skript der
   // Fehlerseite leitete weiter (Hermes ASSETS-URTEIL, CV15F 06.11.2026). Ziel beim Bau aus der Rangfolge.
   { von: "/depot-nummer-1", nach: depotNummerEinsZiel() },
@@ -458,10 +463,11 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },
   { pfad: "/weiter/:kurzname", grund: "Partner-Weiterleitung für Knöpfe, die Werbeblocker sonst verstecken" },
-  { pfad: "/sparkassen-broker", grund: "Brücke zum Verschicken in DMs (DM2), nicht im Hauptsystem, setzt noindex" },
+  { pfad: "/sparkassen-broker", grund: "Weiterleitung auf /s-broker (LGA6), die alte Brücke aus DM2 ist ersetzt, setzt noindex" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
   { pfad: "/girokonto-guide", grund: "Anmeldeseite Girokonto Guide für das YouTube-Video (GG1), setzt noindex wie /guide" },
+  ...anbieterSeiten.map((s) => ({ pfad: s.pfad, grund: "Verkaufsseite für die DMs (LGA-10)" })),
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },

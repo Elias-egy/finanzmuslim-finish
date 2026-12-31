@@ -34,6 +34,8 @@ export const START_LINKS = {
   "vivid-freelance": "https://www.financeads.net/tc.php?t=87591C3448120606T",
   "joe-broker": "https://www.financeads.net/tc.php?t=87591C5496129308T",
   "bunq": "https://www.financeads.net/tc.php?t=87591C3156123231T",
+  // LGB9 (30.12.2026): financeAds Programm 3542 (FINOM), Textlink Solo, ohne Sub-ID (Regel financeAds). Leitet auf app.finom.co/de/signup.
+  "finom": "https://www.financeads.net/tc.php?t=87591C354266780T",
   "wise": "https://wise.prf.hn/click/camref:1011l5RuSL/destination:https%3A%2F%2Fwise.com%2Fde%2F",
   "comdirect-girokonto": "https://www.financeads.net/tc.php?t=87591C87024068T",
   "1822direkt-girokonto": "https://www.financeads.net/tc.php?t=87591C10710165T",

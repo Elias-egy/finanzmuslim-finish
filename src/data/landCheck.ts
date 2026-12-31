@@ -4,7 +4,7 @@
  * Der Match nennt in Österreich nur Anbieter, die man mit Wohnsitz in Österreich eröffnen kann: Einträge der Österreich-Listen
  * (`src/data/land/oesterreich.ts`, Ids und Kurznamen mit `-at`). Nichts steht hier fest: Platz 1 und „Passt auch gut“ kommen
  * aus der Rangfolge der Liste (`festeOrdnung`, seit 07.12.2026 die Formel wie auf der Vergleichsseite). Variante A (Elias, 07.12.2026,
- * Regel 20: „Provision kauft keinen Platz“): Ein aktiver Partnerlink ist kein Filter. Mit ihm führt der Knopf über /out/, ohne ihn (Smartbroker+
+ * Regel 20: „Provision kauft keinen Platz“): Ein aktiver Partnerlink ist kein Filter. Mit ihm führt der Knopf über /out/, ohne ihn (Trade Republic
  * in Österreich) als normaler Link zur Website des Anbieters (`normalerLink`, ohne Stern, ohne „Werbung“). Keine Prozent-Passung (die rechnet nur für die deutschen Anbieter),
  * keine erfundene Zahl: die Haken kommen aus den Werten der Liste (Zins `gut`, „x von y“ Halal-ETFs).
  *

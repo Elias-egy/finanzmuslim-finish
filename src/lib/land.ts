@@ -121,18 +121,14 @@ export const istRobotImBrowser = (): boolean =>
   typeof navigator !== "undefined" && istRobot(navigator.userAgent, navigator.webdriver);
 
 /**
- * Welches Land der Browser nahelegt, ohne dass eine Adresse an einen Dritten geht: zuerst die Region der Sprache
- * (`de-AT`, `de-CH`), dann die Zeitzone (Europa/Wien, Europa/Zürich). Eine Erkennung nach IP-Adresse braucht einen Server
+ * Welches Land der Browser nahelegt, ohne dass eine Adresse an einen Dritten geht: nur wenn primäre Browsersprache und Zeitzone übereinstimmen. Das ist kein Wohnsitznachweis.
+ * Bei widersprüchlichen oder fehlenden Signalen gilt Deutschland. Eine Erkennung nach IP-Adresse braucht einen Server
  * davor (Cloudflare) und steht im Plan als zweiter Schritt. Ist nichts eindeutig, gilt Deutschland.
  */
 export const erkenneLand = (sprachen: readonly string[], zeitzone: string | null | undefined): Land => {
-  for (const s of sprachen) {
-    const region = s.toLowerCase();
-    if (region === "de-at") return "at";
-    if (region === "de-ch" || region === "de-li") return "ch";
-  }
-  if (zeitzone === "Europe/Vienna") return "at";
-  if (zeitzone === "Europe/Zurich" || zeitzone === "Europe/Vaduz") return "ch";
+  const region = sprachen[0]?.toLowerCase();
+  if (region === "de-at" && zeitzone === "Europe/Vienna") return "at";
+  if ((region === "de-ch" || region === "de-li") && (zeitzone === "Europe/Zurich" || zeitzone === "Europe/Vaduz")) return "ch";
   return "de";
 };
 
@@ -149,6 +145,14 @@ export const LAND_PARAMETER = "land";
 export const landAusAbfrage = (search: string): Land | null => {
   const wert = new URLSearchParams(search).get(LAND_PARAMETER);
   return istLand(wert) ? wert : null;
+};
+
+/** Nur interne Partnerwege erhalten die ausdrücklich gewählte Landkennung; nie den externen Werbemittellink verändern. */
+export const partnerLinkMitLand = (link: string, land: Land): string => {
+  if (!link.startsWith("/out/")) return link;
+  const url = new URL(link, "https://finanzmuslim.com");
+  url.searchParams.set("land", land);
+  return `${url.pathname}${url.search}${url.hash}`;
 };
 
 /**
@@ -168,13 +172,16 @@ export const landWechselAbfrage = (search: string, land: Land, fuerRoboter = fal
 
 /**
  * Das Land, das dieser Besucher sieht (VG21, 01.12.2026, Elias VG19-05/-06: Besucher aus Österreich still erkennen, nie fragen).
- * Reine Funktion, kein Dienst von außen, keine IP-Abfrage: Reihenfolge `?land=` in der Adresse, gemerkte Wahl (Cookie
- * `fm_land`), Zeichen des Browsers (Sprache, Zeitzone), sonst Deutschland. Roboter sehen immer Deutschland. Ein Land ohne
- * fertigen Vergleich (heute die Schweiz, Entwurf) wird zu Deutschland, so führt die Erkennung nie auf eine Seite „in
+ * Reine Funktion, kein Dienst von außen, keine IP-Abfrage: Reihenfolge expliziter Länderpfad, `?land=`, tatsächlich gezeigter Vergleich beim Partnerklick, gemerktes DE,
+ * übereinstimmende Browserzeichen, sonst Deutschland. Ein altes AT/CH-Cookie allein ist kein Wohnsitzsignal. Roboter sehen immer Deutschland. Ein Land ohne
+ * fertigen Vergleich wird zu Deutschland, so führt die Erkennung nie auf eine Seite „in
  * Vorbereitung“.
  */
 export type BesucherLandOptionen = {
   suche: string;
+  /** Explizite Länderadresse bzw. bei /out die tatsächlich gezeigte Vergleichsseite. */
+  pfad?: string;
+  ausgangspfad?: string;
   cookie: string;
   sprachen: readonly string[];
   zeitzone: string | null | undefined;
@@ -184,14 +191,22 @@ export type BesucherLandOptionen = {
 };
 
 /** Woher das Besucherland kommt, für die Messung (`land_quelle`). */
-export type LandQuelle = "robot" | "abfrage" | "cookie" | "zeichen" | "standard";
+export type LandQuelle = "robot" | "abfrage" | "cookie" | "zeichen" | "standard" | "pfad";
 
 export const besucherLandMitQuelle = (opt: BesucherLandOptionen): { land: Land; quelle: LandQuelle } => {
   if (istRobot(opt.userAgent, opt.webdriver)) return { land: "de", quelle: "robot" };
+  const adressland = landAusPfad(opt.pfad ?? "/");
   const abfrage = landAusAbfrage(opt.suche);
-  const cookie = abfrage ? null : landAusCookie(opt.cookie);
-  const land = abfrage ?? cookie ?? erkenneLand(opt.sprachen, opt.zeitzone);
-  const quelle: LandQuelle = abfrage ? "abfrage" : cookie ? "cookie" : land === "de" ? "standard" : "zeichen";
+  const ausgang = opt.ausgangspfad;
+  const ausgangsland = landAusPfad(ausgang ?? "/");
+  // Ein expliziter Länderpfad entscheidet; auf der deutschen Grundadresse gilt ein expliziter Parameter.
+  // Sonst entscheidet beim Partnerklick der tatsächlich gezeigte Vergleich, nicht eine neue Browsererkennung.
+  const pfadland = ausgangsland !== "de" ? ausgangsland
+    : ausgang && /^\/(vergleich(?:\/|$)|vergleiche(?:\/|$)|vorlagen\/(girokonto-bonus|broker-vergleich)(?:\/|$))/.test(ausgang) ? "de" : null;
+  const cookie = landAusCookie(opt.cookie);
+  const erkannt = erkenneLand(opt.sprachen, opt.zeitzone);
+  const land = adressland !== "de" ? adressland : abfrage ?? pfadland ?? (cookie === "de" ? "de" : erkannt);
+  const quelle: LandQuelle = adressland !== "de" ? "pfad" : abfrage ? "abfrage" : pfadland ? "pfad" : cookie === "de" ? "cookie" : land === "de" ? "standard" : "zeichen";
   if (land !== "de" && !opt.hatFreigegebenes(land)) return { land: "de", quelle: "standard" };
   return { land, quelle };
 };

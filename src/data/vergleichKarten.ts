@@ -44,8 +44,8 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
     logosLand: {
       at: [
         { name: "Smartbroker+", domain: "smartbrokerplus.de" },
+        { name: "Scalable Capital", domain: "scalable.capital" },
         { name: "Traders Place", domain: "tradersplace.de" },
-        { name: "flatex", domain: "flatex.de" },
       ],
       ch: [
         { name: "flatex", domain: "flatex.de" },
@@ -73,9 +73,9 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
         { name: "Trade Republic", domain: "traderepublic.com" },
       ],
       ch: [
-        { name: "Yuh", domain: "yuh.com" },
-        { name: "Zürcher Kantonalbank", domain: "zkb.ch" },
         { name: "N26", domain: "n26.com" },
+        { name: "neon", domain: "neon-free.ch" },
+        { name: "Yuh", domain: "yuh.com" },
       ],
     },
     /* „girokonto österreich“ (Semrush AT 140); in Österreich heißt Dispo Überziehung (DACH1 S-9), in der Schweiz ohne „Dispo“ (VG26). */
@@ -132,7 +132,7 @@ export const VERGLEICH_KARTEN: readonly VergleichKarteDaten[] = [
       at: [
         { name: "Smartbroker+", domain: "smartbrokerplus.de" },
         { name: "Traders Place", domain: "tradersplace.de" },
-        { name: "Trade Republic", domain: "traderepublic.com" },
+        { name: "Scalable Capital", domain: "scalable.capital" },
       ],
     },
     /* „etf sparplan österreich“ (Semrush AT 170). */

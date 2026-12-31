@@ -1,5 +1,6 @@
 import { ArrowRight, Check, X } from "lucide-react";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
+import NorisEignung from "@/components/NorisEignung";
 import { giroKnopfHinweis } from "@/data/giroKnopfHinweis";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import CheckStimmen from "@/components/CheckStimme";
@@ -372,6 +373,8 @@ const FassungA = ({ e, antworten, onNeu, bereit }: Props) => {
           <div className="hc-erg-knopfzeile">
             <Knopf e={e} />
           </div>
+          {/* LGB9: Der Check fragt nicht nach dem Beruf, darum steht am Match, für wen die norisbank ist. */}
+          {e.art === "konto" && e.anbieter.kurz === "no" && <NorisEignung kurz />}
           {e.pflicht && !(e.art === "konto" && giroKnopfHinweis(e.anbieter.kurz)) && <p className="hc-erg-pflicht">{e.pflicht}</p>}
         </div>
       </article>

@@ -16,7 +16,7 @@ export type GiroKnopfHinweis = { bank: "norisbank" | "bbbank" | "n26"; titel: st
 const NORISBANK: GiroKnopfHinweis = {
   bank: "norisbank",
   titel: "Girokonto komplett zinsfrei",
-  satz: "Das Tagesgeld-Angebot oben auf der Seite kannst du ignorieren. Klick einfach auf den grünen Knopf „Girokonto eröffnen“.",
+  satz: "Das Tagesgeld-Angebot oben auf der Seite kannst du ignorieren. Klick einfach auf den Knopf „Girokonto eröffnen“.",
 };
 
 const BBBANK: GiroKnopfHinweis = {

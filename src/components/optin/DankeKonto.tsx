@@ -11,8 +11,9 @@ const gross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
  * Glückwunsch-Seite nach dem Absenden des Girokonto Guide (GG1, 20.12.2026). Gleiche Form wie /danke/guide (DankeGuide, AG4-08):
- * groß bestätigen, „schau in dein Postfach“, drei kurze Schritte (mit dem Hinweis auf den Bestätigungslink), genau ein nächster
- * Schritt (der Selbsttest). Weiß, kein Menü. Das Bild ist nur das Dreier-Mockup, nie das Titelblatt mit Foto.
+ * groß bestätigen, „schau in dein Postfach“, drei kurze Schritte, genau ein nächster
+ * Schritt (der Selbsttest). Seit YT178 (Elias 29.12.2026) öffnet der Knopf das PDF sofort, wie bei seinen Vorbildern; die Mail bringt es
+ * noch einmal. Weiß, kein Menü. Das Bild ist nur das Dreier-Mockup, nie das Titelblatt mit Foto.
  */
 const DankeKonto = ({ vorname }: { vorname?: string }) => {
   const m = KONTO_LEAD["girokonto-guide"];
@@ -37,7 +38,7 @@ const DankeKonto = ({ vorname }: { vorname?: string }) => {
             {name ? `Glückwunsch, ${name}!` : "Glückwunsch!"}
           </h1>
           <p role="status" className="mt-3 text-balance text-[18px] leading-snug text-foreground/80 sm:text-[21px]">
-            Dein {m.name} kommt per Mail. <strong className="text-foreground">Schau jetzt in dein Postfach.</strong>
+            Dein {m.name} ist da. <strong className="text-foreground">Öffne ihn gleich hier.</strong>
           </p>
 
           <img
@@ -49,11 +50,16 @@ const DankeKonto = ({ vorname }: { vorname?: string }) => {
             draggable={false}
           />
 
-          <ol className="mt-4 w-full space-y-3 text-left">
+          <Aufruf to={m.pdf} nativ gross className="mt-4 block w-full max-w-[400px]">
+            Guide öffnen
+            <ArrowRight className="h-5 w-5" aria-hidden />
+          </Aufruf>
+
+          <ol className="mt-8 w-full space-y-3 text-left">
             {[
               {
                 t: "Öffne die Mail von Elias",
-                x: "Sie kommt in wenigen Minuten. Nichts da? Schau im Spam-Ordner nach. Steht dort ein Bestätigungslink, tippe einmal darauf.",
+                x: "Da findest du den Guide später wieder. Nichts da? Schau bei Gmail unter „Werbung“ und im Spam-Ordner.",
               },
               { t: "Tippe auf den Link zum PDF", x: m.pdfZeile },
               { t: "Hast du eine Frage?", x: "Antworte einfach auf die Mail. Ich lese jede einzeln." },

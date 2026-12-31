@@ -59,3 +59,10 @@ BDS-Seite „What to boycott“ am 21.11.2026 neu abgerufen (`docs/freebies/quel
 | Esso und Mobil sind Marken von ExxonMobil | Elias' Vorgabe BK5 (korrekturen-bk6.json); in Deutschland betreibt seit 2018 die EG Group die Esso-Tankstellen unter Lizenz der Marke |
 
 Alternativen unverändert, geprüft am 28.10.2026 (eigene Konstante ALTERNATIVEN_STAND).
+
+## Nachtrag BK9 (26.12.2026)
+- Otto (statt Amazon): Eigentümer und Gegenprüfung in quellen/alternativen-kandidaten-2026-10-28.md, Zeile Otto; auf keiner der sechs Listen.
+- Asus (statt Dell und HP): Ethical Consumer empfiehlt Asus-Laptops als Alternative zu Dell, https://www.ethicalconsumer.org/ethicalcampaigns/boycotts/alternative-ethical-brands-support-palestine ; auf keiner der sechs Listen.
+- Asics: entfernt. Investierte 2020 laut Canadian BDS Coalition in die israelische Firma Seevix, https://bdscoalition.ca/bds-shame-list/
+- Motorola-Handys gehören seit 2014 zu Lenovo: AFSC, quellen/bk9-afsc-voll-2026-12-26.md, Abschnitt motorola-solutions.
+- BDS-Seite am 26.12.2026 neu gelesen, alle 25 Firmen unverändert: quellen/bds-what-to-boycott-2026-12-26.txt.

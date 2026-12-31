@@ -374,6 +374,13 @@ export const partnerLinks: PartnerLink[] = [
     notiz: "financeAds, Programm 5710, Textlink 135756 (leitet am 04.10.2026 auf finst.com/de/). Angenommen, im Portal gesehen 04.10.2026. Teilnahmebedingungen: deutlich sichtbarer Risikohinweis (AFM), keine direkte Weiterleitung auf finst.com.",
   },
   {
+    kurzname: "finom",
+    anbieter: "FINOM",
+    ziel: "/dein-investmentstart/finom",
+    aktiv: true,
+    notiz: "financeAds, Programm 3542 (FINOM), Textlink Solo https://www.financeads.net/tc.php?t=87591C354266780T (Portal-Abzug 25.12.2026). Angenommen, 40 € je Onlineidentifizierung, Gebiet Deutschland und Österreich, 30 Tage Cookie, ohne Sub-ID (financeAds-Regel). Leitet am 30.12.2026 auf die allgemeine Geschäftskonto-Anmeldung app.finom.co/de/signup (curl, 302), darum tragen Solo, Basic und Smart denselben Link.",
+  },
+  {
     kurzname: "commerzbank-girokonto",
     anbieter: "Commerzbank",
     ziel: "/dein-investmentstart/commerzbank-girokonto",
@@ -428,9 +435,9 @@ export const partnerLinks: PartnerLink[] = [
     kurzname: "smartbroker-at",
     anbieter: "Smartbroker+",
     ziel: "/dein-investmentstart/smartbroker-at",
-    /* VG16 (30.11.2026): zurückgestellt wie Scalable, bis financeAds den Link für Österreich bestätigt (src/data/land/zurueckgestellt.ts). */
+    /* LG3b (27.12.2026): aktiv, Gebiet AT und Produkt „Kurzantrag AT“ stehen im Programm (Begründung in src/data/land/zurueckgestellt.ts). */
     aktiv: !kurznameZurueckgestellt("smartbroker-at"),
-    notiz: "financeAds, Programm 2968 (Gebiet DE und AT), Produkt „Kurzantrag AT“ 60 €. Ein eigenes AT-Werbemittel ist nicht erkennbar, der Textlink 55636 ist der deutsche (Lauf 2, 30.11.2026, eingeloggt: auch 117306, 122832 und 124479 führen auf get.smartbrokerplus.de, also dieselbe deutsche Seite; ein AT-Werbemittel zum Provisionsposten „Kurzantrag AT“ gibt es nicht). Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Bis financeAds den Link für Österreich bestätigt, zurückgestellt.",
+    notiz: "financeAds, Programm 2968 (Gebiet DE und AT), Produkt „Kurzantrag AT“ 60 €. Ein eigenes AT-Werbemittel ist nicht erkennbar, der Textlink 55636 ist der deutsche (Lauf 2, 30.11.2026, eingeloggt: auch 117306, 122832 und 124479 führen auf get.smartbrokerplus.de, also dieselbe deutsche Seite; ein AT-Werbemittel zum Provisionsposten „Kurzantrag AT“ gibt es nicht). Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Seit 27.12.2026 aktiv: Das Programm 2968 nennt Österreich als Gebiet, Smartbroker+ nimmt Kunden aus Österreich an. Ob jeder Abschluss als „Kurzantrag AT“ zählt, ist bei financeAds angefragt.",
     land: "at",
   },
   {

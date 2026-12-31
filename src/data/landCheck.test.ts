@@ -53,14 +53,14 @@ describe("Österreich-Match (VG21)", () => {
     }
   });
 
-  it("Kandidaten haben aktive Partnerlinks (LG3e: ohne Partnerlink kein Knopf); zurückgestellte Partner (Smartbroker+) führen nie über /out/; Scalable AT ist seit VW5 (15.12.2026) freigegeben, keine Prozent-Felder", () => {
+  it("Kandidaten haben aktive Partnerlinks (LG3e: ohne Partnerlink kein Knopf); Smartbroker+ seit LG3b (27.12.2026) mit Link; Scalable AT ist seit VW5 (15.12.2026) freigegeben, keine Prozent-Felder", () => {
     for (const k of ["/vergleich/girokonto", "/vergleich/depot", "/vergleich/edelmetalle"]) {
       const art = k.includes("giro") ? konto : k.includes("edel") ? gold : depot;
       const w = landKandidaten("at", { pfad: k, kategorie: k.includes("giro") ? "girokonto" : k.includes("edel") ? "edelmetall" : "depot", wort: "", vergleichText: "", knopf: "" } as never);
       expect(w.length).toBeGreaterThan(0);
       for (const { out } of w) {
         expect(out).toMatch(/-at$/);
-        expect(/smartbroker/.test(out)).toBe(false);
+        expect(findPartnerLink(out.replace("/out/", ""))?.aktiv, out).toBe(true);
       }
       expect(Object.keys(landErgebnis(art, "homepage", "a", "at")!)).not.toContain("passung");
     }

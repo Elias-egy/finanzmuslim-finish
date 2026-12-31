@@ -56,8 +56,8 @@ export const NR2 = {
   name: zweiter?.anbieter.name ?? "",
   produkt: zweiter?.anbieter.produkt ?? "",
   domain: zweiter?.anbieter.domain ?? "",
-  /** /out/<kurzname> wie im Vergleich. */
-  link: zweiter?.anbieter.link ?? "",
+  /** LGA6: eigene Seite der Nummer 2 (interner Link ohne Partnerlink, wie auf den anderen Verkaufsseiten), nicht der /out-Weg. */
+  link: "/bbbank",
   note: `${noteWort(zweiter?.note?.gesamt ?? null)} (${noteZahl(zweiter?.note?.gesamt ?? null)})`,
   noteWert: zweiter?.note?.gesamt ?? null,
   werte: zweiterWerte,
@@ -189,6 +189,6 @@ export const NORIS_GRUPPEN: Gruppe[] = [
 /** So eröffnest du: wortgleich aus src/data/investmentStart.ts (norisbank, schritte). */
 export const NORIS_SCHRITTE: { titel: string; text: string }[] = [
   { titel: "Antrag online ausfüllen", text: "Das Top-Girokonto ist ein Online-Konto, du eröffnest es ohne Filiale." },
-  { titel: "Per Video- oder Post-Ident bestätigen", text: "Ausweis in die Kamera halten oder in der Postfiliale vorzeigen." },
+  { titel: "Per Video- oder Post-Ident bestätigen", text: "Personalausweis oder Reisepass in die Kamera halten oder in der Postfiliale vorzeigen." },
   { titel: "Loslegen", text: "Die Karte kommt per Post, danach Apple Pay einrichten." },
 ];

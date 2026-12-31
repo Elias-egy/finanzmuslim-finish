@@ -33,6 +33,7 @@ export type Ereignis =
   // CV4 (04.11.2026): Kasten „Dein nächster Schritt“ am Ende eines Freebies kam ins Bild; Wechsel auf einen Vergleich.
   | "freebie_ende"
   | "vergleich_klick"
+  | "boykott_einstieg"
   // CV-LEER (06.11.2026): Fassung „Depot da, noch leer“ der Startseite, Klick auf „Halal-ETFs ansehen“.
   | "leer_klick"
   // CV23S (08.11.2026): Unterseiten je Broker, Klick auf einen App-Store-Link und auf die FERTIG-Mail.
@@ -51,6 +52,9 @@ export type Ereignis =
   // SEO99-13 (02.12.2026, Elias: „backtesten, welches am besten performt … C5, C6 oder C3“): Klick auf einen Aufruf-Knopf im Blog
   // (bausteine2.tsx), mit Eigenschaften fassung (c1, c3, c5, c6, r1, r2, s1), beitrag (Pfad), platz (Stelle im Beitrag) und ziel.
   | "blog_aufruf_klick"
+  // LGT4 (29.12.2026, Elias: „hinter dem Antrag noch tracken … guck mal, was da machbar ist“): Rückkehr auf unsere Seite nach einem
+  // Partnerklick, mit anbieter und sekunden. Den Antrag selbst sehen wir nie, nur wie lange jemand weg war.
+  | "bank_zurueck"
   // VG21 (01.12.2026): stille Ländererkennung. land_umstellung: die Weiche stellt eine deutsche Adresse auf die Länderfassung
   // um; land_wechsel: der Besucher tippt in der Zeile „Vergleich für Österreich“ auf Deutschland oder wählt ein Land.
   | "land_umstellung"
@@ -116,9 +120,13 @@ export const starteMessung = (): Promise<void> => {
       autocapture: true,
       enable_heatmaps: true,
       persistence: "localStorage+cookie",
-      session_recording: { maskAllInputs: true },
+      // Eingaben immer verdeckt, dazu jeder Text mit der Klasse ph-mask (LGT4). ph-no-capture nimmt ein Element ganz heraus.
+      session_recording: { maskAllInputs: true, maskTextSelector: ".ph-mask" },
     });
+    // Wer früher widerrufen hat und jetzt zustimmt: PostHog merkt sich das Nein selbst und bliebe sonst still (LGT4).
+    if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing({ captureEventName: false });
     ph = posthog;
+    pruefeRueckkehr();
     merkeHerkunft();
     // Was vor dem Laden geschah (Seitenwechsel, Kasten im Bild), geht jetzt raus.
     for (const [name, eigenschaften] of warteschlange.splice(0)) ereignis(name, eigenschaften);
@@ -133,16 +141,63 @@ export const setzeWahl = (wahl: Wahl): void => {
     /* Ohne Speicher fragt das Banner beim nächsten Besuch neu. */
   }
   if (wahl === "ja") {
+    // Nach einem Widerruf in derselben Sitzung ist PostHog schon geladen, aber stumm.
+    if (ph?.has_opted_out_capturing()) ph.opt_in_capturing({ captureEventName: false });
     void starteMessung();
   } else if (ph) {
     // Widerruf: nichts mehr senden und die Kennung von PostHog vom Gerät nehmen.
     ph.opt_out_capturing();
     ph.reset();
+    vergissAbsprung();
   }
 };
 
+/**
+ * Rückkehr nach einem Partnerklick (LGT4). Gemerkt wird nur nach „Alles erlauben“, nur für diesen Tab (sessionStorage) und nur
+ * Anbieter und Uhrzeit. Gezählt wird erst, wenn die Seite wirklich verlassen war, und je Klick einmal.
+ */
+const ABSPRUNG = "fm-absprung";
+type Absprung = { anbieter: string; t: number; weg?: boolean };
+const leseAbsprung = (): Absprung | null => {
+  try {
+    return JSON.parse(window.sessionStorage.getItem(ABSPRUNG) ?? "null") as Absprung | null;
+  } catch {
+    return null;
+  }
+};
+const schreibeAbsprung = (a: Absprung): void => {
+  try {
+    window.sessionStorage.setItem(ABSPRUNG, JSON.stringify(a));
+  } catch {
+    /* ohne Speicher keine Messung */
+  }
+};
+const vergissAbsprung = (): void => {
+  try {
+    window.sessionStorage.removeItem(ABSPRUNG);
+  } catch {
+    /* nichts gemerkt */
+  }
+};
+const verlassen = (): void => {
+  const a = leseAbsprung();
+  if (a && !a.weg) schreibeAbsprung({ ...a, weg: true });
+};
+const pruefeRueckkehr = (): void => {
+  const a = leseAbsprung();
+  if (!ph || !a?.weg || document.visibilityState === "hidden") return;
+  vergissAbsprung();
+  ereignis("bank_zurueck", { anbieter: a.anbieter, sekunden: Math.max(0, Math.round((Date.now() - a.t) / 1000)) });
+};
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", verlassen);
+  window.addEventListener("pageshow", pruefeRueckkehr);
+  document.addEventListener("visibilitychange", () => (document.visibilityState === "hidden" ? verlassen() : pruefeRueckkehr()));
+}
+
 /** Ein festes Ereignis senden; ohne Einwilligung passiert nichts. Per Beacon, damit es auch beim Verlassen ankommt. */
 export const ereignis = (name: Ereignis, eigenschaften: Record<string, string | number | boolean> = {}): void => {
+  if (name === "partner_klick" && leseWahl() === "ja") schreibeAbsprung({ anbieter: String(eigenschaften.anbieter ?? ""), t: Date.now() });
   if (ph) ph.capture(name, eigenschaften, { transport: "sendBeacon" });
   else if (messungAktiv() && leseWahl() === "ja" && warteschlange.length < 20) warteschlange.push([name, eigenschaften]);
 };

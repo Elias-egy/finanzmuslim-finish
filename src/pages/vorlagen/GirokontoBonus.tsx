@@ -6,6 +6,7 @@ import { MatchUnten } from "@/components/CheckEinstieg";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
+import NorisEignung from "@/components/NorisEignung";
 import eliasAutor from "@/assets/elias-autor.webp";
 import { LandWahl } from "@/components/land/LandWahl";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
@@ -236,13 +237,15 @@ const GirokontoBonus = () => {
               <ul className="mt-5 grid gap-3.5 text-[17px] leading-snug text-foreground">
                 <Haken>Keine Zinsen auf dein Guthaben</Haken>
                 <Haken>Ein Dispo nur, wenn du ihn beantragst</Haken>
-                <Haken>0 € Kontoführung, seit dem 1. Dezember für jeden und ohne Bedingung</Haken>
+                <Haken>0 € Kontoführung, seit dem 1. Dezember für jedes Alter und ohne Bedingung</Haken>
                 <Haken>Kostenlose Mastercard Debitkarte</Haken>
               </ul>
               <GiroKnopfHinweis anbieter={norisbank.out} className="mt-5" />
               <div className="mt-4" data-vk1-hauptknopf>
                 {norisKnopf(GIRO_BONUS_SRC.vk1Noris)}
               </div>
+              {/* LGB9: für wen das Konto ist, was man bereithält und wohin Selbstständige gehen. */}
+              <NorisEignung className="mt-4" />
             </div>
           </section>
 

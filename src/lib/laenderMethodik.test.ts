@@ -42,14 +42,14 @@ describe("Methodik der Länderlisten (Regel 25)", () => {
     expect(w.zeilen.find((z) => z.kriterium === "Halal-ETF oder Halal-Fonds")!.max).toBe(12);
   });
 
-  it("Depot Österreich: Smartbroker+ 4,73, Traders Place 4,56 (6 von 6, Franklin halb), flatex 4,45, Trade Republic 4,25, Scalable 4,14", () => {
+  it("Depot Österreich: Smartbroker+ 4,73, Scalable 4,64 (6 von 6, Comgest und Franklin halb, Mail 23.12.), Traders Place 4,56 (6 von 6, Franklin halb), flatex 4,45, Trade Republic 4,25", () => {
     const g = lauf("at", "/vergleich/depot", "depot", DEPOT_FINANZ_MAX).gerankt;
     expect(g.slice(0, 5).map((b) => [b.anbieter.id, b.platz, b.note])).toEqual([
       ["smartbroker-plus-depot-at", 1, 4.73],
-      ["traders-place-depot-at", 2, 4.56],
-      ["flatex-depot-at", 3, 4.45],
-      ["trade-republic-depot-at", 4, 4.25],
-      ["scalable-capital-depot-at", 5, 4.14],
+      ["scalable-capital-depot-at", 2, 4.64],
+      ["traders-place-depot-at", 3, 4.56],
+      ["flatex-depot-at", 4, 4.45],
+      ["trade-republic-depot-at", 5, 4.25],
     ]);
     const tp = g.find((b) => b.anbieter.id === "traders-place-depot-at")!;
     expect(tp.anbieter.werte.halalEtfsFonds).toBe("6 von 6");

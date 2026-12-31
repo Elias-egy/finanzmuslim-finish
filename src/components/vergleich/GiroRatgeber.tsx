@@ -1,3 +1,4 @@
+import { NORIS_EIGNUNG_SATZ } from "@/data/norisEignung";
 import { KONTO_APP_BILDER } from "@/data/kontoAppBilder";
 import { APP_BILD_QUELLE } from "@/data/depotAppBilder";
 import { Link } from "react-router-dom";
@@ -597,7 +598,8 @@ export const GiroRatgeber = ({
       </RText>
       <RText>
         Für Freiberufler und Einzelunternehmer ist ein eigenes Geschäftskonto keine Pflicht. Viele Banken verbieten in ihren
-        Bedingungen aber, das private Konto geschäftlich zu nutzen. Lies das nach, bevor die erste Rechnung bezahlt wird.
+        Bedingungen aber, das private Konto geschäftlich zu nutzen. Lies das nach, bevor die erste Rechnung bezahlt wird.{" "}
+        {NORIS_EIGNUNG_SATZ}
       </RText>
       <RText>
         Ein zweites Konto trennt Privates und Geschäftliches. Das spart dir Zeit bei der Steuer. Führst du eine GmbH oder UG,

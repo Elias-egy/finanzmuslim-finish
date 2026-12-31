@@ -73,7 +73,7 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     const { container } = zeige();
     expect(container.textContent).not.toMatch(/200\s?€/);
     expect(container.querySelector('[data-bonus-karte="bbbank-bettersmart"]')!.textContent).toMatch(/50\s?€/);
-    expect(container.querySelector("[data-vk1-nummer-eins]")!.textContent).toMatch(/seit dem 1\. Dezember für jeden und ohne Bedingung/);
+    expect(container.querySelector("[data-vk1-nummer-eins]")!.textContent).toMatch(/seit dem 1\. Dezember für jedes Alter und ohne Bedingung/);
   });
 
   it("hat die Tabelle der drei Konten, den Link zum ganzen Vergleich und den Test für Unsichere ganz unten", () => {

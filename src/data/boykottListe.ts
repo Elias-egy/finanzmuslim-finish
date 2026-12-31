@@ -121,7 +121,7 @@ export const bereiche: BoykottBereich[] = [
     firmen: [
       { name: "Zara", domain: "zara.com", alltag: "auch Massimo Dutti, Pull & Bear, Bershka, Stradivarius, Oysho, Zara Home", grund: "BDS ruft zum Boykott auf: Zara eröffnete im Krieg seinen größten Laden in Israel.", gruppe: "stark", quelle: "BDS-Bewegung, Aufruf vom 24.07.2025" },
       { name: "Siemens", domain: "siemens.com", alltag: "Geräte mit dem Namen Siemens", grund: "Baut das Stromkabel, das Siedlungen mit Europa verbinden soll.", gruppe: "ziel" },
-      { name: "Teva", domain: "teva.de", alltag: "Medikamente von ratiopharm", grund: "Israelische Firma, verdient laut BDS seit Jahrzehnten an der Besatzung.", gruppe: "ziel", hinweis: "Setz nie ein Medikament einfach ab. Frag in der Apotheke nach demselben Wirkstoff von einem anderen Hersteller." },
+      { name: "Teva", domain: "teva.de", alltag: "Medikamente von ratiopharm und AbZ-Pharma", grund: "Israelische Firma, verdient laut BDS seit Jahrzehnten an der Besatzung.", gruppe: "ziel", hinweis: "Setz nie ein Medikament einfach ab. Frag in der Apotheke nach demselben Wirkstoff von einem anderen Hersteller." },
       { name: "Reebok", domain: "reebok.de", alltag: "Sportschuhe", grund: "Sponsert seit 2025 Israels Fußballverband, mit Vereinen aus Siedlungen.", gruppe: "ziel" },
       { name: "AXA", domain: "axa.de", alltag: "Versicherungen", grund: "Hält Anteile an Firmen, die Israel Waffen liefern.", gruppe: "ziel" },
     ],
@@ -179,6 +179,7 @@ export const boykottQuellen: { titel: string; url: string }[] = [
   { titel: "AFSC Investigate, Exxon Mobil", url: "https://investigate.afsc.org/company/exxon-mobil" },
   { titel: "Al Jazeera, McDonald's kauft alle 225 Filialen in Israel zurück (05.04.2024)", url: "https://www.aljazeera.com/news/2024/4/5/mcdonalds-buys-all-225-of-israeli-franchise-restaurants-after-boycotts" },
   { titel: "ratiopharm ist Teil des Teva-Konzerns", url: "https://www.ratiopharm.de/" },
+  { titel: "AbZ-Pharma ist eine Tochter der Teva GmbH", url: "https://www.abz.de/marke/philosophie.html" },
   { titel: "Coca-Cola Deutschland, Marken", url: "https://www.coca-cola.com/de/de/brands" },
   { titel: "Malay Mail, Rekordverlust von Starbucks Malaysia durch den Boykott (28.08.2025)", url: "https://www.malaymail.com/news/money/2025/08/28/berjaya-food-posts-record-rm292m-loss-as-starbucks-malaysia-hit-by-boycott-impact-downsizing/189163" },
 ];

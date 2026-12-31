@@ -11,6 +11,7 @@ import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
 import { ereignis } from "@/lib/messung";
 import { abFassung } from "@/lib/abTest";
 import { useBesucherLand } from "@/lib/useLand";
+import { landAusAbfrage, partnerLinkMitLand, type Land } from "@/lib/land";
 import {
   AB_TEST,
   FRAGEN,
@@ -114,7 +115,18 @@ const HalalFinanzCheck = () => {
     () => (land !== "de" && landCheck && naechsteFrage(antworten, fassung, land) === null ? landCheck.landErgebnis(antworten, quelle, fassung, land) : null),
     [antworten, quelle, fassung, land, landCheck],
   );
-  const ergebnis = deErgebnis ?? landErgebnis;
+  // Hält die ausdrückliche Länderwahl auch beim Öffnen eines Ergebnislinks in einem neuen Tab fest.
+  const landGewaehlteAdresse = landAusAbfrage(params.toString());
+  const ergebnis = useMemo(() => {
+    const e = deErgebnis ?? landErgebnis;
+    if (!e || landGewaehlteAdresse !== land) return e;
+    const mitLand = <T extends { link?: string; auchGut?: { link: string } }>(wert: T, land: Land): T => ({
+      ...wert,
+      ...(wert.link ? { link: partnerLinkMitLand(wert.link, land) } : {}),
+      ...(wert.auchGut ? { auchGut: { ...wert.auchGut, link: partnerLinkMitLand(wert.auchGut.link, land) } } : {}),
+    });
+    return mitLand(e, land);
+  }, [deErgebnis, landErgebnis, landGewaehlteAdresse, land]);
   const art = artVon(antworten);
   const nummer = verlauf.length + 1;
   const gesamt = fragenGesamt(antworten, fassung, land);

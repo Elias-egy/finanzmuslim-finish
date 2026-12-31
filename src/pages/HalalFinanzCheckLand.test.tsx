@@ -13,7 +13,7 @@ import { istGueltigeQuelle } from "@/lib/attribution";
  */
 const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit Safari/604.1";
 const setzeBrowser = (zeitzone: string) => {
-  Object.defineProperty(window.navigator, "languages", { value: ["de-DE"], configurable: true });
+  Object.defineProperty(window.navigator, "languages", { value: [zeitzone === "Europe/Vienna" ? "de-AT" : zeitzone === "Europe/Zurich" ? "de-CH" : "de-DE"], configurable: true });
   Object.defineProperty(window.navigator, "userAgent", { value: SAFARI, configurable: true });
   const echt = Intl.DateTimeFormat;
   vi.spyOn(Intl, "DateTimeFormat").mockImplementation(((l?: string | string[], o?: Intl.DateTimeFormatOptions) => echt(l, { ...o, timeZone: zeitzone })) as never);
@@ -98,17 +98,17 @@ describe("Check in Österreich (VG21)", () => {
     await lade();
     expect(titel()).toMatch(/^Dein Ergebnis: ein Depot bei /);
     // LG3e (Elias 22.12.2026: „alles wo wir keinen Partnerlink haben, auch nicht dahinführen“): Match und „Passt auch gut“ führen nur über einen aktiven
-    // österreichischen Partnerlink. Smartbroker+ und Trade Republic haben in Österreich keinen, darum stehen sie nicht im Check, kein normaler Link.
+    // österreichischen Partnerlink. Smartbroker+ hat seit LG3b (27.12.2026) einen, Trade Republic keinen und steht darum nicht im Check, kein normaler Link.
     const alle = screen.getAllByRole("link");
     const out = alle.map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
     expect(out.length).toBeGreaterThanOrEqual(1);
     for (const h of out) expect(h).toMatch(/^\/out\/[a-z0-9-]+-at\?src=fchpat(z)?a$/);
     expect(alle.filter((a) => a.hasAttribute("data-normaler-link"))).toHaveLength(0);
-    expect(container.querySelector("h1")?.textContent).not.toMatch(/Smartbroker\+|Trade Republic/);
+    expect(container.querySelector("h1")?.textContent).not.toMatch(/Trade Republic/);
     expect(container.querySelector(".hc-auch-h")?.textContent).toBe("Passt auch gut");
     expect(container.querySelector(".hc-auch-fit")).toBeNull();
     expect(container.textContent).not.toMatch(/%|Prozent/);
-    expect(screen.queryByRole("link", { name: /Smartbroker\+/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Trade Republic/ })).toBeNull();
   });
 
   it("Deutschland wählen (?land=de) zeigt wieder den deutschen Check mit der Bank-Frage", async () => {
@@ -117,6 +117,19 @@ describe("Check in Österreich (VG21)", () => {
     await tippeText("Neues Bankkonto");
     await tippeText("Fast nur mit Karte");
     expect(titel()).toBe("Bei welcher Bank bist du heute?");
+  });
+
+  it("DE-Auswahl aus CH-Browser trägt land=de am tatsächlichen Match-Link für neue Tabs", async () => {
+    setzeBrowser("Europe/Zurich");
+    document.cookie = "fm_land=ch; Path=/";
+    zeige("/check?art=konto&schritt=fragen&land=de");
+    await tippeText("Neues Bankkonto");
+    await tippeText("Fast nur mit Karte");
+    await tippeText("Noch kein Konto");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
+    const links = screen.getAllByRole("link").map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.every((h) => h.includes("land=de") && h.includes("src="))).toBe(true);
   });
 
   it("Berlin: der deutsche Check wie bisher", async () => {

@@ -380,7 +380,7 @@ const eintragAbsaetze = (id: string, erster: boolean): ReactNode[] => {
   }
   /** Norisbank seit 01.12.2026 ohne Bedingung kostenlos (girokontoBonus.ts, Beleg Startseite und Preisaushang). */
   if (id === "norisbank-top-girokonto") {
-    absaetze.push("Die Kontoführung kostet 0 € im Monat, ohne Mindestgeldeingang und ohne Altersgrenze. Das Konto passt also zu jedem, auch zum Schüler und zum Rentner.");
+    absaetze.push("Die Kontoführung kostet 0 € im Monat, ohne Mindestgeldeingang und ohne Altersgrenze. Das Konto passt also auch zum Schüler und zum Rentner. Selbstständige nimmt die Bank nicht.");
   }
   return absaetze;
 };
