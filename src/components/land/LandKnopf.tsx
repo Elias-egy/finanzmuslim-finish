@@ -64,8 +64,10 @@ export const NurDeutschlandZeile = ({ kategorie, ohneAngebot = false, className 
       data-nur-deutschland={land}
       className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border bg-accent px-3 py-2 text-[14px] text-foreground ${className}`}
     >
-      <Flagge land={land} />
-      <span>{ohneAngebot ? `Du bist ${ORT[land]}` : `Dieses Angebot gilt mit Wohnsitz in ${LAENDER.de.name}`}</span>{" "}
+      <span className="inline-flex items-center gap-2">
+        <Flagge land={land} />
+        <span>{ohneAngebot ? `Du bist ${ORT[land]}` : `Dieses Angebot gilt mit Wohnsitz in ${LAENDER.de.name}`}</span>
+      </span>{" "}
       <span aria-hidden="true" className="hidden text-muted-foreground sm:inline">
         ·
       </span>{" "}
