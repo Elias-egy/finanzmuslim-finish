@@ -262,12 +262,16 @@ describe("Bankkonto-Check", () => {
     fireEvent.change(feld, { target: { value: "Phantasiebank" } });
     expect(container.textContent).not.toMatch(/nicht gefunden|Keine Bank/i);
     expect(container.querySelector(".hc-vorschlaege button")?.textContent).toBe("„Phantasiebank“ übernehmen");
+    // LGT 16: Der frei getippte Name geht weder als Klick noch lesbar in die Aufzeichnung.
+    expect(container.querySelector(".hc-vorschlaege button")?.className).toContain("ph-no-capture ph-mask");
+    expect(container.querySelector(".hc.ph-mask")).toBeNull();
     fireEvent.keyDown(feld, { key: "Enter" });
     await act(async () => {
       vi.advanceTimersByTime(300);
     });
     expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
     expect(container.textContent).toContain("Phantasiebank");
+    expect(container.querySelector(".hc.ph-mask")?.textContent).toContain("Phantasiebank");
     expect(screen.getByRole("link", { name: /Konto eröffnen\*/ }).getAttribute("href")).not.toMatch(/phantasie/i);
   });
 

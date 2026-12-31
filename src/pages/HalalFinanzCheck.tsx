@@ -271,8 +271,11 @@ const HalalFinanzCheck = () => {
         ? "Depot-Check: Welches Halal-Depot passt zu dir? | finanzmuslim"
         : "Halal-Finanz-Check: Konto, Depot oder beides? | finanzmuslim";
 
+  // LGT 16: Ein frei getippter Name kann alles sein. Er steht danach in Ladeanzeige und Ergebnis, darum ist dann der ganze Text in Aufzeichnungen verdeckt.
+  const freiGetippt = antworten.bank?.kind === "frei" || antworten.depotHeute?.kind === "frei";
+
   return (
-    <div ref={oben} className="hc">
+    <div ref={oben} className={freiGetippt ? "hc ph-mask" : "hc"}>
       <Seo
         title={titel}
         description="Beantworte kurze Fragen und sieh, womit du halal startest: zinsfreies Bankkonto oder Halal-Depot."
