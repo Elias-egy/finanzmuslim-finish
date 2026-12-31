@@ -235,9 +235,9 @@ const Datenschutz = () => (
       <section className="mb-10">
         <h2 className="text-xl font-semibold mb-4">6. Videos und Anbieter-Logos</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Videos auf dieser Website liegen auf unserem eigenen Server. Davon ausgenommen sind YouTube-Videos in Blogbeiträgen und
-          Vergleichen: Zuerst siehst du nur ein Vorschaubild von unserem Server. Erst wenn du auf Abspielen tippst, lädt dein Browser
-          das Video von youtube-nocookie.com, einem Dienst der Google Ireland Limited. Dabei werden deine IP-Adresse und Angaben zu
+          Videos auf dieser Website liegen auf unserem eigenen Server. Davon ausgenommen sind YouTube-Videos in
+          Blogbeiträgen: Zuerst siehst du nur ein Vorschaubild von unserem Server. Erst wenn du auf Abspielen oder ein Kapitel tippst,
+          lädt dein Browser das Video von youtube-nocookie.com, einem Dienst der Google Ireland Limited. Dabei werden deine IP-Adresse und Angaben zu
           deinem Gerät an Google übertragen, möglicherweise auch in die USA. Rechtsgrundlage ist deine Einwilligung durch den Klick
           (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Weitere Informationen:{" "}
           <a
@@ -251,7 +251,8 @@ const Datenschutz = () => (
           .
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          In den Vergleichen zeigen wir die Logos der Anbieter. Diese Bilder lädt dein Browser vom Dienst logo.dev.
+          In den Vergleichen und auf einigen anderen Seiten zeigen wir die Logos der Anbieter. Einen Teil davon lädt dein Browser vom
+          Dienst logo.dev.
           Dabei wird deine IP-Adresse an logo.dev übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an
           einer übersichtlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen:{" "}
           <a
@@ -351,7 +352,7 @@ const Datenschutz = () => (
           <br />
           E-Mail: elias@finanzmuslim.com
         </p>
-        <p className="mt-3 text-[13px] text-muted-foreground">Stand: 29. Dezember 2026</p>
+        <p className="mt-3 text-[13px] text-muted-foreground">Stand: 31. Dezember 2026</p>
       </section>
 
     </main>
