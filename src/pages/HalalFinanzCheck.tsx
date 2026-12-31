@@ -95,6 +95,8 @@ const HalalFinanzCheck = () => {
   const [verlauf, setVerlauf] = useState<FrageId[]>(start.current.verlauf);
   const [gewaehlt, setGewaehlt] = useState<string | null>(null);
   const oben = useRef<HTMLDivElement>(null);
+  // Kam jemand von einer anderen Seite direkt zur ersten Frage (Startseite, 31.12.2026)? Dann führt „Zurück“ dorthin, nicht auf die Verkaufsseite.
+  const direktEinstieg = useRef(params.get("schritt") === "fragen");
 
   const gHerkunft = geschaeftHerkunft(params);
   const gestartet =
@@ -153,7 +155,8 @@ const HalalFinanzCheck = () => {
   useEffect(() => {
     // Mit Geschäftskonto-Herkunft meldet die Runde selbst den Start (runde: "geschaeftskonto"), wie auf der alten Seite.
     if (gHerkunft) return;
-    ereignis("check_start", { quelle, art: artAdresse ?? "", fassung });
+    // `vorwahl` (31.12.2026): welche Antwort schon vor dem Test angetippt war (Startseite „Was suchst du gerade?“, Freebies); leer beim Knopf.
+    ereignis("check_start", { quelle, art: artAdresse ?? "", fassung, vorwahl: params.get("start") === "2" ? (params.get("a1") ?? "") : "" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quelle]);
 
@@ -227,8 +230,10 @@ const HalalFinanzCheck = () => {
   const zurueck = () => {
     const letzte = verlauf[verlauf.length - 1];
     if (!letzte) {
-      // Erste Frage: aus einem Freebie zurück dorthin, sonst zur Verkaufsseite.
-      if (params.get("start") === "2") {
+      // Erste Frage: aus einem Freebie oder von der Startseite zurück dorthin, sonst zur Verkaufsseite. `idx` zählt der Router im Verlauf;
+      // 0 heißt, der Link wurde von außen geöffnet, dann gäbe es kein Zurück auf unserer Seite.
+      const vorher = ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
+      if (params.get("start") === "2" || (direktEinstieg.current && vorher)) {
         navigate(-1);
         return;
       }

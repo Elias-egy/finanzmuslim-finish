@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import StartNeu from "@/pages/StartNeu";
 
-/** Startseite SN4 (31.12.2026): Handy A und Rechner B sind fest, die übrigen Fassungen liegen bis zu Elias' Blick hinter Schaltern. */
+/** Startseite SN4 (31.12.2026): eine Fassung, ohne Schalter. */
 const zeige = (adresse = "/") =>
   render(
     <MemoryRouter initialEntries={[adresse]}>
@@ -49,9 +49,15 @@ describe("Startseite SN4", () => {
     expect(ziele().filter((z) => z.includes("/out/"))).toEqual([]);
   });
 
-  it.each(["/?h=b", "/?h=c", "/?h=d", "/?h=e", "/?h=alt", "/?r=a", "/?r=alt", "/?f=beige"])("Schalter %s zeigt eine Seite", (adresse) => {
-    zeige(adresse);
-    expect(screen.getAllByRole("heading", { level: 1 }).length).toBeGreaterThan(0);
-    expect(screen.getByRole("heading", { level: 2, name: "Rechner" })).toBeTruthy();
+  it("setzt „Noch nicht sicher?“ im Code direkt hinter den Guide, damit die Tastatur der sichtbaren Reihenfolge am Handy folgt", () => {
+    zeige();
+    const band = screen.getByRole("heading", { level: 2, name: /Noch nicht sicher/ });
+    const rechner = screen.getByRole("heading", { level: 2, name: "Rechner" });
+    expect(band.compareDocumentPosition(rechner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("kennzeichnet die Rechner-Karten als Beispiel", () => {
+    zeige();
+    expect(screen.getAllByText("Beispiel").length).toBeGreaterThan(0);
   });
 });

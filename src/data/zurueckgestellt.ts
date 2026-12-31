@@ -7,7 +7,7 @@ import type { WissenBeitrag } from "./wissenBeitraege";
  * S-Broker-Seite heraus und Scalable gegen Trade Republic mit dem Title „Scalable Capital vs Trade Republic 2026“ und einer H1 ohne
  * „für Muslime“. Dieser Umbau ist nicht gebaut. Bis dahin sind beide Seiten aus allem genommen, was sie veröffentlichen würde:
  * Route in App.tsx, routen.ts (Sitemap, Prerender, IndexNow-Liste), public/sitemap.xml, public/llms.txt, public/rss.xml (aus dem Register),
- * Register `wissenBeitraege` (Blog-Übersicht, Weiterlesen), Menü `navData.ts`, Startseite `Index.tsx` BESTE_BEITRAEGE, Link auf der Bank-Seite.
+ * Register `wissenBeitraege` (Blog-Übersicht, Weiterlesen), Menü `navData.ts`, Startseite (früher Index.tsx, BESTE_BEITRAEGE), Link auf der Bank-Seite.
  * Die Seiten-Dateien und ihre Tests bleiben liegen.
  *
  * Wiedereinhängen (erst nach B6 und frischem Prüfer):
@@ -15,7 +15,7 @@ import type { WissenBeitrag } from "./wissenBeitraege";
  * 2. `src/data/routen.ts`: die zwei Einträge aus `ROUTEN_ZURUECK` unten in `festeRouten` zurück (Stand 2d46c55a Z. 102 und 106).
  * 3. `src/data/wissenBeitraege.ts`: die Einträge aus `BEITRAEGE_ZURUECK` an ihre alte Stelle (nach „halal-etfs“ und nach „trade-republic-halal“).
  * 4. `src/components/site/navData.ts` (Investieren): `{ label: "Scalable Capital vs Trade Republic", to: "/blog/scalable-capital-vs-trade-republic" }`.
- * 5. `src/pages/Index.tsx` BESTE_BEITRAEGE: „scalable-capital-vs-trade-republic“ nach „halal-etfs“.
+ * 5. `src/pages/StartNeu.tsx` (früher Index.tsx, BESTE_BEITRAEGE): „scalable-capital-vs-trade-republic“ nach „halal-etfs“.
  * 6. `public/llms.txt` (Abschnitt Beiträge) zwei Zeilen, dann `node scripts/rss.mjs` und `node scripts/sitemap.mjs`, `git diff` lesen.
  * 7. Bank-Seite `src/pages/blog/IslamischeBankDeutschland.tsx` (Eintrag Trade Republic) den Link „Scalable Capital vs Trade Republic“ wieder dazu.
  * 8. `src/data/wissenBeitraege.test.ts` liest die Namen dann wieder aus dem Register.

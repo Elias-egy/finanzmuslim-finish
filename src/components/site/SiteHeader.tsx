@@ -8,7 +8,6 @@ import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
 import { ereignis } from "@/lib/messung";
-import { istVerkaufsseite } from "@/data/anbieterSeiten/pfade";
 import { GESCHAEFT_BLOG_PFAD, geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
@@ -40,16 +39,8 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
  * RN19 (Elias RN16-13/RN16-42: „nur noch diesen einen Call to Action … immer gleich“): Wo der Knopf oben im Beitrag nichts Eigenes zum Thema
  * hat, führt er zum Check und heißt wie überall „Selbsttest starten“ (KOPF_AUFRUF; vorher „Match finden“, „Finde dein Match“). Die Girokonto-Beiträge öffnen den Bankkonto-Check, nie „Depot-Vergleich“.
  */
-/** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
-const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
-/** VK1 (Elias 05.12.2026: „Das Freebie. Keine Ablenkung … Wir wollen den Fokus rein auf die Konten machen.“): auf dem Konto-Freebie keine Guide-Leiste und kein goldener Knopf oben. */
+/** VK1 (Elias 05.12.2026: „Das Freebie. Keine Ablenkung … Wir wollen den Fokus rein auf die Konten machen.“): auf dem Konto-Freebie kein goldener Knopf oben. */
 const KONTO_FREEBIE_PFAD = /^(\/at)?\/vorlagen\/girokonto-bonus\/?$/;
-/** VW1 (Elias 06.12.2026: „Neuer Halal-Starter-Guide kann aus allen Freebies raus … oben keine Ablenkung geben. Nur natürlich der Header mit Finanzmuslim.“):
- *  auf jeder Freebie-Seite (Vorlagen, Pläne, Listen, Opt-in und Danke, auch mit Länderkürzel) entfällt die Guide-Leiste, es bleibt der normale Kopf.
- *  VW6 (16.12.2026): dieselbe Ausnahme für die Link-Seite der Instagram-Bio `/links` (das Layout zeichnet dort ohnehin keinen Kopf). */
-const FREEBIE_PFAD =
-  /^(\/[a-z]{2})?\/(vorlagen|gratis|danke|dein-plan|dein-portfolioplan|deine-boykottliste|dein-gold|dein-etf|dein-sukuk|girokonto-guide|links)(\/|$)/;
-
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
    bleibt). Seit 03.12.2026 überall „Selbsttest starten“ (Elias: „Nenne zum Beispiel Selbsttest“; Wort wie bei Depot-Findern und Versicherungs-Checks). Du-Form, sagt, was du bekommst, und ist auf Seite und Blog dasselbe Wort. Gold mit dunkler Schrift und Pfeil, damit er auf der
@@ -176,52 +167,9 @@ export const SiteHeader = () => {
         </a>
       )}
 
-      {/* AG4-08 und AG4-16 (Elias 24.11.2026: „oben dieses New“ wie bei Acquisition; „zu klein in der Laptop-Ansicht … die Farbe ist
-          auf einmal komplett anders. Ich würde es in einer anderen Farbe machen“): Leiste ganz oben auf jeder Seite mit Kopf, Maße
-          und Aufbau 1:1 von acquisition.com (volle Breite, Innenabstand oben und unten 19,5 bis 22 px, Text ab Tablet 18 px, Handy
-          14 px, erster Teil fett, weiße runde Pille mit schwarzer fetter Schrift 13 px, weißer Pfeil 32 x 16, alles mittig in einer
-          Zeile, Abstand 10 px). Farbe (VG23-02, Elias 03.12.2026: „dass das Lila durch das Creme ersetzt wird … ein bisschen
-          unauffälliger“): der warme Kasten des Blogs (--blog-kasten, war das kräftige Violett --violet) mit dunkler Schrift,
-          die Pille „Neu“ Gold mit dunkler Schrift, der Pfeil dunkel; der Kopf darunter ist Signalblau, so hebt sich die Leiste ab. Sie scrollt mit weg. Auf /guide selbst entfällt sie.
-          Sie ersetzt die lila Halal-Anlagen-Leiste der Startseite (RN19-04); die Datenbank bleibt im Menü.
-          VG24-05 (Elias: „das Gelb sehr, sehr leicht, wie bei Finanzfluss … ein weicher Hintergrund“): Grund --leiste-gelb, sehr helles Gelb statt Creme. */}
-      {/* SEO85 (Elias SEO84-03: „mein Halal Starter Guide ist da kostenlos holen, macht in den Blogs keinen Sinn, weil es zu viel
-          Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
-      {/* LGA6 (Elias LGA-10, 23.12.2026; Prüfer): Auf den Verkaufsseiten je Anbieter (Liste in src/data/anbieterSeiten/, dazu /norisbank) entfällt die Leiste wie auf den Vergleichsseiten: Der erste Bildschirm gehört dem Knopf. */}
-      {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
-          ist es auch nicht.“): auf allen Vergleichsseiten (/vergleiche, /vergleich/…, auch mit Länderkürzel) entfällt sie. */}
-      {/* SN1: auf der neuen Startseite keine Guide-Leiste, der Guide steht direkt unter dem ersten Schirm. */}
-      {pathname !== "/guide" && pathname !== "/" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && !istVerkaufsseite(pathname) && (
-        <Link
-          to="/guide"
-          className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
-        >
-          <span className="shrink-0 rounded-full bg-spark px-2.5 py-[3px] text-[13px] font-extrabold uppercase leading-none text-spark-foreground">
-            Neu
-          </span>
-          <span className="whitespace-nowrap md:hidden">
-            <span className="font-bold">Mein Halal Starter Guide ist da</span>
-          </span>
-          <span className="hidden md:inline">
-            <span className="font-bold">Mein Halal Starter Guide ist da:</span> <span className="font-normal">kostenlos holen</span>
-          </span>
-          <svg
-            width="32"
-            height="16"
-            viewBox="0 0 32 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-            className="shrink-0"
-          >
-            <path d="M1 8h29M23 1.5 30 8l-7 6.5" />
-          </svg>
-        </Link>
-      )}
-
+      {/* Die Guide-Leiste „Mein Halal Starter Guide ist da“ (AG4-08, 24.11.2026) ist seit 31.12.2026 auf allen Seiten weg (Elias 07.12.2026:
+          „aus den ganzen Seiten kann mein Halal Starter Guide jetzt da raus … auf den Unterseiten macht es, glaube ich, keinen Sinn“). Auf der
+          Startseite steht der Guide als eigener Block. */}
       <header
         className={cn(
           "sticky top-0 z-50",

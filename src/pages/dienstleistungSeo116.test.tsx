@@ -3,7 +3,7 @@ import path from "node:path";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import Index from "./Index";
+import StartNeu from "./StartNeu";
 import Vergleiche from "./Vergleiche";
 import UeberMich from "./UeberMich";
 import VergleichDepot from "./VergleichDepot";
@@ -79,20 +79,20 @@ describe("SEO116: finanzmuslim als Dienstleister (Vergleichsportal für Muslime)
     expect(DIENST_META_AT.length).toBeLessThanOrEqual(160);
   });
 
-  it("Startseite: Title höchstens 60 Zeichen, Meta ist der Satz, unter der H1 steht der Satz nicht (Elias SEO117-02), die Unterzeile ist wie auf main", () => {
-    const { container } = zeige("/", Index);
+  it("Startseite: Title höchstens 60 Zeichen, Meta ist der Satz, unter der H1 steht der Satz nicht (Elias SEO117-02), die Unterzeile ist die der neuen Startseite (SN4g-13)", () => {
+    const { container } = zeige("/", StartNeu);
     expect(document.title.length).toBeLessThanOrEqual(60);
     expect(document.title).toMatch(/Finanzvergleich/);
     expect(meta()).toBe(DIENST_META);
     const h1 = container.querySelector("h1")!;
     expect(h1.nextElementSibling?.textContent).not.toContain("Vergleichsportal");
-    expect(h1.nextElementSibling?.textContent).toContain("Lerne, wie du dein Geld islamkonform anlegst und Zinsen erkennst.");
+    expect(h1.nextElementSibling?.textContent).toMatch(/^finanzmuslim vergleicht über \d+ Anbieter nach islamischen Kriterien, von Zinsen bis Kosten\.$/);
     expect(container.textContent).not.toContain("Finde in 3 Fragen");
     expect(container.textContent).not.toContain(DIENST_SATZ);
   });
 
   it("Organization-Schema der Startseite: description ist der Satz, areaServed Deutschland und Österreich, Katalog mit allen Vergleichen, keine Bewertung", () => {
-    zeige("/", Index);
+    zeige("/", StartNeu);
     const org = schema().find((k) => k["@type"] === "Organization")!;
     expect(org.description).toBe(DIENST_SATZ);
     expect(org.areaServed.map((a: any) => a.name)).toEqual(["Deutschland", "Österreich"]);

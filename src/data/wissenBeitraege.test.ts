@@ -198,7 +198,7 @@ describe("Blog-Register", () => {
   it("zurückgestellte Seiten werden nicht veröffentlicht", () => {
     const app = readFileSync("src/App.tsx", "utf8");
     const oeffentlich = ["public/sitemap.xml", "public/llms.txt", "public/rss.xml"].map((d) => readFileSync(d, "utf8"));
-    const menueUndStart = ["src/components/site/navData.ts", "src/pages/Index.tsx"].map((d) => readFileSync(d, "utf8"));
+    const menueUndStart = ["src/components/site/navData.ts", "src/pages/StartNeu.tsx"].map((d) => readFileSync(d, "utf8"));
     for (const pfad of ZURUECKGESTELLT) {
       expect(pfade, pfad).not.toContain(pfad);
       expect(wissenBeitraege.map(beitragPfad), pfad).not.toContain(pfad);

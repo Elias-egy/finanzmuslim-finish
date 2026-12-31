@@ -5,7 +5,8 @@ import { SiteHeader } from "./SiteHeader";
 
 /**
  * VW1 (Elias 06.12.2026: „Neuer Halal-Starter-Guide kann aus allen Freebies raus … oben keine Ablenkung … Nur natürlich der Header
- * mit Finanzmuslim.“): Die Guide-Leiste entfällt auf jeder Freebie-Seite, bleibt aber auf Startseite und Unterseiten außerhalb der Freebies.
+ * mit Finanzmuslim.“): Die Guide-Leiste entfällt auf jeder Freebie-Seite. Seit 31.12.2026 auf allen Seiten (Elias 07.12.2026: „aus den ganzen
+ * Seiten kann mein Halal Starter Guide jetzt da raus“); auf der Startseite steht der Guide als eigener Block.
  */
 const zeige = (adresse: string) =>
   render(
@@ -33,19 +34,13 @@ describe("Guide-Leiste oben (VW1)", () => {
     "/girokonto-guide",
     "/danke/girokonto-guide",
     "/links",
+    "/",
+    "/check",
+    "/dokumente",
+    "/newsletter",
   ])("fehlt auf %s", (pfad) => {
     zeige(pfad);
     expect(leiste()).toHaveLength(0);
     expect(screen.getAllByRole("link", { name: /finanzmuslim/i }).length).toBeGreaterThan(0);
-  });
-
-  it.each(["/check", "/dokumente", "/newsletter"])("bleibt auf %s", (pfad) => {
-    zeige(pfad);
-    expect(leiste().length).toBeGreaterThan(0);
-  });
-
-  it("fehlt auf / seit der neuen Startseite (SN1, 22.12.2026): der Guide steht dort als eigener Block unter dem ersten Schirm", () => {
-    zeige("/");
-    expect(leiste().length).toBe(0);
   });
 });
