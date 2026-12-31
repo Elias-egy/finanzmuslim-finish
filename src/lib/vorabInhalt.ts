@@ -20,8 +20,11 @@ const merkeFokus = (e: FocusEvent) => {
   zuletzt = e.target;
 };
 const vergissFokus = (e: FocusEvent) => {
-  // Entfernt der Austausch das Feld selbst, zählt das nicht als Verlassen.
-  if ((e.target as Node).isConnected) zuletzt = null;
+  // Chrome meldet das Verlassen auch, wenn der Austausch das Feld entfernt. Die Übernahme läuft im selben Zug, darum erst danach vergessen.
+  const feld = e.target;
+  setTimeout(() => {
+    if (zuletzt === feld && document.activeElement !== feld) zuletzt = null;
+  });
 };
 
 const uebernimmEingaben = (): void => {

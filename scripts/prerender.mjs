@@ -262,10 +262,11 @@ const main = async () => {
       await seite.evaluate((frueh, formular) => {
         const banner = document.querySelector('[role="dialog"][aria-labelledby="einwilligung-titel"]');
         const root = document.getElementById("root");
+        // In den Kopf: Das Formular steht mitten in der Seite und wäre sonst bedienbar, bevor ein Skript am Ende ankommt.
         if (root?.querySelector("form")) {
           const halt = document.createElement("script");
           halt.textContent = formular;
-          root.appendChild(halt);
+          document.head.prepend(halt);
         }
         if (!banner || !root) return;
         root.appendChild(banner);
