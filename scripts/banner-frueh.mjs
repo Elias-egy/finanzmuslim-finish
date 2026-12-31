@@ -10,3 +10,9 @@ export const BANNER_FRUEH =
   `(function(){var b=document.currentScript.previousElementSibling;if(!b)return;` +
   `try{if(localStorage.getItem("fm-einwilligung")){b.style.display="none";return}}catch(e){}` +
   `b.addEventListener("click",function(e){var k=e.target.closest("button");if(!k)return;window.fmBannerTipp=k.textContent.trim();b.style.display="none"})})()`;
+
+/**
+ * Formulare stehen schon im HTML, bevor die App läuft. Ein zu frühes Absenden lüde die Seite neu und schriebe die Eingabe in die Adresse.
+ * Bis die App da ist (`fmAppDa`, src/lib/vorabInhalt.ts), passiert darum nichts; das Getippte übernimmt die App.
+ */
+export const FORMULAR_FRUEH = `document.addEventListener("submit",function(e){if(!window.fmAppDa)e.preventDefault()},true);`;

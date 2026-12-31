@@ -8,14 +8,58 @@
  */
 let steht = false;
 
+/* Der vorgerenderte Inhalt steht sichtbar da, bevor die App läuft. Wer in dieser Zeit schon etwas eintippt (Mailadresse auf Guide, Newsletter,
+   Gratis-Listen), verlor es beim ersten Zeichnen. Die alten Felder behalten ihren Wert auch nach dem Austausch, daher reicht es, sie sich zu
+   merken. Ein zu frühes Absenden hält scripts/banner-frueh.mjs auf, bis `fmAppDa` gesetzt ist. */
+const FELDER = "input:not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea";
+type Feld = HTMLInputElement | HTMLTextAreaElement;
+let inhalt: HTMLElement | null = null;
+let alteFelder: Feld[] = [];
+let zuletzt: EventTarget | null = null;
+const merkeFokus = (e: FocusEvent) => {
+  zuletzt = e.target;
+};
+const vergissFokus = (e: FocusEvent) => {
+  // Entfernt der Austausch das Feld selbst, zählt das nicht als Verlassen.
+  if ((e.target as Node).isConnected) zuletzt = null;
+};
+
+const uebernimmEingaben = (): void => {
+  const neue = [...(inhalt?.querySelectorAll<Feld>(FELDER) ?? [])];
+  alteFelder.forEach((alt, i) => {
+    const neu = neue[i];
+    if (!neu || neu === alt || neu.type !== alt.type || neu.placeholder !== alt.placeholder) return;
+    if (alt.value !== alt.defaultValue && neu.value !== alt.value) {
+      // Über den Setter des Browsers, sonst merkt React die Änderung nicht.
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(neu), "value")?.set?.call(neu, alt.value);
+      neu.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (zuletzt === alt) neu.focus({ preventScroll: true });
+  });
+  inhalt = null;
+  alteFelder = [];
+  zuletzt = null;
+};
+
 /** Einmal vor dem ersten Zeichnen. Ohne Canonical ist es die 404.html, die für jede Adresse ohne eigene Datei kommt: nie stehen lassen. */
 export const pruefeVorabInhalt = (wurzel: HTMLElement): void => {
   steht = wurzel.childElementCount > 0 && document.querySelector('link[rel="canonical"]') !== null;
+  if (!steht) return;
+  inhalt = wurzel;
+  alteFelder = [...wurzel.querySelectorAll<Feld>(FELDER)];
+  zuletzt = wurzel.contains(document.activeElement) ? document.activeElement : null;
+  document.addEventListener("focusin", merkeFokus);
+  document.addEventListener("focusout", vergissFokus);
 };
 
 export const vorabInhaltSteht = (): boolean => steht;
 
 /** Nach dem ersten Zeichnen: ab jetzt gilt beim Seitenwechsel wieder der Platzhalter. */
 export const vorabInhaltErsetzt = (): void => {
+  (window as Window & { fmAppDa?: boolean }).fmAppDa = true;
+  if (!steht) return;
   steht = false;
+  document.removeEventListener("focusin", merkeFokus);
+  document.removeEventListener("focusout", vergissFokus);
+  uebernimmEingaben();
 };

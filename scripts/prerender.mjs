@@ -31,7 +31,7 @@ import puppeteer from "puppeteer-core";
 import { routenLaden } from "./routen-laden.mjs";
 import { aufNoindex } from "./noindex-robots.mjs";
 import { weiterleitungsSeite } from "./weiterleitung.mjs";
-import { BANNER_FRUEH } from "./banner-frueh.mjs";
+import { BANNER_FRUEH, FORMULAR_FRUEH } from "./banner-frueh.mjs";
 import { skripteNachCss } from "./skripte-spaeter.mjs";
 import { dateModifiedAusHtml, lastmodAnwenden } from "./sitemap-lastmod.mjs";
 
@@ -259,15 +259,20 @@ const main = async () => {
       /* SEO109 (Bericht SEO108 Z. 90, Roh-HTML 06.12.): der Cookie-Banner stand im HTML vor der H1, sein Text war der erste
          Absatz jeder Seite für Google und KI. Er liegt fest am Rand (position fixed), darum ändert seine Stelle im DOM nichts
          am Bild; die App rendert mit createRoot ohnehin neu. Hier ans Ende von #root, hinter Inhalt und Fuß. */
-      await seite.evaluate((frueh) => {
+      await seite.evaluate((frueh, formular) => {
         const banner = document.querySelector('[role="dialog"][aria-labelledby="einwilligung-titel"]');
         const root = document.getElementById("root");
+        if (root?.querySelector("form")) {
+          const halt = document.createElement("script");
+          halt.textContent = formular;
+          root.appendChild(halt);
+        }
         if (!banner || !root) return;
         root.appendChild(banner);
         const skript = document.createElement("script");
         skript.textContent = frueh;
         root.appendChild(skript);
-      }, BANNER_FRUEH);
+      }, BANNER_FRUEH, FORMULAR_FRUEH);
       const html = aufraeumen(
         await seite.evaluate(() => "<!DOCTYPE html>\n" + document.documentElement.outerHTML),
         pfad,

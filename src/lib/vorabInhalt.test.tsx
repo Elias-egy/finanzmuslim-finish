@@ -1,6 +1,7 @@
-import { startTransition } from "react";
+import { act, startTransition, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { FORMULAR_FRUEH } from "../../scripts/banner-frueh.mjs";
 import { skripteNachCss } from "../../scripts/skripte-spaeter.mjs";
 
 const seite = (canonical: boolean) => {
@@ -39,6 +40,53 @@ describe("vorgerenderter Inhalt beim ersten Zeichnen (LGB9, 31.12.2026)", () => 
     vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     expect(await starte(false)).toBe(true);
   }, 60000);
+});
+
+describe("Eingaben, bevor die App läuft (31.12.2026)", () => {
+  /** Vorgerendertes Formular, der Leser tippt, dann zeichnet React dasselbe Formular neu. */
+  const uebernahme = async (platzhalter: string) => {
+    vi.resetModules();
+    document.head.innerHTML = '<link rel="canonical" href="https://finanzmuslim.com/newsletter">';
+    document.body.innerHTML = '<div id="root"><form><input type="email" placeholder="Deine E-Mail" value=""></form></div>';
+    const wurzel = document.getElementById("root")!;
+    const { pruefeVorabInhalt, vorabInhaltErsetzt } = await import("./vorabInhalt");
+    pruefeVorabInhalt(wurzel);
+    const alt = wurzel.querySelector("input")!;
+    alt.focus();
+    alt.value = "leser@example.de";
+    const gemeldet = vi.fn();
+    const Formular = () => {
+      const [mail, setMail] = useState("");
+      useLayoutEffect(vorabInhaltErsetzt, []);
+      return <input type="email" placeholder={platzhalter} value={mail} onChange={(e) => (gemeldet(e.target.value), setMail(e.target.value))} />;
+    };
+    const root = createRoot(wurzel);
+    act(() => root.render(<Formular />));
+    const neu = wurzel.querySelector("input")!;
+    expect(neu).not.toBe(alt);
+    const stand = { wert: neu.value, fokus: document.activeElement === neu, gemeldet: gemeldet.mock.calls.length };
+    act(() => root.unmount());
+    return stand;
+  };
+
+  it("übernimmt das Getippte und den Cursor in das neue Feld", async () => {
+    expect(await uebernahme("Deine E-Mail")).toEqual({ wert: "leser@example.de", fokus: true, gemeldet: 1 });
+  });
+
+  it("schreibt nichts in ein anderes Feld", async () => {
+    expect(await uebernahme("Betrag")).toEqual({ wert: "", fokus: false, gemeldet: 0 });
+  });
+
+  it("hält ein zu frühes Absenden auf, danach nicht mehr", () => {
+    const w = window as Window & { fmAppDa?: boolean };
+    delete w.fmAppDa;
+    new Function(FORMULAR_FRUEH)();
+    document.body.innerHTML = "<form></form>";
+    const sende = () => document.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    expect(sende()).toBe(false);
+    w.fmAppDa = true;
+    expect(sende()).toBe(true);
+  });
 });
 
 describe("Skripte nach dem CSS (scripts/skripte-spaeter.mjs)", () => {
