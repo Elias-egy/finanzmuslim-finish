@@ -829,6 +829,7 @@ html[data-druck] .rounded-lg:not([data-depot-aufruf]):not([data-depot-kasten]) {
    Die Liste darf über die Seite laufen, jede Zeile bleibt ganz. */
 html[data-druck] [data-top-gefallen] .overflow-hidden { break-inside: auto !important; }
 html[data-druck] [data-aktie] { break-inside: avoid; }
+html[data-druck] .aktie-pfeil { display: none; }
 
 /* Dua-PDF (MC7g, Elias 02.11.2026: „die Duas müssen eine anständige PDF sein“, Vault
    raw/2026-11-02-elias-mc7f-pdf-nur-duas-keine-kleinigkeiten.md). Nur die Druckfassung: Deckblatt allein, jedes
