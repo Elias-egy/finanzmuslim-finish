@@ -93,7 +93,7 @@ const FRAGEN_ZEILEN = [
 
 const Pfeil = () => <ArrowRight className="hc-pfeil" aria-hidden />;
 
-/** Kopf der Verkaufsseite je Art: Konto zwei Fragen (Elias' Wort Bankkonto), Depot drei, ohne art beides. */
+/** Kopf der Verkaufsseite je Art: Konto zwei Fragen (Girokonto, Elias GK1 vom 06.12.2026), Depot drei, ohne art beides. */
 const KOPF: Record<"alle" | Art, { h1: string; lead: string; fragen: string; wort: string }> = {
   alle: {
     h1: "Welches Konto oder Depot passt wirklich zu dir?",
@@ -102,7 +102,7 @@ const KOPF: Record<"alle" | Art, { h1: string; lead: string; fragen: string; wor
     wort: "Wenige",
   },
   konto: {
-    h1: "Welches Bankkonto passt wirklich zu dir?",
+    h1: "Welches Girokonto passt wirklich zu dir?",
     lead: "Drei kurze Fragen, dann siehst du dein Ergebnis mit allen Kosten und dem Grund, warum es zu dir passt.",
     fragen: "3",
     wort: "Drei",
@@ -145,7 +145,7 @@ const CheckVerkaufsseite = ({ onStart, art, sofort }: { onStart: (stelle: string
                   {sofort ? `${sofort.konten} Girokonten und ${sofort.depots} Depots im Vergleich` : `${ANGEBOTE_GETESTET} Angebote selbst getestet`}
                 </p>
               </div>
-              <h1 className="hc-h1" data-enter="1">{sofort ? kopf.h1.replace("Bankkonto", "Girokonto") : kopf.h1}</h1>
+              <h1 className="hc-h1" data-enter="1">{kopf.h1}</h1>
               {sofort && (
                 <div className="hc-frage-sofort">
                   <p className="hc-sprech">Assalamu alaikum! {sofort.frage.titel}</p>
@@ -156,7 +156,7 @@ const CheckVerkaufsseite = ({ onStart, art, sofort }: { onStart: (stelle: string
                         <li key={o.wert}>
                           <button type="button" className="hc-wahl" onClick={() => sofort.onWaehle(o.wert)}>
                             {Icon && <Icon aria-hidden />}
-                            <span>{o.titel.replace("Bankkonto", "Girokonto")}</span>
+                            <span>{o.titel}</span>
                             {o.etikett && <span className="hc-wahl-etikett">{o.etikett}</span>}
                             {o.hinweis && <span className="hc-wahl-etikett hc-wahl-etikett--hinweis">{o.hinweis}</span>}
                           </button>

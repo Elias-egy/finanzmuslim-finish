@@ -128,7 +128,7 @@ const Karte = ({ a, zeitraum, gruppe }: { a: Anlage; zeitraum: ZeitraumWert; gru
                 <span className="shrink-0 text-[17px] leading-none" aria-hidden>
                   {region.zeichen}
                 </span>
-                <span className="min-w-0 break-words">{region.label}</span>
+                <span lang="de" className="min-w-0 hyphens-auto break-words">{region.label}</span>
               </dd>
             </div>
           )}

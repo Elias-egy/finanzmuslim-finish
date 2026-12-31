@@ -73,7 +73,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(FRAGEN.ziel.warum).toBe(
       "Assalamu alaikum! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
     );
-    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
+    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Girokonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
     expect(artVon({ ziel: "konto" })).toBe("konto");
     expect(artVon({ ziel: "unsicher" })).toBe("konto");
     expect(artVon({ ziel: "beides" })).toBe("konto");
@@ -185,7 +185,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
       const f = zielFrage(q);
       expect(f.titel).toBe("Was suchst du gerade?");
       expect(f.warum).toBe(FRAGEN.ziel.warum);
-      expect(f.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
+      expect(f.optionen.map((o) => o.titel)).toEqual(["Neues Girokonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
       expect(frageFuer("ziel", {}, q)).toEqual(f);
     }
     // Alle anderen Fragen tragen nie ein Etikett, auch nicht je Quelle.
@@ -204,7 +204,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(ANGEBOTE_GETESTET).toBe(89);
   });
 
-  it("Etikett heißt „am beliebtesten“, im Standard nur an „Neues Bankkonto“ (Elias RN8-06), sonst an keiner Antwort", () => {
+  it("Etikett heißt „am beliebtesten“, im Standard nur an „Neues Girokonto“ (Elias RN8-06), sonst an keiner Antwort", () => {
     expect(ETIKETT).toBe("am beliebtesten");
     const etiketten = Object.values(FRAGEN).flatMap((f) => f.optionen.map((o) => o.etikett).filter(Boolean));
     expect(etiketten).toEqual(["am beliebtesten"]);
