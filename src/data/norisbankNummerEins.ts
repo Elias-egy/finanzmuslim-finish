@@ -187,9 +187,12 @@ export const NORIS_GRUPPEN: Gruppe[] = [
   },
 ];
 
-/** So eröffnest du: wortgleich aus src/data/investmentStart.ts (norisbank, schritte). */
+/**
+ * So eröffnest du: aus src/data/investmentStart.ts (norisbank, schritte). Schritt 1 nennt seit 31.12.2026 Ausweis und Steuer-ID
+ * (LGC 6; norisbank.de „Girokonto eröffnen: Was braucht man?“, gelesen 31.12.2026).
+ */
 export const NORIS_SCHRITTE: { titel: string; text: string }[] = [
-  { titel: "Antrag online ausfüllen", text: "Das Top-Girokonto ist ein Online-Konto, du eröffnest es ohne Filiale." },
+  { titel: "Antrag online ausfüllen", text: "Halte Ausweis und Steuer-ID bereit. Du eröffnest das Konto online, ohne Filiale." },
   { titel: "Per Video- oder Post-Ident bestätigen", text: "Personalausweis oder Reisepass in die Kamera halten oder in der Postfiliale vorzeigen." },
   { titel: "Loslegen", text: "Die Karte kommt per Post, danach Apple Pay einrichten." },
 ];
