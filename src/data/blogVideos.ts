@@ -49,3 +49,25 @@ export const VIDEO_SCHULDEN = {
   dauer: 1172,
   bild: "/bilder/blog/halal-kredit/video-schulden-vorschau.jpg",
 };
+
+/**
+ * Girokonto-Vergleich (SEO112-08, Elias 06.12.2026: „Im Girokonto-Vergleich, das Video … kommt bald auf YouTube. Zum Beispiel das können wir
+ * dann irgendwann auch einbringen“). Titel, Upload, Länge, Kapitel und Vorschaubild von YouTube (yt-dlp, 31.12.2026); im Titel steht statt
+ * des Gedankenstrichs ein Komma.
+ */
+export const VIDEO_GIROKONTO = {
+  id: "n3Tk4VrhfXQ",
+  titel: "Ich habe 54 Girokonten für Muslime verglichen, nur diese sind wirklich zinsfrei",
+  hochgeladen: "2026-12-29",
+  dauer: 646,
+  bild: "/bilder/vergleich/video-girokonto.webp",
+};
+
+export const KAPITEL_GIROKONTO: VideoKapitel[] = [
+  { s: 0, titel: "Intro" },
+  { s: 115, titel: "Prüffragen" },
+  { s: 181, titel: "Durchgefallen" },
+  { s: 259, titel: "KT Bank" },
+  { s: 390, titel: "Top 3" },
+  { s: 541, titel: "Kontowechsel" },
+];

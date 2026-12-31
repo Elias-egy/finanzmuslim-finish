@@ -73,6 +73,8 @@ import {
   vorteile,
 } from "@/data/giroRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
+import { Video } from "@/components/blog/bausteine";
+import { KAPITEL_GIROKONTO, VIDEO_GIROKONTO } from "@/data/blogVideos";
 import { giroKurzGesagt, giroPasstZuReihe, giroWasPasst } from "@/data/zitierbar";
 import { normalerLink } from "@/lib/anbieterZiel";
 import { KT_ID } from "@/pages/blog/bankDaten";
@@ -227,6 +229,9 @@ export const GiroRatgeber = ({
       <RHinweis titel="Ein Tagesgeld kommt oft dazu: ignoriere es">
         Oft legt die Bank mit dem Girokonto ein Tagesgeld an. Zahle dort nichts ein, dann bleibt dein Konto ohne Zinsen.
       </RHinweis>
+      {/* SEO112-08: Elias' YouTube-Video zum Vergleich, dieselbe Bauform wie in den Beiträgen (lädt erst beim Abspielen, Bild liegt bei uns und lädt erst beim Scrollen). */}
+      <RH3 id="video-girokonto-vergleich">Der Girokonto-Vergleich als Video</RH3>
+      <Video id={VIDEO_GIROKONTO.id} titel={VIDEO_GIROKONTO.titel} bild={VIDEO_GIROKONTO.bild} kapitel={KAPITEL_GIROKONTO} />
       {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So stellst du dein Girokonto ohne Zinsen um“ hin (Dispo auf null, Tagesgeld leer lassen),
           ohne Anbieter oder mit der aktuellen Nummer 1 (SEO83-03). Zweiter Platz: unter „So eröffnest du dein Girokonto“. */}
 
