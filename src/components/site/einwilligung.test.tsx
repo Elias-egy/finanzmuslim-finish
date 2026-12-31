@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Einwilligung from "./Einwilligung";
 import { leseWahl } from "@/lib/messung";
+import { BANNER_FRUEH } from "../../../scripts/banner-frueh.mjs";
 
 // Kein Netz im Test: „Alles erlauben“ lädt sonst PostHog.
 const ph = vi.hoisted(() => ({
@@ -81,5 +82,66 @@ describe("Cookie-Fenster", () => {
     expect(leseWahl()).toBe("ja");
     expect(screen.queryByRole("dialog")).toBeNull();
     await vi.waitFor(() => expect(ph.init).toHaveBeenCalledTimes(1));
+  });
+});
+
+describe("vorgerenderter Banner, bevor die App läuft (scripts/banner-frueh.mjs)", () => {
+  /** Zeichnet den Banner, stellt ihn als HTML hin wie das Vorab-Rendern und startet sein Skript. */
+  const vorab = () => {
+    zeige();
+    const html = screen.getByRole("dialog").outerHTML;
+    cleanup();
+    const wurzel = document.createElement("div");
+    wurzel.innerHTML = html;
+    document.body.appendChild(wurzel);
+    const skript = document.createElement("script");
+    skript.textContent = BANNER_FRUEH;
+    vi.spyOn(document, "currentScript", "get").mockReturnValue(skript);
+    wurzel.appendChild(skript);
+    new Function(BANNER_FRUEH)();
+    vi.restoreAllMocks();
+    return wurzel;
+  };
+  const tippe = (name: string) => {
+    const wurzel = vorab();
+    const banner = wurzel.firstElementChild as HTMLElement;
+    fireEvent.click([...banner.querySelectorAll("button")].find((b) => b.textContent === name)!);
+    expect(banner.style.display).toBe("none");
+    expect(leseWahl()).toBeNull();
+    wurzel.remove();
+    zeige();
+  };
+
+  it("trägt einen frühen Tipp ein, sobald die App läuft", () => {
+    tippe("Alles erlauben");
+    expect(leseWahl()).toBe("ja");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    cleanup();
+    localStorage.clear();
+    tippe("Nicht erforderliche ablehnen");
+    expect(leseWahl()).toBe("nein");
+    cleanup();
+    localStorage.clear();
+    tippe("Einstellungen verwalten");
+    expect(leseWahl()).toBeNull();
+    expect(knopf("Auswahl speichern")).toBeInTheDocument();
+  });
+
+  it("ist nach einer gespeicherten Wahl nicht zu sehen", () => {
+    const wurzel = vorab();
+    expect((wurzel.firstElementChild as HTMLElement).style.display).toBe("");
+    wurzel.remove();
+    zeige();
+    const html = screen.getByRole("dialog").outerHTML;
+    fireEvent.click(knopf("Nicht erforderliche ablehnen"));
+    cleanup();
+    document.body.innerHTML = html;
+    const skript = document.createElement("script");
+    document.body.appendChild(skript);
+    vi.spyOn(document, "currentScript", "get").mockReturnValue(skript);
+    new Function(BANNER_FRUEH)();
+    vi.restoreAllMocks();
+    expect((document.body.firstElementChild as HTMLElement).style.display).toBe("none");
+    document.body.innerHTML = "";
   });
 });

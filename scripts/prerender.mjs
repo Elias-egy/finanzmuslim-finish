@@ -24,13 +24,15 @@
  */
 import { createServer } from "node:http";
 import { readFile, writeFile, mkdir, readdir, stat } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { routenLaden } from "./routen-laden.mjs";
 import { aufNoindex } from "./noindex-robots.mjs";
 import { weiterleitungsSeite } from "./weiterleitung.mjs";
+import { BANNER_FRUEH, FORMULAR_FRUEH } from "./banner-frueh.mjs";
+import { skripteNachCss } from "./skripte-spaeter.mjs";
 import { dateModifiedAusHtml, lastmodAnwenden } from "./sitemap-lastmod.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -144,7 +146,7 @@ const aufraeumen = (html, pfad = "") => {
       "",
     );
   }
-  return aus;
+  return skripteNachCss(aus, pfad, existsSync(join(DIST, "assets")) ? readdirSync(join(DIST, "assets")) : []);
 };
 
 /**
@@ -257,11 +259,21 @@ const main = async () => {
       /* SEO109 (Bericht SEO108 Z. 90, Roh-HTML 06.12.): der Cookie-Banner stand im HTML vor der H1, sein Text war der erste
          Absatz jeder Seite für Google und KI. Er liegt fest am Rand (position fixed), darum ändert seine Stelle im DOM nichts
          am Bild; die App rendert mit createRoot ohnehin neu. Hier ans Ende von #root, hinter Inhalt und Fuß. */
-      await seite.evaluate(() => {
+      await seite.evaluate((frueh, formular) => {
         const banner = document.querySelector('[role="dialog"][aria-labelledby="einwilligung-titel"]');
         const root = document.getElementById("root");
-        if (banner && root) root.appendChild(banner);
-      });
+        // In den Kopf: Das Formular steht mitten in der Seite und wäre sonst bedienbar, bevor ein Skript am Ende ankommt.
+        if (root?.querySelector("form")) {
+          const halt = document.createElement("script");
+          halt.textContent = formular;
+          document.head.prepend(halt);
+        }
+        if (!banner || !root) return;
+        root.appendChild(banner);
+        const skript = document.createElement("script");
+        skript.textContent = frueh;
+        root.appendChild(skript);
+      }, BANNER_FRUEH, FORMULAR_FRUEH);
       const html = aufraeumen(
         await seite.evaluate(() => "<!DOCTYPE html>\n" + document.documentElement.outerHTML),
         pfad,

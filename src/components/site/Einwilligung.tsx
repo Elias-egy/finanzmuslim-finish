@@ -30,6 +30,14 @@ const FLACH = "max-lg:min-h-[44px] max-lg:px-2 max-lg:py-1 max-lg:text-[13.5px]"
 const FLACH_LINK =
   "max-lg:col-span-2 max-lg:mx-auto max-lg:min-h-[44px] max-lg:w-auto max-lg:border-transparent max-lg:bg-transparent max-lg:py-1 max-lg:text-[13.5px] max-lg:underline max-lg:underline-offset-[3px]";
 
+/** Ein Tipp auf den vorgerenderten Banner, bevor die App lief (scripts/banner-frueh.mjs). Gilt einmal. */
+const nimmFruehenTipp = (): string | undefined => {
+  const w = window as Window & { fmBannerTipp?: string };
+  const tipp = w.fmBannerTipp;
+  delete w.fmBannerTipp;
+  return tipp;
+};
+
 const Einwilligung = () => {
   const [offen, setOffen] = useState(false);
   const [einstellungen, setEinstellungen] = useState(false);
@@ -39,7 +47,15 @@ const Einwilligung = () => {
     if (!messungAktiv()) return;
     const wahl = leseWahl();
     if (wahl === "ja") void starteMessung();
-    if (wahl === null) setOffen(true);
+    if (wahl === null) {
+      const tipp = nimmFruehenTipp();
+      if (tipp === "Alles erlauben") setzeWahl("ja");
+      else if (tipp === "Nicht erforderliche ablehnen") setzeWahl("nein");
+      else {
+        setOffen(true);
+        if (tipp) setEinstellungen(true);
+      }
+    }
     const oeffnen = () => setOffen(true);
     window.addEventListener(BANNER_OEFFNEN, oeffnen);
     return () => window.removeEventListener(BANNER_OEFFNEN, oeffnen);

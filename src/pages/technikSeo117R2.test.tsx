@@ -1,3 +1,4 @@
+import "@/test/landDaten";
 import { cleanup, render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import type { ComponentType } from "react";

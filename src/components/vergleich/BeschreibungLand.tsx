@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BeschreibungsBlock, type BeschreibungsAbschnitt } from "./BeschreibungsBlock";
 import { RH3, RHinweis, RListe, RTabelle, RText } from "./VergleichsRatgeber";
-import { landFreigegeben, landSchluessel, landVergleich, type LandSchluessel, type LandVergleich } from "@/data/land";
+import { landFreigegeben, landSchluessel, landVergleich, type LandSchluessel, type LandVergleich } from "@/data/land/kern";
 import { anzahlOhneZinsen, type RohAnbieter } from "@/data/vergleichHelfer";
 import { landPfad, type Land } from "@/lib/land";
 import { reihenfolgeAntwort, UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";

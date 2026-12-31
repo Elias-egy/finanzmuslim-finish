@@ -6,8 +6,7 @@
  * Die Tabelle muss mit den Listen übereinstimmen: `freigabe.test.ts` rechnet sie gegen `landFreigegeben` nach und schlägt an,
  * sobald eine Liste fertig wird oder zurück in den Entwurf geht. Die Schweiz hat seit VW6 (16.12.2026) Girokonto und Depot.
  */
-import type { Land } from "@/lib/land";
-import { ohneLandPraefix } from "@/lib/land";
+import { LAND_LISTE, ohneLandPraefix, type Land } from "@/lib/land";
 
 /** Deutsche Grundadressen der Vergleiche, die es als Länderversion gibt (gleich `LAND_VERGLEICHE` in `typen.ts`). */
 export const LAND_VERGLEICH_PFADE: readonly string[] = [
@@ -41,6 +40,9 @@ export const landFreigegebenSchlank = (land: Land, pfad: string): boolean =>
 
 /** Hat das Land mindestens einen fertigen Vergleich? Deutschland immer. */
 export const landHatFreigegebenesSchlank = (land: Land): boolean => land === "de" || FREIGEGEBEN[land].length > 0;
+
+/** Alle Länder, in denen diese Seite fertig vorliegt, für `hreflang` (gleich `freigegebeneLaender`). Deutschland immer. */
+export const freigegebeneLaenderSchlank = (pfad: string): Land[] => LAND_LISTE.filter((l) => landFreigegebenSchlank(l, pfad));
 
 /** Ist die Adresse ein Vergleich mit Länderversion? */
 export const hatLandVersionSchlank = (pfad: string): boolean => LAND_VERGLEICH_PFADE.includes(ohneLandPraefix(pfad));

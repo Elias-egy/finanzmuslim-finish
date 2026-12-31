@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
 import VergleichKarte, { CREME, TINTE } from "@/components/vergleich/VergleichKarte";
-import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
+import { hatLandVersionSchlank as hatLandVersion, landFreigegebenSchlank as landFreigegeben, landHatFreigegebenesSchlank as landHatFreigegebenes } from "@/data/land/freigabe";
 import { vergleicheMeta } from "@/data/dienstleistung";
 import { VERGLEICH_KARTEN } from "@/data/vergleichKarten";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
