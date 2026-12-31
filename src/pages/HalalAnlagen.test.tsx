@@ -60,21 +60,19 @@ describe("Hub /halal-anlagen", () => {
     }
   });
 
-  /* SEO118 R11 B1 (Guide D29, D30): Die Datenbank ist Zubringer, nicht Konkurrent. Oben unter der H1 steht je ein Link auf die Beiträge,
-     die „halal etf“ und „halal investieren“ tragen; Linktext ist der Name der Zielseite (Regel 27). */
-  it("oben unter der H1 führen Links auf /blog/halal-etf und /blog/halal-investieren, Linktext ist der Name der Zielseite", () => {
+  /* SEO118 R11 B1 (Guide D29, D30): Die Datenbank ist Zubringer, nicht Konkurrent und verlinkt die Beiträge, die „halal etf“ und „halal
+     investieren“ tragen; Linktext ist der Name der Zielseite (Regel 27). Seit c2-anlagen-suche (31.12.2026) stehen die Links unter der Liste
+     statt oben unter der H1 (Elias SN4g-05, 25.12.2026: oben nur Titel, ein Satz, Suche; Beitragslinks unten). */
+  it("unter der Liste führen Links auf /blog/halal-etf und /blog/halal-investieren, Linktext ist der Name der Zielseite", () => {
     const { container } = zeige();
-    const h1 = container.querySelector("h1")!;
-    const kopf = h1.closest("section")!;
+    const kopf = container.querySelector("h1")!.closest("section")!;
+    const unten = container.querySelector('[data-testid="verweise-unter-liste"]')!;
     for (const pfad of ["/blog/halal-etf", "/blog/halal-investieren"]) {
-      const link = kopf.querySelector(`a[href="${pfad}"]`);
+      expect(kopf.querySelector(`a[href="${pfad}"]`), pfad).toBeNull();
+      const link = unten.querySelector(`a[href="${pfad}"]`);
       expect(link, pfad).not.toBeNull();
       expect(link!.textContent).toBe(beitragName(pfad));
     }
-    // Der Link steht nach der H1 (oben), nicht erst unten in der Liste
-    const alle = [...container.querySelectorAll("h1, a[href='/blog/halal-etf']")];
-    expect(alle[0]).toBe(h1);
-    expect(alle[1].closest("section")).toBe(kopf);
   });
 
   it("jedes Bild trägt width und height", () => {
