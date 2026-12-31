@@ -1,0 +1,269 @@
+/* Ausbau des Selbsttests hinter dem Schalter in src/config/checkAusbau.ts. Farben und Maße aus halalFinanzCheck.css und checkErgebnis.css. */
+
+/* ---------- Erste Frage im ersten Schirm (Entwurf b1) ---------- */
+.hc .hc-sofort .hc-hero.hc-wrap {
+  padding-top: 22px;
+}
+.hc .hc-sofort .hc-beweis {
+  margin-bottom: 10px;
+}
+.hc .hc-sofort .hc-frage-sofort {
+  margin-top: 18px;
+}
+.hc .hc-frage-sofort .hc-sprech {
+  display: inline-block;
+  background: color-mix(in srgb, var(--text) 9%, #fff);
+}
+.hc .hc-frage-sofort .hc-wahlen {
+  margin-top: 14px;
+  --fenster: #fff;
+}
+.hc .hc-sofort .hc-leute-zeile {
+  margin-top: 24px;
+}
+@media (max-width: 767px) {
+  .hc .hc-sofort .hc-h1 {
+    font-size: 29px;
+    line-height: 1.1;
+  }
+}
+
+/* ---------- Dichteres Ergebnis (Entwürfe b2 und b3) ---------- */
+.hc .hc-kurz .hc-behalten {
+  margin: -2px 0 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (max-width: 767px) {
+  .hc .hc-kurz.hc-erg--a {
+    padding-top: 24px;
+  }
+  .hc .hc-kurz .hc-erg-h1 {
+    font-size: 26px;
+    line-height: 1.14;
+  }
+  .hc .hc-kurz .hc-erg-match-satz {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .hc .hc-kurz .hc-erg-kopf {
+    gap: 10px;
+  }
+  .hc .hc-kurz .hc-erg-ring-zeile {
+    gap: 12px;
+  }
+  .hc .hc-kurz .hc-erg-ring {
+    width: 52px;
+    height: 52px;
+  }
+  .hc .hc-kurz .hc-erg-ring circle {
+    stroke-width: 10;
+  }
+  .hc .hc-kurz .hc-erg-ring-zahl {
+    font-size: 17px;
+  }
+  .hc .hc-kurz .hc-erg-ring-zahl small {
+    font-size: 10px;
+    margin-top: 1px;
+  }
+  .hc .hc-kurz .hc-erg-ring-text {
+    max-width: none;
+    font-size: 14px;
+  }
+  .hc .hc-kurz .hc-erg-karte {
+    margin-top: 14px;
+  }
+  .hc .hc-kurz .hc-erg-bild {
+    aspect-ratio: auto;
+    height: 84px;
+    padding: 10px 10px 0;
+  }
+  .hc .hc-kurz .hc-erg-bild .hc-erg-logo {
+    padding: 4px;
+  }
+  .hc .hc-kurz .hc-erg-bild .hc-erg-logo > * {
+    zoom: 1.15;
+  }
+  .hc .hc-kurz .hc-erg-inhalt {
+    gap: 10px;
+    padding: 14px 16px 16px;
+  }
+  .hc .hc-kurz .hc-erg-titelzeile h2 {
+    font-size: 19px;
+  }
+  .hc .hc-kurz .hc-erg-preis {
+    font-size: 17px;
+  }
+  .hc .hc-kurz .hc-erg-haken {
+    gap: 4px;
+  }
+  .hc .hc-kurz .hc-erg-haken li {
+    font-size: 14.5px;
+    line-height: 1.4;
+    gap: 10px;
+  }
+  .hc .hc-kurz .hc-erg-haken .hc-erg-haken-ja {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+  .hc .hc-kurz .hc-giro-hinweis {
+    margin-bottom: -4px;
+    padding: 8px 12px;
+  }
+  .hc .hc-kurz .hc-giro-hinweis p {
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .hc .hc-kurz .hc-erg-knopfzeile {
+    padding-top: 0;
+  }
+  .hc .hc-kurz .hc-erg-knopfzeile .hc-erg-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+}
+
+/* ---------- Angebot des großen Vergleichs ---------- */
+.hc .hc-dok {
+  position: relative;
+  margin-top: 40px;
+  padding: 28px 20px 24px;
+  border-radius: 28px;
+  background: #ebf2ff;
+}
+.hc .hc-dok h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.hc .hc-dok > p {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.hc .hc-dok-blatt {
+  padding: 14px 10px 0;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+  -webkit-mask-image: linear-gradient(#000 58%, transparent 94%);
+  mask-image: linear-gradient(#000 58%, transparent 94%);
+}
+.hc .hc-dok-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+.hc .hc-dok-reihe > span {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  font-size: 15px;
+}
+.hc .hc-dok-vorschau {
+  margin-top: 20px;
+}
+.hc .hc-dok-vorschau > p {
+  margin: 2px 0 18px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hc .hc-dok-reihe--kopf > span > * {
+  zoom: 0.62;
+}
+.hc .hc-dok-zeile p {
+  margin: 10px 0 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--linie);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.hc .hc-dok-ja {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+  color: var(--gruen);
+}
+.hc .hc-dok form {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.hc .hc-dok input:not(.hc-dok-falle) {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1px solid var(--linie-stark);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+}
+.hc .hc-dok input:focus-visible {
+  outline: 3px solid var(--blau);
+  outline-offset: 1px;
+}
+.hc .hc-dok-falle {
+  position: absolute;
+  left: -9999px;
+}
+.hc .hc-dok .hc-dok-knopf {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.hc .hc-dok-satz,
+.hc .hc-dok-fehler {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.hc .hc-dok-satz a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hc .hc-dok-fehler {
+  font-weight: 600;
+  color: #b42b31;
+}
+@media (min-width: 900px) {
+  .hc .hc-dok {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+    padding: 40px;
+  }
+  .hc .hc-dok h2 {
+    font-size: 32px;
+  }
+  .hc .hc-dok-vorschau {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin-top: 0;
+    align-self: center;
+  }
+  .hc .hc-dok-vorschau .hc-dok-reihe > span {
+    min-height: 40px;
+  }
+  .hc .hc-kurz .hc-behalten {
+    text-align: left;
+  }
+  .hc .hc-dok form,
+  .hc .hc-dok > .hc-dok-knopf {
+    margin-top: 20px;
+    align-self: start;
+  }
+}

@@ -797,9 +797,11 @@ const QUELLE_KURZ: Record<CheckQuelle, string> = {
   // AG4: Link aus dem Halal Starter Guide (gd) und dem Halal Klartext Guide (kt).
   guide: "gd",
   klartext: "kt",
+  // Der große Vergleich /check/vergleich.
+  vergleich: "gv",
 };
 // VG21: „at“ steht für die Empfehlungen im Österreich-Match (src/data/landCheck.ts), ein Anbieter-Kürzel für alle; welcher Anbieter, sagt /out/<kurzname>.
-export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
+export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt|gv)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
 export const checkSrc = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `fc${QUELLE_KURZ[quelle]}${anbieter.kurz}${zusatz ?? ""}${fassung}`;
 /** Kennung und Link im Österreich-Match: gleiche Form wie `checkSrc`, Anbieter-Kürzel „at“; der Kurzname ist ein Link aus der Österreich-Liste. */

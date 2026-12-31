@@ -124,6 +124,7 @@ const Weiter = lazy(() => import("./pages/Weiter.tsx"));
 const Deals = lazy(() => import("./pages/Deals.tsx"));
 // RN19 (19.11.2026): Sammelseite für Formulare, Check, Listen und Rechner (Elias RN18-20).
 const Dokumente = lazy(() => import("./pages/Dokumente.tsx"));
+const MeinVergleich = lazy(() => import("./pages/MeinVergleich.tsx"));
 const VorlageBoykottfreiVoll = lazy(() => import("./pages/vorlagen/BoykottfreieAktienVoll.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
 const GirokontoFertig = lazy(() => import("./pages/vorlagen/GirokontoFertig.tsx"));
@@ -256,6 +257,8 @@ const App = () => (
             <Route path="/vergleich/start" element={<QuizZumCheck />} />
             {/* RN5: Halal-Finanz-Check, Einstiege ?quelle=aktienliste|halal-anlagen|boykottliste|homepage */}
             <Route path="/check" element={<HalalFinanzCheck />} />
+            {/* Großer Vergleich zum Selbsttest, hinter dem Schalter in src/config/checkAusbau.ts; ausgeschaltet führt er auf /check. */}
+            <Route path="/check/vergleich" element={<MeinVergleich />} />
             {/* SEO89: Geschäftskonto-Check, eigener Funnel, Einstiege ?quelle=kopf|menue */}
             <Route path="/check/geschaeftskonto" element={<GeschaeftskontoCheck />} />
             <Route path="/vergleich/depot" element={<VergleichDepot />} />

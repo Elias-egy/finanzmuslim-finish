@@ -1,9 +1,10 @@
 import { ArrowRight, Check, Users, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { CHECK_ICONS } from "@/components/CheckChat";
 import CheckStimmen from "@/components/CheckStimme";
 import { SchrittSzene, type SzeneId } from "@/components/CheckSchrittBild";
 import { followerGesamt } from "@/data/beweise";
-import { ANGEBOTE_GETESTET, DEPOTS_GETESTET, KONTEN_GETESTET, type Art } from "@/data/halalFinanzCheckKern";
+import { ANGEBOTE_GETESTET, DEPOTS_GETESTET, KONTEN_GETESTET, type Art, type Frage } from "@/data/halalFinanzCheckKern";
 import { leuteBilder, stimmenAn } from "@/data/checkStimmen";
 import { RUNDE_BANKEN, rundStil } from "@/components/rundeBanken";
 
@@ -114,19 +115,24 @@ const KOPF: Record<"alle" | Art, { h1: string; lead: string; fragen: string; wor
   },
 };
 
-const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => void; art?: Art }) => {
+/** Schalter `start` (src/config/checkAusbau.ts): Die erste Frage steht statt des Startknopfs im ersten Schirm, der Tipp ist schon die Antwort. */
+type Sofort = { frage: Frage; onWaehle: (wert: string) => void; konten: number; depots: number };
+
+const CheckVerkaufsseite = ({ onStart, art, sofort }: { onStart: (stelle: string) => void; art?: Art; sofort?: Sofort }) => {
   const kopf = KOPF[art ?? "alle"];
   const leute = leuteBilder(import.meta.env.DEV);
   // Ohne echte Stimme entfällt die ganze Community live, nur der Entwicklungsmodus zeigt den gelben Platzhalter (nie ausgedachte Stimmen).
   const zeigeCommunity = stimmenAn("check", import.meta.env.DEV).length > 0 || import.meta.env.DEV;
   return (
-    <div className="hc-seite">
+    <div className={`hc-seite${sofort ? " hc-sofort" : ""}`}>
       <header className="hc-kopf">
         <div className="hc-wrap hc-kopf-innen">
           <img src="/apple-touch-icon.png" alt="finanzmuslim" width={40} height={40} className="hc-logo" />
-          <button type="button" className="hc-btn hc-btn--klein hc-btn--dunkel" onClick={() => onStart("kopf")}>
-            Selbsttest starten
-          </button>
+          {!sofort && (
+            <button type="button" className="hc-btn hc-btn--klein hc-btn--dunkel" onClick={() => onStart("kopf")}>
+              Selbsttest starten
+            </button>
+          )}
         </div>
       </header>
 
@@ -135,9 +141,31 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
           <div className="hc-hero-gitter">
             <div>
               <div className="hc-beweis" data-enter="0">
-                <p className="hc-eyebrow">{ANGEBOTE_GETESTET} Angebote selbst getestet</p>
+                <p className="hc-eyebrow">
+                  {sofort ? `${sofort.konten} Girokonten und ${sofort.depots} Depots im Vergleich` : `${ANGEBOTE_GETESTET} Angebote selbst getestet`}
+                </p>
               </div>
-              <h1 className="hc-h1" data-enter="1">{kopf.h1}</h1>
+              <h1 className="hc-h1" data-enter="1">{sofort ? kopf.h1.replace("Bankkonto", "Girokonto") : kopf.h1}</h1>
+              {sofort && (
+                <div className="hc-frage-sofort">
+                  <p className="hc-sprech">Assalamu alaikum! {sofort.frage.titel}</p>
+                  <ul className="hc-wahlen">
+                    {sofort.frage.optionen.map((o) => {
+                      const Icon = CHECK_ICONS[`${sofort.frage.id}:${o.wert}`];
+                      return (
+                        <li key={o.wert}>
+                          <button type="button" className="hc-wahl" onClick={() => sofort.onWaehle(o.wert)}>
+                            {Icon && <Icon aria-hidden />}
+                            <span>{o.titel.replace("Bankkonto", "Girokonto")}</span>
+                            {o.etikett && <span className="hc-wahl-etikett">{o.etikett}</span>}
+                            {o.hinweis && <span className="hc-wahl-etikett hc-wahl-etikett--hinweis">{o.hinweis}</span>}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
               {/* Elias RN14-02: statt Bildern anderer Leute runde Bank-Logos */}
               <p className="hc-leute-zeile" data-enter="2">
                 <span className="hc-rund-banken">
@@ -148,20 +176,22 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
                   ))}
                 </span>
                 <span>
-                  {DEPOTS_GETESTET} Depots und {KONTEN_GETESTET} Girokonten selbst getestet
+                  {sofort ? `${ANGEBOTE_GETESTET} davon selbst getestet` : `${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Girokonten selbst getestet`}
                 </span>
               </p>
             </div>
             <div className="hc-hero-rechts">
               <p className="hc-lead" data-enter="2">{kopf.lead}</p>
-              <div className="hc-knoepfe" data-enter="3">
-                {/* RN16 (Elias RN15-03: „was ist der Unterschied zwischen erst Bankkonten vergleichen und Match finden? Das verstehe ich auch
-                    nicht“): beide Knöpfe starteten seit RN10-01 denselben Check, darum bleibt nur einer. */}
-                <button type="button" className="hc-btn hc-btn--gross hc-btn--gold" onClick={() => onStart("hero")}>
-                  Selbsttest starten
-                  <Pfeil />
-                </button>
-              </div>
+              {!sofort && (
+                <div className="hc-knoepfe" data-enter="3">
+                  {/* RN16 (Elias RN15-03: „was ist der Unterschied zwischen erst Bankkonten vergleichen und Match finden? Das verstehe ich auch
+                      nicht“): beide Knöpfe starteten seit RN10-01 denselben Check, darum bleibt nur einer. */}
+                  <button type="button" className="hc-btn hc-btn--gross hc-btn--gold" onClick={() => onStart("hero")}>
+                    Selbsttest starten
+                    <Pfeil />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
           {/* Elias RN14-02: statt „Nur drei Fragen, unter 2 Minuten, kostenlos“ lieber „22.000 Leute vertrauen …“; belegt wie im Ergebnis */}

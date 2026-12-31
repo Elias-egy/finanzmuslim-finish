@@ -55,6 +55,9 @@ export type Ereignis =
   // LGT4 (29.12.2026, Elias: „hinter dem Antrag noch tracken … guck mal, was da machbar ist“): Rückkehr auf unsere Seite nach einem
   // Partnerklick, mit anbieter und sekunden. Den Antrag selbst sehen wir nie, nur wie lange jemand weg war.
   | "bank_zurueck"
+  // 31.12.2026: großer Vergleich zum Selbsttest, nur die Art (konto, depot), nie eine Antwort oder Bank.
+  | "dokument_angefordert"
+  | "dokument_offen"
   // VG21 (01.12.2026): stille Ländererkennung. land_umstellung: die Weiche stellt eine deutsche Adresse auf die Länderfassung
   // um; land_wechsel: der Besucher tippt in der Zeile „Vergleich für Österreich“ auf Deutschland oder wählt ein Land.
   | "land_umstellung"

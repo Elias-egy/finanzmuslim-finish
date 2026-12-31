@@ -70,7 +70,9 @@ export type CheckQuelle =
   | "broker-vergleich"
   // AG4 (23.11.2026): die zwei Guide-PDFs verlinken /check?quelle=guide (Halal Starter Guide) und /check?quelle=klartext (Halal Klartext Guide).
   | "guide"
-  | "klartext";
+  | "klartext"
+  // 31.12.2026: der große Vergleich (/check/vergleich), eigene Kennung an seinen Knöpfen.
+  | "vergleich";
 
 const QUELLEN: readonly CheckQuelle[] = [
   "aktienliste",
@@ -91,6 +93,7 @@ const QUELLEN: readonly CheckQuelle[] = [
   "broker-vergleich",
   "guide",
   "klartext",
+  "vergleich",
 ];
 
 export const quelleAus = (wert: string | null | undefined): CheckQuelle => QUELLEN.find((q) => q === wert) ?? "homepage";
@@ -116,6 +119,7 @@ export const UEBERSCHRIFT: Record<CheckQuelle, string> = {
   "broker-vergleich": "Welcher Broker passt zu dir?",
   guide: "Konto, Depot oder beides?",
   klartext: "Konto, Depot oder beides?",
+  vergleich: "Konto, Depot oder beides?",
 };
 
 /** Welche Art ein Freebie-Einstieg betont (RN8): Boykott-Liste und die Freebies rund um Konto und Alltag Bankkonto, die Anlagen-Freebies Depot. Seit RN10-07 nur noch die Lage des grünen Etiketts, die Fragen sind überall gleich. */
