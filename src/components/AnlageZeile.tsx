@@ -34,7 +34,8 @@ export const AnlageLogo = ({ a, gross = false }: { a: Anlage; gross?: boolean })
   const url = fehler ? undefined : (anb?.logo ?? logoUrl(a));
   return (
     <span
-      className={`flex ${mass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-hero`}
+      /* Im Dunkelmodus weiße Kachel hinter dem echten Logo: Invesco und WisdomTree sind dunkle Zeichen ohne Grund und waren kaum zu sehen (31.12.2026). */
+      className={`flex ${mass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-hero ${url ? "dark:bg-white" : ""}`}
       title={a.anbieter}
     >
       {url ? (
