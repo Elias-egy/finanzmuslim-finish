@@ -68,9 +68,9 @@ const TABELLE_KLASSE =
  */
 export const TITEL = "Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich";
 /** Title-Tag: Hauptwort vorn, dahinter die gemessene Live-Fassung, 53 Zeichen, ohne Jahr. */
-export const TITLE_TAG = "Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich";
+export const TITLE_TAG = "Ist Gold haram? Halal Gold kaufen, 5 Wege im Vergleich";
 export const META =
-  "Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. Die 5 Wege im Vergleich, von Barren bis Gold-ETC, mit Zertifikat und Kosten.";
+  "Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. Hier sind 5 Wege für halal Gold, von Barren bis Gold-ETC, mit Kosten.";
 
 /**
  * „Wo kaufst du halal Gold?“ (SEO117 Runde 3): je Weg nur Werte mit Beleg in den Daten. Royal-Mint-ETC: Kurs aus kurse.json (Quelle, Stand dort), Lagerung, Zertifikat und Auslieferung

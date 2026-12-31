@@ -370,7 +370,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const altAbsatz = nb(alt.parentElement!.querySelector("p")!.textContent);
     // SEO117 R1: Nebenwort „kt bank alternative“ wortgleich im ersten Satz (Landkarte 4).
     expect(altAbsatz.startsWith("Als KT Bank Alternative passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start.")).toBe(true);
-    expect(altAbsatz).toContain(`Davon gibt es ${OHNE_ZINS_UND_DISPO - 1} unter den ${giroAnzahl} Girokonten im Halal Girokonto Vergleich.`);
+    expect(altAbsatz).toContain(`Davon gibt es ${OHNE_ZINS_UND_DISPO - 1} unter den ${giroAnzahl} Konten im Vergleich Girokonto für Muslime.`);
     expect(alt.parentElement!.querySelector("p a")!.getAttribute("href")).toBe("/vergleich/girokonto");
     // FAQ: die zwei neuen Fragen mit Quelle, ohne Gelehrten
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;

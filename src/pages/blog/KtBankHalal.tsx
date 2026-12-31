@@ -93,7 +93,7 @@ export const BEWERTUNGEN = {
 } as const;
 
 export const TITEL = "KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen";
-export const TITLE_TAG = "KT Bank Erfahrungen 2026: Girokonto, App und Halal";
+export const TITLE_TAG = "KT Bank Erfahrungen 2026 mit Noten, Kosten und Halal";
 export const META = `KT Bank Erfahrungen: Noten von Kunden und Finanzfluss, was das Girokonto kostet, wo es im Alltag hakt und ob Halal allein reicht. Mit Platz unter ${giroAnzahl} Konten.`;
 const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
@@ -378,7 +378,7 @@ const KtBankHalal = () => (
             </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Konten nebeneinander siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Konten nebeneinander siehst du unter <TL to={GIRO}>Girokonto für Muslime</TL>.
           </p>
         </Fliesstext>
         <Base44SatzAufruf frage="Welche Girokonten ohne Zinsen passen im Alltag besser?" linkText={ANKER_GIRO} ziel={GIRO} stelle="text-kurz" />
@@ -469,7 +469,7 @@ const KtBankHalal = () => (
             sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“
           </p>
           <p>
-            Wie die Bank ihr Modell beschreibt und was Gelehrte dazu sagen, steht im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>.
+            Wie die Bank ihr Modell beschreibt und was Gelehrte dazu sagen, steht im Beitrag über die <TL to={BANK_SEITE}>islamische Bank in Deutschland</TL>.
           </p>
         </Fliesstext>
       </section>

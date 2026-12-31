@@ -55,7 +55,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
   it("Titel: Title und H1 beginnen mit dem Hauptwort „KT Bank Erfahrungen“, Title unter 60 Zeichen, ein Doppelpunkt, eine H1, Meta 150 bis 160", () => {
     const c = zeige();
     expect(PFAD).toBe("/blog/kt-bank-erfahrungen");
-    expect(TITLE_TAG).toBe("KT Bank Erfahrungen 2026: Girokonto, App und Halal");
+    expect(TITLE_TAG).toBe("KT Bank Erfahrungen 2026 mit Noten, Kosten und Halal");
     expect(TITEL).toBe("KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen");
     expect(TITLE_TAG.startsWith("KT Bank Erfahrungen")).toBe(true);
     expect(TITEL.startsWith("KT Bank Erfahrungen")).toBe(true);

@@ -39,7 +39,7 @@ describe("/blog/halal-gold-kaufen", () => {
   it("Kopf: „Ist Gold haram?“ wortgleich vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Gold, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich");
-    expect(TITLE_TAG).toBe("Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich");
+    expect(TITLE_TAG).toBe("Ist Gold haram? Halal Gold kaufen, 5 Wege im Vergleich");
     pruefeKopf(c, {
       hauptwort: "Ist Gold haram",
       titel: TITEL,
