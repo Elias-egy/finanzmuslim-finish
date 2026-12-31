@@ -6,6 +6,12 @@ import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
 import { CHECK_SRC } from "@/data/halalFinanzCheck";
 import { istGueltigeQuelle } from "@/lib/attribution";
 
+/** Diese Datei prüft die Fassung mit allen Schaltern aus (src/config/checkAusbau.ts), auf die sich jederzeit zurückschalten lässt. Live seit 31.12.2026: HalalFinanzCheckAusbau.test.tsx. */
+vi.mock("@/config/checkAusbau", () => {
+  const aus = { start: false, kurz: false, dokument: false, mail: false };
+  return { CHECK_AUSBAU: aus, checkAusbau: () => aus };
+});
+
 /**
  * Halal-Finanz-Check für Besucher aus Österreich (VG21, Plan Schritt 9): keine Frage nach der Bank von heute, der Match nennt nur
  * Anbieter mit -at und Link aus der Länderliste, keine Prozent-Passung, oben die Zeile „Vergleich für Österreich · Deutschland

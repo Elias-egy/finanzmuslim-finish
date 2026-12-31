@@ -1,6 +1,6 @@
 /**
  * Ausbau des Selbsttests (Elias 31.12.2026: „viel mehr in den Selbsttest führen“, „dass die Leute ein kleines Ergebnis bekommen und sagen, hey, du kriegst
- * was Größeres“; Vault raw/2026-12-31-elias-dot-audit-13-freigabe-website-selbsttest-dokument-sn4.md). Alles steht auf aus, bis Elias es freigibt.
+ * was Größeres“; Vault raw/2026-12-31-elias-dot-audit-13-freigabe-website-selbsttest-dokument-sn4.md). Start und kurzes Ergebnis sind seit 31.12.2026 an (Elias: „alle 17 Entwürfe bauen“).
  *
  * - `start`: die erste Frage steht sofort im ersten Schirm von /check (Entwurf b1).
  * - `kurz`: dichteres Ergebnis, der Knopf zum Anbieter ohne Scrollen sichtbar (Entwürfe b2 und b3).
@@ -10,7 +10,7 @@
  */
 export type CheckAusbau = { start: boolean; kurz: boolean; dokument: boolean; mail: boolean };
 
-export const CHECK_AUSBAU: CheckAusbau = { start: false, kurz: false, dokument: false, mail: false };
+export const CHECK_AUSBAU: CheckAusbau = { start: true, kurz: true, dokument: false, mail: false };
 
 /** Das Angebot verspricht eine Mail, darum erscheint es live nur zusammen mit dem Versand. Nur im Entwicklungsmodus: `?neu=1` zeigt den Ausbau zum Ansehen. Der Mailversand bleibt dabei immer, wie er oben steht. */
 export const checkAusbau = (abfrage: string = "", dev: boolean = import.meta.env.DEV): CheckAusbau =>

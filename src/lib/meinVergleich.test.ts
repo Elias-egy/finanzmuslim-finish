@@ -76,8 +76,8 @@ describe("Mail", () => {
 });
 
 describe("Schalter", () => {
-  it("steht überall auf aus, ?neu=1 wirkt nur in der Entwicklung und nie auf den Versand", () => {
-    expect(Object.values(CHECK_AUSBAU)).toEqual([false, false, false, false]);
+  it("Start und kurzes Ergebnis sind an, der große Vergleich mit Mail noch aus; ?neu=1 wirkt nur in der Entwicklung und nie auf den Versand", () => {
+    expect(CHECK_AUSBAU).toEqual({ start: true, kurz: true, dokument: false, mail: false });
     expect(checkAusbau("neu=1", false)).toEqual(CHECK_AUSBAU);
     expect(checkAusbau("neu=1", true)).toEqual({ start: true, kurz: true, dokument: true, mail: false });
   });

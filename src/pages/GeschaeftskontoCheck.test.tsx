@@ -7,6 +7,12 @@ import GeschaeftskontoCheck from "@/pages/GeschaeftskontoCheck";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { gMatch } from "@/data/geschaeftskontoCheck";
 
+/** Diese Datei prüft die Fassung mit allen Schaltern aus (src/config/checkAusbau.ts), auf die sich jederzeit zurückschalten lässt. Live seit 31.12.2026: HalalFinanzCheckAusbau.test.tsx. */
+vi.mock("@/config/checkAusbau", () => {
+  const aus = { start: false, kurz: false, dokument: false, mail: false };
+  return { CHECK_AUSBAU: aus, checkAusbau: () => aus };
+});
+
 /**
  * Geschäftskonto-Runde im einen Selbsttest (VG24-02, vorher eigene Seite SEO89): Der Chat in /check geht nach der Antwort „Geschäftskonto“ weiter,
  * nach zwei oder drei Antworten kommt der Ladescreen, dann das Ergebnis mit einem Knopf zum Anbieter. Die alte Adresse /check/geschaeftskonto

@@ -6,7 +6,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
 
-/** Ausbau des Selbsttests hinter src/config/checkAusbau.ts. Ohne ?neu=1 (nur Entwicklung) bleibt alles wie live. */
+/** Ausbau des Selbsttests hinter src/config/checkAusbau.ts. ?neu=1 (nur Entwicklung) zeigt dazu den großen Vergleich. */
 const zeige = (adresse: string) =>
   render(
     <HelmetProvider>
@@ -33,19 +33,20 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-describe("Schalter aus", () => {
-  it("zeigt die Verkaufsseite wie bisher", () => {
+describe("Live seit 31.12.2026: Start und kurzes Ergebnis an, großer Vergleich aus", () => {
+  it("stellt die erste Frage ohne ?neu=1 sofort", () => {
     zeige("/check");
-    expect(screen.getAllByRole("button", { name: /Selbsttest starten/ }).length).toBeGreaterThan(1);
-    expect(document.querySelector(".hc-frage-sofort, .hc-sofort")).toBeNull();
+    expect(document.querySelector(".hc-frage-sofort")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Selbsttest starten/ })).toBeNull();
   });
-  it("zeigt im Ergebnis kein Angebot", async () => {
+  it("zeigt im Ergebnis kein Angebot, solange der Versand aus ist", async () => {
     zeige("/check?start=2&a1=konto");
     await tippe(/fast nur mit Karte|Karte/);
     await tippe(/Sparkasse/);
     await warte(8000);
     expect(document.querySelector("[data-ergebnis]")).toBeTruthy();
-    expect(document.querySelector(".hc-dok, .hc-behalten, .hc-kurz")).toBeNull();
+    expect(document.querySelector(".hc-kurz")).toBeTruthy();
+    expect(document.querySelector(".hc-dok")).toBeNull();
   });
 });
 
