@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { renditeText } from "@/lib/kurse";
 
 /**
@@ -20,8 +20,8 @@ export const RenditeWert = ({
     return <span className="whitespace-nowrap text-[13px] text-muted-foreground">keine Daten</span>;
   }
   const plus = (wert as number) > 0;
-  const Icon = plus ? ArrowUpRight : ArrowDownRight;
-  /* Genau null ist keine Bewegung. Grün wäre hier eine Aussage, die die Zahl
+  const Icon = plus ? ArrowUpRight : (wert as number) === 0 ? ArrowRight : ArrowDownRight;
+  /* Genau null ist keine Bewegung, der Pfeil zeigt darum zur Seite. Grün wäre hier eine Aussage, die die Zahl
      nicht hergibt. */
   const farbe =
     (wert as number) === 0 ? "text-muted-foreground" : plus ? "text-success" : "text-destructive";

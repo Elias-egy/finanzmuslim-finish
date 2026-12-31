@@ -1,9 +1,9 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it } from "vitest";
 import Top100Voll from "./Top100Voll";
-import { TOP_GEFALLEN } from "@/data/top100Aktien";
+import { PRUEFSTAND, TOP_GEFALLEN } from "@/data/top100Aktien";
 
 beforeAll(() => {
   globalThis.ResizeObserver = class {
@@ -62,5 +62,27 @@ describe("Freebie Aktie: Liste und Depot-Aufruf", () => {
     expect(z.querySelector("img")?.getAttribute("src")).toBe("/logos/aktien/NKE.png");
     expect(z.textContent).toMatch(/€/);
     expect(z.textContent).toMatch(/[−+]?\d+,\d %/);
+  });
+
+  it("jede Zeile klappt auf und führt in denselben Selbsttest wie der Kasten (c3-aktienliste, 31.12.2026)", () => {
+    const { container } = zeige();
+    const zeilen = [...container.querySelectorAll<HTMLElement>("[data-aktie]")];
+    // Ein echter Knopf je Zeile: mit Tab erreichbar, Enter und Leertaste kommen vom Browser. Zu Beginn ist alles zu.
+    for (const z of zeilen) expect(z.querySelectorAll("button[type='button'][aria-expanded='false']")).toHaveLength(1);
+    expect(container.querySelector("[data-aktie] a")).toBeNull();
+
+    const nvda = container.querySelector<HTMLElement>("[data-aktie='NVDA']")!;
+    const knopf = within(nvda).getByRole("button");
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute("aria-expanded")).toBe("true");
+    const feld = document.getElementById(knopf.getAttribute("aria-controls")!)!;
+    expect(feld.textContent).toContain(`Musaffa-Einzelprüfung, Stand ${PRUEFSTAND}`);
+    const weg = within(feld).getByRole("link", { name: /^Wo kaufen\s*: NVIDIA$/ });
+    expect(weg.getAttribute("href")).toBe("/check?quelle=aktienliste");
+    expect(container.querySelectorAll("[data-aktie] a")).toHaveLength(1);
+
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector("[data-aktie] a")).toBeNull();
   });
 });
