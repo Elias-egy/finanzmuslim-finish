@@ -67,7 +67,7 @@ describe("alle Schalter aus", () => {
     expect(c.querySelector("[data-vk1-mass]")!.textContent).toContain("Filialen, wenn du Bargeld einzahlen willst");
     expect(c.innerHTML).not.toContain("scroll-mt-[72px]");
     tippe(c, "[data-vk1-hauptknopf] a");
-    expect(ereignis).toHaveBeenCalledWith("partner_klick", { anbieter: "norisbank", knopf: "vk1noris", weg: "direkt", von: "girokonto-bonus", fassung: "vk1" });
+    expect(ereignis).toHaveBeenCalledWith("partner_klick", { anbieter: "norisbank", knopf: "vk1noris", weg: "direkt", ziel: "anbieter", von: "girokonto-bonus", fassung: "vk1" });
     setzeSicht("hidden");
     setzeSicht("visible");
     expect(c.querySelector("[data-rueckkehr]")).toBeNull();
@@ -128,10 +128,10 @@ describe("a2: Bei welcher Bank bist du gerade?", () => {
     const { c, zeilen } = await oeffne("grp-sparkasse");
     expect(zeilen).toEqual([
       ["Dispo", "Dispo an", "nur auf Antrag"],
-      ["Bargeld einzahlen", "je nach Sparkasse", "kostenlos"],
       ["Kontoführung", "steht in deinem Kontoauszug", expect.stringMatching(/^0\s€$/)],
+      ["Bargeld einzahlen", "je nach Sparkasse", "kostenlos"],
     ]);
-    expect(c.querySelectorAll("[data-eigene-bank] tbody tr:nth-child(2) td:nth-child(2) svg").length).toBe(0);
+    expect(c.querySelectorAll("[data-eigene-bank] tbody tr:nth-child(3) td:nth-child(2) svg").length).toBe(0);
     expect(c.querySelector("[data-eigene-bank-wahl='grp-sparkasse']")!.getAttribute("aria-pressed")).toBe("true");
     // Regel RN21: die grüne Meldung zum Tagesgeld steht direkt über jedem Girokonto-Knopf.
     expect(c.querySelector("[data-eigene-bank-knopf]")!.previousElementSibling!.getAttribute("data-giro-knopf-hinweis")).toBe("norisbank");

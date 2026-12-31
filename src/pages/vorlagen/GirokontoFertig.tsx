@@ -54,7 +54,7 @@ const BankKnopf = () => {
       rel="sponsored noopener"
       className={KNOPF}
       onClick={(e) => {
-        ereignis("partner_klick", { anbieter: norisbank.out, knopf: STELLE, weg: "direkt", von: "girokonto-fertig" });
+        ereignis("partner_klick", { anbieter: norisbank.out, knopf: STELLE, weg: "direkt", ziel: "anbieter", von: "girokonto-fertig" });
         oeffnen?.(e);
       }}
     >
