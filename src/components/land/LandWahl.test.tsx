@@ -55,6 +55,17 @@ function vergleichsText(container: HTMLElement): string {
 }
 
 describe("Länderwahl (DACH1)", () => {
+  it("Freebie ohne Schweizer Fassung: Die Schweiz führt auf den passenden Vergleich, Österreich und Deutschland auf ihre Fassung (LGC 13)", () => {
+    for (const [freebie, vergleich] of [["/vorlagen/girokonto-bonus", "/ch/vergleich/girokonto"], ["/vorlagen/broker-vergleich", "/ch/vergleich/depot"]])
+      for (const pfad of [freebie, `/at${freebie}`]) {
+        const { container, unmount } = zeige(`${pfad}?src=test`, <LandWahl />);
+        const wege = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href")!.split("?")[0]);
+        expect(wege, pfad).toEqual([freebie, `/at${freebie}`, vergleich]);
+        expect([...container.querySelectorAll("a")][2].getAttribute("href")).toContain("src=test");
+        unmount();
+      }
+  });
+
   it("zeigt die Länder mit öffentlichem Vergleich mit Flagge, der aktuelle ist markiert und jeder Eintrag ist ein Link auf dieselbe Seite", () => {
     const { container } = zeige("/at/vergleich/depot", <LandWahl />);
     const links = [...container.querySelectorAll("a")] as HTMLAnchorElement[];

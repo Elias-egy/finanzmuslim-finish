@@ -1,10 +1,20 @@
 import { Link, useLocation } from "react-router-dom";
 import { Flagge } from "@/components/land/Flagge";
-import { landHatFreigegebenesSchlank } from "@/data/land/freigabe";
-import { LAENDER, LAND_LISTE, istRobotImBrowser, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
+import { FREEBIE_LAND, landHatFreigegebenesSchlank } from "@/data/land/freigabe";
+import { LAENDER, LAND_LISTE, istRobotImBrowser, landPfad, landWechselAbfrage, merkeLand, ohneLandPraefix, type Land } from "@/lib/land";
 import { ereignis } from "@/lib/messung";
 import { useLand } from "@/lib/useLand";
 
+/** Freebies ohne eigene Fassung im gewählten Land führen auf den passenden Vergleich statt auf eine 404 (LGC 13, 31.12.2026: Konto und Depot, Schweiz). */
+const FREEBIE_VERGLEICH: Readonly<Record<string, string>> = {
+  "/vorlagen/girokonto-bonus": "/vergleich/girokonto",
+  "/vorlagen/broker-vergleich": "/vergleich/depot",
+};
+const zielPfad = (pathname: string, land: Land): { pfad: string; ersatz: boolean } => {
+  const grund = ohneLandPraefix(pathname).replace(/\/+$/, "");
+  const vergleich = FREEBIE_VERGLEICH[grund];
+  return vergleich && land !== "de" && !FREEBIE_LAND[land].includes(grund) ? { pfad: landPfad(vergleich, land), ersatz: true } : { pfad: landPfad(pathname, land), ersatz: false };
+};
 
 /**
  * Länder, die die Wahl zeigt: Deutschland immer, ein anderes Land erst, wenn mindestens einer seiner Vergleiche öffentlich
@@ -31,20 +41,22 @@ export const LandWahl = ({ className = "" }: { className?: string }) => {
       <ul className="-my-2 inline-flex items-center gap-0.5 rounded-lg border border-border bg-card p-0.5 md:my-0 md:gap-1 md:p-1">
         {sichtbareLaender().map((land: Land) => {
           const aktiv = land === aktuell;
+          const ziel = zielPfad(pathname, land);
+          const name = ziel.ersatz ? `${LAENDER[land].name}, zum Vergleich` : LAENDER[land].name;
           return (
             <li key={land}>
               <Link
-                to={`${landPfad(pathname, land)}${landWechselAbfrage(search, land, roboter)}`}
+                to={`${ziel.pfad}${landWechselAbfrage(search, land, roboter)}`}
                 /* replace: Die Zurück-Taste führt dorthin, wo der Besucher vor der Seite war, nie auf die eben abgewählte
-                   Fassung, die ihn mit der gemerkten Wahl gleich wieder umstellen würde. */
-                replace
+                   Fassung, die ihn mit der gemerkten Wahl gleich wieder umstellen würde. Vom Vergleich kommt man zum Freebie zurück. */
+                replace={!ziel.ersatz}
                 onClick={() => {
                   merkeLand(land);
                   ereignis("land_wechsel", { von: aktuell, nach: land, stelle: "wahl" });
                 }}
                 aria-current={aktiv ? "true" : undefined}
-                aria-label={LAENDER[land].name}
-                title={LAENDER[land].name}
+                aria-label={name}
+                title={name}
                 className={`inline-flex min-h-[36px] items-center gap-2 rounded-md px-2.5 text-[14px] font-semibold transition-colors md:min-h-[34px] md:px-3 ${
                   aktiv ? "bg-accent text-primary" : "text-foreground hover:bg-muted"
                 }`}
