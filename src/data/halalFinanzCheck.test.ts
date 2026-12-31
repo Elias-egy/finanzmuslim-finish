@@ -457,6 +457,20 @@ describe("Ergebnis Bankkonto", () => {
     }
   });
 
+  it("T-006 B6: „Bargeld einzahlen“ bei der Sparkasse sagt „je nach Sparkasse“ und behauptet keine Gebühr", () => {
+    const zeile = (b: string, zahlung: Antworten["zahlung"]) =>
+      vergleichZeilen(konto({ ...sparkasse, zahlung, bank: bank(b) })).find((z) => z.label === "Bargeld einzahlen");
+    // Der Vergleich sagt zum HaspaJoker nur „möglich“, ohne Preis.
+    const haspa = (girokontoVergleich as unknown as { id: string; werte: Record<string, unknown> }[]).find((a) => a.id === "hamburger-sparkasse-haspajoker")!;
+    expect(haspa.werte.bargeldEinzahlen).toBe("möglich");
+    for (const zahlung of ["karte", "karte-bar"] as const) {
+      expect(zeile("grp-sparkasse", zahlung)?.links, zahlung).toEqual({ text: "je nach Sparkasse" });
+      expect(zeile("grp-sparkasse", zahlung)?.rechts, zahlung).toMatchObject({ text: "kostenlos", ja: true });
+    }
+    // Belegte Gebühr einer einzelnen Bank: wie bisher, ohne Zusatz.
+    expect(zeile("ing", "karte-bar")?.links).toEqual({ text: "mit Gebühr", ja: false, nein: true });
+  });
+
   it("RN16 (Elias RN15-03): erst Zinsen, dann Dispo der heutigen Bank; sind beide sauber, der Satz „<Bank> und norisbank: beide halal nutzbar“ und drei Zeilen", () => {
     const e = (b: string) => konto({ ...sparkasse, zahlung: "karte", bank: bank(b) });
     // Santander: Zinsen (Beleg santander.de) zuerst; Targobank: Dispo zuerst; beide ohne Satz.

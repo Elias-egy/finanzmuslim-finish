@@ -60,6 +60,27 @@ describe("Kennungs-Familien (CV4)", () => {
   });
 });
 
+describe("Story, Bio und Selbsttest-Knöpfe (T-006 A2)", () => {
+  it("st plus Tag und bio plus Wort sind eine Herkunft", () => {
+    for (const s of ["st1231", "story1", "stkonto", "biokonto", "bio2"]) {
+      expect(istGueltigeQuelle(s), s).toBe(true);
+      expect(istHerkunft(s), s).toBe(true);
+    }
+  });
+  it("„start“ bleibt „ohne Kennung“, zu Langes und Fremdes fällt durch", () => {
+    expect(istHerkunft("start")).toBe(false);
+    for (const s of ["startseite", "bio-konto", "st" + "a".repeat(19), "bio" + "a".repeat(18)]) expect(istGueltigeQuelle(s), s).toBe(false);
+  });
+  it("die Knöpfe zum Selbsttest und die Karte der Liste sind Stellen: Sie lassen die Herkunft stehen", () => {
+    for (const s of ["glkarte", "danke", "vk1alletest"]) {
+      expect(istGueltigeQuelle(s), s).toBe(true);
+      expect(istHerkunft(s), s).toBe(false);
+    }
+    // Keine Stelle aus der Liste wird durch die neuen Familien zur Herkunft.
+    expect(VALID_SRC.filter((s) => /^(st|bio)/.test(s) && istHerkunft(s))).toEqual(["bio"]);
+  });
+});
+
 // CV16F (07.11.2026): Herkunft bleibt, Stelle wird angehängt (Hermes BERICHT R10, PRUEFUNG-2 Befund B).
 import { herkunftAufnehmen, aktuelleSubId, istHerkunft, subIdAus } from "./attribution";
 

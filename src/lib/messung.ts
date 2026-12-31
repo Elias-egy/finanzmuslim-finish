@@ -3,7 +3,7 @@
 // dann erscheint auch kein Banner. Gezählt werden Seiten, jeder Klick (autocapture), Herkunft,
 // Aufnahmen mit verdeckten Eingabefeldern und die festen Ereignisse unten.
 import type { PostHog } from "posthog-js";
-import { gemerkteKampagne, gemerkteQuelle, gemerkteStelle } from "@/lib/attribution";
+import { captureSrc, gemerkteKampagne, gemerkteQuelle, gemerkteStelle } from "@/lib/attribution";
 import { besucherLandJetztMitQuelle } from "@/lib/besucherLand";
 import { landAusPfad, ohneLandPraefix } from "@/lib/land";
 
@@ -85,20 +85,26 @@ export const leseWahl = (): Wahl | null => {
 let ph: PostHog | null = null;
 const warteschlange: [Ereignis, Record<string, string | number | boolean>][] = [];
 
-/** Quelle (?src) und Mail-Kampagne (utm_campaign) an jedes Ereignis hängen; auch nach einem späteren ?src. */
-export const merkeHerkunft = (): void => {
-  if (!ph) return;
+/** Was diese Sitzung über die Herkunft gemerkt hat, nur die gesetzten Felder. */
+const herkunftJetzt = (): Record<string, string> => {
   const quelle = gemerkteQuelle();
   const stelle = gemerkteStelle();
   const mail_kampagne = gemerkteKampagne();
+  return { ...(quelle ? { quelle } : {}), ...(stelle ? { stelle } : {}), ...(mail_kampagne ? { mail_kampagne } : {}) };
+};
+
+/** Quelle (?src) und Mail-Kampagne (utm_campaign) an jedes Ereignis hängen; auch nach einem späteren ?src. */
+export const merkeHerkunft = (): void => {
+  if (!ph) return;
+  const herkunft = herkunftJetzt();
+  // Die Stelle gilt nur für diese Sitzung und nur bis zur nächsten Herkunft; PostHog merkt sich Eigenschaften sonst über Besuche hinweg.
+  if (!herkunft.stelle) ph.unregister("stelle");
   // VG21: Welches Land der Besucher bekommt, woher das Zeichen kam und welche Fassung die Seite zeigt. Nur gerechnet im Browser,
   // nur Kürzel (de, at, ch); keine IP-Abfrage.
   const land = besucherLandJetztMitQuelle();
   const seite = typeof window === "undefined" ? "de" : landAusPfad(window.location.pathname);
   ph.register({
-    ...(quelle ? { quelle } : {}),
-    ...(stelle ? { stelle } : {}),
-    ...(mail_kampagne ? { mail_kampagne } : {}),
+    ...herkunft,
     land_besucher: land.land,
     land_quelle: land.quelle,
     land_seite: seite,
@@ -120,6 +126,16 @@ export const starteMessung = (): Promise<void> => {
       autocapture: true,
       enable_heatmaps: true,
       persistence: "localStorage+cookie",
+      // T-006 A3 (31.12.2026): Beim Wechsel innerhalb der Seite sendet PostHog den Aufruf, bevor `merkeHerkunft` (ein Effekt nach dem Zeichnen)
+      // das ?src der neuen Adresse angemeldet hat. Die Kennung fehlte darum genau an dem Aufruf, zu dem sie gehört.
+      before_send: (e) => {
+        if (e?.event === "$pageview") {
+          captureSrc();
+          delete e.properties.stelle;
+          Object.assign(e.properties, herkunftJetzt());
+        }
+        return e;
+      },
       // Eingaben immer verdeckt, dazu jeder Text mit der Klasse ph-mask (LGT4). ph-no-capture nimmt ein Element ganz heraus.
       session_recording: { maskAllInputs: true, maskTextSelector: ".ph-mask" },
     });

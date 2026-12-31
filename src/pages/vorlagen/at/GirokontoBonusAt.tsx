@@ -33,7 +33,7 @@ const AnbieterKnopf = ({ k, stelle, rang = "haupt" }: { k: AtKonto; stelle: stri
       href={link(k.out, stelle)}
       rel="sponsored noopener"
       className={rang === "haupt" ? HAUPT : ZWEIT}
-      onClick={() => ereignis("partner_klick", { anbieter: k.out!, knopf: stelle, weg: "out", von: "girokonto-bonus-at", fassung: FASSUNG })}
+      data-fassung={FASSUNG}
     >
       Bei {k.name} eröffnen*
       <ArrowRight className="h-5 w-5" aria-hidden />

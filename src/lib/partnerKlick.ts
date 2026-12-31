@@ -1,3 +1,4 @@
+import { knopfAus } from "@/lib/attribution";
 import { besucherLandJetzt } from "@/lib/besucherLand";
 import { landZiel } from "@/lib/landWeiche";
 import { ereignis, jetzigeSeite } from "@/lib/messung";
@@ -11,6 +12,9 @@ import { ereignis, jetzigeSeite } from "@/lib/messung";
  *
  * Der Lauscher sitzt in der Fangphase am Dokument, vor React. Er ruft nur preventDefault: Der Link von React Router
  * sieht das und navigiert nicht, eigene onClick der Knöpfe laufen trotzdem.
+ *
+ * T-006 A1 (31.12.2026): Darum meldet ein Knopf zu /out/ den Klick nie selbst, sonst zählt ein Tipp doppelt. `partner_klick` kommt nur von
+ * hier und aus src/pages/Out.tsx, mit `knopf` (die Stelle aus ?src) und `ziel`: anbieter oder intern. Trägt der Link `data-fassung`, geht sie mit.
  */
 let sprung: typeof import("@/lib/partnerSprung") | null = null;
 
@@ -50,9 +54,13 @@ export const partnerKlick = (e: MouseEvent): void => {
   const ergebnis = sprung.outZiel(kurzname, url.search);
   if (!ergebnis) return;
   e.preventDefault();
+  const knopf = knopfAus(url.search);
   ereignis("partner_klick", {
     anbieter: kurzname,
     weg: "out",
+    ziel: "anbieter",
+    ...(knopf ? { knopf } : {}),
+    ...(a.dataset.fassung ? { fassung: a.dataset.fassung } : {}),
     ...(ergebnis.direkt ? { direkt: true } : {}),
     sofort: true,
     land,

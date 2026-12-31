@@ -157,6 +157,8 @@ export const VALID_SRC = [
   "vk1bb",
   "vk1cons",
   "vk1alle",
+  // T-006 A2 (31.12.2026): Knopf „Selbsttest starten“ am Ende derselben Seite (GirokontoBonus.tsx, vk1alle plus test). Fehlte hier und ging still verloren.
+  "vk1alletest",
   // VG26 (06.12.2026): Österreich-Fassung /at/vorlagen/girokonto-bonus und /at/vorlagen/broker-vergleich (src/data/land/freebieAt.ts AT_SRC).
   "atgbnr1",
   "atgbnr1b",
@@ -205,6 +207,8 @@ export const VALID_SRC = [
   "sbwarum",
   "sbnr2",
   "sbende",
+  // T-006 A2 (31.12.2026): Knopf zum Selbsttest auf der Glückwunsch-Seite nach dem Guide (src/components/optin/DankeGuide.tsx).
+  "danke",
 ] as const;
 
 /**
@@ -215,7 +219,9 @@ export const VALID_SRC = [
  * Endung h, f oder s für den Knopf kommt noch dazu.
  */
 // nl plus Datum ohne Bindestriche: Halal-News (~/rebrand/mails/brief.py mit_src), seit 06.11.2026 (CV15F).
-export const QUELLEN_FAMILIE = /^(?:dm|fb|ml|nl|[mgv][0-9])[a-z0-9]{0,18}$/;
+// T-006 A2 (31.12.2026): st plus Tag oder Wort (Instagram-Story, je Story eine Kennung, z. B. st1231), bio plus Wort (Link in der Bio, z. B.
+// biokonto). „start“ ist keine Story, sondern unser Wort für „ohne Kennung“.
+export const QUELLEN_FAMILIE = /^(?:(?:dm|fb|ml|nl|st(?!art)|[mgv][0-9])[a-z0-9]{0,18}|bio[a-z0-9]{0,17})$/;
 
 // RN5 (15.11.2026): Knöpfe im Halal-Finanz-Check, fc plus Einstieg plus Anbieter, „z“ für den kleinen zweiten Schritt
 // (src/data/halalFinanzCheck.ts CHECK_SRC, gleiche Form), „x“ für die Alternative, am Ende die Test-Fassung a oder b (RN7). Eine Stelle, keine Herkunft.
@@ -248,6 +254,12 @@ const HERKUNFT = new Set<string>(["g1", "g2", "g3", "m1", "m2", "m3", "dm", "dms
 
 export const istHerkunft = (src: string | null | undefined): src is string =>
   istGueltigeQuelle(src) && (HERKUNFT.has(src) || QUELLEN_FAMILIE.test(src));
+
+/** Der Knopf aus der Abfrage eines Partnerlinks (/out/<kurzname>?src=<stelle>); null bei Herkunft, unbekannter oder fehlender Kennung. */
+export const knopfAus = (search: string): string | null => {
+  const src = new URLSearchParams(search).get("src");
+  return istGueltigeQuelle(src) && !istHerkunft(src) && src !== "start" ? src : null;
+};
 
 /** SubID aus Herkunft plus Stelle, höchstens 19 Zeichen, damit die Endung h, f, s oder d noch unter 20 bleibt. */
 export const subIdAus = (quelle: string | null | undefined, stelle: string | null | undefined): string => {
