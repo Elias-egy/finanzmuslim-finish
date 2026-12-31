@@ -1,12 +1,15 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
 import { MatchUnten } from "@/components/CheckEinstieg";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import NorisEignung from "@/components/NorisEignung";
+import EigeneBank from "@/components/konto/EigeneBank";
+import RueckkehrKarte from "@/components/konto/RueckkehrKarte";
+import { AUFBAU_KONTO, aufbauKennung } from "@/config/aufbauKonto";
 import eliasAutor from "@/assets/elias-autor.webp";
 import { LandWahl } from "@/components/land/LandWahl";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
@@ -14,6 +17,7 @@ import { BONUS_KONTEN, BBBANK_PRAEMIE, GIRO_BONUS_FASSUNG, GIRO_BONUS_SRC, GIRO_
 import { findStartPartner } from "@/data/investmentStart";
 import { blockerFest, direktLink } from "@/lib/direktLink";
 import { ereignis } from "@/lib/messung";
+import { merkeBankTipp } from "@/lib/rueckkehrKarte";
 
 /**
  * /vorlagen/girokonto-bonus: Ziel des DM-Worts KONTO (Ablauf „Konto“ in ManyChat, Link /vorlagen/girokonto-bonus?src=dmkonto).
@@ -27,6 +31,8 @@ import { ereignis } from "@/lib/messung";
  * Bleibt von GB1: Vergleich vor dem ersten Knopf („Am Anfang muss erstmal das Versprechen eingehalten werden“).
  * Zahlen und Belege: `src/data/girokontoBonus.ts` und `girokontoAnzeige` (dieselben Daten wie /vergleich/girokonto).
  * Messung: jedes Ereignis trägt `fassung: "vk1"`.
+ * Aufbau (31.12.2026): drei Entwürfe je hinter einem Schalter, alle aus (src/config/aufbauKonto.ts: kontoOben, eigeneBank, rueckkehr). Ist einer
+ * an, tragen die Ereignisse zusätzlich `aufbau`.
  */
 
 /** Seite der ganzen Rangliste, direkt, ohne Umweg (wie `DEPOT_VERGLEICH_PFAD` im Broker-Freebie). */
@@ -64,7 +70,8 @@ const Knopf = ({
       rel="sponsored noopener"
       className={rang === "haupt" ? HAUPT : ZWEIT}
       onClick={(e) => {
-        ereignis("partner_klick", { anbieter, knopf: stelle, weg: "direkt", von: "girokonto-bonus", fassung: GIRO_BONUS_FASSUNG });
+        ereignis("partner_klick", { anbieter, knopf: stelle, weg: "direkt", von: "girokonto-bonus", fassung: GIRO_BONUS_FASSUNG, ...aufbauKennung() });
+        if (AUFBAU_KONTO.rueckkehr) merkeBankTipp(anbieter);
         blockerFest(anbieter, to, false).oeffnen?.(e);
       }}
     >
@@ -91,6 +98,17 @@ const Haken = ({ children }: { children: ReactNode }) => (
 const norisbank = BONUS_KONTEN[0];
 const alternativen = BONUS_KONTEN.slice(1);
 
+/** Sprungziele der Bankkarten (`#bank-bbbank`), nur gesetzt, solange ein Entwurf dorthin führt (a1 und a3). Abstand für den klebenden Kopf. */
+const SPRUNG: Record<string, string> = {
+  norisbank: "bank-norisbank",
+  "bbbank-bettersmart": "bank-bbbank",
+  "consorsbank-girokonto": "bank-consorsbank",
+};
+const SPRUNG_ABSTAND = "scroll-mt-[72px] md:scroll-mt-[84px]";
+const sprungAn = () => AUFBAU_KONTO.kontoOben || AUFBAU_KONTO.rueckkehr;
+/** Zählkennung des Knopfs in „Bei welcher Bank bist du gerade?“ (a2). */
+const STELLE_EIGENE_BANK = "vk1bank";
+
 /** Ein Grund je Alternative, nur aus den Werten in girokontoBonus.ts. */
 const GRUND: Record<string, (k: BonusKonto) => string> = {
   "bbbank-bettersmart": () => `Wenn du Bargeld in der Filiale einzahlst. Dazu ${euro(BBBANK_PRAEMIE.betrag)} Startprämie für Neukunden.`,
@@ -110,6 +128,29 @@ const ZEILEN: [string, (k: BonusKonto) => ReactNode][] = [
   ["Bargeld einzahlen", (k) => k.bargeld],
 ];
 
+/** Kopf je Bank in der Tabelle. Entwurf a1: Auf Name, Logo und „Nr. 2“ lagen 33 von 34 toten Tipps, dann ist der ganze Kopf ein Sprung zur Karte. */
+const Spaltenkopf = ({ k, platz }: { k: BonusKonto; platz: number }) => {
+  const sprung = AUFBAU_KONTO.kontoOben;
+  const inhalt = (
+    <>
+      <span className={`mb-2 flex min-h-[36px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-bold leading-tight ${platz === 1 ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
+        Nr. {platz}
+      </span>
+      <span className="mx-auto flex w-fit flex-col items-center gap-1.5">
+        <AnbieterLogo name={k.name} domain={k.domain} rand />
+        <span className={`text-[14px] font-extrabold leading-tight ${sprung ? "text-primary" : "text-foreground"}`}>{k.name}</span>
+      </span>
+    </>
+  );
+  if (!sprung) return inhalt;
+  return (
+    <a href={`#${SPRUNG[k.out]}`} className="block min-h-[44px] rounded" data-bank-sprung={k.out}>
+      {inhalt}
+      <ChevronDown className="mx-auto h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden />
+    </a>
+  );
+};
+
 const Ueberschrift = ({ children }: { children: ReactNode }) => (
   <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-tight text-foreground">{children}</h2>
 );
@@ -121,7 +162,7 @@ const GirokontoBonus = () => {
     if (!el || typeof IntersectionObserver === "undefined") return;
     const b = new IntersectionObserver((e) => {
       if (!e.some((x) => x.isIntersecting)) return;
-      ereignis("freebie_ende", { wort: "girokonto", seite: window.location.pathname, fassung: GIRO_BONUS_FASSUNG });
+      ereignis("freebie_ende", { wort: "girokonto", seite: window.location.pathname, fassung: GIRO_BONUS_FASSUNG, ...aufbauKennung() });
       b.disconnect();
     }, { threshold: 0.3 });
     b.observe(el);
@@ -165,7 +206,9 @@ const GirokontoBonus = () => {
               Meine Top 3 Girokonten für Muslime
             </h1>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
-              So schneiden die drei im Vergleich ab. Darunter siehst du, woran ich messe und welches meine Nummer 1 ist.
+              {AUFBAU_KONTO.kontoOben
+                ? "Alle drei Girokonten sind ohne Zinsen. Dein altes Girokonto kannst du behalten."
+                : "So schneiden die drei im Vergleich ab. Darunter siehst du, woran ich messe und welches meine Nummer 1 ist."}
             </p>
           </header>
 
@@ -179,13 +222,7 @@ const GirokontoBonus = () => {
                       <th scope="col" className="w-[28%] px-2 py-3"><span className="sr-only">Merkmal</span></th>
                       {BONUS_KONTEN.map((k, i) => (
                         <th key={k.id} scope="col" className="px-1 pb-3 pt-2 text-center align-top">
-                          <span className={`mb-2 flex min-h-[36px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-bold leading-tight ${i === 0 ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
-                            Nr. {i + 1}
-                          </span>
-                          <span className="mx-auto flex w-fit flex-col items-center gap-1.5">
-                            <AnbieterLogo name={k.name} domain={k.domain} rand />
-                            <span className="text-[14px] font-extrabold leading-tight text-foreground">{k.name}</span>
-                          </span>
+                          <Spaltenkopf k={k} platz={i + 1} />
                         </th>
                       ))}
                     </tr>
@@ -227,7 +264,7 @@ const GirokontoBonus = () => {
           </section>
 
           {/* 4. Nummer 1 mit dem einen Hauptknopf */}
-          <section className="mt-14" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
+          <section className={`mt-14${sprungAn() ? ` ${SPRUNG_ABSTAND}` : ""}`} id={sprungAn() ? SPRUNG[norisbank.out] : undefined} data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
             <div className="rounded-2xl border-2 border-primary bg-card p-5">
               <p className="inline-block rounded bg-primary px-2.5 py-1 text-[13px] font-extrabold text-primary-foreground">Meine Nummer 1</p>
               <div className="mt-4 flex items-center gap-4">
@@ -249,6 +286,16 @@ const GirokontoBonus = () => {
             </div>
           </section>
 
+          {/* Entwurf a2: eigene Bank neben der Nummer 1, startet geschlossen */}
+          {AUFBAU_KONTO.eigeneBank && (
+            <EigeneBank
+              knopf={norisKnopf(STELLE_EIGENE_BANK)}
+              hinweis={norisbank.out}
+              zumSelbsttest={`/check?start=2&a1=konto&src=${STELLE_EIGENE_BANK}`}
+              onSelbsttest={() => ereignis("freebie_check_klick", { check: true, quelle: "girokonto-bonus", im: "freebie", stelle: "eigene-bank", wort: "konto", fassung: GIRO_BONUS_FASSUNG, ...aufbauKennung() })}
+            />
+          )}
+
           {/* 5. Einwand „Wechseln dauert lange“ */}
           <section className="mt-14" data-vk1-wechsel>
             <Ueberschrift>Du musst nichts wechseln</Ueberschrift>
@@ -268,7 +315,7 @@ const GirokontoBonus = () => {
             <p className="text-[20px] font-extrabold leading-tight text-foreground">Lieber eine Alternative?</p>
             <ul className="mt-4 grid gap-4">
               {alternativen.map((k, i) => (
-                <li key={k.id} className="rounded-xl border border-border bg-card p-4" data-bonus-karte={k.out}>
+                <li key={k.id} id={sprungAn() ? SPRUNG[k.out] : undefined} className={`rounded-xl border border-border bg-card p-4${sprungAn() ? ` ${SPRUNG_ABSTAND}` : ""}`} data-bonus-karte={k.out}>
                   <div className="flex items-center gap-3">
                     <AnbieterLogo name={k.name} domain={k.domain} gross />
                     {!ANBIETER_LOGOS[k.domain] && <p className="text-[20px] font-extrabold leading-tight text-foreground">{k.name}</p>}
@@ -307,13 +354,20 @@ const GirokontoBonus = () => {
             art="konto"
             quelle="homepage"
             to={`/check?start=2&a1=konto&src=${GIRO_BONUS_SRC.vk1Alle}test`}
-            onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "girokonto-bonus", im: "freebie", stelle: "ende", wort: "konto", fassung: GIRO_BONUS_FASSUNG })}
+            onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "girokonto-bonus", im: "freebie", stelle: "ende", wort: "konto", fassung: GIRO_BONUS_FASSUNG, ...aufbauKennung() })}
           />
 
           <p className="mt-10 text-[14px] leading-snug text-foreground/80" data-werbehinweis>
             * Werbung: Über meine Links bekomme ich eine Provision, für dich kostet es nichts extra. Angaben am {GIRO_BONUS_STAND} bei den Banken gelesen, Aktionen können sich ändern.
           </p>
         </div>
+        {/* Entwurf a3: nach der Rückkehr von der norisbank */}
+        {AUFBAU_KONTO.rueckkehr && (
+          <RueckkehrKarte
+            ident={norisbank.ident}
+            bar={{ satz: GRUND["bbbank-bettersmart"](alternativen[0]), name: alternativen[0].name, ziel: `#${SPRUNG["bbbank-bettersmart"]}` }}
+          />
+        )}
       </main>
     </>
   );

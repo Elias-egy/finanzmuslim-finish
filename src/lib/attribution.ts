@@ -157,6 +157,9 @@ export const VALID_SRC = [
   "vk1bb",
   "vk1cons",
   "vk1alle",
+  // Aufbau a2 und a4 (31.12.2026): Knöpfe in „Bei welcher Bank bist du gerade?“ und auf „Girokonto fertig eröffnen“.
+  "vk1bank",
+  "kfnoris",
   // VG26 (06.12.2026): Österreich-Fassung /at/vorlagen/girokonto-bonus und /at/vorlagen/broker-vergleich (src/data/land/freebieAt.ts AT_SRC).
   "atgbnr1",
   "atgbnr1b",

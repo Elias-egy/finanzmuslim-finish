@@ -9,6 +9,7 @@ import { LandWeiche } from "@/components/land/LandWeiche";
 import { merkeHerkunft, merkeSeite } from "@/lib/messung";
 import { ladePartnerSprung, partnerKlick } from "@/lib/partnerKlick";
 import { BF_VOLL_PFAD } from "@/data/boykottfreiPfad";
+import { AUFBAU_KONTO, KONTO_FERTIG_PFAD } from "@/config/aufbauKonto";
 import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 
@@ -125,6 +126,7 @@ const Deals = lazy(() => import("./pages/Deals.tsx"));
 const Dokumente = lazy(() => import("./pages/Dokumente.tsx"));
 const VorlageBoykottfreiVoll = lazy(() => import("./pages/vorlagen/BoykottfreieAktienVoll.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
+const GirokontoFertig = lazy(() => import("./pages/vorlagen/GirokontoFertig.tsx"));
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
 // VG26: Österreich-Fassung des KONTO-Freebies (Elias 06.12.2026).
 const VorlageGirokontoBonusAt = lazy(() => import("./pages/vorlagen/at/GirokontoBonusAt.tsx"));
@@ -347,6 +349,8 @@ const App = () => (
             ))}
             <Route path={BF_VOLL_PFAD} element={<VorlageBoykottfreiVoll />} />
             <Route path="/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonus />} />
+            {/* Entwurf a4 (31.12.2026): Abhakliste „Girokonto fertig eröffnen“, Route nur mit Schalter (src/config/aufbauKonto.ts), noindex. */}
+            {AUFBAU_KONTO.kontoFertig && <Route path={KONTO_FERTIG_PFAD} element={<GirokontoFertig />} />}
             <Route path="/at/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonusAt />} />
             <Route path="/at/vorlagen/broker-vergleich" element={<VorlageBrokerVergleichAt />} />
             <Route path="/vorlagen/broker-vergleich" element={<VorlageBrokerVergleich />} />
