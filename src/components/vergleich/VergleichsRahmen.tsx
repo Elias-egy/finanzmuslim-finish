@@ -146,7 +146,7 @@ export const NummerEins = ({
   const [offen, setOffen] = useState(false);
   const detailsId = useId();
   const umschalten = () => setOffen((v) => !v);
-  const tipp = useKartenTipp(umschalten);
+  const tipp = useKartenTipp(umschalten, anbieter.id, offen);
   /* Wie die Karten darunter (VergleichsKarten.tsx): am Handy öffnet der ganze Kasten die Details. Am Laptop hat er keine. */
   const ganzeKarte = depot === true && Boolean(spalte);
   const { halal, kosten } = gruende(anbieter, zeilen);

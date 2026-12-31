@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent, type PointerEvent } from "react";
 import { ChevronDown } from "lucide-react";
+import { ereignis } from "@/lib/messung";
 
 /**
  * Ganze Depot-Karte öffnet die Produktdetails (Website-Plan c1-depot-karte, Elias 31.12.2026: „Alle 17 Entwürfe bauen“).
@@ -13,7 +14,7 @@ const EIGENER_TIPP = "a, button, input, select, textarea, label, summary, [role=
 /** Mehr Weg als ein ruhiger Finger: Wischen, Scrollen oder Text markieren. */
 const WEG_PX = 10;
 
-export const useKartenTipp = (umschalten: () => void) => {
+export const useKartenTipp = (umschalten: () => void, anbieter: string, offen: boolean) => {
   const start = useRef<{ x: number; y: number; scroll: number } | null>(null);
   return {
     onPointerDown: (e: PointerEvent<HTMLElement>) => {
@@ -27,6 +28,7 @@ export const useKartenTipp = (umschalten: () => void) => {
       if (!e.currentTarget.contains(ziel) || ziel.closest(EIGENER_TIPP)) return;
       if (e.detail > 1 || window.getSelection()?.toString()) return;
       if (s && (Math.abs(e.clientX - s.x) > WEG_PX || Math.abs(e.clientY - s.y) > WEG_PX || Math.abs(window.scrollY - s.scroll) > WEG_PX)) return;
+      if (!offen) ereignis("karten_tipp", { anbieter });
       umschalten();
     },
   };
@@ -52,9 +54,6 @@ export const DetailsFuss = ({
     className={`flex min-h-[52px] items-center justify-center gap-1 border-t text-[15px] font-bold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${className}`}
   >
     Produktdetails
-    {/* Die Drehung sitzt am Rahmen: `svg.lucide` (index.css) setzt am Zeichen selbst ein eigenes `transform` und schlägt `rotate-180`. */}
-    <span className={`inline-flex transition-transform motion-reduce:transition-none ${offen ? "rotate-180" : ""}`} aria-hidden>
-      <ChevronDown className="h-4 w-4" />
-    </span>
+    <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${offen ? "rotate-180" : ""}`} aria-hidden />
   </button>
 );

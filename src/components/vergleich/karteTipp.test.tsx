@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import * as messung from "@/lib/messung";
 import { useKartenTipp } from "./karteTipp";
 import { VergleichsKarten } from "./VergleichsKarten";
 import { NummerEins } from "./VergleichsRahmen";
@@ -74,6 +75,14 @@ describe.each([
     expect(k.details()).toBeNull();
   });
 
+  it("zählt nur das Öffnen, mit dem Anbieter", () => {
+    const senden = vi.spyOn(messung, "ereignis").mockImplementation(() => undefined);
+    const k = auf();
+    fireEvent.click(k.flaeche);
+    fireEvent.click(k.flaeche);
+    expect(senden.mock.calls.filter(([n]) => n === "karten_tipp")).toEqual([["karten_tipp", { anbieter: "muster" }]]);
+  });
+
   it("Partnerknopf und Name bleiben eigene Links und klappen nichts auf", () => {
     const k = auf();
     expect(k.partner).toHaveLength(2);
@@ -127,7 +136,7 @@ describe("Ganze Karte: Grenzen", () => {
   it("ein Tipp in ein Hinweisfenster außerhalb der Karte zählt nicht", () => {
     const umschalten = vi.fn();
     const Probe = () => (
-      <div data-testid="karte" {...useKartenTipp(umschalten)}>
+      <div data-testid="karte" {...useKartenTipp(umschalten, "muster", false)}>
         {createPortal(<p data-testid="fenster">Hinweis</p>, document.body)}
       </div>
     );

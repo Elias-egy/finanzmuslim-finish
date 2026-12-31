@@ -58,7 +58,9 @@ export type Ereignis =
   // VG21 (01.12.2026): stille Ländererkennung. land_umstellung: die Weiche stellt eine deutsche Adresse auf die Länderfassung
   // um; land_wechsel: der Besucher tippt in der Zeile „Vergleich für Österreich“ auf Deutschland oder wählt ein Land.
   | "land_umstellung"
-  | "land_wechsel";
+  | "land_wechsel"
+  // Website-Plan c1 (31.12.2026): Tipp auf die Fläche einer Depot-Karte öffnet die Produktdetails; vorher passierte dort nichts.
+  | "karten_tipp";
 
 const speicher = (): Storage | null => {
   try {

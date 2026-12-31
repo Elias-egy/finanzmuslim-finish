@@ -140,7 +140,7 @@ const Karte = ({
   const [platzOffen, setPlatzOffen] = useState(false);
   const detailsId = useId();
   const umschalten = () => setOffen((v) => !v);
-  const tipp = useKartenTipp(umschalten);
+  const tipp = useKartenTipp(umschalten, spalte.id, offen);
   /* Nur Depot-Vergleich und ETF-Sparplan: Die ganze Karte öffnet die Details, „Produktdetails“ ist ihr Fuß (karteTipp.tsx). */
   const ganzeKarte = depot === true;
   const mindestens = zeilen.filter((z) => istMindestens(spalte.werte[z.key]?.text));
