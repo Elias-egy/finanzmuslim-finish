@@ -27,7 +27,7 @@ const tippe = async (name: RegExp) => {
 beforeEach(() => {
   vi.useFakeTimers();
   window.localStorage.clear();
-  window.localStorage.setItem("fm_ab_check-depotfrage", "a");
+  window.history.replaceState(null, "", "?ab=a");
   window.scrollTo = vi.fn();
   Element.prototype.scrollIntoView = vi.fn();
 });

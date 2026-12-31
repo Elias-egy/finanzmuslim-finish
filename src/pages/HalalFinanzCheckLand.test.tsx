@@ -20,7 +20,7 @@ const setzeBrowser = (zeitzone: string) => {
 };
 
 const zeige = (adresse: string) => {
-  window.localStorage.setItem("fm_ab_check-depotfrage", "a");
+  window.history.replaceState(null, "", "?ab=a");
   return render(
     <HelmetProvider>
       <MemoryRouter initialEntries={[adresse]}>
