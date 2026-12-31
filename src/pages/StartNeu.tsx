@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
  * seinem Blick hinter Schaltern und fliegen vor dem Livegang raus:
  *   ?h=b bis ?h=e andere erste Schirme am Handy, ?h=alt der alte mit vier Zeilen (dazu ?v=2, ?v=3)
  *   ?r=a Rechner als Kacheln ohne Bild, ?r=alt Rechner mit Bildschirmfotos
- *   ?f=hell das helle Blau der Marke statt Beige
+ *   ?f=beige das frühere Beige; Standard ist seit 31.12.2026 das helle Blau der Marke (Elias 27.12.2026: Beige raus)
  */
 
 /**
@@ -1021,7 +1021,7 @@ const KANAELE = [
 ];
 
 const StartNeu = () => {
-  const hell = useFassung("f") === "hell";
+  const hell = useFassung("f") !== "beige";
   return (
   <main className="pb-6 lg:pb-10" style={hell ? ({ "--fm-karte": "#EBF2FF" } as React.CSSProperties) : undefined}>
     <Seo title="finanzmuslim: Finanzvergleich für Muslime (Depot, Girokonto)" description={DIENST_META} path="/" jsonLd={startseiteJsonLd} />

@@ -49,7 +49,7 @@ describe("Startseite SN4", () => {
     expect(ziele().filter((z) => z.includes("/out/"))).toEqual([]);
   });
 
-  it.each(["/?h=b", "/?h=c", "/?h=d", "/?h=e", "/?h=alt", "/?r=a", "/?r=alt", "/?f=hell"])("Schalter %s zeigt eine Seite", (adresse) => {
+  it.each(["/?h=b", "/?h=c", "/?h=d", "/?h=e", "/?h=alt", "/?r=a", "/?r=alt", "/?f=beige"])("Schalter %s zeigt eine Seite", (adresse) => {
     zeige(adresse);
     expect(screen.getAllByRole("heading", { level: 1 }).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { level: 2, name: "Rechner" })).toBeTruthy();
