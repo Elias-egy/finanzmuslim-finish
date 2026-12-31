@@ -28,6 +28,38 @@
   }
 }
 
+/* Am Laptop steht die Frage neben der Überschrift statt darunter: alles ohne Scrollen, rechts bleibt nichts leer. */
+@media (min-width: 1024px) {
+  .hc .hc-sofort .hc-hero.hc-wrap {
+    padding-top: 56px;
+  }
+  .hc .hc-sofort .hc-hero-gitter {
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    row-gap: 0;
+  }
+  .hc .hc-sofort .hc-hero-gitter > div:first-child {
+    display: contents;
+  }
+  .hc .hc-sofort .hc-beweis,
+  .hc .hc-sofort .hc-h1,
+  .hc .hc-sofort .hc-leute-zeile {
+    grid-column: 1;
+  }
+  .hc .hc-sofort .hc-hero-rechts,
+  .hc .hc-sofort .hc-frage-sofort {
+    grid-column: 2;
+  }
+  .hc .hc-sofort .hc-hero-rechts {
+    grid-row: 1 / span 2;
+  }
+  .hc .hc-sofort .hc-frage-sofort {
+    grid-row: 1 / span 3;
+    margin-top: 0;
+    padding-top: 132px;
+  }
+}
+
 /* ---------- Dichteres Ergebnis (Entwürfe b2 und b3) ---------- */
 .hc .hc-kurz .hc-behalten {
   margin: -2px 0 0;
