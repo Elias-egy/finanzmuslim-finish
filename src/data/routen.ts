@@ -1,5 +1,8 @@
+import { CHECK_AUSBAU } from "@/config/checkAusbau";
+import { VERGLEICH_PFAD } from "@/lib/vergleichAdresse";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { optinAdressen } from "@/data/optin";
+import { AUFBAU_KONTO, KONTO_FERTIG_PFAD } from "@/config/aufbauKonto";
 import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 import { partnerLinks } from "@/data/partnerLinks";
@@ -296,6 +299,8 @@ export const nichtIndexiert: string[] = [
   // Geschäftskonto-Check (SEO89, Elias SEO89-01: „Nur diesen Funnel.“): eigene Fragerunde, Ziel von „Match finden“ auf den
   // Geschäftskonto-Seiten, vorgerendert mit noindex wie /check.
   GESCHAEFT_CHECK_PFAD,
+  // Großer Vergleich zum Selbsttest (31.12.2026): Ziel des Links in der Mail, eigene Datei erst mit dem Schalter (src/config/checkAusbau.ts).
+  ...(CHECK_AUSBAU.dokument ? [VERGLEICH_PFAD] : []),
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
   // GG1 (20.12.2026): Anmeldeseite des Girokonto Guide (YouTube-Lead-Magnet), noindex wie /guide.
@@ -304,6 +309,8 @@ export const nichtIndexiert: string[] = [
   ...anbieterSeiten.map((s) => s.pfad),
   // VW6 (16.12.2026, Elias): schlanke Link-Seite für die Instagram-Bio, noindex, nicht in der Sitemap.
   "/links",
+  // Aufbau a4 (31.12.2026): Abhakliste „Girokonto fertig eröffnen“, nur mit Schalter (src/config/aufbauKonto.ts); aus = keine Datei, der Hoster antwortet mit 404.
+  ...(AUFBAU_KONTO.kontoFertig ? [KONTO_FERTIG_PFAD] : []),
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
   // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf, noindex und nicht in der Sitemap.
@@ -432,6 +439,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/dein-investmentstart/:partner", grund: "Startseite je Partner, setzt noindex" },
   ...FREEBIES_AUS.map((pfad) => ({ pfad, grund: "Freebie bei Google aus, setzt noindex, follow (SEO92)" })),
   { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
+  ...(AUFBAU_KONTO.kontoFertig ? [{ pfad: KONTO_FERTIG_PFAD, grund: "Abhakliste zum Antrag bei der norisbank (Aufbau a4), setzt noindex" }] : []),
   { pfad: "/links", grund: "Link-Seite für die Instagram-Bio (VW6, Elias 16.12.2026), setzt noindex" },
   ...ERFAHRUNG_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Erfahrungsseite geht nicht live (Elias SEO108-01: erst mit eigenem Test; Traders Place nie), setzt noindex" })),
   ...RATGEBER_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Guide geht mit dem ersten Release nicht live (Elias, Rückmeldung 06.12.2026), setzt noindex" })),
@@ -472,6 +480,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
+  { pfad: VERGLEICH_PFAD, grund: "persönlicher großer Vergleich zum Selbsttest, hinter dem Schalter in checkAusbau.ts, setzt noindex" },
   { pfad: "/kreditkostenrechner", grund: "Weiterleitung auf /sparzielrechner (SEO117 R4), ohne noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/girokonto/umrah-und-urlaub", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },

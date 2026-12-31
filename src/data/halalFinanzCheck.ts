@@ -677,13 +677,13 @@ const depotVergleich = (
 };
 
 /** Das zweite Depot aus depotPaar, gerechnet mit denselben Antworten. Fehlt, wenn es schon das heutige ist. */
-const auchGutVon = (eintrag: DepotEintrag, a: Antworten, quelle: CheckQuelle, fassung: Fassung): AuchGut | undefined => {
+const auchGutVon = (eintrag: DepotEintrag, a: Antworten, quelle: CheckQuelle, fassung: Fassung, zahl: Antworten = a): AuchGut | undefined => {
   const o = depotTeil(eintrag, a);
   const heute = a.depotHeute;
   if (heute?.kind === "depot" && heute.id === o.karte.id) return undefined;
   return {
     anbieter: o.anbieter,
-    passung: passungProzent(o.karte, a),
+    passung: passungProzent(o.karte, zahl),
     titel: o.titel,
     // Die Depotgebühr steht schon als Preis unten in der Karte, nicht noch einmal als Haken.
     vorteile: depotVorteile(o.karte, o.kurz, a.anlage)
@@ -699,7 +699,10 @@ const auchGutVon = (eintrag: DepotEintrag, a: Antworten, quelle: CheckQuelle, fa
 const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): DepotErgebnis => {
   const [oben, unten] = depotPaar(a);
   const d = depotTeil(oben, a);
-  const passung = passungProzent(d.karte, a);
+  // Betrag und „schon ein Depot“ ändern die Zahl, nie das Depot (depotPaar). Läge das zweite Depot dadurch über der Empfehlung,
+  // rechnen alle Zahlen des Ergebnisses ohne beide, wie die Wahl selbst (31.12.2026: S Broker 92 %, darunter flatex 93 %).
+  const zahl: Antworten = passungProzent(unten.karte, a) > passungProzent(d.karte, a) ? { ...a, betrag: undefined, hatDepot: undefined } : a;
+  const passung = passungProzent(d.karte, zahl);
   const heute = a.depotHeute;
   const schonDa = heute?.kind === "depot" && heute.id === d.karte.id;
   const basis = {
@@ -716,7 +719,7 @@ const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Dep
     partner: d.partner,
     passung,
     schonDa,
-    auchGut: schonDa ? undefined : auchGutVon(unten, a, quelle, fassung),
+    auchGut: schonDa ? undefined : auchGutVon(unten, a, quelle, fassung, zahl),
   };
   if (!heute) return basis;
   if (schonDa) {
@@ -724,7 +727,7 @@ const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Dep
   }
   if (heute.kind === "depot" && DEPOT_BLEIBEN.includes(heute.id)) return depotBleiben(heute, a, quelle, fassung, oben);
   const w = depotWerte(heute);
-  const heutePassung = passungRechenbar(w) ? passungAusWerten(w, a) : null;
+  const heutePassung = passungRechenbar(w) ? passungAusWerten(w, zahl) : null;
   return {
     ...basis,
     links: { name: heute.kind === "frei" ? heute.name || "Dein Depot" : heute.name, domain: heute.domain, zeilen: depotZeilen(w, heutePassung) },
@@ -794,9 +797,11 @@ const QUELLE_KURZ: Record<CheckQuelle, string> = {
   // AG4: Link aus dem Halal Starter Guide (gd) und dem Halal Klartext Guide (kt).
   guide: "gd",
   klartext: "kt",
+  // Der große Vergleich /check/vergleich.
+  vergleich: "gv",
 };
 // VG21: „at“ steht für die Empfehlungen im Österreich-Match (src/data/landCheck.ts), ein Anbieter-Kürzel für alle; welcher Anbieter, sagt /out/<kurzname>.
-export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
+export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt|gv)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
 export const checkSrc = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `fc${QUELLE_KURZ[quelle]}${anbieter.kurz}${zusatz ?? ""}${fassung}`;
 /** Kennung und Link im Österreich-Match: gleiche Form wie `checkSrc`, Anbieter-Kürzel „at“; der Kurzname ist ein Link aus der Österreich-Liste. */
@@ -1095,7 +1100,10 @@ const euroAus = (v: unknown): number | null => {
 };
 const euroText = (n: number) => euro(n).replace(/\u00a0/g, " ");
 const abhebenText = (v: unknown) => (typeof v === "string" && /unbegrenzt/i.test(v) ? "unbegrenzt" : `${String(v)} im Monat`);
+/** „möglich“ ohne Preis (Hamburger Sparkasse im Girokonto-Vergleich): Eine Gebühr ist dort nicht belegt, also steht das Wort der Quelle ohne Wertung (T-006 B6). */
+const ohnePreis = (v: unknown) => v === "möglich";
 const einzahlenText = (v: unknown) => {
+  if (ohnePreis(v)) return "möglich";
   const t = einzahlenAnteil(v);
   return t === 0 ? "nicht möglich" : t >= 0.8 ? "kostenlos" : "mit Gebühr";
 };
@@ -1136,10 +1144,13 @@ const alltagZeilen = (e: KontoErgebnis, k: BonusKonto): { zeile: VergleichZeile;
     const lBesser = la > ra;
     const nachrangig = Boolean(p.nurMitBar) && !mitBar;
     if (nachrangig && lBesser) continue;
+    // T-006 B6: Ohne belegten Preis steht kein Haken und kein Kreuz. Bei „Sparkasse“ setzt jedes Haus den Preis selbst.
+    const offen = p.key === "bargeldEinzahlen" && ohnePreis(lv);
+    const jeSparkasse = offen && e.heuteBank?.kind === "bank" && e.heuteBank.id === "grp-sparkasse";
     zeilen.push({
       zeile: {
         label: p.label,
-        links: { text: p.text(lv), ja: lBesser, nein: !lBesser },
+        links: offen ? { text: jeSparkasse ? "je nach Sparkasse" : p.text(lv) } : { text: p.text(lv), ja: lBesser, nein: !lBesser },
         rechts: { text: p.text(rv), ja: !lBesser, nein: lBesser },
       },
       nachrangig,

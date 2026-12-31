@@ -1,19 +1,14 @@
 import { useEffect } from "react";
-import { BadgeCheck, TrendingDown } from "lucide-react";
+import { BadgeCheck, TrendingDown, TrendingUp } from "lucide-react";
 import Seo from "@/components/Seo";
 import NaechsterTeil from "@/components/NaechsterTeil";
 import KursZeile from "@/components/vorlagen/KursZeile";
 import CheckEinstieg from "@/components/CheckEinstieg";
 import { vorlageBySlug } from "@/data/vorlagen";
 import { optinFreebie, vollPfad } from "@/data/optin";
-import {
-  aktien,
-  PRUEFSTAND,
-  RAHMEN_MAX,
-  TOP_ERSTER,
-  TOP_GEFALLEN,
-} from "@/data/top100Aktien";
+import { aktien, PRUEFSTAND } from "@/data/top100Aktien";
 import { kurse, KURS_STAND } from "@/data/top100Kurse";
+import { kopfSatz, kursAktuell, rahmenDerWoche } from "@/data/top100Woche";
 
 /**
  * Die volle Fassung der 100 Halal-Aktien, das Freebie zum Wort „Aktie“, nur über den Link aus der Mail nach der
@@ -24,24 +19,18 @@ import { kurse, KURS_STAND } from "@/data/top100Kurse";
  * in der Halal-Datenbank; alle 100 offen, kein „weitere anzeigen“; zuerst 15 große, tief gefallene Tech-Namen (Nvidia auf 1) in einem
  * grünen Rahmen, direkt danach der Aufruf „Werde Teil davon. In unter 10 Minuten.“, dann die übrigen 85 in der alten Reihenfolge.
  * Elias wollte die Woche zeigen; am 12.11. lagen aber nur 50 von 100 in der Woche im Minus und 93 unter dem Jahreshoch,
- * darum zeigte die Spalte erst den Abstand zum Jahreshoch; seit AF1-04 („mach mal kurs 7 tage“) die 7 Tage. Kurse erneuern:
- * `python3 scripts/top100-kurse.py`.
+ * darum zeigte die Spalte erst den Abstand zum Jahreshoch; seit AF1-04 („mach mal kurs 7 tage“) die 7 Tage. Die Kurse
+ * erneuert der Kursbot jede Nacht (31.12.2026, vorher nur von Hand). Zahl im Kopf, Überschrift und Auswahl im Rahmen rechnet
+ * `src/data/top100Woche.ts`, damit sie auch in einer Woche stimmen, in der kaum etwas fällt. Jede Zeile klappt auf (`KursZeile`).
  */
 const v = vorlageBySlug("top-100-halal-aktien")!;
 const freebie = optinFreebie("top-100-halal-aktien")!;
 const pfad = vollPfad(freebie);
 
-const vorrat = new Set<string>(TOP_GEFALLEN);
-const woche = (t: string) => kurse[t]?.woche ?? 0;
-const gefallen = [
-  ...aktien.filter((a) => a.ticker === TOP_ERSTER),
-  ...aktien
-    .filter((a) => vorrat.has(a.ticker) && a.ticker !== TOP_ERSTER && woche(a.ticker) < 0)
-    .sort((x, y) => woche(x.ticker) - woche(y.ticker)),
-].slice(0, RAHMEN_MAX);
-const oben = new Set(gefallen.map((a) => a.ticker));
+const kopf = kopfSatz(aktien, kurse, KURS_STAND);
+const rahmen = rahmenDerWoche(aktien, kurse, KURS_STAND);
+const oben = new Set(rahmen.aktien.map((a) => a.ticker));
 const rest = aktien.filter((a) => !oben.has(a.ticker));
-const gefallenWoche = aktien.filter((a) => (kurse[a.ticker]?.woche ?? 0) < 0).length;
 
 /** Kopf über jeder Liste: was rechts steht (Elias: „ganz oben steht immer … Kurs“). */
 const ListenKopf = () => (
@@ -58,6 +47,8 @@ const zeile = (a: (typeof aktien)[number]) => (
     ticker={a.ticker}
     bekanntFuer={a.bekanntFuer}
     kurs={kurse[a.ticker]}
+    alt={!kursAktuell(kurse[a.ticker], KURS_STAND)}
+    pruefung={`Musaffa-Einzelprüfung, Stand ${PRUEFSTAND}`}
   />
 );
 
@@ -102,13 +93,13 @@ const Top100Voll = () => {
           </h1>
           {/* AF1-Prüfer (vier gespielte Leser): die Zahl zuerst, in Alltagssprache; Musaffa und Datum stehen in der Fußzeile. */}
           <p className="mt-3 flex items-start gap-2 text-[17px] font-semibold leading-snug text-foreground">
-            <TrendingDown
-              className="mt-0.5 h-5 w-5 shrink-0 text-loss"
-              aria-hidden
-            />
+            {kopf.gefallen > 0 ? (
+              <TrendingDown className="mt-0.5 h-5 w-5 shrink-0 text-loss" aria-hidden />
+            ) : (
+              <TrendingUp className="mt-0.5 h-5 w-5 shrink-0 text-gain" aria-hidden />
+            )}
             <span>
-              <b className="text-loss">{gefallenWoche} von 100</b> sind in den
-              letzten 7 Tagen gefallen.
+              <b className={kopf.gefallen > 0 ? "text-loss" : "text-gain"}>{kopf.zahl}</b> {kopf.rest}
             </span>
           </p>
           <p className="mt-2 flex items-start gap-2 text-[16px] font-semibold leading-snug text-foreground">
@@ -134,15 +125,14 @@ const Top100Voll = () => {
                 id="titel-gefallen"
                 className="px-1 text-[24px] font-extrabold leading-tight text-foreground"
               >
-                Große Tech-Namen, gefallen
+                {rahmen.titel}
               </h2>
               <p className="mt-1 px-1 text-[14px] text-muted-foreground">
-                {gefallen.length} bekannte Tech-Aktien, Kurs der letzten 7 Tage.
-                Stand {KURS_STAND}.
+                {rahmen.satz} Stand {KURS_STAND}.
               </p>
               <div className="mt-3 overflow-hidden rounded-lg border border-border">
                 <ListenKopf />
-                {gefallen.map(zeile)}
+                {rahmen.aktien.map(zeile)}
               </div>
             </div>
           </div>
@@ -170,7 +160,8 @@ const Top100Voll = () => {
           <p>
             Kurse: Yahoo Finance, Schlusskurse in Euro, Stand {KURS_STAND}.
             „7 Tage“ ist die Veränderung zum Schlusskurs sieben Tage
-            davor. Vergangene Kurse sagen nichts über künftige.
+            davor. Steht in der Zeile ein eigenes Datum, gilt der Kurs von
+            diesem Tag. Vergangene Kurse sagen nichts über künftige.
           </p>
           <p>
             Halal-Screening: Musaffa-Einzelprüfung, Stand {PRUEFSTAND}, Methodik

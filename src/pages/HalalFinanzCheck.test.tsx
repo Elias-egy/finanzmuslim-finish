@@ -6,14 +6,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
 import { depotAnzeige } from "@/data/anzeige/depot";
 
+/** Diese Datei prüft die Fassung mit allen Schaltern aus (src/config/checkAusbau.ts), auf die sich jederzeit zurückschalten lässt. Live seit 31.12.2026: HalalFinanzCheckAusbau.test.tsx. */
+vi.mock("@/config/checkAusbau", () => {
+  const aus = { start: false, kurz: false, dokument: false, mail: false };
+  return { CHECK_AUSBAU: aus, checkAusbau: () => aus };
+});
+
 /**
- * Halal-Finanz-Check RN7 und RN8: zuerst die Verkaufsseite, dann die Fragen als Chat auf derselben Route, zwei Arten (?art=konto, ?art=depot). Fassung per Speicher gesetzt
- * (src/lib/abTest.ts, Schlüssel fm_ab_check-depotfrage), damit der Durchlauf bestimmt ist.
+ * Halal-Finanz-Check RN7 und RN8: zuerst die Verkaufsseite, dann die Fragen als Chat auf derselben Route, zwei Arten (?art=konto, ?art=depot). Fassung per Adresse gesetzt
+ * (src/lib/abTest.ts, ?ab=), damit der Durchlauf bestimmt ist.
  */
 const Ort = () => <output data-testid="ort">{useLocation().pathname + useLocation().search}</output>;
 
 const zeige = (adresse: string, fassung: "a" | "b" = "a") => {
-  window.localStorage.setItem("fm_ab_check-depotfrage", fassung);
+  window.history.replaceState(null, "", `?ab=${fassung}`);
   return render(
     <HelmetProvider>
       <MemoryRouter initialEntries={[adresse]}>

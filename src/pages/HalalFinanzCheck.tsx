@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import CheckVerkaufsseite from "@/components/CheckVerkaufsseite";
@@ -8,12 +8,14 @@ import CheckErgebnis from "@/components/CheckErgebnis";
 import CheckErgebnisLand from "@/components/CheckErgebnisLand";
 import CheckGeschaeftRunde from "@/components/CheckGeschaeftRunde";
 import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
+import { checkAusbau } from "@/config/checkAusbau";
 import { ereignis } from "@/lib/messung";
 import { abFassung } from "@/lib/abTest";
 import { useBesucherLand } from "@/lib/useLand";
 import { landAusAbfrage, partnerLinkMitLand, type Land } from "@/lib/land";
 import {
   AB_TEST,
+  DEPOTS_VERGLICHEN,
   FRAGEN,
   artAus,
   artVon,
@@ -30,9 +32,13 @@ import {
   type FrageId,
 } from "@/data/halalFinanzCheck";
 import { geschaeftEinstiegAusCheck, gEinstiegAus, type GHerkunft } from "@/data/geschaeftskontoCheckPfad";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import type { BankWahl } from "@/data/bankSuche";
 import type { DepotWahl } from "@/data/depotSuche";
 import "@/styles/halalFinanzCheck.css";
+import "@/styles/checkAusbau.css";
+
+const DokumentAngebot = lazy(() => import("@/components/dokument/DokumentAngebot"));
 
 /**
  * Halal-Finanz-Check, RN8 (15.11.2026): zwei Arten auf einem Gerüst, gesteuert über die Adresse.
@@ -83,6 +89,7 @@ const HalalFinanzCheck = () => {
   const artAdresse = artAus(params.get("art"));
   // Zuteilung einmal je Besucher, ?ab=a oder ?ab=b erzwingt eine Fassung (src/lib/abTest.ts).
   const [fassung] = useState(() => abFassung(AB_TEST));
+  const [ausbau] = useState(() => checkAusbau(params.toString()));
   const start = useRef(anfang(params));
   const [antworten, setAntworten] = useState<Antworten>(start.current.antworten);
   const [verlauf, setVerlauf] = useState<FrageId[]>(start.current.verlauf);
@@ -190,6 +197,14 @@ const HalalFinanzCheck = () => {
     setParams(neu);
   };
 
+  /** Schalter `start`: Der Tipp auf der Verkaufsseite ist schon die erste Antwort, der Chat geht bei Frage 2 weiter. */
+  const sofortAntwort = (wert: string) => {
+    starte("sofort");
+    ereignis("quiz_frage", { check: true, quelle, fassung, art: "", frage: "ziel", antwort: wert, nummer: 1 });
+    setAntworten({ ziel: wert as Antworten["ziel"] });
+    setVerlauf(["ziel"]);
+  };
+
   const weiter = (id: FrageId, wert: string, zusatz: Partial<Antworten>, messwert: string) => {
     if (gewaehlt) return;
     setGewaehlt(wert);
@@ -252,7 +267,13 @@ const HalalFinanzCheck = () => {
         noindex
       />
 
-      {!gestartet && <CheckVerkaufsseite onStart={starte} art={artAdresse} />}
+      {!gestartet && (
+        <CheckVerkaufsseite
+          onStart={starte}
+          art={artAdresse}
+          sofort={ausbau.start ? { frage: frageFuer("ziel", {}, quelle), onWaehle: sofortAntwort, konten: girokontoAnzeige.length, depots: DEPOTS_VERGLICHEN } : undefined}
+        />
+      )}
 
       {geschaeft && (
         <CheckGeschaeftRunde key="geschaeft" quelle={gQuelle} vorn={verlauf.length} onZurueck={zurueck} onNeu={neu} />
@@ -283,7 +304,20 @@ const HalalFinanzCheck = () => {
           {"land" in ergebnis ? (
             <CheckErgebnisLand e={ergebnis} onNeu={neu} bereit={laden !== "an"} />
           ) : (
-            <CheckErgebnis e={ergebnis} antworten={antworten} onNeu={neu} bereit={laden !== "an"} />
+            <CheckErgebnis
+              e={ergebnis}
+              antworten={antworten}
+              onNeu={neu}
+              bereit={laden !== "an"}
+              kurz={ausbau.kurz}
+              angebot={
+                ausbau.dokument ? (
+                  <Suspense fallback={null}>
+                    <DokumentAngebot antworten={antworten} />
+                  </Suspense>
+                ) : undefined
+              }
+            />
           )}
         </div>
       )}

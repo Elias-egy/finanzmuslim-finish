@@ -28,13 +28,12 @@ export const vorhabenAntworten: { key: Vorhaben; titel: string; bild: MotivName 
 ];
 
 /**
- * Der Satz am Häkchen, derselbe auf jeder Karte (Elias, 09.10.2026: „einfach den normalsten
- * Double-Opt-in und nichts Spezifisches“, dazu kleiner). Vorbilder gemessen am 09.10.2026:
- * Finanzfluss 14 px am Häkchen, justETF 16 px, beide mit „jederzeit abmelden“ direkt am Formular.
- * Absender, Newsletter und Abmelden bleiben im Satz. Ändert sich der Wortlaut, bekommt
- * `EINWILLIGUNG` in `src/lib/optin.ts` einen neuen Wert.
+ * Der Satz unter den Feldern, derselbe auf jeder Karte, gebaut wie auf der Seite des Girokonto Guide (GuideSeite).
+ * Elias, 31.12.2026: „Das haben wir doch schon bei dem Girokonto-Guide … Das kannst du dir einfach da abgucken.“
+ * Vorher stand hier nur der Hinweis auf die Datenschutzerklärung, nichts von späteren Mails. Kein Häkchen (AG4-05).
+ * Ändert sich der Wortlaut, bekommt `EINWILLIGUNG` in `src/lib/optin.ts` einen neuen Wert.
  */
-export const EINWILLIGUNG_TEXT = "Ich möchte den Newsletter von finanzmuslim per E-Mail bekommen. Abmelden geht jederzeit.";
+export const EINWILLIGUNG_TEXT = "Du bekommst den Link und danach ein paar Mails von mir, abmelden geht jederzeit.";
 
 const gross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -352,7 +351,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
               {/* Elias AG4-05 (24.11.2026): no newsletter tick box, only a plain notice with the privacy link. */}
               {!schlicht && (
                 <p className="text-[13px] leading-snug text-muted-foreground">
-                  Mit dem Absenden hast du die{" "}
+                  {EINWILLIGUNG_TEXT} Mit dem Absenden hast du die{" "}
                   <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zur Kenntnis genommen.
                 </p>
               )}

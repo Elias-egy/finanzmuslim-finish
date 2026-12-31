@@ -64,7 +64,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   // RN5: der Halal-Finanz-Check läuft im Vollbild ohne Menü, kein Knopf führt aus dem Ablauf heraus.
   // RN7: Kopf, Fuß und Impressum-Links bringt die Seite selbst mit (Verkaufsseite wie bei Perspective), hier nur die weiße Fläche.
   // SEO89: der Geschäftskonto-Check läuft genauso ohne Menü.
-  if (pathname === "/check" || pathname === "/check/geschaeftskonto") return <main className="min-h-screen bg-white">{children}</main>;
+  if (pathname === "/check" || pathname === "/check/geschaeftskonto" || pathname === "/check/vergleich") return <main className="min-h-screen bg-white">{children}</main>;
   // Der Portfolioplan bringt sein eigenes Onboarding mit Wortmarke mit: edel, weiß, ohne das blaue Menü, aber
   // erkennbar Teil der Seite (Elias, CV26P 09.11.2026: „nicht wirkt wie eine komplett andere Seite“).
   // `pp-rahmen`: schaltet der Leser dort auf Dunkel, wird auch der Fuß dunkel (portfolioplan.css, CV28P).

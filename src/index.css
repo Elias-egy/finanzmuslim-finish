@@ -680,7 +680,8 @@
   /* Kraeftigere Icons passend zur fetteren Typografie. */
   svg.lucide {
     stroke-width: 2.5;
-    transform: scale(1.08);
+    /* `scale` statt `transform`: Sonst schlägt diese Regel jede Drehung und Verschiebung am Zeichen selbst (rotate-180, -translate-y-1/2). */
+    scale: 1.08;
   }
   /* SEO106 K3: Sterne der Bewertung als Maske statt je ein <svg> (671 Sterne machten 430 KB von 1,14 MB auf
      /vergleich/depot). Gleiche Form wie lucide Star (Pfad aus lucide-react 0.462), gleiche Strichstärke 2,5 und
@@ -829,6 +830,7 @@ html[data-druck] .rounded-lg:not([data-depot-aufruf]):not([data-depot-kasten]) {
    Die Liste darf über die Seite laufen, jede Zeile bleibt ganz. */
 html[data-druck] [data-top-gefallen] .overflow-hidden { break-inside: auto !important; }
 html[data-druck] [data-aktie] { break-inside: avoid; }
+html[data-druck] .aktie-pfeil { display: none; }
 
 /* Dua-PDF (MC7g, Elias 02.11.2026: „die Duas müssen eine anständige PDF sein“, Vault
    raw/2026-11-02-elias-mc7f-pdf-nur-duas-keine-kleinigkeiten.md). Nur die Druckfassung: Deckblatt allein, jedes

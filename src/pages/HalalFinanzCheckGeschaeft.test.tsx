@@ -4,6 +4,12 @@ import { HelmetProvider } from "react-helmet-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
 
+/** Diese Datei prüft die Fassung mit allen Schaltern aus (src/config/checkAusbau.ts), auf die sich jederzeit zurückschalten lässt. Live seit 31.12.2026: HalalFinanzCheckAusbau.test.tsx. */
+vi.mock("@/config/checkAusbau", () => {
+  const aus = { start: false, kurz: false, dokument: false, mail: false };
+  return { CHECK_AUSBAU: aus, checkAusbau: () => aus };
+});
+
 /**
  * VG23-09 und VG24-02 (Elias 03.12.2026: „die Kennung muss wissen, wenn die Leute aus dem Geschäftskonto-Blog kommen oder aus dem Freebie“;
  * „du hast nur ein Selbsttest … Weil dann kann man den von überall machen“): Der Selbsttest (/check) ist der einzige. Wer mit

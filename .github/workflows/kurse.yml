@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       geaendert: ${{ steps.commit.outputs.geaendert }}
+      aktien: ${{ steps.aktien.outcome }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,6 +52,19 @@ jobs:
       # Das Kursskript selbst kommt mit der Standardbibliothek aus.
       - name: Kurse holen
         run: python3 scripts/kurse_holen.py
+
+      # Die 100 Aktien des Freebies „Aktie“ (src/data/top100Kurse.ts). Bis zum
+      # 31.12.2026 lief das Skript nur von Hand, die Seite zeigte darum sieben
+      # Wochen lang die Woche bis zum 12.11.2026.
+      # continue-on-error: Hakt es hier, gehen die uebrigen Kurse trotzdem raus.
+      # Rot wird der Lauf dann im Job "aktien-melden" ganz unten.
+      - name: Aktienkurse holen
+        id: aktien
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          python3 scripts/top100-kurse.py --test > /dev/null
+          python3 scripts/top100-kurse.py
 
       # Sicherheitsnetz gegen halbe Dateien. Eine kaputte Datei waere
       # schlimmer als die von gestern, deshalb wird bei Fehlern nicht
@@ -77,14 +91,14 @@ jobs:
       - name: Committen, wenn sich etwas geaendert hat
         id: commit
         run: |
-          if git diff --quiet -- src/data/kurse.json src/data/nisab.json; then
+          if git diff --quiet -- src/data/kurse.json src/data/nisab.json src/data/top100Kurse.ts; then
             echo "Keine Aenderung, nichts zu committen."
             echo "geaendert=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "finanzmuslim Kursbot"
           git config user.email "actions@users.noreply.github.com"
-          git add src/data/kurse.json src/data/nisab.json
+          git add src/data/kurse.json src/data/nisab.json src/data/top100Kurse.ts
           git commit -m "Kurse vom $(date -u +%d.%m.%Y)"
           git push
           echo "geaendert=true" >> "$GITHUB_OUTPUT"
@@ -112,3 +126,15 @@ jobs:
       # Ausdruecklich der Stand NACH dem Kurs-Commit. Ohne das baut der Lauf
       # den Stand von vorher und die neuen Kurse gehen gar nicht raus.
       ref: main
+
+  # Macht einen Ausfall der Aktienkurse sichtbar: roter Lauf und Mail von
+  # GitHub. Eigener Job ohne Folgejob, damit er weder den Kurs-Commit noch die
+  # Auslieferung aufhaelt.
+  aktien-melden:
+    needs: holen
+    if: needs.holen.outputs.aktien != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error title=Aktienkurse::Die Kurse der 100 Aktien sind nicht oder nur teilweise erneuert. Grund im Job holen, Schritt Aktienkurse holen."
+          exit 1

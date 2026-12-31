@@ -189,6 +189,7 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
     ereignis("partner_klick", {
       anbieter: partner.kurzname,
       weg: "start",
+      ziel: "anbieter",
       knopf,
       video_sekunde: v ? Math.round(v.currentTime) : -1,
     });

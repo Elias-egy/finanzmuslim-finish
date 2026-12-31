@@ -1,5 +1,5 @@
 import { NOCH_KEINE_BEWERTUNG } from "@/lib/bewertungsreife";
-import { useState } from "react";
+import { useId, useState } from "react";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import { Check, ChevronDown, Minus, X } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
@@ -25,6 +25,7 @@ import { WeitereTarife } from "./WeitereTarife";
 import { GiroInhalt, type GiroWerte } from "./GiroKarten";
 import { DepotInhalt, kachelnVon, type DepotStil, type DepotWerte } from "./DepotKarten";
 import { stilVon } from "./karteStil";
+import { DetailsFuss, useKartenTipp } from "./karteTipp";
 import { normalerLinkVorn } from "@/lib/anbieterZiel";
 
 /**
@@ -137,6 +138,11 @@ const Karte = ({
 }) => {
   const [offen, setOffen] = useState(false);
   const [platzOffen, setPlatzOffen] = useState(false);
+  const detailsId = useId();
+  const umschalten = () => setOffen((v) => !v);
+  const tipp = useKartenTipp(umschalten, spalte.id, offen);
+  /* Nur Depot-Vergleich und ETF-Sparplan: Die ganze Karte öffnet die Details, „Produktdetails“ ist ihr Fuß (karteTipp.tsx). */
+  const ganzeKarte = depot === true;
   const mindestens = zeilen.filter((z) => istMindestens(spalte.werte[z.key]?.text));
   const raster = zeilen.filter((z) => z.imRaster).slice(0, 4);
 
@@ -151,7 +157,8 @@ const Karte = ({
 
   return (
     <li
-      className={`flex flex-col overflow-hidden rounded-lg border ${
+      {...(ganzeKarte ? tipp : {})}
+      className={`flex flex-col overflow-hidden rounded-lg border ${ganzeKarte ? "cursor-pointer" : ""} ${
         spalte.grau
           ? "border-border bg-zinc-200 dark:bg-muted"
           : spalte.abgeraten
@@ -305,21 +312,34 @@ const Karte = ({
             )
           )}
 
-          <button
-            type="button"
-            onClick={() => setOffen((v) => !v)}
-            aria-expanded={offen}
-            className="mx-auto mt-1 flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-primary"
-          >
-            Produktdetails
-            <ChevronDown
-              className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`}
-              aria-hidden
+          {ganzeKarte ? (
+            <DetailsFuss
+              offen={offen}
+              umschalten={umschalten}
+              detailsId={detailsId}
+              className={`-mx-4 mt-3.5 w-[calc(100%+32px)] ${offen ? "" : "-mb-1"} ${giroFarbe?.trenner ?? "border-border"}`}
             />
-          </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setOffen((v) => !v)}
+              aria-expanded={offen}
+              className="mx-auto mt-1 flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-primary"
+            >
+              Produktdetails
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`}
+                aria-hidden
+              />
+            </button>
+          )}
         </footer>
 
-        {offen && <ProduktDetails spalte={spalte} zeilen={zeilen} markieren />}
+        {offen && (
+          <div id={detailsId} data-karten-details className={ganzeKarte ? "cursor-auto" : undefined}>
+            <ProduktDetails spalte={spalte} zeilen={zeilen} markieren />
+          </div>
+        )}
       </div>
     </li>
   );

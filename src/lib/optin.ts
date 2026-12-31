@@ -28,7 +28,7 @@ export const NACHTRAG_WEBHOOK = "https://hook.eu1.make.com/di13npa7ith0tguzhc954
  * Fassung des Einwilligungstexts auf der Karte. Neue Fassung, neuer Wert. Seit 09.10.2026 ein
  * Satz für alle Karten, ohne den Namen des Freebies (`EINWILLIGUNG_TEXT` in `OptinKarte.tsx`).
  */
-export const EINWILLIGUNG = "karte-2026-10-09";
+export const EINWILLIGUNG = "karte-2026-12-31";
 
 export type Stufe = "einsteiger" | "fortgeschritten" | "profi";
 

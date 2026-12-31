@@ -244,7 +244,7 @@ const HalalAnlagen = () => {
           Kacheln und zwei Sätze, zusammen fast ein halber Bildschirm, bevor
           die erste Anlage kam. Die Anzahl steht jetzt einmal über der Liste. */}
       <section className="border-b border-border bg-background">
-        <div className="container py-5 md:py-12">
+        <div className="container pb-4 pt-5 md:py-12">
           <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
             <Link to="/" className="hover:text-primary">
               <StartAnker />

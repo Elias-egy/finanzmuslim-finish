@@ -1,6 +1,6 @@
 import { kostenKurz } from "@/data/kostenKurz";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
@@ -8,6 +8,7 @@ import { BonusSchild, NotenBlock, ProduktDetails } from "./VergleichsBausteine";
 import { GiroInhalt } from "./GiroKarten";
 import { DepotInhalt, kachelnVon, type DepotStil } from "./DepotKarten";
 import { STIL_BLAU } from "./karteStil";
+import { DetailsFuss, useKartenTipp } from "./karteTipp";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import type { VergleichsSpalte, VergleichsZeile } from "./vergleichTypen";
 import { FLATEX_RISIKO, flatexWertHinweis, istFlatexLink } from "@/data/flatexHinweise";
@@ -143,6 +144,11 @@ export const NummerEins = ({
   depot?: DepotStil;
 }) => {
   const [offen, setOffen] = useState(false);
+  const detailsId = useId();
+  const umschalten = () => setOffen((v) => !v);
+  const tipp = useKartenTipp(umschalten, anbieter.id, offen);
+  /* Wie die Karten darunter (VergleichsKarten.tsx): am Handy öffnet der ganze Kasten die Details. Am Laptop hat er keine. */
+  const ganzeKarte = depot === true && Boolean(spalte);
   const { halal, kosten } = gruende(anbieter, zeilen);
   /* Regel 20 (07.12.2026): Ohne Partnerlink führt Name und Knopf der Nummer 1 normal auf die Seite des Anbieters, ohne Stern. */
   const normal = normalerLink(anbieter);
@@ -160,7 +166,11 @@ export const NummerEins = ({
     /* PH5-01 (Elias 16.11.2026: „lass die Laptop-Ansicht auch, wie sie bei ihm ist“): Mit `giro` oder `depot` ist der Kasten
        am Laptop schmal wie Finanzfluss „Bestes Girokonto“: Reiter ohne Zahl, Logo, Name, Knopf, Bonus. Kacheln, Besonders
        und der Hinweis zu Prämie oder Kredit stehen nur am Handy; am Laptop steht der Hinweis in den Produktdetails der Tabelle. */
-    <section className={`overflow-hidden rounded-lg border ${stil ? `${STIL_BLAU.karte} lg:h-full` : "border-primary bg-card"}`} aria-label={auszeichnung}>
+    <section
+      {...(ganzeKarte ? tipp : {})}
+      className={`overflow-hidden rounded-lg border ${ganzeKarte ? "max-lg:cursor-pointer" : ""} ${stil ? `${STIL_BLAU.karte} lg:h-full` : "border-primary bg-card"}`}
+      aria-label={auszeichnung}
+    >
       {/* Streifen mit Platzzahl im Reiter wie die anderen Karten (Finanzfluss: „1 … Bestes Depot“). */}
       <p
         className={`flex items-stretch border-b text-[14px] font-semibold ${
@@ -279,16 +289,29 @@ export const NummerEins = ({
         <BonusSchild anbieterId={anbieter.id} className={stil ? "lg:order-4" : ""} />
         {spalte && (
           <div className="lg:hidden">
-            <button
-              type="button"
-              onClick={() => setOffen((v) => !v)}
-              aria-expanded={offen}
-              className="mx-auto mt-1 flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-primary"
-            >
-              Produktdetails
-              <ChevronDown className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
-            </button>
-            {offen && <ProduktDetails spalte={spalte} zeilen={zeilen} ohne={punkte.map((x) => x.key)} />}
+            {ganzeKarte ? (
+              <DetailsFuss
+                offen={offen}
+                umschalten={umschalten}
+                detailsId={detailsId}
+                className={`-mx-4 mt-3.5 w-[calc(100%+32px)] ${offen ? "" : "-mb-4"} ${STIL_BLAU.trenner}`}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setOffen((v) => !v)}
+                aria-expanded={offen}
+                className="mx-auto mt-1 flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-primary"
+              >
+                Produktdetails
+                <ChevronDown className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
+              </button>
+            )}
+            {offen && (
+              <div id={detailsId} data-karten-details className={ganzeKarte ? "cursor-auto" : undefined}>
+                <ProduktDetails spalte={spalte} zeilen={zeilen} ohne={punkte.map((x) => x.key)} />
+              </div>
+            )}
           </div>
         )}
       </div>

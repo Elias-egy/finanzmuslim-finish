@@ -9,6 +9,7 @@ import { LandWeiche } from "@/components/land/LandWeiche";
 import { merkeHerkunft, merkeSeite } from "@/lib/messung";
 import { ladePartnerSprung, partnerKlick } from "@/lib/partnerKlick";
 import { BF_VOLL_PFAD } from "@/data/boykottfreiPfad";
+import { AUFBAU_KONTO, KONTO_FERTIG_PFAD } from "@/config/aufbauKonto";
 import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 
@@ -124,8 +125,10 @@ const Weiter = lazy(() => import("./pages/Weiter.tsx"));
 const Deals = lazy(() => import("./pages/Deals.tsx"));
 // RN19 (19.11.2026): Sammelseite für Formulare, Check, Listen und Rechner (Elias RN18-20).
 const Dokumente = lazy(() => import("./pages/Dokumente.tsx"));
+const MeinVergleich = lazy(() => import("./pages/MeinVergleich.tsx"));
 const VorlageBoykottfreiVoll = lazy(() => import("./pages/vorlagen/BoykottfreieAktienVoll.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
+const GirokontoFertig = lazy(() => import("./pages/vorlagen/GirokontoFertig.tsx"));
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
 // VG26: Österreich-Fassung des KONTO-Freebies (Elias 06.12.2026).
 const VorlageGirokontoBonusAt = lazy(() => import("./pages/vorlagen/at/GirokontoBonusAt.tsx"));
@@ -257,6 +260,8 @@ const App = () => (
             <Route path="/vergleich/start" element={<QuizZumCheck />} />
             {/* RN5: Halal-Finanz-Check, Einstiege ?quelle=aktienliste|halal-anlagen|boykottliste|homepage */}
             <Route path="/check" element={<HalalFinanzCheck />} />
+            {/* Großer Vergleich zum Selbsttest, hinter dem Schalter in src/config/checkAusbau.ts; ausgeschaltet führt er auf /check. */}
+            <Route path="/check/vergleich" element={<MeinVergleich />} />
             {/* SEO89: Geschäftskonto-Check, eigener Funnel, Einstiege ?quelle=kopf|menue */}
             <Route path="/check/geschaeftskonto" element={<GeschaeftskontoCheck />} />
             <Route path="/vergleich/depot" element={<VergleichDepot />} />
@@ -350,6 +355,8 @@ const App = () => (
             ))}
             <Route path={BF_VOLL_PFAD} element={<VorlageBoykottfreiVoll />} />
             <Route path="/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonus />} />
+            {/* Entwurf a4 (31.12.2026): Abhakliste „Girokonto fertig eröffnen“, Route nur mit Schalter (src/config/aufbauKonto.ts), noindex. */}
+            {AUFBAU_KONTO.kontoFertig && <Route path={KONTO_FERTIG_PFAD} element={<GirokontoFertig />} />}
             <Route path="/at/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonusAt />} />
             <Route path="/at/vorlagen/broker-vergleich" element={<VorlageBrokerVergleichAt />} />
             <Route path="/vorlagen/broker-vergleich" element={<VorlageBrokerVergleich />} />

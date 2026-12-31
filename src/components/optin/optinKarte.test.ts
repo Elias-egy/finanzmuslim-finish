@@ -23,8 +23,8 @@ describe("dritte Frage der Opt-in-Karte", () => {
 describe("Wortlaut der Opt-in-Karte (Elias, 09.10.2026)", () => {
   const quelle = readFileSync("src/components/optin/OptinKarte.tsx", "utf8");
 
-  it("hat am Häkchen einen Satz für alle Karten, mit Absender, Newsletter und Abmelden", () => {
-    for (const wort of ["finanzmuslim", "Newsletter", "E-Mail", "Abmelden"]) expect(EINWILLIGUNG_TEXT).toContain(wort);
+  it("hat unter den Feldern einen Satz für alle Karten, mit Link, Mails und Abmelden", () => {
+    for (const wort of ["Link", "Mails von mir", "abmelden"]) expect(EINWILLIGUNG_TEXT).toContain(wort);
     for (const f of optinFreebies) expect(EINWILLIGUNG_TEXT).not.toContain(f.objekt);
     expect(quelle).not.toMatch(/Ich will \{freebie\.objekt\}/);
   });
