@@ -132,6 +132,44 @@ const AnlageDetail = () => {
   const verwandt = verwandteAnlagen(anlage);
   const weiter = weiterlesenFuer(anlage);
 
+  /* L34-03 (Elias 28.12.2026: „statt der Anlage … pro Anlage nochmal einen Blog“): Im Kopf steht wieder nur die belegte Antwort wie in der
+     von ihm freigegebenen Seite (SEO93, 01.12.2026). Die beiden später dazugekommenen Absätze (SEO117 Runde 6 und 8) stehen wortgleich
+     weiter unten bei „Wo du sie kaufen kannst“ und „Basisinfos“, damit zuerst die Anlage selbst kommt. */
+  /* SEO117 Runde 6: Wörter, mit denen Leser suchen, als Satz aus den Daten (anlageZusatz in anlageSeo.ts). */
+  const zusatzAbsatz = zusatz && (
+    <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-zusatz">
+      {zusatz.satz}
+      {zusatz.geschwister.map((g, i) => (
+        <span key={g.slug}>
+          {i === 0 ? " " : i === zusatz.geschwister.length - 1 ? " und " : ", "}
+          {g.slug === anlage.slug ? (
+            suchname(g)
+          ) : (
+            <Link to={`/halal-anlagen/${g.slug}`} className="font-semibold text-primary hover:underline">
+              {suchname(g)}
+            </Link>
+          )}
+        </span>
+      ))}
+      {zusatz.geschwister.length > 0 ? "." : ""}
+    </p>
+  );
+  /* SEO117 Runde 8: wo kaufbar (Zahl aus anlagenKaufbar.ts), Sparplan mit Beleg, Platz 1 des passenden Vergleichs (kaufKurz).
+     Ohne Abschnitt „Kaufen“ (keine Kaufdaten, etwa Krypto) steht der Satz bei den Basisinfos. */
+  const kaufAbsatz = kaufSatz && (
+    <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-kauf-kurz">
+      {faqTeile(kaufSatz).map((t, i) =>
+        t.to ? (
+          <Link key={i} to={t.to} className="font-semibold text-primary hover:underline">
+            {t.text}
+          </Link>
+        ) : (
+          <span key={i}>{t.text}</span>
+        ),
+      )}
+    </p>
+  );
+
   return (
     <main className="bg-background">
       <Seo
@@ -212,39 +250,6 @@ const AnlageDetail = () => {
           <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`} data-testid="anlage-antwort">
             {kurzAntwort(anlage)}
           </p>
-          {/* SEO117 Runde 6: Wörter, mit denen Leser suchen, als Satz aus den Daten (anlageZusatz in anlageSeo.ts). */}
-          {zusatz && (
-            <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-zusatz">
-              {zusatz.satz}
-              {zusatz.geschwister.map((g, i) => (
-                <span key={g.slug}>
-                  {i === 0 ? " " : i === zusatz.geschwister.length - 1 ? " und " : ", "}
-                  {g.slug === anlage.slug ? (
-                    suchname(g)
-                  ) : (
-                    <Link to={`/halal-anlagen/${g.slug}`} className="font-semibold text-primary hover:underline">
-                      {suchname(g)}
-                    </Link>
-                  )}
-                </span>
-              ))}
-              {zusatz.geschwister.length > 0 ? "." : ""}
-            </p>
-          )}
-          {/* SEO117 Runde 8: wo kaufbar (Zahl aus anlagenKaufbar.ts), Sparplan mit Beleg, Platz 1 des passenden Vergleichs (kaufKurz). */}
-          {kaufSatz && (
-            <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-kauf-kurz">
-              {faqTeile(kaufSatz).map((t, i) =>
-                t.to ? (
-                  <Link key={i} to={t.to} className="font-semibold text-primary hover:underline">
-                    {t.text}
-                  </Link>
-                ) : (
-                  <span key={i}>{t.text}</span>
-                ),
-              )}
-            </p>
-          )}
           {hatEigenenBeitrag(anlage) && (
             <p className="mt-2 text-[15px]">
               <Link to="/blog/ist-bitcoin-halal" className="font-semibold text-primary hover:underline">
@@ -444,6 +449,7 @@ const AnlageDetail = () => {
                 Sieh, bei welchen Depots die Anlage kaufbar ist: geprüft in der Wertpapiersuche oder
                 Produktliste des Anbieters.
               </p>
+              {kaufAbsatz}
               <div className="mt-4">
                 {kaufDaten && <KaufTabelle daten={kaufDaten} />}
               </div>
@@ -469,6 +475,8 @@ const AnlageDetail = () => {
         <section id="basisinfos" className="section-card scroll-mt-32">
           <div className="section-inner">
             <h2 className="text-[22px] font-bold text-foreground md:text-[28px]">Basisinfos</h2>
+            {zusatzAbsatz}
+            {!kaufbar && kaufAbsatz}
             <div className="mt-4">
               <Zeile
                 label="Kosten pro Jahr"
