@@ -1,4 +1,4 @@
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalAnlagen from "./HalalAnlagen";
@@ -45,6 +45,19 @@ describe("Hub /halal-anlagen", () => {
     const erwartet = inGruppen(halalAnlagen).map(({ gruppe, anlagen }) => `${gruppe.titel}${anlagen.length}`);
     expect(zeilen).toEqual(erwartet);
     expect(inGruppen(halalAnlagen).reduce((n, g) => n + g.anlagen.length, 0)).toBe(halalAnlagen.length);
+  });
+
+  /** LGC 13 (31.12.2026): Der Name auf der Karte und eine mit Leerzeichen kopierte ISIN fanden vorher nichts. */
+  it("Suche findet den sichtbaren Namen und eine kopierte ISIN mit Leerzeichen", () => {
+    const { container } = zeige();
+    const feld = container.querySelector("input")!;
+    const treffer = (text: string) => {
+      fireEvent.change(feld, { target: { value: text } });
+      return [...container.querySelectorAll('a[href="/halal-anlagen/ishares-msci-world-islamic"]')].length;
+    };
+    expect(treffer("iShares MSCI World Islamic UCITS ETF")).toBeGreaterThan(0);
+    expect(treffer("IE00 B27Y CN58")).toBeGreaterThan(0);
+    expect(treffer("IE00 B27Y CN59")).toBe(0);
   });
 
   it("Ankertext der Links auf die Einzelseiten ist der Suchname", () => {

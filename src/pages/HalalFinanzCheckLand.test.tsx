@@ -138,6 +138,31 @@ describe("Check in Österreich (VG21)", () => {
     expect(links.every((h) => h.includes("land=de") && h.includes("src="))).toBe(true);
   });
 
+  /** LGC 13: In der Schweiz empfehlen wir für Depot und Gold noch keinen Anbieter. Vorher endete der Check dort auf einer leeren Seite. */
+  for (const [anlage, wunsch, ziel] of [
+    ["ETFs", "Möglichst niedrige Kosten", "/ch/vergleich/depot"],
+    ["Gold und Silber", "Nur Gold", "/ch/vergleiche"],
+  ]) {
+    it(`Schweiz, ${anlage}: statt einer leeren Seite der Weg zum Vergleich und ein Neustart`, async () => {
+      setzeBrowser("Europe/Zurich");
+      const { container } = zeige("/check?art=depot&schritt=fragen&land=ch");
+      await lade();
+      await tippeText("Depot zum Investieren");
+      await tippeText("Nein, noch nicht");
+      await tippeText(anlage);
+      await tippeText(wunsch);
+      await lade();
+      expect(container.querySelector("[data-land-ohne-match]")).not.toBeNull();
+      expect(titel()).toMatch(/die Schweiz/);
+      const links = [...container.querySelectorAll("[data-land-ohne-match] a")].map((a) => a.getAttribute("href") ?? "");
+      expect(links).toContain(ziel);
+      expect(links.filter((h) => h.startsWith("/out/"))).toHaveLength(0);
+      expect(container.textContent).not.toMatch(/in Schweiz|für Schweiz/);
+      await tippeText("Check neu starten");
+      expect(titel()).toBe("Was suchst du gerade?");
+    });
+  }
+
   it("Berlin: der deutsche Check wie bisher", async () => {
     setzeBrowser("Europe/Berlin");
     zeige("/check?art=konto&schritt=fragen");

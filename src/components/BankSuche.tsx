@@ -89,7 +89,7 @@ function AnbieterSuche<W extends Wahl>({ schnell, vorschlaegeFuer, onWahl, keine
             <li key={`${v.wahl.id}-${i}`}>
               <button
                 type="button"
-                className={v.wahl.kind === "frei" ? "hc-uebernehmen" : undefined}
+                className={v.wahl.kind === "frei" ? "hc-uebernehmen ph-no-capture ph-mask" : undefined}
                 data-erster={i === aktiv ? "" : undefined}
                 onClick={() => onWahl(v.wahl)}
                 onMouseEnter={() => setAktiv(i)}

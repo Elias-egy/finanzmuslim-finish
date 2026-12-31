@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import CheckVerkaufsseite from "@/components/CheckVerkaufsseite";
 import CheckChat from "@/components/CheckChat";
@@ -7,6 +7,7 @@ import BankSuche, { DepotSuche } from "@/components/BankSuche";
 import CheckErgebnis from "@/components/CheckErgebnis";
 import CheckErgebnisLand from "@/components/CheckErgebnisLand";
 import CheckGeschaeftRunde from "@/components/CheckGeschaeftRunde";
+import { LandZeile } from "@/components/land/LandZeile";
 import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
 import { checkAusbau } from "@/config/checkAusbau";
 import { ereignis } from "@/lib/messung";
@@ -136,6 +137,8 @@ const HalalFinanzCheck = () => {
     });
     return mitLand(e, land);
   }, [deErgebnis, landErgebnis, landGewaehlteAdresse, land]);
+  // LGC 13: Alle Fragen beantwortet, aber im Land gibt es keinen Anbieter, den wir empfehlen (Schweiz: Depot, Gold). Statt einer leeren Seite der Vergleich im Land.
+  const landOhne = gestartet && !geschaeft && land !== "de" && landCheck && frageId === null && !ergebnis ? landCheck.landOhneMatch(antworten, land) : null;
   const art = artVon(antworten);
   const nummer = verlauf.length + 1;
   const gesamt = fragenGesamt(antworten, fassung, land);
@@ -193,6 +196,14 @@ const HalalFinanzCheck = () => {
     setGewaehlt(null);
   }, [gestartet, artAdresse]);
 
+  // Zurück während der kurzen Antwortanimation: die alte Antwort darf danach nicht mehr eingetragen werden, sonst fehlt eine Frage (LGC 13).
+  const antwortUhr = useRef<number | null>(null);
+  const uhrAus = () => {
+    if (antwortUhr.current !== null) window.clearTimeout(antwortUhr.current);
+    antwortUhr.current = null;
+  };
+  useEffect(() => uhrAus, []);
+
   const starte = (stelle: string) => {
     ereignis("check_klick", { quelle, stelle, fassung });
     const neu = new URLSearchParams(params);
@@ -212,7 +223,8 @@ const HalalFinanzCheck = () => {
     if (gewaehlt) return;
     setGewaehlt(wert);
     ereignis("quiz_frage", { check: true, quelle, fassung, art: art ?? "", frage: id, antwort: messwert, nummer });
-    window.setTimeout(() => {
+    antwortUhr.current = window.setTimeout(() => {
+      antwortUhr.current = null;
       setAntworten((a) => ({ ...a, ...zusatz }));
       setVerlauf((v) => [...v, id]);
       setGewaehlt(null);
@@ -228,6 +240,8 @@ const HalalFinanzCheck = () => {
   const waehleDepot = (d: DepotWahl) => weiter("depotHeute", d.id, { depotHeute: d }, d.gruppe);
 
   const zurueck = () => {
+    uhrAus();
+    setGewaehlt(null);
     const letzte = verlauf[verlauf.length - 1];
     if (!letzte) {
       // Erste Frage: aus einem Freebie oder von der Startseite zurück dorthin, sonst zur Verkaufsseite. `idx` zählt der Router im Verlauf;
@@ -276,8 +290,11 @@ const HalalFinanzCheck = () => {
         ? "Depot-Check: Welches Halal-Depot passt zu dir? | finanzmuslim"
         : "Halal-Finanz-Check: Konto, Depot oder beides? | finanzmuslim";
 
+  // LGT 16: Ein frei getippter Name kann alles sein. Er steht danach in Ladeanzeige und Ergebnis, darum ist dann der ganze Text in Aufzeichnungen verdeckt.
+  const freiGetippt = antworten.bank?.kind === "frei" || antworten.depotHeute?.kind === "frei";
+
   return (
-    <div ref={oben} className="hc">
+    <div ref={oben} className={freiGetippt ? "hc ph-mask" : "hc"}>
       <Seo
         title={titel}
         description="Beantworte kurze Fragen und sieh, womit du halal startest: zinsfreies Bankkonto oder Halal-Depot."
@@ -315,6 +332,24 @@ const HalalFinanzCheck = () => {
           }
           warum={frageId === "zahlung" && antworten.ziel === "unsicher" ? UNSICHER_SATZ : undefined}
         />
+      )}
+
+      {landOhne && (
+        <section className="hc-erg hc-erg--a hc-erg--bereit" data-land-ohne-match>
+          <LandZeile land={land} className="mb-4" />
+          <div className="hc-erg-kopf">
+            <div className="hc-erg-kopf-text">
+              <h1 className="hc-erg-h1">{landOhne.ueberschrift}</h1>
+              <p className="hc-erg-match-satz">{landOhne.satz}</p>
+            </div>
+          </div>
+          <Link to={landOhne.pfad} className="hc-btn hc-erg-btn mt-6">
+            {landOhne.knopf}
+          </Link>
+          <button type="button" onClick={neu} className="hc-neu hc-neu--klein">
+            Check neu starten
+          </button>
+        </section>
       )}
 
       {gestartet && !geschaeft && ergebnis && (

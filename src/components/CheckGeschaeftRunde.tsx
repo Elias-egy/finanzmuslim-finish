@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
 import CheckChat from "@/components/CheckChat";
 import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
@@ -32,6 +32,13 @@ const CheckGeschaeftRunde = ({ quelle, vorn, onZurueck, onNeu }: Props) => {
   const [antworten, setAntworten] = useState<GAntworten>({});
   const [verlauf, setVerlauf] = useState<GFrageId[]>([]);
   const [gewaehlt, setGewaehlt] = useState<string | null>(null);
+  // Zurück während der kurzen Antwortanimation: die alte Antwort darf danach nicht mehr eingetragen werden, sonst fehlt eine Frage (LGC 13).
+  const antwortUhr = useRef<number | null>(null);
+  const uhrAus = () => {
+    if (antwortUhr.current !== null) window.clearTimeout(antwortUhr.current);
+    antwortUhr.current = null;
+  };
+  useEffect(() => uhrAus, []);
 
   const frageId = gNaechsteFrage(antworten);
   const ergebnis = useMemo(() => gErgebnisAus(antworten, quelle), [antworten, quelle]);
@@ -74,7 +81,8 @@ const CheckGeschaeftRunde = ({ quelle, vorn, onZurueck, onNeu }: Props) => {
     if (gewaehlt) return;
     setGewaehlt(wert);
     ereignis("quiz_frage", { check: true, runde: "geschaeftskonto", quelle, art: "geschaeftskonto", frage: id, antwort: wert, nummer });
-    window.setTimeout(() => {
+    antwortUhr.current = window.setTimeout(() => {
+      antwortUhr.current = null;
       setAntworten((a) => ({ ...a, [id]: wert }));
       setVerlauf((v) => [...v, id]);
       setGewaehlt(null);
@@ -82,6 +90,8 @@ const CheckGeschaeftRunde = ({ quelle, vorn, onZurueck, onNeu }: Props) => {
   };
 
   const zurueck = () => {
+    uhrAus();
+    setGewaehlt(null);
     const letzte = verlauf[verlauf.length - 1];
     if (!letzte) {
       onZurueck();
