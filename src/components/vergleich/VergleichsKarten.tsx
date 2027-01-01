@@ -132,7 +132,7 @@ const Karte = ({
   zeilen: VergleichsZeile[];
   platzZeilen?: VergleichsZeile[];
   /** Nur Girokonto: Kacheln statt Hakenliste, blaue und orange Karten (Elias PH2-01). `besonders` je Anbieter-ID. */
-  giro?: { besonders: Record<string, string[]> };
+  giro?: { besonders: Record<string, string[]>; passt?: Record<string, string> };
   /** Nur Depot: dieselben Karten mit vier Kacheln (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order); Edelmetalle mit eigenen Kacheln. */
   depot?: DepotStil;
 }) => {
@@ -241,7 +241,7 @@ const Karte = ({
         )}
 
         {giro ? (
-          <GiroInhalt w={giroWerteVon(spalte)} besonders={giro.besonders[spalte.id]} />
+          <GiroInhalt w={giroWerteVon(spalte)} besonders={giro.besonders[spalte.id]} passt={giro.passt?.[spalte.id]} />
         ) : depot ? (
           <DepotInhalt w={depotWerteVon(spalte, depot)} />
         ) : (
@@ -366,7 +366,7 @@ export const VergleichsKarten = ({
   /** Nur Ansicht A3 (Localhost, `?ansicht=a3`): Zeilen „So entsteht der Platz“. */
   platzZeilen?: VergleichsZeile[];
   /** Nur Girokonto, siehe `Karte`. */
-  giro?: { besonders: Record<string, string[]> };
+  giro?: { besonders: Record<string, string[]>; passt?: Record<string, string> };
   /** Nur Depot (und Edelmetalle mit eigenen Kacheln), siehe `Karte`. */
   depot?: DepotStil;
 }) => {

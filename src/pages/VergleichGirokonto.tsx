@@ -3,7 +3,7 @@ import { GIRO_ZEILEN, GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BESONDERS_JE_PRODUKT } from "@/data/girokontoBesondersDaten";
 import { GiroRatgeber } from "@/components/vergleich/GiroRatgeber";
-import { giroFragen, giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
+import { giroFragen, giroOhneDispo, giroOhneZinsen, giroVorn } from "@/data/giroRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
@@ -11,6 +11,8 @@ import { sortiertSatz, reihenfolgeAntwort } from "@/data/reihenfolgeText";
 import { vornGirokonto, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungGirokonto } from "@/data/vergleichEinleitung";
 import { beitragName } from "@/data/wissenBeitraege";
+import { giroPasstZuReihe } from "@/data/zitierbar";
+import { KARTE_PASST_ZU } from "@/config/leseFluss";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -94,6 +96,15 @@ const FAQ = [
   },
 ];
 
+/** „Gut, wenn du …“ für die fünf Konten vorn, aus der Spalte „Passt zu“ des Ratgebers in die Anrede gesetzt. */
+const PASST: Record<string, string> = KARTE_PASST_ZU
+  ? Object.fromEntries(
+      giroPasstZuReihe(giroVorn).flatMap((t, i) =>
+        t.startsWith("wer ") ? [[giroVorn[i].id, t.slice(4).replace(/ will$/, " willst").replace(/ ist\b/, " bist").replace(/ hat$/, " hast")]] : [],
+      ),
+    )
+  : {};
+
 const VergleichGirokonto = () => (
   <VergleichsSeite
     pfad="/vergleich/girokonto"
@@ -119,7 +130,7 @@ const VergleichGirokonto = () => (
       // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/ratenzahlung-haram", name: beitragName("/blog/ratenzahlung-haram"), text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
     ]}
-    giro={{ besonders: BESONDERS }}
+    giro={{ besonders: BESONDERS, passt: PASST }}
     kategorie="girokonto"
     finanzMax={GIRO_FINANZ_MAX}
     filter={FILTER}

@@ -200,7 +200,7 @@ export type VergleichsSeiteProps = {
    * Karten mit Bonus orange, und der Satz „Sortiert nach unserer Note“ steht am Handy unter der Liste statt darüber.
    * `besonders`: Zeile „Besonders“ je Anbieter-ID (Finanzfluss „Besondere Eigenschaften“).
    */
-  giro?: { besonders: Record<string, string[]> };
+  giro?: { besonders: Record<string, string[]>; passt?: Record<string, string> };
   /**
    * Nur Depot (Elias, 15.11.2026: „Mach das auch beim Depot-Vergleich“): dieselben Karten wie beim Girokonto mit vier Kacheln
    * (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order), Platz 1 hellblau, Bonus hellorange, und am Laptop dieselben Spaltenköpfe.

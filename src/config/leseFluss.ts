@@ -7,3 +7,10 @@
  *   nur den einen Aufruf zum Test, darum seine Entscheidung.
  */
 export const LESE_FLUSS: { testNachPlatz3: boolean; vertragZumKonto: boolean } = { testNachPlatz3: false, vertragZumKonto: false };
+
+/**
+ * „Gut, wenn du …“ an den ersten fünf Karten des Girokonto-Vergleichs (Entwurf v1, 01.01.2027; Vorbild fünf von acht großen Vergleichsseiten,
+ * Vault data/conversion/profis-2026-12-31/a-vergleichsseiten.md). Der Satz kommt aus denselben Daten wie die Spalte „Passt zu“ im Ratgeber
+ * darunter (`giroPasstZuReihe`). Nur auf dem Vorschau-Zweig an, auf main aus, bis Elias Ja sagt.
+ */
+export const KARTE_PASST_ZU = true;

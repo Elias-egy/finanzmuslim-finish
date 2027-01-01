@@ -139,7 +139,7 @@ export const NummerEins = ({
   /** Unsere Note aus `rangfolge()`, als Wort, Zahl und Sterne wie bei Finanzfluss. */
   note?: number | null;
   /** Nur Girokonto (Elias PH2-01): hellblauer Kasten mit Haken und vier Kacheln statt der Hakenliste; „Besonders“ je Anbieter-ID. */
-  giro?: { besonders: Record<string, string[]> };
+  giro?: { besonders: Record<string, string[]>; passt?: Record<string, string> };
   /** Nur Depot: derselbe Kasten mit Haken und vier Kacheln (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order); Edelmetalle mit eigenen Kacheln. */
   depot?: DepotStil;
 }) => {
@@ -228,7 +228,7 @@ export const NummerEins = ({
               abhebungen: wert("abhebungen"),
               fremdZahlen: wert("auslandFremdZahlen"),
             }}
-            besonders={giro.besonders[anbieter.id]}
+            besonders={giro.besonders[anbieter.id]} passt={giro.passt?.[anbieter.id]}
           />
           </div>
         )}

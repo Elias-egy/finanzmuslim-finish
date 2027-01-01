@@ -237,7 +237,7 @@ export const GiroKacheln = ({ w }: { w: GiroWerte }) => {
 };
 
 /** Haken, Kacheln und „Besonders“ in einem Stück, für Karte und Nummer-1-Kasten. */
-export const GiroInhalt = ({ w, besonders }: { w: GiroWerte; besonders?: string[] }) => {
+export const GiroInhalt = ({ w, besonders, passt }: { w: GiroWerte; besonders?: string[]; passt?: string }) => {
   const land = useLand();
   const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land, w.buchungen !== undefined ? "Dispo auf Antrag" : undefined);
   const Icon = z.zeichen === "ja" ? Check : z.zeichen === "teils" ? TriangleAlert : z.zeichen === "nein" ? X : Minus;
@@ -245,6 +245,11 @@ export const GiroInhalt = ({ w, besonders }: { w: GiroWerte; besonders?: string[
     z.zeichen === "ja" ? "text-success" : z.zeichen === "teils" ? "text-warning" : z.zeichen === "nein" ? "text-destructive" : "text-muted-foreground/60";
   return (
     <>
+      {passt && (
+        <p className="mt-3 text-[15px] leading-snug text-foreground">
+          <span className="font-bold text-primary">Gut, wenn du</span> {passt}.
+        </p>
+      )}
       <p className="mt-3 flex items-start gap-2 text-[14px] font-semibold leading-snug text-foreground">
         <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${farbe}`} aria-hidden />
         <span>{z.text}</span>
